@@ -1,0 +1,54 @@
+{
+ "id": "wallet_card",
+ "module_sha": "2fc91a01093e3241",
+ "hands_sha": "85c313fb042c8b09",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "2fc91a01093e3241+85c313fb042c8b09",
+  "sight": "6436",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It is a brown leather bifold with a stitched edge and layered card slots. Three cards (PAY CARD with a chip, SAVINGS CLUB, PUBLIC LIBRARY) sit in the slots. A green banknote shows behind them. Nothing belongs to another type, era or region. The cards are generic, with no real brand or logo. The closed t0.00 view reads as a wallet, and the t2.00 view shows a plausible open fold.",
+   "2": "Nothing floats or clips. The leather is solid in every angle I saw (t0, t1, t2, t3). The see-through spaces are the card slot mouths and the gap where the open halves fold apart, and both are real openings of the design. Their edges are clean, and cards, notes or the dark lining show through them, not a hole. The standing left half at t3.00 has a clean back and a visible lining edge. The only thing short of full detail is the left half's inside, which is plain with a single stitch line and no pockets. The facts mark the inside [A], so this is a note only.",
+   "3": "The size is right. It is drawn 0.12 x 0.01 x 0.10 m, which matches the sourced real size. The hand in the grip crops is large against it, but that is the puppet's stylised scale. No figure stands beside it, so I cannot check the 1.3-1.5x held-hero scaling. That is a note only.",
+   "4": "Yes. It has clean PBR leather with visible grain, bevelled edges that catch the warm light, contrast stitching, and readable printed cards. It fits the look_pack: warm light, soft focus and a rich material. It is more realistic than the stylised pack frames, but the same family of lighting and grading.",
+   "5": "Ours looks as well made as the PACK coffee pot, with comparable bevels and materials, and its inside (slots, cards, notes) is more detailed. Nothing is clearly worse. The wood table is streaky in places, but that is the set, not the model."
+  },
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "2.1 s, 5.0 s",
+    "what": "The hero fist rests on the back part of the closed wallet on the box top. The wallet's lower part stays visible, and the fist does not sink into it or hover above it. It is a plausible press-and-slide grip, and it is the same place at both moments, so there is no jump.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "t1.00",
+    "what": "The left inside half is plain, with no pockets or ID window, as the [A] inside allows.",
+    "fix": "Optional: add a slim pocket or ID window on the left half."
+   },
+   {
+    "severity": "note",
+    "time": "2.1 s, 5.0 s",
+    "what": "The wallet is tiny in the full-frame crops (about 1/15 of the frame width). A phone viewer cannot read the grip there.",
+    "fix": "Optional: stage the grip closer, or use the 1.3-1.5x hero scale."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}

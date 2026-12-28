@@ -1,0 +1,45 @@
+{
+ "id": "house_on_silver",
+ "module_sha": "8e57c117dadf48b7",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "8e57c117dadf48b7",
+  "sight": "3362",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It is a hand-made wooden model cottage standing on an oblong brushed-metal salver with a rim and a handle. The cottage has a plank base, cream walls, a green panelled door with a brass knob, white-framed windows, terracotta shingles and a brick chimney. Nothing in it belongs to another era or region, and no power source shows (power: human). The tray reads as plated silver with a warm, slightly champagne tint (note only).",
+   "2": "No floating parts, no seams, nothing unfinished. The cottage sits on the tray and its shadow lands on the tray surface (t3.00). The see-through openings are all real open parts of the design. The front door (t0.00 frame) opens on a furnished interior: bed, floor and a table. Its edges are clean and the door leaf is hinged on the jamb. The windows show interior furniture through the glass. The roof lifts off (t1.00), which shows a room with a stove, table, chair, shelf with pots, and a bed. The walls have clean top edges and the roof panel is a solid shingled slab, so this is a deliberate opening, not a tear. No solid face is missing and nothing clips through anything else.",
+   "3": "The size is right. The module is drawn 0.36 x 0.11 x 0.21 m, which fits a tray about 30 cm long carrying a small model house, and the house fills the tray at about the 1.3x scale a hero prop gets. No figure stands beside it, so the scale is judged from the tray alone.",
+   "4": "Yes. The clean PBR look matches the look_pack. Edges are bevelled and catch the light (the trim, the tile edges, the plank base). The shapes read clearly on a phone, and the shingle rows, window frames and green door are not raw primitives. The warm light fits the house look.",
+   "5": "Ours is as well made as the PACK coffee_pot. It has bevels, shingle detail, real glazing bars and a furnished inside, where the pot is smooth and speckled. Nothing is clearly worse. The only weak spot is the tray's brushed texture, which reads a little smeared in places."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t0.00, t3.00",
+    "what": "The tray's brushed-metal texture is warm and champagne-coloured, and its streaks look slightly smeared rather than a crisp silver finish.",
+    "fix": "Optional: cool the tint a little and tighten the brush streaks so it reads as silver plate."
+   },
+   {
+    "severity": "note",
+    "time": "t1.00",
+    "what": "In the roof-off view the lifted roof panel floats tilted above the house with no hinge or support visible. It reads as a deliberate lift-off roof.",
+    "fix": "Optional: show a hinge or hold the roof flat beside the house."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

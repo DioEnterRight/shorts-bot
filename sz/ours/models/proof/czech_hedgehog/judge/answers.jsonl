@@ -1,0 +1,5 @@
+{"key": "b637a0471fed8b9429d0", "verdict": "pass", "fixes": []}
+{"key": "b8ece1819d98724693f5", "verdict": "pass", "fixes": []}
+{"key": "8a174c712072493c8cae", "verdict": "pass", "fixes": []}
+{"key": "74ff424f72c468a77c0e", "verdict": "fix", "fixes": [{"kind": "model-rule:rounds", "what": "rounds with a sheet of >= 3 angles and a defect list: [2, 3] (3 at least)", "where": "proof/czech_hedgehog", "fix": "make the 'rounds' row pass (sz/ours/models/MODELS.md)"}]}
+{"key": "9b7ca2280c6f9ef502c6", "verdict": "pass", "fixes": []}

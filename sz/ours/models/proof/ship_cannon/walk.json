@@ -1,0 +1,155 @@
+{
+ "id": "ship_cannon",
+ "module_sha": "949148f3cfd4ca8e",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 18,
+ "worked": "5 of 5",
+ "starts": {
+  "gun": 7.6,
+  "fore truck L": 14.8,
+  "fore truck R": 2.6,
+  "hind truck L": 12.4,
+  "hind truck R": 4.6
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "18.0 s, never within 5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "2 of 12285 rays meet the back of a face (linch pin \u00d71, ? \u00d71)"
+  },
+  {
+   "what": "gun",
+   "rule": "works",
+   "ok": true,
+   "detail": "7.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    7.6,
+    8.5
+   ],
+   "box": [
+    [
+     -0.801,
+     0.104,
+     0.583,
+     0.392
+    ],
+    [
+     -0.801,
+     0.008,
+     0.613,
+     0.352
+    ]
+   ]
+  },
+  {
+   "what": "fore truck L",
+   "rule": "works",
+   "ok": true,
+   "detail": "14.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    14.8,
+    15.7
+   ],
+   "box": [
+    [
+     0.385,
+     -0.683,
+     0.998,
+     -0.09
+    ],
+    [
+     -0.216,
+     -0.71,
+     0.881,
+     -0.156
+    ]
+   ]
+  },
+  {
+   "what": "fore truck R",
+   "rule": "works",
+   "ok": true,
+   "detail": "2.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    2.6,
+    3.5
+   ],
+   "box": [
+    [
+     -0.652,
+     -0.688,
+     0.369,
+     -0.159
+    ],
+    [
+     -0.973,
+     -0.731,
+     -0.007,
+     -0.134
+    ]
+   ]
+  },
+  {
+   "what": "hind truck L",
+   "rule": "works",
+   "ok": true,
+   "detail": "12.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    12.4,
+    13.3
+   ],
+   "box": [
+    [
+     -0.655,
+     -0.914,
+     0.293,
+     -0.413
+    ],
+    [
+     -0.988,
+     -0.692,
+     -0.233,
+     -0.275
+    ]
+   ]
+  },
+  {
+   "what": "hind truck R",
+   "rule": "works",
+   "ok": true,
+   "detail": "4.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    4.6,
+    5.5
+   ],
+   "box": [
+    [
+     0.932,
+     -0.729,
+     1,
+     -0.508
+    ],
+    [
+     0.345,
+     -0.858,
+     0.988,
+     -0.356
+    ]
+   ]
+  }
+ ]
+}

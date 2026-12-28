@@ -1,0 +1,35 @@
+{
+ "id": "wallet_card",
+ "stage": "final",
+ "module_sha": "2fc91a01093e3241",
+ "film_sha": "04acf6838a38b083",
+ "opencheck": true,
+ "walkcheck": true,
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "t00.67.jpg",
+  "t02.00.jpg",
+  "t03.33.jpg",
+  "t04.67.jpg",
+  "t06.00.jpg",
+  "t07.33.jpg",
+  "t08.67.jpg",
+  "t10.00.jpg",
+  "t11.33.jpg"
+ ],
+ "holds": [],
+ "film": {
+  "file": "wallet_card.mp4",
+  "width": 1080,
+  "height": 1920,
+  "frames": 360,
+  "seconds": 12.0,
+  "expect": 12.0,
+  "quality": "s=2&mb=6&mbmax=32&sh=.7",
+  "bytes": 32068907
+ },
+ "stagecheck": true
+}

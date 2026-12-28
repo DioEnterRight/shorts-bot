@@ -1,0 +1,280 @@
+{
+ "size": [
+  6.5257,
+  9.52,
+  12.9191
+ ],
+ "min": [
+  -3.1691,
+  0,
+  -6.5191
+ ],
+ "max": [
+  3.3566,
+  9.52,
+  6.4
+ ],
+ "triangles": 128314,
+ "meshes": 206,
+ "names": [
+  "bank notes",
+  "barnacles",
+  "beam band",
+  "bench bolt",
+  "bench end",
+  "bench slat",
+  "bent beam",
+  "booth casing",
+  "booth ceiling",
+  "booth floor",
+  "booth jamb",
+  "booth sheathing",
+  "booth sill",
+  "booth wall",
+  "bottle crate",
+  "brace bolt",
+  "broom",
+  "bucket sand",
+  "ceiling cove",
+  "clapboard",
+  "coat peg",
+  "coin bowl",
+  "coins",
+  "corner board",
+  "counter apron",
+  "counter shelf",
+  "counter side",
+  "cross brace",
+  "deck nail",
+  "deck plank",
+  "door hinge",
+  "door lock",
+  "door muntin",
+  "door panel board",
+  "door rail",
+  "door sill",
+  "door stile",
+  "drawer back",
+  "drawer bottom",
+  "drawer front",
+  "drawer pull",
+  "drawer rail",
+  "drawer side",
+  "empty bottle",
+  "enamel mug",
+  "end post",
+  "end post bolt",
+  "end side rail",
+  "end top rail",
+  "fire bucket",
+  "gate brace",
+  "gate hinge",
+  "gate hook",
+  "gate hook eye",
+  "gate rail",
+  "gate slat",
+  "gate stile",
+  "hand iron",
+  "hanging lamp",
+  "hinge leaf",
+  "hip board",
+  "hook staple",
+  "hours board",
+  "hours sheet",
+  "inner casing",
+  "kerb beam",
+  "kerb block",
+  "kerb nail",
+  "ladder block",
+  "ladder bolt",
+  "ladder rung",
+  "ladder stile",
+  "lamp bulb",
+  "lamp globe",
+  "lamp post",
+  "lantern glass",
+  "ledger",
+  "life line",
+  "life ring",
+  "litter barrel",
+  "lower sash",
+  "lower sash pane",
+  "money bag",
+  "oil lantern",
+  "peg rail",
+  "pencil",
+  "pile",
+  "post bolt",
+  "price board",
+  "price sheet",
+  "rail post",
+  "ring hook",
+  "roof boards",
+  "roof finial",
+  "roof shingle",
+  "roof soffit",
+  "rope coil",
+  "sash bead",
+  "sash lift",
+  "scalloped eaves",
+  "shelf bracket",
+  "side beam",
+  "side beam bolt",
+  "side rail",
+  "side window",
+  "side window pane",
+  "sign board",
+  "sign letters",
+  "sign post",
+  "sign stay",
+  "skirting",
+  "spike file",
+  "spiked slips",
+  "stool",
+  "strap",
+  "straw hat",
+  "strike",
+  "stringer",
+  "ticket box",
+  "ticket counter",
+  "ticket holder",
+  "ticket roll 1",
+  "ticket roll 2",
+  "ticket roll 3",
+  "till bar",
+  "top rail",
+  "upper sash",
+  "upper sash pane",
+  "wall bracket",
+  "wall calendar",
+  "wall shelf",
+  "waste paper",
+  "window board",
+  "window sill"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "gate",
+   "part": "gate",
+   "kind": "turn",
+   "motion": "swings in over the deck",
+   "limits": {
+    "deg": [
+     0,
+     95
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "ticket window",
+   "part": "ticket window",
+   "kind": "slide",
+   "motion": "its lower sash slides up",
+   "limits": {
+    "m": [
+     0,
+     0.46
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "ticket counter",
+    "booth wall",
+    "ticket roll 1",
+    "ticket holder",
+    "booth door",
+    "spike file",
+    "ledger",
+    "stool",
+    "peg rail",
+    "booth ceiling"
+   ]
+  },
+  {
+   "name": "booth door",
+   "part": "booth door",
+   "kind": "hinge",
+   "motion": "swings out over the deck",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "booth floor",
+    "booth wall",
+    "ticket counter",
+    "counter side",
+    "counter apron",
+    "cash drawer",
+    "booth ceiling",
+    "ticket roll 1",
+    "ticket holder",
+    "stool",
+    "hanging lamp",
+    "ticket window"
+   ]
+  },
+  {
+   "name": "cash drawer",
+   "part": "cash drawer",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.3
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "ticket roll 1",
+   "part": "ticket roll 1",
+   "kind": "turn",
+   "motion": "turns as tickets are pulled off",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "ticket roll 2",
+   "part": "ticket roll 2",
+   "kind": "turn",
+   "motion": "turns as tickets are pulled off",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "ticket roll 3",
+   "part": "ticket roll 3",
+   "kind": "turn",
+   "motion": "turns as tickets are pulled off",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [
+  "ticket booth"
+ ],
+ "spec": null
+}

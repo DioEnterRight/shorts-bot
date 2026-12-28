@@ -1,0 +1,70 @@
+{
+ "id": "kattumaram",
+ "stage": "mid",
+ "module_sha": "30d37c56f6f111c1",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "30d37c56f6f111c1+5363e5cede8af401+mid",
+  "sight": "8966",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "No door or hinged part is expected on a kattumaram, and none is drawn. The proof strip is a camera orbit of the whole boat, and nothing slides, shrinks or vanishes. strip2.jpg is almost entirely black: it holds one frame at t18, so the contact sheet is incomplete. The 28 stills cover the whole orbit.",
+   "2": "There is no opening and no shell. It is solid: three squared logs (a longer centre log and two side logs) with visible end grain, a rope lashing of 4-5 wraps with cross-loops at each end, a long paddle with a round shaft lying in the groove between the logs (t10.88), a flat paddle blade (t00.38), and a stem piece at the bow. All of it has real depth and its own shape.",
+   "3": "No hole, tear or missing face. The gaps between the logs show the ground through them, and the lashings hold them as the maker says. These gaps are real open parts of the design with clean edges, so they are right. No part clips through another. The lashings sit on the logs, and the paddle lies in the groove without poking through.",
+   "4": "Yes. The logs, lashings and paddle are lit, in focus and unobstructed in t00.38, t05.62, t10.88 and t16.12. The shadows read clearly, and the shadow in t00.38 shows both ends off the ground.",
+   "5": "No motions are listed and no motion_pairs sheets were supplied. This type has no moving parts, so nothing is wrong.",
+   "6": "No holes, see-through solid walls, flat pictures standing in for parts, floating parts or clipping. The ends curve upward and the boat touches the ground only in its middle, as the maker describes. The gaps between the logs are open by design.",
+   "7": "The PACK models shown are a stone guard post and a vault door, so I did not compare type or colour. Ours looks as well made or better. It has wood grain, end-grain rings, bevelled log edges, a woven rope lashing with real loop geometry, and a shaped paddle. Nothing is clearly worse. It is a little plainer than the PACK's stylised blue and gold look, but that is taste.",
+   "8": "The pictures show what the maker says: a banana-curved hull with both ends raised and the middle on the ground (t00.38, t16.12 and the side_by_side image), and lashed logs with gaps between them (t05.62 and t07.88). I found nothing the maker's word does not explain. The pointed stem spike at the bow and the exact rope pattern are [A] assumptions, which is a note and not a fault."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "strip2.jpg",
+    "what": "The contact sheet is nearly empty (one frame, the rest black). It is a proof artifact and not a model fault.",
+    "fix": "Regenerate the strip so it has all of its frames. The model needs no change."
+   },
+   {
+    "severity": "note",
+    "time": "t07.88-t10.12",
+    "what": "The bow stem piece is a sharp spike. Its length and rise are marked [A] in the facts.",
+    "fix": "None required. Check it against a source if one turns up."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.38.jpg",
+  "t01.12.jpg",
+  "t01.88.jpg",
+  "t02.62.jpg",
+  "t03.38.jpg",
+  "t04.12.jpg",
+  "t04.88.jpg",
+  "t05.62.jpg",
+  "t06.38.jpg",
+  "t07.12.jpg",
+  "t07.88.jpg",
+  "t08.62.jpg",
+  "t09.38.jpg",
+  "t10.12.jpg",
+  "t10.88.jpg",
+  "t11.62.jpg",
+  "t12.38.jpg",
+  "t13.12.jpg",
+  "t13.88.jpg",
+  "t14.62.jpg",
+  "t15.38.jpg",
+  "t16.12.jpg",
+  "t16.88.jpg",
+  "t17.62.jpg",
+  "side_by_side.jpg"
+ ]
+}

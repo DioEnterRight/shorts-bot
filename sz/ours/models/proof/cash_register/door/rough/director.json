@@ -1,0 +1,73 @@
+{
+ "id": "cash_register",
+ "stage": "rough",
+ "module_sha": "4b1481053b354484",
+ "film_sha": "2599cd160bb75448",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "4b1481053b354484+2599cd160bb75448+rough",
+  "sight": "9469",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The drawer slides straight out of the wooden base: closed at about 10.56 s, part open at 11.10 s, fully open at 12.73 s. It does not shrink or vanish. The register's other working parts also move correctly. The crank swings round its boss at 8.40 s, the lock key turns in its escutcheon, and the amount tablet rises in the window. None of them slide or vanish.",
+   "2": "The drawer has a real inside at different depths. It holds wooden dividers, four wooden coin bowls with silver coins in them, and banknote slots marked 1, 2, 5 and 1. The notes have printed borders and each is held by a wire clip. The cash drawer's front has a brass cup pull. Through the display window at 06.77 s you also see the tablets ($, 0, ., 2) set at different depths.",
+   "3": "I found no hole, torn face or part passing through another. There are two see-through gaps. The tablet window is open front and back, and the green wainscot shows through it with clean frame edges. This is a real open part of the design, so it is right. The slot under the tablets is also a clean opening. In the 8.40 and 9.48 s stills I saw no clipping between the drawer and the cabinet, or between the crank and the side panel.",
+   "4": "Mostly yes. The drawer interior at 12.73 s and the crank at 8.40 s are lit, in focus and clear. The tablet window reads well at 06.77 and 07.85 s. The weak point is a strong sun glare across the key slope at about 7.85 and 9.48 s. It washes out the key faces, and in the motion_pairs sheet it blows out the key 15 and key 20 cells so the key faces are not visible. This is test-film lighting, not a model fault, so I give it as a note.",
+   "5": "No cell is wrong. The drawer slides out. The crank turns about its pivot, and in the second cell it has moved about 30 degrees round. The lock key rotates in its barrel. The tablet rises out of its slot in the window. The keys have a 7 mm push, which is hard to see in the cells but plausible for the real type (rise of a pushed key). Keys 15 and 20 are blown out by glare and cannot be checked by eye, but the machine check measured them.",
+   "6": "No. There are no holes, back faces or flat pictures standing in for parts. Everything is geometry: keys on stems, a crank with a wooden grip, rosette boss, a lock ring and key, and the display box. Nothing floats and nothing passes through anything else. The only see-through gaps are the open tablet window and slot, both real design openings.",
+   "7": "I could not check this. side_by_side.jpg is not in the files I was given, so I have no comparison to report. On its own, ours looks well made. It has bevelled brass trim, a pressed panel with a rosette, turned key stems with printed ivory caps, a figured wood drawer with a cup pull, and a bowl-and-banknote interior. It matches the look pack's detailed, warm style."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "7.85 s, 9.48 s",
+    "what": "Sun glare blows out the key slope and keys 15 and 20 in the motion_pairs sheet, so those labels and the 7 mm push are not readable.",
+    "fix": "For the proof, move the camera off the sun line (SZ43) or lower the key light on those cells. The model needs no change."
+   },
+   {
+    "severity": "note",
+    "time": "motion_pairs, key 10",
+    "what": "The crop is cut off and shows the key half out of frame.",
+    "fix": "Re-centre the crop on the key."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The facts mark the key values, note designs, drawer run and tablet rise as [A] (assumed), and the register is read from search summaries. The sizes are 46 x 61 x 43 cm against 52 x 51 cm in the sources.",
+    "fix": "None required. Treat these as assumed and not as a builder fix."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

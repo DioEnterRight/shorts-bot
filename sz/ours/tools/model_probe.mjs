@@ -58,6 +58,8 @@ const res = errors.length ? null : await tab.evaluate(async glb => {
     const raw = t => t && t.image && t.image.data && !t.image.getContext, plain = new Map();
     const fixM = m => { if (!raw(m.roughnessMap) && !raw(m.metalnessMap)) return m; if (!plain.has(m)) { const c = m.clone(); c.roughnessMap = c.metalnessMap = null; plain.set(m, c); } return plain.get(m); };
     w.traverse(m => { if (m.isMesh) m.material = Array.isArray(m.material) ? m.material.map(fixM) : fixM(m.material); });
+    // a part that waits hidden (a spare stone, a cast-off rope, a repair not made yet) belongs to the model: it goes into the file too, marked { hidden: true } in its extras
+    w.traverse(o => { if (!o.visible) o.userData = { ...o.userData, hidden: true }; });
     const buf = await new GLTFExporter().parseAsync(w, { binary: true, onlyVisible: false, maxTextureSize: glb });
     let s = ''; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); out.glb = btoa(s); }
   return out;

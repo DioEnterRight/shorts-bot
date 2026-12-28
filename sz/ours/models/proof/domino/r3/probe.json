@@ -1,0 +1,41 @@
+{
+ "size": [
+  0.025,
+  0.05,
+  0.0117
+ ],
+ "min": [
+  -0.0125,
+  0,
+  -0.0056
+ ],
+ "max": [
+  0.0125,
+  0.05,
+  0.0061
+ ],
+ "triangles": 14588,
+ "meshes": 5,
+ "names": [
+  "engraved panel"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "tile",
+   "part": "tile",
+   "kind": "turn",
+   "motion": "tips over its lower front edge and falls on its face",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

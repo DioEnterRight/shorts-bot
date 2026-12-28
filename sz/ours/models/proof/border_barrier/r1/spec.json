@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "4 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'manual road barrier', 'power': 'none', 'era': [1990, 2026], 'region': 'UK', 'scale': 1}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [4.824, 1.2, 0.32] m vs target [4.837, 1.2, 0.32] (worst 0.3%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "119046 triangles (budget 150000)"
+  },
+  {
+   "rule": "motions",
+   "ok": true,
+   "detail": "2 parts work, 0 without motion, limits or source"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "1 grip points (not hand-held)"
+  }
+ ],
+ "angles": 4,
+ "size": [
+  4.824,
+  1.2,
+  0.32
+ ],
+ "triangles": 119046
+}

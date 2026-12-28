@@ -1,0 +1,80 @@
+{
+ "id": "log_raft",
+ "stage": "mid",
+ "module_sha": "932da80c911c7e2b",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "932da80c911c7e2b+5363e5cede8af401+mid",
+  "sight": "9391",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The loose log is the moving part (motions line, A). It slides straight out along its length from under the cross poles. It starts moving about 1.9 s, is clear of the raft by about 4.1–5.2 s, and stays at ground height. It does not shrink, vanish or turn. A raft log has no hinge, so sliding is correct. In motion_pairs, rest (left) shows it tucked in, and moved (right) shows it drawn out toward the camera.",
+   "2": "A raft has no inside by design. What is named and has its own shape: nine round logs with ring-textured end faces, three dark cross poles, rope lashings (knot, loops, hanging ends) at every log and pole crossing, and a lighter long pole lying on top. The gaps between logs show lit grass and shadow stripes under the raft, so it is not a flat picture.",
+   "3": "No hole, torn face or clipping found. The 3x3 strip (t00.27–t12.73) and the full stills show the loose log sliding clear of the cross-pole lashings and its neighbours, and the pole ends and ropes stay intact. The black cut ends at 1–5 s read as shade; the cut ends are lit and light-coloured from 10.56 s. The gaps between logs are the real open design: grass shows through with clean edges.",
+   "4": "Yes, with a caveat. The sliding log and the gap it leaves read clearly at 3.5–8.9 s. The 0.3–8 s frames are dark and crushed: shaded log ends look nearly black, and the lashings are low-contrast. It stays readable and is a lighting-time effect, so it is a note only.",
+   "5": "The only pair is the loose log, and it is right for the real type. It is shown at rest and then drawn out along its own axis by about the stated 0.9 m. It moves straight with no rotation or hinge, and no part is moved that cannot move.",
+   "6": "No. All nine logs, the three cross poles, the lashings and the long pole are solid. Counts match the facts (nine logs, three poles; the extra light long pole is unsourced, a note). The raft sits on the grass in 0.27–12.73 s with no visible hover. Lit stripes in the shadow at 7–9 s are light through the log gaps, not a floating raft. The long pole seems to rest on the cross poles; at 7.85–10.02 s it reads slightly high but not clearly airborne.",
+   "7": "side_by_side.jpg was not supplied in the file list, so I did not judge it."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.27–8.9 s",
+    "what": "The render is dark and low-contrast: black end faces and dim lashings next to the lit light-wood from 10 s. It is lighter than the house look in the later frames.",
+    "fix": "Optional: lift the fill light on the early frames so the end faces read as wood, not black."
+   },
+   {
+    "severity": "note",
+    "time": "6.77–8.40 s",
+    "what": "Lashing ends dangle below the edge log into air near the pole ends, where the loose log was.",
+    "fix": "Optional: shorten the free rope ends or tie them off on the log."
+   },
+   {
+    "severity": "note",
+    "time": "7.85–10.02 s",
+    "what": "The extra long light pole is not in the facts and reads slightly elevated behind the raft.",
+    "fix": "Optional: seat it on the cross poles or give it a [A] fact tag."
+   },
+   {
+    "severity": "note",
+    "time": "throughout",
+    "what": "The rope lashings read as claw-like loops standing on the poles more than as wrapped lashings.",
+    "fix": "Optional polish: wrap the rope around the log."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

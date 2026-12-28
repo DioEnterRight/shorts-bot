@@ -1,0 +1,73 @@
+{
+ "id": "barbed_wire_fence",
+ "stage": "final",
+ "module_sha": "fc973a344604b121",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "fc973a344604b121+5363e5cede8af401+final",
+  "sight": "2963",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "No door or hinged part on a fence, and PACKET motions is empty, so nothing is expected to open. The strips show only a camera orbit (0 to 12.7 s) with nothing sliding, shrinking or vanishing.",
+   "2": "Not applicable, it is not an openable shell. In its place, the real depth is clear: wooden post with a steel band, an inward-leaning arm, three barbed strands on the arm, 5 to 6 horizontal barbed strands, thin upright wires, and a rust base disc. All are separate shapes at different depths against the field and track (4.6 to 5.5 s, 10 to 12.7 s).",
+   "3": "No hole, see-through wall, back of a face or part passing through another. The only gaps are between strands and between posts. They show the field through clean edges, as a real wire fence does, so they are a real open part of the design. Wires sit on the near face of the post (4.6 s, 8.4 s) and do not pass through it.",
+   "4": "Yes. The post, barbs and arm are lit and sharp at 0.27 s, 4.6 s and 8.4 s. Nothing important is hidden, and the post only briefly crosses the frame in the orbit (2.5 to 4 s), which is normal.",
+   "5": "No motion_pairs sheets were supplied, and the fence has no moving parts, so nothing can be wrong here.",
+   "6": "No floating part and no flat picture standing in for a part. The barbs are real small spikes, the arm joins the post top with a band, and the upright wires run top to bottom. No gap is a failure.",
+   "7": "side_by_side.jpg was not supplied, so I could not compare. Judged alone against the look pack, the model matches its world: soft toon-lit scene, graded wood with a rust band, and twisted wire with barbs. Nothing is clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.27, 8.4, 12.73 s",
+    "what": "A round rust-coloured disc sits at each post foot. It reads as a metal base plate, while the facts say the post is sunk 0.2 m [A]. This is unsourced.",
+    "fix": "Optional: bury the foot or make the disc a small earth mound."
+   },
+   {
+    "severity": "note",
+    "time": "whole film",
+    "what": "The facts name two fences 5 ft apart with coiled wire between. The model is one fence panel, and the packet size row proves only the height.",
+    "fix": "Optional: build the pair and the coil as a separate model. This one is a correct single fence."
+   },
+   {
+    "severity": "note",
+    "time": "4.6-5.5 s",
+    "what": "The upright wires are thin and have no barbs. Level and upright rows match the facts, but the spacing is [A].",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

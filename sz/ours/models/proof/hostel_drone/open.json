@@ -1,0 +1,335 @@
+{
+ "id": "hostel_drone",
+ "module_sha": "471e6ba75a9c9e55",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": true,
+ "opens": [
+  {
+   "name": "hood",
+   "part": "hood",
+   "kind": "turn",
+   "motion": "tipped back on its two hinges",
+   "limits": {
+    "deg": [
+     0,
+     78
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "battery",
+   "part": "battery",
+   "kind": "push",
+   "motion": "drawn out of its strap to the back",
+   "limits": {
+    "m": [
+     0,
+     0.15
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "rotor 1",
+   "part": "rotor 1",
+   "kind": "turn",
+   "motion": "turns with its motor",
+   "limits": {
+    "deg": [
+     0,
+     330
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "fan rotor",
+   "part": "fan rotor",
+   "kind": "turn",
+   "motion": "turns with its motor",
+   "limits": {
+    "deg": [
+     0,
+     330
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "rotor 3",
+   "part": "rotor 3",
+   "kind": "turn",
+   "motion": "turns with its motor",
+   "limits": {
+    "deg": [
+     0,
+     330
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "rotor 4",
+   "part": "rotor 4",
+   "kind": "turn",
+   "motion": "turns with its motor",
+   "limits": {
+    "deg": [
+     0,
+     330
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "bell striker",
+   "part": "bell striker",
+   "kind": "turn",
+   "motion": "flicked with the thumb, springs back",
+   "limits": {
+    "deg": [
+     0,
+     32
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "7 openings: hood, battery, rotor 1, fan rotor, rotor 3, rotor 4, bell striker"
+  },
+  {
+   "opening": "hood",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hood' is a group of its own"
+  },
+  {
+   "opening": "hood",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 12.3 cm from the part's middle (half its size 11.8 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "hood",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 78\u00b0 (30 at least)"
+  },
+  {
+   "opening": "hood",
+   "rule": "limits",
+   "ok": true,
+   "detail": "tipped back on its two hinges: moves 78.0\u00b0, the real part 78.0\u00b0 (source A)"
+  },
+  {
+   "opening": "hood",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1702 points move clear of every fixed part"
+  },
+  {
+   "opening": "battery",
+   "rule": "part",
+   "ok": true,
+   "detail": "'battery' is a group of its own"
+  },
+  {
+   "opening": "battery",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "battery",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 150.0 mm"
+  },
+  {
+   "opening": "battery",
+   "rule": "limits",
+   "ok": true,
+   "detail": "drawn out of its strap to the back: moves 15.0 cm, the real part 15.0 cm (source A)"
+  },
+  {
+   "opening": "battery",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "865 points move clear of every fixed part"
+  },
+  {
+   "opening": "rotor 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'rotor 1' is a group of its own"
+  },
+  {
+   "opening": "rotor 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 12.9 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "rotor 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 330\u00b0 (30 at least)"
+  },
+  {
+   "opening": "rotor 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "turns with its motor: moves 330.0\u00b0, the real part 330.0\u00b0 (source A)"
+  },
+  {
+   "opening": "rotor 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "487 points move clear of every fixed part"
+  },
+  {
+   "opening": "fan rotor",
+   "rule": "part",
+   "ok": true,
+   "detail": "'fan rotor' is a group of its own"
+  },
+  {
+   "opening": "fan rotor",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.9 cm from the part's middle (half its size 9.8 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "fan rotor",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 330\u00b0 (30 at least)"
+  },
+  {
+   "opening": "fan rotor",
+   "rule": "limits",
+   "ok": true,
+   "detail": "turns with its motor: moves 330.0\u00b0, the real part 330.0\u00b0 (source A)"
+  },
+  {
+   "opening": "fan rotor",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "448 points move clear of every fixed part"
+  },
+  {
+   "opening": "rotor 3",
+   "rule": "part",
+   "ok": true,
+   "detail": "'rotor 3' is a group of its own"
+  },
+  {
+   "opening": "rotor 3",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 12.9 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "rotor 3",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 330\u00b0 (30 at least)"
+  },
+  {
+   "opening": "rotor 3",
+   "rule": "limits",
+   "ok": true,
+   "detail": "turns with its motor: moves 330.0\u00b0, the real part 330.0\u00b0 (source A)"
+  },
+  {
+   "opening": "rotor 3",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "487 points move clear of every fixed part"
+  },
+  {
+   "opening": "rotor 4",
+   "rule": "part",
+   "ok": true,
+   "detail": "'rotor 4' is a group of its own"
+  },
+  {
+   "opening": "rotor 4",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 9.8 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "rotor 4",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 330\u00b0 (30 at least)"
+  },
+  {
+   "opening": "rotor 4",
+   "rule": "limits",
+   "ok": true,
+   "detail": "turns with its motor: moves 330.0\u00b0, the real part 330.0\u00b0 (source A)"
+  },
+  {
+   "opening": "rotor 4",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "487 points move clear of every fixed part"
+  },
+  {
+   "opening": "bell striker",
+   "rule": "part",
+   "ok": true,
+   "detail": "'bell striker' is a group of its own"
+  },
+  {
+   "opening": "bell striker",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 1.7 cm from the part's middle (half its size 1.6 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "bell striker",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 32\u00b0 (30 at least)"
+  },
+  {
+   "opening": "bell striker",
+   "rule": "limits",
+   "ok": true,
+   "detail": "flicked with the thumb, springs back: moves 32.0\u00b0, the real part 32.0\u00b0 (source A)"
+  },
+  {
+   "opening": "bell striker",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "185 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "one small flying machine: no rooms"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 5 fixed, 4 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "id": "deer_head",
+ "stage": "final",
+ "module_sha": "2027810548c4402a",
+ "film_sha": "177b0e7dff1dae5a",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "2027810548c4402a+177b0e7dff1dae5a+final",
+  "sight": "2588",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Not applicable. A mounted deer head has no door or hinged part, and the packet's 'motions' list is empty. The film is a camera orbit and push-in (0 to 9.25 s) over the static mount. Nothing slides, shrinks or vanishes.",
+   "2": "Not applicable, since nothing opens. As a solid, it reads as real. The shield has stepped, bevelled layers with wood grain, and a brass plate reading WHITE-TAILED BUCK. The neck is furred and the head has a dark brow, a white muzzle ring and a black nose with nostrils. There are glossy eyes with eyelid rims, ears with inner fur streaks, and antlers with main beams, tines and burrs. The wall shows a shadow of the antlers.",
+   "3": "No hole, tear, missing face or back-face seen at 0.53 s, 1.58 s, 2.64 s, 3.69 s, 4.75 s, 5.81 s, 6.86 s, 7.92 s or 8.97 s, or in the strips. Nothing clips through anything. Antlers sit on their burrs, the ears sit on the head, and the neck meets the shield cleanly. Seen edge-on, the far ear is a thin fur fringe. That is right for an ear in profile, not a gap. The black bands in strip3 are empty contact-sheet slots, not picture.",
+   "4": "Yes. The head and shield are lit warmly and in focus through 7.5 s. Depth of field softens the camera near the nose at 8.25 s and 8.5 s, then the plate comes back sharp by 9.25 s. Nothing is hidden or too dark.",
+   "5": "No motion_pairs sheets were supplied, and no part is listed as moving. Nothing to judge. No fault found.",
+   "6": "Same as 3. No hole, see-through wall, flat stand-in, floating part or part-through-part. Antlers are solid and joined to the head, the plate is on the shield, and the shield rests on the wall with a cast shadow.",
+   "7": "side_by_side.jpg was not among the images I was given, so I cannot compare. Judged on its own against the look_pack frames, it is as well made as them. It has bevelled shield layers, convincing fur, glossy eyes and antler shading. The one thing that looks weaker is the ear texture, which is streaky, as noted in the findings.",
+   "8": "The maker's word explains the edge-only eyes seen from the front (3.69 s, 4.75 s) and the neck rising from the flat board (0.53 s, 8.97 s). Nothing else is wrong. The only extra is the streaky, brush-stroke look of the ear fur, which is a note and not a fault."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.58-4.75 s",
+    "what": "The inner ear fur is streaky and painterly, with white hair-card strokes. It is slightly coarser than the body fur but reads as ear hair.",
+    "fix": "Optional: soften the stroke contrast on the ears."
+   },
+   {
+    "severity": "note",
+    "time": "0.53 s",
+    "what": "The plate text 'Birch Hollow · November 1957' and the exact point count are marked [A] in the facts. The plate text is readable but small.",
+    "fix": "None required."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "t00.53.jpg",
+  "t01.58.jpg",
+  "t02.64.jpg",
+  "t03.69.jpg",
+  "t04.75.jpg",
+  "t05.81.jpg",
+  "t06.86.jpg",
+  "t07.92.jpg",
+  "t08.97.jpg"
+ ]
+}

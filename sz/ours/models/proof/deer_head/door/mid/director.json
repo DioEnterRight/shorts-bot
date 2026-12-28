@@ -1,0 +1,66 @@
+{
+ "id": "deer_head",
+ "stage": "mid",
+ "module_sha": "2027810548c4402a",
+ "film_sha": "177b0e7dff1dae5a",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "2027810548c4402a+177b0e7dff1dae5a+mid",
+  "sight": "4683",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Nothing opens, and nothing should: a taxidermy deer mount on a wood shield has no door, lid or hinge. PACKET motions is empty. The mid strips are a camera orbit and push-in (0 to 9.5 s), and the mount stays rigid with no part sliding, shrinking or vanishing. Nothing to test here, and nothing wrong.",
+   "2": "A mount has no inside to open. The solid parts all read as real forms: a furred head and neck, two ears with a lighter inner face, a nose pad with nostril slits, eyes with a glossy cornea, antlers with a main beam and tines, a layered mahogany shield with a brass plate, and a wallpaper wall behind. None of these is a flat picture or a black hole.",
+   "3": "No hole, tear, missing face or part passing through another. Possible exceptions are a brow tine and the ear/antler overlap, listed below as notes. The only see-through gaps are the background between the antler tines and the wall past the shield edge, which are open design on the real type with clean edges. The neck meets the shield without a gap, and the fur hides the join. The dark line under the muzzle (mouth) is a closed seam, not a hole.",
+   "4": "Yes. The warm key light lights the face, antlers and plate. Focus is crisp on the eye and nose in every still. The plate text (WHITE-TAILED BUCK / Birch Hollow · November 1937) is readable at 9.5 s. Nothing blocks the view. The wall shadow of the antlers is clean.",
+   "5": "No motion_pairs sheets were in my image list and PACKET motions is empty, so there are no moving parts to judge. Nothing is wrong. Nothing was seen, so no verdict on this.",
+   "6": "No hole, back of a face, flat stand-in, floating part or clipping. The ears and antlers each root into the skull with a fur or pedicle ring (visible 4.75 to 6.86 s). The nose pad, eyes and plate sit on their surfaces. The antlers, eyes and nose are all solid, and the shield layers are stacked solid wood.",
+   "7": "side_by_side.jpg was not in my image list, so I cannot compare PACK and OURS. From the stills alone the work is good: fur with colour zones (dark forehead, white muzzle ring and throat), mahogany grain with a bevelled shield edge, a brass plate with rivets, and a wallpaper pattern. I name nothing as clearly worse.",
+   "8": "The pictures show what the maker says. The eyes sit on the sides of the head: only their edges show at 3.69 s from the front, and in 3/4 view (0.53 to 1.58 s) the near eye sits well back. The neck grows straight out of the flat shield with no shoulders (0.53 s, 9.50 s). That is how a shoulder mount looks, so I do not call it a fault. Nothing else is unexplained."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "2.64-3.69 s",
+    "what": "At close range the ear fur reads as hard-edged horizontal bands (a shell-fur artefact), and a few loose fur sprays stick out near the left antler base at 5.81-6.86 s.",
+    "fix": "Optional polish: soften the ear fur alpha and trim the strays. It is not visible at phone framing."
+   },
+   {
+    "severity": "note",
+    "time": "6.86-7.92 s",
+    "what": "A tine near the right antler ends in a blunt rounded stump while the others are pointed, and two left tines overlap visually near the base.",
+    "fix": "Optional: taper that tine tip."
+   },
+   {
+    "severity": "note",
+    "time": "4.75-8.97 s",
+    "what": "The eye reflection shows a vent-like slatted shape. It is a room reflection, and it reads a little odd in extreme close-up.",
+    "fix": "Optional: soften the environment reflection."
+   },
+   {
+    "severity": "note",
+    "time": "0-9.5 s",
+    "what": "The plate text, the eight points and the coat colours are marked [A] (assumed, not sourced). The finish is more realistic than the flat cartoon look_pack frames, but the light and warm palette fit the house look.",
+    "fix": "None required."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.53.jpg",
+  "t01.58.jpg",
+  "t02.64.jpg",
+  "t03.69.jpg",
+  "t04.75.jpg",
+  "t05.81.jpg",
+  "t06.86.jpg",
+  "t07.92.jpg",
+  "t08.97.jpg"
+ ]
+}

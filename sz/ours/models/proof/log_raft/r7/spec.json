@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "4 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'raft', 'power': 'pole', 'era': [1500, 2026], 'region': 'any', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [2.612, 0.3512, 1.8195] m vs target [2.6, 0.355, 1.8] (worst 1.1%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "123788 triangles (budget 150000)"
+  },
+  {
+   "rule": "motions",
+   "ok": true,
+   "detail": "1 parts work, 0 without motion, limits or source"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "2 grip points (not hand-held)"
+  }
+ ],
+ "angles": 4,
+ "size": [
+  2.612,
+  0.3512,
+  1.8195
+ ],
+ "triangles": 123788
+}

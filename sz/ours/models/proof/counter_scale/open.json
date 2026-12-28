@@ -1,0 +1,316 @@
+{
+ "id": "counter_scale",
+ "module_sha": "fbbab36a965a78f1",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": true,
+ "opens": [
+  {
+   "name": "scale pan",
+   "part": "scale pan",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.015
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "levelling foot 1",
+   "part": "levelling foot 1",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "levelling foot 2",
+   "part": "levelling foot 2",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "levelling foot 3",
+   "part": "levelling foot 3",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "levelling foot 4",
+   "part": "levelling foot 4",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "rear door",
+   "part": "rear door",
+   "kind": "hinge",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "6 openings: scale pan, levelling foot 1, levelling foot 2, levelling foot 3, levelling foot 4, rear door"
+  },
+  {
+   "opening": "scale pan",
+   "rule": "part",
+   "ok": true,
+   "detail": "'scale pan' is a group of its own"
+  },
+  {
+   "opening": "scale pan",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "scale pan",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 15.0 mm"
+  },
+  {
+   "opening": "scale pan",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 1.5 cm, the real part 1.5 cm (source A)"
+  },
+  {
+   "opening": "scale pan",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "757 points move clear of every fixed part"
+  },
+  {
+   "opening": "levelling foot 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'levelling foot 1' is a group of its own"
+  },
+  {
+   "opening": "levelling foot 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 2.2 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "levelling foot 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "levelling foot 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "knob: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "levelling foot 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "535 points move clear of every fixed part"
+  },
+  {
+   "opening": "levelling foot 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'levelling foot 2' is a group of its own"
+  },
+  {
+   "opening": "levelling foot 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 2.2 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "levelling foot 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "levelling foot 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "knob: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "levelling foot 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "534 points move clear of every fixed part"
+  },
+  {
+   "opening": "levelling foot 3",
+   "rule": "part",
+   "ok": true,
+   "detail": "'levelling foot 3' is a group of its own"
+  },
+  {
+   "opening": "levelling foot 3",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 2.2 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "levelling foot 3",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "levelling foot 3",
+   "rule": "limits",
+   "ok": true,
+   "detail": "knob: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "levelling foot 3",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "535 points move clear of every fixed part"
+  },
+  {
+   "opening": "levelling foot 4",
+   "rule": "part",
+   "ok": true,
+   "detail": "'levelling foot 4' is a group of its own"
+  },
+  {
+   "opening": "levelling foot 4",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 2.2 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "levelling foot 4",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "levelling foot 4",
+   "rule": "limits",
+   "ok": true,
+   "detail": "knob: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "levelling foot 4",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "535 points move clear of every fixed part"
+  },
+  {
+   "opening": "rear door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'rear door' is a group of its own"
+  },
+  {
+   "opening": "rear door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.3 cm from the part's edge (0.9 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "rear door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 92\u00b0 (60 at least)"
+  },
+  {
+   "opening": "rear door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "flip: moves 92.0\u00b0, the real part 92.0\u00b0 (source A)"
+  },
+  {
+   "opening": "rear door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "rear door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 8 inside parts (lining, beam, oil damper, knife blocks, poise weight, link rod, return spring, tare screw), 8 depths"
+  },
+  {
+   "opening": "rear door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "rear door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "338 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "1 rooms: lever works"
+  },
+  {
+   "opening": "lever works",
+   "rule": "section",
+   "ok": true,
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 7 named things seen (6 at least)"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 0 fixed, 4 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

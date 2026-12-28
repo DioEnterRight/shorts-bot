@@ -1,0 +1,60 @@
+{
+ "id": "h4_watch_cushion",
+ "module_sha": "d7b74457cb274258",
+ "hands_sha": "7e6151fafa86ce2c",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "d7b74457cb274258+7e6151fafa86ce2c",
+  "sight": "4361",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, it reads as a Harrison H4. It has a heavy silver pair-case with a bezel and a ring bow, a cream enamel dial with radial Roman numerals and an Arabic minute track every 5, and ornate blued/black hands with a counterweight tail. The dial has a scrolled floral ring, and the opened case shows a gilt, engraved movement with a jewel. Nothing in the frames is from another type or era. There is no quartz or digital look, no crown, no wristwatch lugs and no chain. The 12 o'clock bow, the hinge and the cushion with gold cord and tassels are all period-appropriate for England 1759-1780. The upside-down VI-VIII are sourced. The scroll pattern and hand shapes are [A].",
+   "2": "Nothing floats, clips or shows a hole at t0, t1 or t2. The only see-through gaps are the ring bow's opening and the open case with the dial plate swung out at t3. Both are real design openings: the background shows through, the edges are clean, and a real pair-case and verge movement open the same way. At t2 the near-camera bow loop has a faint hazy smear on its left side. It looks like steam or DOF, so it is only a note. The open case bowl at t3 is a plain empty silver dish. That is acceptable, because the facts source no inner detail.",
+   "3": "The watch is 130 mm on a 220 mm cushion, about 0.59 of the cushion width. In the grip crop it is about 0.5, which is a believable 1.3-1.5x hero scale. It reads as a large, heavy sea watch beside the puppet's hand, with the hand about the size of the cushion corner. Fine.",
+   "4": "It fits the look_pack world. It has clean PBR silver with bevelled bezels that catch the light, glossy enamel, warm wood, and a gold-corded velvet cushion with soft shading and contact shadows. The saturation and warmth match film_01 and film_02. It is not a stack of raw primitives.",
+   "5": "Ours is as well made as the PACK coffee pot and better in most respects. It has more bevels, readable materials, an engraved movement and a cord with tassels. Nothing is clearly worse. At most, the empty case bowl has less interior detail than the gilt movement above it."
+  },
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t2.00",
+    "what": "The near-camera bow loop has a faint translucent haze on its left edge. A second smaller ring sits behind it, which reads as the pendant ring plus the bow arc.",
+    "fix": "Optional: confirm the haze is steam or DOF and not a transparent face."
+   },
+   {
+    "severity": "note",
+    "time": "t3.00",
+    "what": "The open case bowl is a plain smooth silver dish with no inner detail. The facts source none.",
+    "fix": "Optional polish only, e.g. a rim step or the movement seat."
+   },
+   {
+    "severity": "note",
+    "time": "2.1 s / 5.0 s",
+    "what": "Both grip crops show the same pose. The mitt rests at the cushion's front lower edge, in front of the box top, with no jump, hover or clipping. The cushion also rests on the box, so the hold is light. The jagged step where the puppet arm meets the mitt belongs to the puppet card, not the model.",
+    "fix": "None."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The dial scroll pattern, hand shapes and cushion colour and size are [A]. No emblem or signature is drawn, which matches 'signature left off'.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}

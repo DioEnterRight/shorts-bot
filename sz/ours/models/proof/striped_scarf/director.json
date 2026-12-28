@@ -1,0 +1,53 @@
+{
+ "id": "striped_scarf",
+ "module_sha": "e8fc747550ebf392",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e8fc747550ebf392",
+  "sight": "1934",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. A red garter-ridge knit scarf with cream and green cross-stripes and a knotted fringe at the end. Cross-stripes are the normal pattern for a UK college scarf. Nothing in the frames belongs to another type, era or region. The ends are unequal where it is folded over the bar, and it is narrower where it bunches on the bar, as the facts say. The knit reads as ridged with small purl bumps, which is close enough to garter stitch. The colours and the oak rail with its brass bar are [A], so they are notes only.",
+   "2": "No floating, no clipping, no holes. t2.00: the fold rests on the brass bar with no gap, and the bar stays outside the cloth where it emerges on the right. The pale patch at the throat crossover on t4.00 and t5.00 is the cream stripe, not a hole. t4.00: the fringe hangs in front of the stand base without passing through it. The back layer's edge and the stripe offset on t0.00 are the real unequal ends of the fold. The only see-through areas are the gaps between fringe strands, which are open by design and show the wall behind. Tiny red specks along the edges on t2.00 read as wool fuzz. A faint dark vertical hairline near the top right of t2.00 is the cloth edge, not a tear.",
+   "3": "There is no figure in the shots, so I judged size from the scale line, the rail and the bust. It is drawn 0.34 x 1.02 m, a 22 cm scarf at about 1.5x, folded double. The width against the rail and the bust looks right. It is not held, so the 1.3-1.5x held-prop rule does not apply. Proportions look right for a scarf of this type.",
+   "4": "Yes. The render is clean PBR with warm directional light and readable stripes. The fold on the bar and the wrap on the bust both catch the light. The rail has a bevel, the bust has a turned wooden finial, and the wallpaper and the long shadow match the look_pack's warm, soft tone. It is not a stack of raw primitives.",
+   "5": "Ours is as well made as the PACK coffee pot, with a convincing knit, stripes and folds. Two points are slightly weaker. The fringe strands are smooth round tubes with bulb knots, a little plasticky next to the soft knit. The knit texture in the t3.00 close-up shows soft, blocky resolution. Both are polish only."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t3.00",
+    "what": "Fringe strands are smooth tubes with bulb knots, and the knit texture looks soft and blocky in this close-up.",
+    "fix": "Optional: slightly thinner strands with some irregularity, and a higher-resolution knit texture for macro shots."
+   },
+   {
+    "severity": "note",
+    "time": "t2.00",
+    "what": "Tiny red fuzz specks along the scarf edges read as wool fuzz and are slightly sharp.",
+    "fix": "Optional: make them shorter or softer."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "Colours, stripe layout, fringe knots, oak rail, brass bar and bust are [A], not in a source.",
+    "fix": "None required. Check the stripe colours against a source photo if one is wanted."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "t4.00.jpg",
+  "t5.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

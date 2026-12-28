@@ -1,0 +1,74 @@
+{
+ "id": "earth_mound",
+ "stage": "mid",
+ "module_sha": "3d073f0c860da24c",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "3d073f0c860da24c+5363e5cede8af401+mid",
+  "sight": "7333",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Not applicable. A spoil heap has no door or hinge, and PACKET motions is empty. Nothing is expected to open, and nothing slides, shrinks or vanishes in the strip (0.38-17.62 s). The camera orbits the static heap.",
+   "2": "Not applicable (no opening). The heap reads as solid soil: an irregular clod and pebble surface, rim-lit ridge lines, small grey stones, 3-4 turf slabs with grass blades lying on the flanks, and loose clods and grass tufts at the foot. No empty shell is visible and no black hole.",
+   "3": "No hole, tear or see-through wall in any frame I opened (0.38, 4.88, 6.38, 7.12, 7.88, 9.38, 13.88, 17.62 s, plus both strips). The dark seams around the turf slabs (6.38, 7.12, 7.88 s) are shadow in the gap between a slab and the soil. The slabs sit on the surface and nothing passes through them. The heap's skirt meets the lawn cleanly.",
+   "4": "Yes for most of the orbit. The heap, turves and clods are lit and in focus from 0.38 to about 9 s and from 16 s to the end. In strip1 the sun side swings away between about 10 and 15 s and the whole heap goes dark, with detail still faintly readable. That is a demo-light artefact, not a model fault.",
+   "5": "No motions are listed, and no motion_pairs sheet was supplied. Nothing is wrong for the real type, since loose soil has no moving part.",
+   "6": "No hole, see-through wall, flat picture or floating part. The turves are thin 3D slabs with grass blades, and the clods are real geometry. The stones and clods scattered on the lawn are small, ground-level debris rather than floating parts. The heap reads as a 35-degree conical-to-ridge spoil heap, consistent with the facts line (about 3.7 m3, clods, turves, grass).",
+   "7": "side_by_side.jpg was not in the supplied files, so I cannot compare it. By eye against the look_pack frames, the heap is richer in detail than the flat cartoon house style, with real clod relief, stones and grass-covered turves. The look differs a little from the flat outlined characters, but it matches the more rendered scenery in film_02. Nothing is clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "10-15 s",
+    "what": "The demo light orbit leaves the heap in near-silhouette dark, which is a lighting artefact of the proof turntable.",
+    "fix": "None for the model. In the film, light the heap from the camera side."
+   },
+   {
+    "severity": "note",
+    "time": "0.38 s",
+    "what": "The heap's foot has a hard, slightly flat cut-off edge against the lawn, and a few clods sit just off the skirt. Neither reads as a fault at phone size.",
+    "fix": "Optional: soften the skirt with a few more scattered clods."
+   },
+   {
+    "severity": "note",
+    "time": "7.12 s",
+    "what": "The grass tufts on the turves are pale yellow-green and brighter than the lawn. This colour is not sourced (marked [A]).",
+    "fix": "Optional: tone toward the lawn green if it stands out in the film."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.38.jpg",
+  "t01.12.jpg",
+  "t01.88.jpg",
+  "t02.62.jpg",
+  "t03.38.jpg",
+  "t04.12.jpg",
+  "t04.88.jpg",
+  "t05.62.jpg",
+  "t06.38.jpg",
+  "t07.12.jpg",
+  "t07.88.jpg",
+  "t08.62.jpg",
+  "t09.38.jpg",
+  "t10.12.jpg",
+  "t10.88.jpg",
+  "t11.62.jpg",
+  "t12.38.jpg",
+  "t13.12.jpg",
+  "t13.88.jpg",
+  "t14.62.jpg",
+  "t15.38.jpg",
+  "t16.12.jpg",
+  "t16.88.jpg",
+  "t17.62.jpg"
+ ]
+}

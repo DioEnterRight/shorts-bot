@@ -1,0 +1,568 @@
+{
+ "id": "mail_van",
+ "module_sha": "2e7e7b67a137bf66",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 42.2,
+ "worked": "22 of 22",
+ "starts": {
+  "main door right": 11.1,
+  "main door left": 31.3,
+  "end door 1": 21.4,
+  "end door 2": 0.5,
+  "crew door": 15.7,
+  "crew window": 14.6,
+  "window right": 13.1,
+  "window left": 33.2,
+  "cupboard door": 28.8,
+  "table drawer": 34.4,
+  "stool seat": 35.3,
+  "heater wheel": 36.8,
+  "emergency brake handle": 41,
+  "light switch": 39,
+  "bogie 1": 17.5,
+  "bogie 2": 6.1,
+  "wheelset 1": 18.75,
+  "wheelset 2": 16.8,
+  "wheelset 3": 6.9,
+  "wheelset 4": 5.2,
+  "screw coupling 1": 22.9,
+  "screw coupling 2": 2.2
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "42.2 s, never within 5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "mail room",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "18.2 s inside, 30 of 53 named parts in the picture"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 28620 rays meet the back of a face"
+  },
+  {
+   "what": "main door right",
+   "rule": "works",
+   "ok": true,
+   "detail": "11.1 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    11.1,
+    12
+   ],
+   "box": [
+    [
+     -0.964,
+     -0.313,
+     0.237,
+     0.675
+    ]
+   ]
+  },
+  {
+   "what": "main door left",
+   "rule": "works",
+   "ok": true,
+   "detail": "31.3 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    31.3,
+    32.2
+   ],
+   "box": [
+    [
+     0.248,
+     -0.278,
+     0.999,
+     0.97
+    ],
+    [
+     -0.992,
+     -0.539,
+     -0.216,
+     0.918
+    ]
+   ]
+  },
+  {
+   "what": "end door 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "21.4 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    21.4,
+    22.3
+   ],
+   "box": [
+    [
+     -0.479,
+     -0.461,
+     0.409,
+     0.943
+    ]
+   ]
+  },
+  {
+   "what": "end door 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "0.5 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    0.5,
+    1.4
+   ],
+   "box": [
+    [
+     -0.3,
+     -0.371,
+     0.593,
+     0.977
+    ]
+   ]
+  },
+  {
+   "what": "crew door",
+   "rule": "works",
+   "ok": true,
+   "detail": "15.7 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    15.7,
+    16.6
+   ],
+   "box": [
+    [
+     -0.497,
+     -0.04,
+     0.482,
+     0.944
+    ],
+    [
+     0.956,
+     0.278,
+     0.998,
+     0.579
+    ]
+   ]
+  },
+  {
+   "what": "crew window",
+   "rule": "works",
+   "ok": true,
+   "detail": "14.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    14.6,
+    15.5
+   ],
+   "box": [
+    [
+     0.518,
+     0.193,
+     0.587,
+     0.642
+    ],
+    [
+     -0.243,
+     -0.128,
+     0.529,
+     0.404
+    ]
+   ]
+  },
+  {
+   "what": "window right",
+   "rule": "works",
+   "ok": true,
+   "detail": "13.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    13.1,
+    14
+   ],
+   "box": [
+    [
+     0.005,
+     0.036,
+     0.732,
+     0.47
+    ],
+    [
+     -0.94,
+     0.038,
+     -0.184,
+     0.042
+    ]
+   ]
+  },
+  {
+   "what": "window left",
+   "rule": "works",
+   "ok": true,
+   "detail": "33.2 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    33.2,
+    34.1
+   ],
+   "box": [
+    [
+     0.781,
+     0.084,
+     0.957,
+     0.397
+    ],
+    [
+     0.537,
+     0.059,
+     0.553,
+     0.094
+    ]
+   ]
+  },
+  {
+   "what": "cupboard door",
+   "rule": "works",
+   "ok": true,
+   "detail": "28.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    28.8,
+    29.7
+   ],
+   "box": [
+    [
+     0.286,
+     -0.323,
+     0.731,
+     0.209
+    ],
+    [
+     0.444,
+     -0.327,
+     0.907,
+     0.162
+    ]
+   ]
+  },
+  {
+   "what": "table drawer",
+   "rule": "works",
+   "ok": true,
+   "detail": "34.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    34.4,
+    35.3
+   ],
+   "box": [
+    [
+     0.54,
+     -0.308,
+     0.929,
+     -0.171
+    ],
+    [
+     0.321,
+     -0.55,
+     0.968,
+     -0.238
+    ]
+   ]
+  },
+  {
+   "what": "stool seat",
+   "rule": "works",
+   "ok": true,
+   "detail": "35.3 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    35.3,
+    36.2
+   ],
+   "box": [
+    [
+     0.57,
+     -0.751,
+     1,
+     -0.479
+    ],
+    [
+     0.224,
+     -0.915,
+     0.995,
+     -0.556
+    ]
+   ]
+  },
+  {
+   "what": "heater wheel",
+   "rule": "works",
+   "ok": true,
+   "detail": "36.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    36.8,
+    37.7
+   ],
+   "box": [
+    [
+     0.498,
+     0.001,
+     0.574,
+     0.022
+    ],
+    [
+     -0.117,
+     0.009,
+     0.045,
+     0.067
+    ]
+   ]
+  },
+  {
+   "what": "emergency brake handle",
+   "rule": "works",
+   "ok": true,
+   "detail": "41.0 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    41,
+    41.9
+   ],
+   "box": [
+    [
+     -0.885,
+     -0.108,
+     -0.834,
+     -0.073
+    ],
+    [
+     -0.7,
+     -0.459,
+     -0.351,
+     -0.067
+    ]
+   ]
+  },
+  {
+   "what": "light switch",
+   "rule": "works",
+   "ok": true,
+   "detail": "39.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    39,
+    39.9
+   ],
+   "box": [
+    [
+     0.674,
+     0.647,
+     0.746,
+     0.697
+    ],
+    [
+     -0.007,
+     0.138,
+     0.086,
+     0.187
+    ]
+   ]
+  },
+  {
+   "what": "bogie 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "17.5 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    17.5,
+    18.4
+   ],
+   "box": [
+    [
+     -0.873,
+     -0.247,
+     0.922,
+     0.128
+    ],
+    [
+     -0.826,
+     -0.15,
+     0.944,
+     0.199
+    ]
+   ]
+  },
+  {
+   "what": "bogie 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "6.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    6.1,
+    7
+   ],
+   "box": [
+    [
+     -0.975,
+     -0.281,
+     0.983,
+     0.137
+    ],
+    [
+     -0.993,
+     -0.456,
+     0.943,
+     -0.012
+    ]
+   ]
+  },
+  {
+   "what": "wheelset 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "18.8 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    18.75,
+    19.65
+   ],
+   "box": [
+    [
+     0.294,
+     -0.438,
+     0.796,
+     -0.257
+    ],
+    [
+     -0.229,
+     -0.466,
+     0.994,
+     -0.071
+    ]
+   ]
+  },
+  {
+   "what": "wheelset 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "16.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    16.8,
+    17.7
+   ],
+   "box": [
+    [
+     -0.987,
+     -0.511,
+     -0.371,
+     -0.156
+    ],
+    [
+     -0.773,
+     -0.431,
+     0.006,
+     -0.133
+    ]
+   ]
+  },
+  {
+   "what": "wheelset 3",
+   "rule": "works",
+   "ok": true,
+   "detail": "6.9 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    6.9,
+    7.8
+   ],
+   "box": [
+    [
+     0.349,
+     -0.607,
+     0.519,
+     -0.047
+    ],
+    [
+     -0.697,
+     -0.742,
+     0.245,
+     -0.227
+    ]
+   ]
+  },
+  {
+   "what": "wheelset 4",
+   "rule": "works",
+   "ok": true,
+   "detail": "5.2 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    5.2,
+    6.1
+   ],
+   "box": [
+    [
+     -0.96,
+     -0.595,
+     0.047,
+     0.064
+    ],
+    [
+     -0.978,
+     -0.306,
+     -0.713,
+     -0.167
+    ]
+   ]
+  },
+  {
+   "what": "screw coupling 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "22.9 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    22.9,
+    23.8
+   ],
+   "box": [
+    [
+     0.203,
+     -0.988,
+     0.424,
+     -0.567
+    ],
+    [
+     0.158,
+     -0.658,
+     0.614,
+     -0.343
+    ]
+   ]
+  },
+  {
+   "what": "screw coupling 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "2.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    2.2,
+    3.1
+   ],
+   "box": [
+    [
+     -0.468,
+     -0.806,
+     -0.237,
+     -0.348
+    ],
+    [
+     -0.994,
+     -0.41,
+     -0.532,
+     -0.205
+    ]
+   ]
+  }
+ ]
+}

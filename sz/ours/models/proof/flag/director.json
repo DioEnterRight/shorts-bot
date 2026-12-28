@@ -1,0 +1,44 @@
+{
+ "id": "flag",
+ "module_sha": "622aebc5c889e05d",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "622aebc5c889e05d",
+  "sight": "4267",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It is a tapered pole about 6 m tall on a square base plate, with a gold ball truck on top. An outside halyard (two rope runs with brass clips) carries a Czech 2:3 flag. The flag flies at power wind and hangs in folds at t2.00. I found nothing from another type, era or region. A 1920-2026 Czech flag is consistent. The plain white or cream pole, base plate and halyard are generic and fit any era in range.",
+   "2": "Nothing floats, clips or tears in the three stills. The gap between the pole and the flag's hoist edge is the real halyard offset of an outside-halyard pole. The rope shows the background through it, as a real rope does. The flag's hem and stitching are clean. At t2.00 the hanging cloth and halyard sit clear of the pole. The small cleat low on the pole in t0.00 is tiny but attached.",
+   "3": "Right size. The pole is 6.14 m high and the flag is 1.70 m on the fly, about 28% of pole height, which is inside the sourced quarter-to-third range. The pole's thickness and the base plate look proportionate. No figure stands beside it, but the tree height in t0.00 reads as a real-scale pole.",
+   "4": "Yes. The look is clean PBR with soft light, a rounded gold ball, stitched flag edges and smooth cloth folds. It matches the soft, painterly world of the look_pack (sky, clouds, trees, grass). The pole is a simple primitive, but it reads as a real pole and not as a stack of raw boxes.",
+   "5": "Ours is as well made as the pack models in materials, cloth shading and edge detail. The only clearly lesser part is the pole shaft and base. They are plainer than the pack's riveted, bevelled door and stone, with little bevel or hardware detail. That is a note, not a fault, because the real type is plain."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The pole shaft and square base plate are plain, with little visible bevel or bolt detail next to the pack models. The cleat low on the pole is very small.",
+    "fix": "Optional: add bolt heads on the base plate and a slightly larger cleat for readability. No change is needed to pass."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The foot (base plate), truck and cleat are [A] (assumed) in the facts, not sourced.",
+    "fix": "None needed. They are plausible for a ground pole."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

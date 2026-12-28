@@ -1,0 +1,239 @@
+{
+ "size": [
+  0.2979,
+  0.1095,
+  0.2969
+ ],
+ "min": [
+  -0.1494,
+  0.0002,
+  -0.1489
+ ],
+ "max": [
+  0.1485,
+  0.1097,
+  0.148
+ ],
+ "triangles": 131056,
+ "meshes": 50,
+ "names": [
+  "back plate",
+  "balance cock",
+  "case hinge",
+  "cock posts",
+  "cushion face",
+  "cushion underside",
+  "dial",
+  "dial edge",
+  "dial enamel",
+  "endstone",
+  "endstone setting",
+  "fusee",
+  "fusee chain",
+  "hand arbor",
+  "hinge pin",
+  "inner case",
+  "jewel settings",
+  "movement hinge",
+  "outer case",
+  "pendant",
+  "pillars",
+  "plate jewels",
+  "regulator figures",
+  "regulator pointer",
+  "screw slots",
+  "screws",
+  "seam cord",
+  "spring barrel",
+  "tassels",
+  "top plate"
+ ],
+ "handles": [],
+ "grips": [
+  {
+   "name": "bow",
+   "part": "bow",
+   "kind": "knob",
+   "at": {
+    "x": 0,
+    "y": 0.0848,
+    "z": -0.09512000000000001
+   },
+   "from": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "case sides",
+   "part": "outer case",
+   "kind": "pull",
+   "at": {
+    "x": -0.077,
+    "y": 0.092,
+    "z": 0.012
+   }
+  },
+  {
+   "name": "bezel",
+   "part": "bezel",
+   "kind": "edge",
+   "at": {
+    "x": 0.061200000000000004,
+    "y": 0.11063,
+    "z": 0.012
+   }
+  },
+  {
+   "name": "cushion edge",
+   "part": "cushion",
+   "kind": "pull",
+   "at": {
+    "x": 0.1045,
+    "y": 0.02,
+    "z": 0
+   }
+  }
+ ],
+ "opens": [
+  {
+   "name": "inner watch",
+   "part": "inner watch",
+   "kind": "push",
+   "motion": "lifted out of the outer case",
+   "limits": {
+    "m": [
+     0,
+     0.06
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "movement",
+   "part": "movement",
+   "kind": "turn",
+   "motion": "swung out of the inner case on its hinge at twelve, after the bezel",
+   "limits": {
+    "deg": [
+     0,
+     80
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "bow",
+   "part": "bow",
+   "kind": "turn",
+   "motion": "swivels on the pendant",
+   "limits": {
+    "deg": [
+     0,
+     60
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "minute hand",
+   "part": "minute hand",
+   "kind": "turn",
+   "motion": "set by a key on its square; the hour hand follows through the motion work",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "seconds hand",
+   "part": "seconds hand",
+   "kind": "turn",
+   "motion": "sweeps once a minute",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "balance",
+   "part": "balance",
+   "kind": "turn",
+   "motion": "swings to and fro on its hairspring",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "winding square",
+   "part": "winding square",
+   "kind": "turn",
+   "motion": "wound with a key: the chain runs off the barrel onto the fusee",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "regulator",
+   "part": "regulator",
+   "kind": "turn",
+   "motion": "turned with a key to make the watch run faster or slower",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "bezel",
+   "part": "bezel",
+   "kind": "hinge",
+   "motion": "the glass in its ring swings open at nine",
+   "limits": {
+    "deg": [
+     0,
+     105
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "dial",
+    "hour hand",
+    "minute hand",
+    "seconds hand"
+   ]
+  },
+  {
+   "name": "watch",
+   "part": "watch",
+   "kind": "push",
+   "motion": "raised out of its hollow, to be taken up",
+   "limits": {
+    "m": [
+     0,
+     0.012
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

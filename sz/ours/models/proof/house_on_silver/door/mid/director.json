@@ -1,0 +1,68 @@
+{
+ "id": "house_on_silver",
+ "stage": "mid",
+ "module_sha": "8e57c117dadf48b7",
+ "film_sha": "2599cd160bb75448",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "8e57c117dadf48b7+2599cd160bb75448+mid",
+  "sight": "5358",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The front door swings outward about its right-hand hinge, from shut at 3.1 s to wide open at about 5.9-6.5 s, in a smooth arc. It keeps its thickness and does not slide, shrink or vanish. The roof flips up and back on a rear hinge between 7.0 and 11.5 s, and the whole house lifts a little off the tray by 11.65 s.",
+   "2": "Yes, there is a real inside. In t07.59 I can see a black iron stove with a flue pipe, a shelf with three jars under a window, a woven-mat bed on a frame, a wooden chair, a small table with a pot on it, a plank floor and a side window. Through the open door at 4-6 s I see the floor and the bed. The things inside sit at different depths and have their own shapes.",
+   "3": "I found no hole, missing face or part passing through another. The see-through gaps are all real openings: the open door, the window panes (the pot shows through them), and the open top once the roof is lifted. Their edges are clean. The back wall sits lower than the two gables, which is correct for a roof-off cottage box. The stove flue rises past the wall top, and I read that as the flue going up to the chimney.",
+   "4": "Yes. The door opening and the room are lit by warm low sun and in focus in t03.66 and t07.59. The shadow from the roof falls across part of the back wall but hides nothing important. The tray and tabletop are motion-blurred at the camera moves, and that is fine.",
+   "5": "None is wrong. The door is hinged and swings outward. The roof flips back on its rear edge as a lid, and its underside is plain wood with the tile edge on top. The small house lifts off the tray by about 7 cm and the shadow follows it. The rest and moved cells in motion_pairs match these motions.",
+   "6": "None found. Windows are glazed, with the interior visible, and not painted on. The door is a solid panelled leaf with a brass knob. The roof underside is a closed wooden slab. Nothing floats except the house lifted on purpose (a shadow sits under it), and nothing clips through anything.",
+   "7": "side_by_side.jpg was not in my file list, so I could not compare against the PACK model. Judged alone, the model is well made: bevelled trim, raised door panels, tiled roof with a brick chimney, and an inside with varied materials. I see nothing clearly weak."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "7.6-11.5 s",
+    "what": "The roof hinge is hard to see at its largest opening. The slab reads as a lid hovering above the back wall, and I could not confirm a visible hinge or edge contact there.",
+    "fix": "Optional: a small hinge strip or a roof edge that visibly meets the back wall top."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The model is realistic 3D, while the two look_pack frames are flat, outlined cartoon. The house is our own model and the world is wood, brass and sunlight, so I read this as taste, not a fault.",
+    "fix": "None required."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.28.jpg",
+  "t00.84.jpg",
+  "t01.41.jpg",
+  "t01.97.jpg",
+  "t02.53.jpg",
+  "t03.09.jpg",
+  "t03.66.jpg",
+  "t04.22.jpg",
+  "t04.78.jpg",
+  "t05.34.jpg",
+  "t05.91.jpg",
+  "t06.47.jpg",
+  "t07.03.jpg",
+  "t07.59.jpg",
+  "t08.16.jpg",
+  "t08.72.jpg",
+  "t09.28.jpg",
+  "t09.84.jpg",
+  "t10.41.jpg",
+  "t10.97.jpg",
+  "t11.53.jpg",
+  "t12.09.jpg",
+  "t12.66.jpg",
+  "t13.22.jpg"
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "id": "thumb_ruler",
+ "stage": "rough",
+ "module_sha": "fc855f7ee746a5bc",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "fc855f7ee746a5bc+04acf6838a38b083+rough",
+  "sight": "2408",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "There is no door or hinge. The brass thumb slide moves the way a real slide does: it travels along the rule, keeping its square frame and not turning, shrinking or vanishing. It sits at the left end at 0.64-1.92 s and moves right through 3.19-4.47 s. By 5.75-8.31 s it is at about 24-26 cm, still riding on the rule. That matches the 'slide, 0-0.18 m' motion.",
+   "2": "The slide is an open rectangular brass frame, a bridge over the rule. Through its window you see the rule's scale, a centre line and the numerals 24-25. On top are a ribbed thumb rest and a round set-screw knob on the near side. The rule surface and both end caps are at different depths, so it is a real shape and not an empty shell.",
+   "3": "No holes, tears or clipping. The only see-through part is the slide's window, a real open part of the design. It shows the rule face under it with clean edges and sits on the rule without passing through it. The end caps and corner screws are solid.",
+   "4": "Yes. At 5.75-8.31 s the slide, its window and the scale are lit, in focus and unobstructed. The wide shots (0.64-4.47 s) are softer but still readable. The table grain is streaky and a bit blurred.",
+   "5": "The motion_pairs sheet shows the slide at rest at the left end and at the end of its travel at the far end. It slid along the rule with no rotation, which is right for a sliding part. Nothing is wrong for the type.",
+   "6": "No hole, flat picture, floating part or part passing through another. The set-screw knob is attached to the slide's near bar and has a contact shadow. Each end cap is solid brass.",
+   "7": "Ours holds up against the PACK coffee pot. It has bevelled brass edges, engraved scale numerals and a 'BOXWOOD - WARRANTED' legend. The slide has a ribbed thumb rest. Nothing is clearly worse. The wide-shot table grain is smeared and the rule's near edge has a slightly wavy shading, both minor."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "3.19-4.47 s",
+    "what": "The rule's near edge shows a wavy shading from the aged texture, so it reads a little like warped wood. This is not a geometry fault.",
+    "fix": "Optional: reduce the aged displacement on the rule's face."
+   },
+   {
+    "severity": "note",
+    "time": "0.64-4.47 s",
+    "what": "The table wood is streaky and smeared in the wide shots.",
+    "fix": "Optional: sharpen the table texture."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The brass slide with its thumb rest is marked [A] (assumed, not in the sources). It looks plausible for a boxwood rule.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.64.jpg",
+  "t01.92.jpg",
+  "t03.19.jpg",
+  "t04.47.jpg",
+  "t05.75.jpg",
+  "t07.03.jpg",
+  "t08.31.jpg",
+  "t09.58.jpg",
+  "t10.86.jpg",
+  "side_by_side.jpg"
+ ]
+}

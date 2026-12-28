@@ -1,0 +1,61 @@
+{
+ "id": "domino",
+ "stage": "final",
+ "module_sha": "190459badf457a8d",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "190459badf457a8d+04acf6838a38b083+final",
+  "sight": "9442",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "A domino has no hinged door. The matching motion is the tip, and it works. At 9.00-9.50 s the tile tips over its lower front edge, with the bottom edge staying on the table. At about 9.75 s it lands flat, ebony side up, with the bone face down. It does not slide, shrink or vanish. Before that, the camera orbit from 0 to 8 s shows the tile standing steady the whole way round.",
+   "2": "It is a solid tile, not an open mechanism, so there is no cavity to show. The layers that read are a cream bone face with a recessed panel, a dark slot line along the edge, a copper-brown bevelled edge, and the ebony back with a grain texture. A brass spinner sits at the centre, domed and visible on both faces. The cream face has a bone-coloured panel with a tank icon with ladder and the red 'TANK' text. The tile is not hollow and has no black hole.",
+   "3": "No hole, tear, missing face or see-through wall at any time. The dark band in the side edge (strip2 at 5.0 s, and the lying tile at 10.86 s) is a recessed seam between the bone and ebony layers. It is closed, with clean edges, and no background shows through it. No part clips through another, and nothing passes through the table.",
+   "4": "Yes. The faces and the spinner are lit warmly and sharp in the 0-7 s stills and at 9.0 s. The 8.0-8.5 s frames are deliberately macro or motion-blurred as the camera passes close. This is a camera move, not a fault, and the following frames recover.",
+   "5": "The tile pair is correct. At rest (left) it stands on its short edge, bone face toward the camera. At the end of its travel (right) it lies flat, ebony up, spinner visible, resting on the table with a contact shadow. That is right for a domino tipped forward through 90 degrees, and nothing slides or floats.",
+   "6": "No hole, flat picture standing in for a part, floating part or clipping. The lying tile at 9.75-10.86 s has a shadow on the table and touches it. The tile has real thickness with bevelled edges. The icon and text are printed on the face, which is correct for a themed tile.",
+   "7": "No side_by_side.jpg is in my file list, so I can't compare. I found nothing in the supplied stills that looks clearly worse made. The bevels, the brass spinner, the bone and ebony materials and the edge layering are all clean."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "10.25-10.86",
+    "what": "The table surface under and beside the fallen tile shows a glittery, noisy specular pattern. It looks like a texture or normal-map artefact on the wood.",
+    "fix": "Optional: soften the table's specular or normal detail in the close shot. This is polish, not a fault in the model."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The tile carries a themed 'TANK' face with an icon instead of pips. Facts mark it [A]: 50x25x10 mm, bone on ebony, brass spinner, and no source was read for it.",
+    "fix": "None required. The size and materials match the assumed facts."
+   },
+   {
+    "severity": "note",
+    "time": "9.75-10.86",
+    "what": "The lying tile shows the ebony plate slightly overhanging the bone layer, which gives a stepped edge.",
+    "fix": "Optional: align the layer edges. It reads as the bevelled ebony cap and is not a fault."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "t00.64.jpg",
+  "t01.92.jpg",
+  "t03.19.jpg",
+  "t04.47.jpg",
+  "t05.75.jpg",
+  "t07.03.jpg",
+  "t08.31.jpg",
+  "t09.58.jpg",
+  "t10.86.jpg"
+ ]
+}

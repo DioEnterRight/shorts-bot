@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "7 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'bank', 'power': 'none', 'era': [1900, 1940], 'region': 'US', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [7.1097, 6.945, 16.44] m vs target [7.1, 6.9, 16.1] (worst 2.1%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "154946 triangles (budget 180000)"
+  },
+  {
+   "rule": "motions",
+   "ok": true,
+   "detail": "8 parts work, 0 without motion, limits or source"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "8 grip points (not hand-held)"
+  }
+ ],
+ "angles": 7,
+ "size": [
+  7.1097,
+  6.945,
+  16.44
+ ],
+ "triangles": 154946
+}

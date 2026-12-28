@@ -167,3 +167,30 @@ def test_the_real_library_and_the_fixture():
     assert lib_film.problems(json.loads((lib_film.FIXTURE / "entry.json").read_text(encoding="utf-8"))) == []
     for e in director.library():   # a film block in the index is a good one
         assert "film" not in e or not lib_film.problems(e), e["id"]
+
+
+def test_the_film_judge_hears_the_maker_once_and_only_where_he_said_something():
+    lib_film.install()
+    lib_film.install()   # twice must not ask twice
+    base = {"id": "toaster", "what": "a toaster", "type": "toaster", "opens": [], "sections": []}
+    plain = lib_film.director.door_questions({**base, "facts": "Real sizes."}, "mid")
+    said = lib_film.director.door_questions({**base, "facts": "Real sizes. Looks strange but is right: VI stands on its head."}, "mid")
+    assert not [q for q in plain if "THE MAKER SAYS" in q]
+    mine = [q for q in said if "THE MAKER SAYS" in q]
+    assert len(mine) == 1 and "VI stands on its head." in mine[0]
+    assert "report that" in mine[0]   # it is a claim, a real fault is still a fault
+
+
+def test_a_model_of_today_still_matches_next_year():
+    """An era that ends "today" is written 2030: on 1 January 2027 every entry that ended 2026 would have dropped out of the matcher. India is written "India"."""
+    for e in director.library():
+        t = e.get("tags") or {}
+        assert t.get("region") != "IN", e["id"]
+        assert not (t.get("era") and 2024 <= t["era"][1] < 2030), (e["id"], t["era"])
+    table = director.facts()
+    for name, kind, power in (("clay_pots", "clay pots", "none"), ("kattumaram", None, None), ("hostel_drone", None, None)):
+        t = next(e for e in director.library() if e["id"] == name)["tags"]
+        need = {"kind": kind or t["kind"], "power": power or t["power"], "year": 2027, "region": "India"}
+        assert name in director.match(need, table)["hits"], (name, director.tag_diffs(need, table[name]))
+    kits = [(director.ROOT / f"sz/ours/lib/{lang}/props/hand_kit.js").read_bytes().replace(b"\r\n", b"\n") for lang in ("en", "hi")]
+    assert kits[0] == kits[1]   # each library has its own copy, and both land in one props folder of a film

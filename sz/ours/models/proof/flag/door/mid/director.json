@@ -1,0 +1,71 @@
+{
+ "id": "flag",
+ "stage": "mid",
+ "module_sha": "622aebc5c889e05d",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "622aebc5c889e05d+5363e5cede8af401+mid",
+  "sight": "5499",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "This is a flagpole, not a door. The flag slides down and up the halyard, which is right, since a flag runs on its halyard. In the t12.0-t16.25 stills (the strike) the hoist edge stays on the halyard toggles, with no gap. The truck's arms turn about the pole's axis in the motion pair, and the sheave turns on its pin. Nothing shrinks or vanishes. I opened 14 of the 28 stills and read the rest from the 2 fps strips.",
+   "2": "A flagpole has no inside, so there is no empty-shell fault. The parts sit at different depths: gold ball finial with a neck, truck skirt, eye arm, bracket with sheave, two halyard runs, toggles, wooden cleat with a rope coil and knot, a collar on the pole, and a base plate with gussets, bolts and a concrete block.",
+   "3": "I found no hole, torn face or see-through wall. In t12.08, t14.58, t15.42 and t16.25 the limp cloth drapes beside or in front of the pole. It never shows cloth through the pole at one height. At t12.92 the cloth looks doubled, which is a fold seen edge-on. The ropes in t08.75 and t09.58 sit beside the pole and the truck skirt, not inside them.",
+   "4": "Yes. The finial, truck, sheave, halyard and cleat are lit and in focus in t06.25-t09.58. The base plate is clear in the strip2 sheet. The half-mast stills (t14.58-t16.25) show the pole, the collar and the hoist edge.",
+   "5": "None are wrong. Flag: at rest it is up at the top, and at the end of its travel it is lowered out of frame, which fits sliding on the halyard. Truck: the arms swing about the vertical pole axis, about 40 degrees. Rope wheel: it turns in place, and the holes and pin move. The pair is nearly identical because the rotation is small, but nothing slides or shrinks.",
+   "6": "No holes, flat stand-ins, floating parts or pass-through. The truck, bracket, sheave, rope and cleat are all joined. The cleat is mounted on the pole, and the toggles hold the flag edge. In t09.58 the right halyard run lies close against the pole's front face. That is a note, not a clip.",
+   "7": "The PACK pieces (guard post, vault door) are richer: bevels, riveting and textured materials. Ours is cleaner and more realistic but less crafted. The truck skirt and pole show fine horizontal banding, which looks like stripe aliasing, and the rope's blue-white stripes shimmer. The gold ball and the cloth with its stitching are on par. This is polish only.",
+   "8": "The maker's word explains the limp cloth hanging beside the pole in folds at t12.08-t16.25. It does not need to explain anything else. The dark soft vertical band across the cloth in both OURS panels of side_by_side.jpg lines up with the sun and the pole's ground shadow. It is the pole's cast shadow, not a tear."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "7.08-9.58 s",
+    "what": "The truck skirt and rope show fine horizontal banding or stripe shimmer. The rope in t09.58 lies close against the pole face.",
+    "fix": "Optional: smooth the banding with a normal map or fewer ring segments, and keep the halyard a centimetre or two off the pole."
+   },
+   {
+    "severity": "note",
+    "time": "side_by_side",
+    "what": "The thin dark band on the cloth is the pole's cast shadow. The foot, truck, cleat and rope are [A], not from a source.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.42.jpg",
+  "t01.25.jpg",
+  "t02.08.jpg",
+  "t02.92.jpg",
+  "t03.75.jpg",
+  "t04.58.jpg",
+  "t05.42.jpg",
+  "t06.25.jpg",
+  "t07.08.jpg",
+  "t07.92.jpg",
+  "t08.75.jpg",
+  "t09.58.jpg",
+  "t10.42.jpg",
+  "t11.25.jpg",
+  "t12.08.jpg",
+  "t12.92.jpg",
+  "t13.75.jpg",
+  "t14.58.jpg",
+  "t15.42.jpg",
+  "t16.25.jpg",
+  "t17.08.jpg",
+  "t17.92.jpg",
+  "t18.75.jpg",
+  "t19.58.jpg",
+  "side_by_side.jpg"
+ ]
+}

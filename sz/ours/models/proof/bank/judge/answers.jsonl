@@ -1,0 +1,14 @@
+{"key": "c8108b9e23318c882931", "verdict": "pass", "fixes": []}
+{"key": "109d6dc03f7574b2a404", "verdict": "pass", "fixes": []}
+{"key": "df49b2006741882e0e5b", "verdict": "pass", "fixes": []}
+{"key": "699fe458b25fbd6fc9e5", "verdict": "pass", "fixes": []}
+{"key": "28697d706d93d4653f78", "verdict": "pass", "fixes": []}
+{"key": "9d0a7b89b4d8344f5d6a", "verdict": "fix", "fixes": [{"kind": "judge", "what": "Vault inner door lower panel is a black void and the vault door face is too dark", "where": "vault door and vault inner door, 22.5–26.5 s", "fix": "Light and texture the solid panel and door face so they read as steel, with bevels and rivets. Add light inside the vault doorway."}, {"kind": "judge:blocking", "what": "The solid lower half of the vault inner door is rendered near-pure black with no detail. It reads as a hole or void in a solid part, and the vault door face is also too dark.", "where": "23.0–26.5 s; motion_pairs vault door and vault inner door cells", "fix": "Light the inner door and give its lower panel a visible steel material (dark grey-blue with edge bevels, rivets or a frame, and a lock plate). Raise the vault's fill light so the door's inside face and the inner door both read. The commit log already says the vault is still too dark."}]}
+{"key": "513a922703ed59062e37", "verdict": "pass", "fixes": []}
+{"key": "33f5d4f93c4be9752ea4", "verdict": "pass", "fixes": []}
+{"key": "8878aecfc3d06d922211", "verdict": "pass", "fixes": []}
+{"key": "caa99235ee91465a13bf", "verdict": "pass", "fixes": []}
+{"key": "e868474b4ec743bb944c", "verdict": "pass", "fixes": []}
+{"key": "385d4b18b139701c2420", "verdict": "pass", "fixes": []}
+{"key": "e3e4177a9fc9acf86f9f", "verdict": "pass", "fixes": []}
+{"key": "e3e4177a9fc9acf86f9f", "verdict": "pass", "fixes": []}

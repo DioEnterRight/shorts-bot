@@ -1,0 +1,359 @@
+{
+ "id": "schoolhouse_clock",
+ "module_sha": "ae02bf2838ec13bb",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": true,
+ "opens": [
+  {
+   "name": "bezel",
+   "part": "bezel",
+   "kind": "turn",
+   "motion": "the glass in its ring swings open on its hinge",
+   "limits": {
+    "deg": [
+     0,
+     105
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "pendulum door",
+   "part": "pendulum door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     105
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "minute hand",
+   "part": "minute hand",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "pendulum",
+   "part": "pendulum",
+   "kind": "turn",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     3.5
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "winding square 1",
+   "part": "winding square 1",
+   "kind": "turn",
+   "motion": "key",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "winding square 2",
+   "part": "winding square 2",
+   "kind": "turn",
+   "motion": "key",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "clock key",
+   "part": "clock key",
+   "kind": "push",
+   "motion": "slid off its hook",
+   "limits": {
+    "m": [
+     0,
+     0.03
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "7 openings: bezel, pendulum door, minute hand, pendulum, winding square 1, winding square 2, clock key"
+  },
+  {
+   "opening": "bezel",
+   "rule": "part",
+   "ok": true,
+   "detail": "'bezel' is a group of its own"
+  },
+  {
+   "opening": "bezel",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 17.7 cm from the part's middle (half its size 18.0 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "bezel",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 105\u00b0 (30 at least)"
+  },
+  {
+   "opening": "bezel",
+   "rule": "limits",
+   "ok": true,
+   "detail": "the glass in its ring swings open on its hinge: moves 105.0\u00b0, the real part 105.0\u00b0 (source A)"
+  },
+  {
+   "opening": "bezel",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "354 points move clear of every fixed part"
+  },
+  {
+   "opening": "pendulum door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'pendulum door' is a group of its own"
+  },
+  {
+   "opening": "pendulum door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.3 cm from the part's edge (3.3 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "pendulum door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 105\u00b0 (60 at least)"
+  },
+  {
+   "opening": "pendulum door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 105.0\u00b0, the real part 105.0\u00b0 (source A)"
+  },
+  {
+   "opening": "pendulum door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 114 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "pendulum door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 4 inside parts (back board, paper label, pendulum, clock key), 4 depths"
+  },
+  {
+   "opening": "pendulum door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "pendulum door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "516 points move clear of every fixed part"
+  },
+  {
+   "opening": "minute hand",
+   "rule": "part",
+   "ok": true,
+   "detail": "'minute hand' is a group of its own"
+  },
+  {
+   "opening": "minute hand",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 6.1 cm from the part's middle (half its size 7.3 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "minute hand",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "minute hand",
+   "rule": "limits",
+   "ok": true,
+   "detail": "wheel: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "minute hand",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "387 points move clear of every fixed part"
+  },
+  {
+   "opening": "pendulum",
+   "rule": "part",
+   "ok": true,
+   "detail": "'pendulum' is a group of its own"
+  },
+  {
+   "opening": "pendulum",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 21.4 cm from the part's middle (half its size 21.8 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "pendulum",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 3\u00b0 (3 at least)"
+  },
+  {
+   "opening": "pendulum",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 3.5\u00b0, the real part 3.5\u00b0 (source A)"
+  },
+  {
+   "opening": "pendulum",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "457 points move clear of every fixed part"
+  },
+  {
+   "opening": "winding square 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'winding square 1' is a group of its own"
+  },
+  {
+   "opening": "winding square 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 2.2 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "winding square 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "winding square 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "key: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "winding square 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "543 points move clear of every fixed part"
+  },
+  {
+   "opening": "winding square 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'winding square 2' is a group of its own"
+  },
+  {
+   "opening": "winding square 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 2.2 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "winding square 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "winding square 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "key: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "winding square 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "543 points move clear of every fixed part"
+  },
+  {
+   "opening": "clock key",
+   "rule": "part",
+   "ok": true,
+   "detail": "'clock key' is a group of its own"
+  },
+  {
+   "opening": "clock key",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "clock key",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 30.0 mm"
+  },
+  {
+   "opening": "clock key",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slid off its hook: moves 3.0 cm, the real part 3.0 cm (source A)"
+  },
+  {
+   "opening": "clock key",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "162 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "1 rooms: clock case"
+  },
+  {
+   "opening": "clock case",
+   "rule": "section",
+   "ok": true,
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 11 named things seen (6 at least)"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 6 fixed, 3 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

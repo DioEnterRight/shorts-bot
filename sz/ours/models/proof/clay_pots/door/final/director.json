@@ -1,0 +1,74 @@
+{
+ "id": "clay_pots",
+ "stage": "final",
+ "module_sha": "c1e03712c0cbc672",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "c1e03712c0cbc672+5363e5cede8af401+final",
+  "sight": "9236",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "The only moving part is the saucer lid, and it is not hinged. It lifts off the left pot and is pushed across the two lips onto the right pot. At 4.20 s it is partly on the left pot's mouth and partly on the right pot's lip, then it settles on the right pot by about 4.5 s. It does not shrink, vanish or slide through a wall. The left pot is then open and the right pot is closed.",
+   "2": "The open pots have a real inside: a thick rim lip, a curved inner wall, and a flat blue-grey water surface set below the rim (4.20 s, 4.5-6 s). It reads as a shallow water level, not a black hole or a flat picture. The inner wall is darker in shadow but still shows shape.",
+   "3": "No hole, tear, missing face or pass-through in any frame. The stacked pots (6.5-15 s) rest mouth-on-bottom with the rim visible between them. Each bottom pot stands on its straw ring. The lid's underside is not visible at any point. The only see-through areas are the open mouths, which are real open parts.",
+   "4": "Yes. At 4.20 s the open mouth, the water and the lid knob are lit and sharp, and nothing hides them. At 8-12 s the stack is lit from behind and sits in a darker tone, but the shapes and rims are still readable.",
+   "5": "The motion_pairs sheet has one cell pair: saucer lid, at rest (on the left pot) against end of travel (on the right pot). The lid moves 0.235 m along the line between two pots, which is right for a loose lid. Nothing is wrong for the real type.",
+   "6": "No hole, floating part or pass-through. The lid at 4.20 s touches both lips. The stack contacts and the ring contacts look right. The pot shapes are solid and closed apart from the mouths.",
+   "7": "side_by_side.jpg was not among the files I was given, so I did not compare against PACK. Judged alone, the pots have clean round-bottomed shapes, a defined rim, visible throwing rings, speckled clay, a rope ring and a knobbed lid. Nothing is clearly poor."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "8-12 s",
+    "what": "The stacked pots are backlit and look dark and low-contrast compared with the later frames.",
+    "fix": "Optional: lift the fill light for the stack in the demo camera."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "This is a 3D render with a green ground, not the flat cartoon look of the two look_pack frames. It is a library proof and the facts do not source the colours.",
+    "fix": "None."
+   },
+   {
+    "severity": "note",
+    "time": "4.20 s",
+    "what": "The lid rests tilted across the two lips. This is plausible for a lid being pushed.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.32.jpg",
+  "t00.97.jpg",
+  "t01.61.jpg",
+  "t02.26.jpg",
+  "t02.91.jpg",
+  "t03.55.jpg",
+  "t04.20.jpg",
+  "t04.84.jpg",
+  "t05.49.jpg",
+  "t06.14.jpg",
+  "t06.78.jpg",
+  "t07.43.jpg",
+  "t08.07.jpg",
+  "t08.72.jpg",
+  "t09.36.jpg",
+  "t10.01.jpg",
+  "t10.66.jpg",
+  "t11.30.jpg",
+  "t11.95.jpg",
+  "t12.59.jpg",
+  "t13.24.jpg",
+  "t13.89.jpg",
+  "t14.53.jpg",
+  "t15.18.jpg"
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "id": "barbed_wire_fence",
+ "stage": "rough",
+ "module_sha": "fc973a344604b121",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "fc973a344604b121+5363e5cede8af401+rough",
+  "sight": "8459",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Not applicable. A fence has no door or opening part, and no hand is expected. I opened 5 of the 25 test frames (0.27, 3.52, 6.77, 10.02, 12.73 s) plus one look frame. They are an orbit around the fence and nothing opens or slides.",
+   "2": "Not applicable, since nothing opens. Solid parts seen: a square wooden post with grain and wear, a rusty round base plate, an angled overhang arm, a metal clamp band where the arm meets the post, strands of barbed wire with twisted cores and barbs, and thin upright wires. None of it is an empty shell.",
+   "3": "No hole, torn face or part passing through another in the frames I saw. The see-through spaces between strands are the real open gaps of a wire fence, with background through them and clean edges. The overhang arm leans inward and joins the post under a clamp at 0.27 s and 12.73 s, with no visible gap. The strands run straight through the post line, which is normal for stapled wire.",
+   "4": "Yes. The fence is lit by the sun, in focus and not hidden. The post, base and barbs read clearly against the sky and the grass. Wire strands are thin but visible at phone size, and the barbs show at 3.52 s and 6.77 s.",
+   "5": "No hinged or sliding parts are listed in 'motions' (the list is empty). I did not see the motion_pairs sheets in my image list, so I could not check them. The fence is static, so nothing is wrong that I can point at.",
+   "6": "Same as 3. I saw no hole, flat picture standing in for a part, floating part or clipping. The arm stays attached to the post top at every angle I looked at.",
+   "7": "I did not see side_by_side.jpg, so I cannot name anything clearly worse than the PACK model. Against the look_pack frames, the fence shows the same stylised, saturated look. It has worn-wood texture, a bevelled post and a base plate, so it is at least as detailed as the house look."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.27, 10.02, 12.73 s",
+    "what": "The facts say 'coiled wire between' the two fences. This module is one fence (depth 0.52 m) and shows no coil. That is fine as a single panel, but the coil has to come from the scene.",
+    "fix": "None needed for this model. Add the coil in the scene if the shot needs it."
+   },
+   {
+    "severity": "note",
+    "time": "0.27, 12.73 s",
+    "what": "The rusty round base plate under the post is not in the facts and reads a little like a street-sign base. A wooden post sunk in the ground would be more typical.",
+    "fix": "Optional: bury the post foot, or make the plate smaller."
+   },
+   {
+    "severity": "note",
+    "time": "6.77 s",
+    "what": "The very thin vertical uprights can look like hairline artifacts on a phone.",
+    "fix": "Optional: thicken them slightly."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "I did not open every frame, the motion_pairs sheets, the side_by_side image or the second look frame. The 5 test frames I opened were consistent with each other.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

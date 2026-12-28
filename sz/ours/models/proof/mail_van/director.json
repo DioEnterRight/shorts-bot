@@ -1,0 +1,55 @@
+{
+ "id": "mail_van",
+ "module_sha": "2e7e7b67a137bf66",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "2e7e7b67a137bf66",
+  "sight": "3124",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as an LMS-style 50 ft POS van of a fictional railway, UK 1948-1977, unpowered. It has a crimson lake body with cream lining and MAIL lettering, a clerestory-free arc roof with torpedo ventilators, riveted 9 ft bogies with leaf springs, screw couplings and round-head buffers, an end gangway with a pleated connection, and deep-set sliding load doors with vertical grab handles. Inside: a rack over a long counter with a lip, hooks with bags on the other wall, a stool, a heater grille, a brake valve and gauge, and high narrow barred toplights. I found no steam, diesel or electric parts and no non-UK parts. The red fire extinguisher and the sack truck are plausible for the period.",
+   "2": "Nothing floats, tears or shows a hole. The see-through gaps are real design: the open sliding door shows a clean interior, the toplights and gangway door are glazed or barred, and the gap between body and bogies shows track and sky as on a real coach. One small point (note): at t1.00 the pale plank-like step below the door sits at rail height and reads as a loose slab beside the rail. It is not clearly attached to the body, though thin posts hint at hangers.",
+   "3": "The size is right. 16.36 m over buffers matches 53 ft 8 in. The doors, sacks and stool read at human scale, and the sacks look about right against the door and stool. No figure stands beside it, so I could not check against a person.",
+   "4": "Yes. It has clean PBR materials, bevelled edges and highlights on the brass, the panel seams and rivets are readable, and the warm interior light matches the look pack's warm tones. It is not a stack of raw primitives.",
+   "5": "Ours looks at least as well made as the PACK loco and cab. Clearly weaker spots: the mail sacks in the t4 foreground show visible polygon facets; the ballast is a noisy pebble texture that is too busy; and the step plank at t1.00 looks pale and stone-like against the rest of the van."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t1.00",
+    "what": "The pale step plank below the load door looks detached from the body and sits at rail height, reading as a loose slab.",
+    "fix": "Darken it to a wood or steel tread and add visible hangers to the underframe, or remove it."
+   },
+   {
+    "severity": "note",
+    "time": "t4.00",
+    "what": "The foreground mail sacks are visibly faceted (low segment count).",
+    "fix": "Raise the sack mesh subdivision or smooth the normals."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00-t7.00",
+    "what": "The ballast texture is busy and brightly coloured against the calm van.",
+    "fix": "Tone down the contrast and the pebble saturation."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "t4.00.jpg",
+  "t5.00.jpg",
+  "t6.00.jpg",
+  "t7.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

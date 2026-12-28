@@ -1,0 +1,435 @@
+{
+ "id": "town_hall",
+ "module_sha": "b794cf0f583f97c0",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 70,
+ "worked": "15 of 15",
+ "starts": {
+  "front door L": 10,
+  "hall door L": 27.4,
+  "office door": 15.4,
+  "back door": 44,
+  "vault door": 20.6,
+  "hatch": 62.4,
+  "desk drawer": 23.6,
+  "office window sash": 25.8,
+  "hall window sash": 37.4,
+  "ballot box lid": 33.2,
+  "stove door": 41,
+  "minute hand": 5,
+  "pendulum": 67.4,
+  "bell": 2.9,
+  "weather arrow": 0.6
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "70.0 s, never within 5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "one thing on its own: open air round it"
+  },
+  {
+   "what": "entrance hall",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "22.0 s inside, 20 of 34 named parts in the picture"
+  },
+  {
+   "what": "clerk\u2019s office",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "8.2 s inside, 13 of 143 named parts in the picture"
+  },
+  {
+   "what": "meeting hall",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "19.6 s inside, 45 of 55 named parts in the picture"
+  },
+  {
+   "what": "gallery",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "11.0 s inside, 22 of 28 named parts in the picture"
+  },
+  {
+   "what": "clock room",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "6.0 s inside, 14 of 18 named parts in the picture"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "1 of 47385 rays meet the back of a face (fanlight \u00d71)"
+  },
+  {
+   "what": "front door L",
+   "rule": "works",
+   "ok": true,
+   "detail": "10.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    10,
+    10.9
+   ],
+   "box": [
+    [
+     -0.52,
+     -0.6,
+     -0.009,
+     0.222
+    ],
+    [
+     -0.697,
+     -0.73,
+     -0.507,
+     0.304
+    ]
+   ]
+  },
+  {
+   "what": "hall door L",
+   "rule": "works",
+   "ok": true,
+   "detail": "27.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    27.4,
+    28.3
+   ],
+   "box": [
+    [
+     -0.828,
+     -0.694,
+     -0.008,
+     0.492
+    ],
+    [
+     -0.993,
+     -0.8,
+     -0.72,
+     0.585
+    ]
+   ]
+  },
+  {
+   "what": "office door",
+   "rule": "works",
+   "ok": true,
+   "detail": "15.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    15.4,
+    16.3
+   ],
+   "box": [
+    [
+     -0.419,
+     -0.725,
+     0.371,
+     0.599
+    ],
+    [
+     -0.486,
+     -0.733,
+     -0.071,
+     0.598
+    ]
+   ]
+  },
+  {
+   "what": "back door",
+   "rule": "works",
+   "ok": true,
+   "detail": "44.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    44,
+    44.9
+   ],
+   "box": [
+    [
+     -0.489,
+     -0.852,
+     0.427,
+     0.627
+    ],
+    [
+     0.274,
+     -0.81,
+     0.986,
+     0.75
+    ]
+   ]
+  },
+  {
+   "what": "vault door",
+   "rule": "works",
+   "ok": true,
+   "detail": "20.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    20.6,
+    21.5
+   ],
+   "box": [
+    [
+     -0.756,
+     -0.969,
+     0.518,
+     0.97
+    ],
+    [
+     0.577,
+     -0.692,
+     0.885,
+     0.943
+    ]
+   ]
+  },
+  {
+   "what": "hatch",
+   "rule": "works",
+   "ok": true,
+   "detail": "62.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    62.4,
+    63.3
+   ],
+   "box": [
+    [
+     -0.707,
+     0.002,
+     0.378,
+     0.34
+    ],
+    [
+     -0.064,
+     -0.029,
+     0.418,
+     0.296
+    ]
+   ]
+  },
+  {
+   "what": "desk drawer",
+   "rule": "works",
+   "ok": true,
+   "detail": "23.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    23.6,
+    24.5
+   ],
+   "box": [
+    [
+     -0.055,
+     -0.203,
+     0.465,
+     0.081
+    ],
+    [
+     -0.973,
+     -0.52,
+     -0.164,
+     -0.198
+    ]
+   ]
+  },
+  {
+   "what": "office window sash",
+   "rule": "works",
+   "ok": true,
+   "detail": "25.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    25.8,
+    26.7
+   ],
+   "box": [
+    [
+     -0.613,
+     -0.603,
+     0.686,
+     0.054
+    ],
+    [
+     -0.618,
+     -0.125,
+     0.716,
+     0.513
+    ]
+   ]
+  },
+  {
+   "what": "hall window sash",
+   "rule": "works",
+   "ok": true,
+   "detail": "37.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    37.4,
+    38.3
+   ],
+   "box": [
+    [
+     -0.232,
+     -0.545,
+     0.407,
+     -0.001
+    ],
+    [
+     -0.274,
+     -0.074,
+     0.397,
+     0.462
+    ]
+   ]
+  },
+  {
+   "what": "ballot box lid",
+   "rule": "works",
+   "ok": true,
+   "detail": "33.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    33.2,
+    34.1
+   ],
+   "box": [
+    [
+     -0.686,
+     0.009,
+     -0.072,
+     0.124
+    ],
+    [
+     -0.325,
+     0.097,
+     0.038,
+     0.361
+    ]
+   ]
+  },
+  {
+   "what": "stove door",
+   "rule": "works",
+   "ok": true,
+   "detail": "41.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    41,
+    41.9
+   ],
+   "box": [
+    [
+     -0.396,
+     0,
+     -0.078,
+     0.146
+    ],
+    [
+     -0.045,
+     -0.16,
+     0.167,
+     0.053
+    ]
+   ]
+  },
+  {
+   "what": "minute hand",
+   "rule": "works",
+   "ok": true,
+   "detail": "5.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    5,
+    5.9
+   ],
+   "box": [
+    [
+     -0.318,
+     -0.689,
+     0.543,
+     -0.487
+    ],
+    [
+     -0.15,
+     0.076,
+     0.501,
+     0.452
+    ]
+   ]
+  },
+  {
+   "what": "pendulum",
+   "rule": "works",
+   "ok": true,
+   "detail": "67.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    67.4,
+    68.3
+   ],
+   "box": [
+    [
+     -0.358,
+     -0.998,
+     0.065,
+     0.511
+    ],
+    [
+     -0.57,
+     -0.996,
+     -0.194,
+     0.48
+    ]
+   ]
+  },
+  {
+   "what": "bell",
+   "rule": "works",
+   "ok": true,
+   "detail": "2.9 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    2.9,
+    3.8
+   ],
+   "box": [
+    [
+     -0.364,
+     -0.348,
+     0.082,
+     -0.114
+    ],
+    [
+     -0.383,
+     -0.136,
+     0.292,
+     0.159
+    ]
+   ]
+  },
+  {
+   "what": "weather arrow",
+   "rule": "works",
+   "ok": true,
+   "detail": "0.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    0.6,
+    1.5
+   ],
+   "box": [
+    [
+     -0.233,
+     0.32,
+     0.241,
+     0.401
+    ],
+    [
+     -0.032,
+     0.507,
+     0.029,
+     0.619
+    ]
+   ]
+  }
+ ]
+}

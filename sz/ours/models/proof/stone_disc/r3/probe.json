@@ -1,0 +1,42 @@
+{
+ "size": [
+  1.7881,
+  1.7993,
+  2.479
+ ],
+ "min": [
+  -0.8911,
+  0.0034,
+  -1.1505
+ ],
+ "max": [
+  0.8969,
+  1.8027,
+  1.3285
+ ],
+ "triangles": 116200,
+ "meshes": 4,
+ "names": [
+  "bamboo pole",
+  "prop stones"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "carrying pole",
+   "part": "carrying pole",
+   "kind": "push",
+   "motion": "drawn out of the hole",
+   "limits": {
+    "m": [
+     0,
+     1.2
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

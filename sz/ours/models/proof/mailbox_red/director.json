@@ -1,0 +1,54 @@
+{
+ "id": "mailbox_red",
+ "module_sha": "a74212c7e3ed6922",
+ "hands_sha": "6e5a5f7f37002f31",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "a74212c7e3ed6922+6e5a5f7f37002f31",
+  "sight": "2808",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, it reads as a Style B medium post-mounted street box. It has a rounded hood with a pull-down chute and rod handle, a 'LETTERS' panel, a lower collection door with a lock and a dated times card, 'U.S. MAIL' on the side, a bolted seam band, and a round cast post on a flanged base. I see no feature of another type, era or region: no rural flag, no UK pillar shape, no later blue. Red is right for spring 1913 only, as the facts say. The post, height, hinges and card words are [A], so they are notes only.",
+   "2": "No floating parts, no clipping and no unfinished faces. The open chute (t1.00) and the open lower door (t2.00) are real open parts of the design: dark interior, clean edges, hinges visible, letters resting on the floor. The side panel and back are shadowed black in t0/t2 because of the light, not because a face is missing. The black spike next to the fist in both hand crops is the puppet's outline card, the known 'fist-notch' look (SZ3J), not a hole in the box.",
+   "3": "The box body is about 0.39 x 0.24 x 0.61 m, which matches the 15.5 x 9.5 x 24 in No. 2 size. The whole piece is 1.52 m with the post. The character at the counter stands about as tall as the box and reaches the lid rod and the lock at natural heights. This is a set prop and not a held hero prop, so no scaling is needed.",
+   "4": "Yes. The look is clean PBR with bevelled edges that catch the light, gold lettering, screws, hinges, a brass knob, a brass plate and subtle scratches. The shapes read at phone size, and the colour and contrast sit with the look_pack frames, not a stack of primitives.",
+   "5": "Ours is as well made as the pack coffee pot in shapes, bevels and materials. The weakest part is the inside: the opened door and chute interiors are almost black, and the letters inside are flat paper. This is a note only."
+  },
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "2.00",
+    "what": "The opened lower door interior is nearly black, so the inside has little readable detail beyond the letters.",
+    "fix": "Optional: lift the fill light or add a faint inner floor and wall tone."
+   },
+   {
+    "severity": "note",
+    "time": "2.1 / 5.0",
+    "what": "A black spike of the puppet outline sits beside the fist in both grip crops (the known fist-notch, SZ3J). The fist sits on the rod and the door face with no visible gap or clipping.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "0.00",
+    "what": "The post, hinges, lock and card words are [A] (not sourced).",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}

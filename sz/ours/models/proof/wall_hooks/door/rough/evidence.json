@@ -1,0 +1,22 @@
+{
+ "id": "wall_hooks",
+ "stage": "rough",
+ "module_sha": "dd7569c94e54be71",
+ "film_sha": "177b0e7dff1dae5a",
+ "opencheck": true,
+ "walkcheck": true,
+ "files": [
+  "motion_pairs.jpg",
+  "t00.67.jpg",
+  "t02.00.jpg",
+  "t03.33.jpg",
+  "t04.67.jpg",
+  "t06.00.jpg",
+  "t07.33.jpg",
+  "t08.67.jpg",
+  "t10.00.jpg",
+  "t11.33.jpg"
+ ],
+ "holds": [],
+ "stagecheck": true
+}

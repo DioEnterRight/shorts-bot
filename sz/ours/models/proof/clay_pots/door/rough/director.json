@@ -1,0 +1,67 @@
+{
+ "id": "clay_pots",
+ "stage": "rough",
+ "module_sha": "c1e03712c0cbc672",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "c1e03712c0cbc672+5363e5cede8af401+rough",
+  "sight": "6293",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "The saucer lid is a loose lid, not hinged, so sliding is correct for the real type. In motion_pairs it is on the left pot at rest and on the next pot at the end of its travel. At 2.26 s it lies across the two lips, partly over the open left pot, and stays a solid disc with its knob. It does not shrink or vanish.",
+   "2": "Open pots have a thick rolled rim, a dark water surface (visible at 0.32, 2.26, 6.78 and 10.01 s) and a clay inner wall running down to the water. The depth reads. No black hole and no flat picture.",
+   "3": "No hole, torn face or see-through wall in any frame I opened. No part passes through another. The lid rests on the lips at 2.26 s. Stacked pots sit on the next pot's mouth (10.01 s) with a clean rim contact, and round bases sit on rope rings. The only gaps are the real openings: the mouths and the small gap under the lid.",
+   "4": "Yes. The mouths and water are lit and in focus at 0.32, 2.26 and 10.01 s. The 4.20 s and 6.78 s frames are in shade and read darker, but the openings are still visible. Nothing hides the opening.",
+   "5": "The only motion is the saucer lid, pushed 0-0.235 m across the lips (assumed, A). It slides rather than hinges, which is right for a loose lid. At the end of travel it sits on the next pot, which is correct. Nothing else is meant to move.",
+   "6": "None found. The lid is a solid disc with a knob and a lip. The rope rings are real geometry, not a picture. Nothing floats: the lid, stacked pots and ringed pots all touch their supports.",
+   "7": "I could not check this. side_by_side.jpg was not in my file list, so I did not see it. From the stills, ours shows throwing rings, grit texture, a rolled rim, a knob, a rope ring and water, which looks well made."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "4.20-6.78 s",
+    "what": "The frames are darker and cooler than the look pack's warm, bright light. The pots turn dark brown and the shadows are heavy.",
+    "fix": "Optional: lift the fill light in the shade frames. This is a lighting choice for the film, not a model fault."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The pots are textured realistic clay on a flat green lawn, not the flat-outline cartoon of the look pack. This is the library model style, so it is not a fault.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.32.jpg",
+  "t00.97.jpg",
+  "t01.61.jpg",
+  "t02.26.jpg",
+  "t02.91.jpg",
+  "t03.55.jpg",
+  "t04.20.jpg",
+  "t04.84.jpg",
+  "t05.49.jpg",
+  "t06.14.jpg",
+  "t06.78.jpg",
+  "t07.43.jpg",
+  "t08.07.jpg",
+  "t08.72.jpg",
+  "t09.36.jpg",
+  "t10.01.jpg",
+  "t10.66.jpg",
+  "t11.30.jpg",
+  "t11.95.jpg",
+  "t12.59.jpg",
+  "t13.24.jpg",
+  "t13.89.jpg",
+  "t14.53.jpg",
+  "t15.18.jpg"
+ ]
+}

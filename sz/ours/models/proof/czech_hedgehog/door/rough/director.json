@@ -1,0 +1,72 @@
+{
+ "id": "czech_hedgehog",
+ "stage": "rough",
+ "module_sha": "71c3f6ef1b438cf8",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "71c3f6ef1b438cf8+5363e5cede8af401+rough",
+  "sight": "9560",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Not applicable. The Czech hedgehog is a rigid welded and riveted steel prop with no door, lid or hinge, and PACKET 'motions' is empty. The test film only orbits the model. In the 8 of the 24 frames I opened (0.27 to 12.73 s), nothing slides, shrinks or vanishes.",
+   "2": "Not applicable, because there is nothing to open. Parts I can see in the frames: the angle arms are open L-sections with a dark hollow back, so they are not flat slabs. At the centre there is a gusset plate with a rivet and bolt cluster. Square end feet each have a 40 mm hole, and notches are cut in the arm ends. This all matches the facts.",
+   "3": "I see no hole, missing face or part passing through another in the frames I opened. The see-through gaps are the foot-plate holes (sky or grass shows through, edges clean) and the dark hollow of the angle sections. Both are real features of the type. The arms cross at the centre with a clean bolted overlap and do not clip.",
+   "4": "Yes. The rivets, gusset, feet and holes are lit and in focus at the centre. A few frames (6.77 s and 8.94 s) fall into heavy shadow, but the forms still read. The arms cross at near right angles, as the facts say.",
+   "5": "No moving parts are listed, so there are no motion_pairs to judge. I found no part that should move and doesn't.",
+   "6": "There is no hole, see-through wall, flat stand-in picture or floating part. The three arms meet at the centre, and the feet sit on the end of each arm, with a shadow on the ground. The three arms read as three crossed angle beams. In my sampled frames, ground contact looks right and not floating.",
+   "7": "I could not check this. No side_by_side.jpg is in the file list I was given, so I could not compare it with the PACK model. In the frames I saw, the rust texture, bevelled plate edges, bolts and rivets, and open angle sections look well made and fit the look pack's soft stylised 3D. This is a note, not a block."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "I opened 8 of the 24 door-test stills and the two look_pack frames. I did not open the other 16 stills. The sequence is a continuous orbit, so I expect the same model in them.",
+    "fix": "none"
+   },
+   {
+    "severity": "note",
+    "time": "0.27-12.73 s",
+    "what": "The grass is a very saturated green. At some angles (6.77 s, 8.94 s) the beams are heavily shadowed and near black-blue. The look pack is warmer and softer.",
+    "fix": "Optional: warm the key light and soften the grass saturation when the model goes into a film."
+   },
+   {
+    "severity": "note",
+    "time": "0.27 s",
+    "what": "The colour, rust and notch shape are marked [A] in the facts and are not sourced. They are plausible for the type.",
+    "fix": "none"
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "id": "bank",
+ "stage": "rough",
+ "module_sha": "e445939d2df475ba",
+ "film_sha": "1b7b38d57aa744cc",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e445939d2df475ba+1b7b38d57aa744cc+rough",
+  "sight": "5202",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. I opened the motion_pairs sheet and stills t00.92, t04.58, t24.75, t28.42, t35.75 and t43.08. The front door leaves, vault door, inner barred door, safe door, office door and rear door each swing about a side hinge and keep their size. The counter gate swings on its post. The cash drawer slides straight out, which is right for a drawer. Nothing slides, shrinks or vanishes. I did not open the other stills.",
+   "2": "Yes. Front door open: checkered tile floor, a standing writing desk with a stool, a clock, the back-office door, a teller counter with cage and a pendant globe lamp under a pressed-tin ceiling. Vault: a shelf with money sacks and black cases, a green safe and a wall of safe-deposit boxes. Safe: a shelf holding three coin stacks and two cash bundles. Cash drawer: a tray with compartments and round pieces. Rear door: lawn, trees and sky. Office: plank floor, a red rug and the rear door at the far end.",
+   "3": "No faults. The see-through areas are real design: the glazed front and rear doors, the barred vault inner door (shelves and boxes visible between clean black bars), the counter cage, and the open doorways. I saw no missing faces, no holes, and no part passing through another. At 4.58 s the counter gate sits behind a post and the cage glass. It reads as the gate, so I count it as framing, not a clip. I did not open the t23.05 still (the file does not exist), so I did not check vault-door travel there. The motion_pairs pair shows the vault door swung out cleanly.",
+   "4": "Yes. The openings and insides are lit warm and in focus, and nothing hides them. The vault interior at 24.75 s is slightly dim behind the bars but readable. The rear door at 43.08 s is bright against the sky and reads well.",
+   "5": "All eight pairs are correct for the real type. The leaves, gate and doors rotate about their hinge edges. The vault door swings outward and the inner door swings inward, as the facts say. The drawer translates straight out. Nothing slides that should hinge.",
+   "6": "No hole, see-through wall, back of a face, flat stand-in or floating part. Glass panes are frosted or translucent, as on real period doors. The safe, vault shelves and door hardware all sit on their surfaces.",
+   "7": "Ours is as well made as PACK. It has real brick courses, a tile arch, a cornice, a date panel, a tin canopy on posts, a pressed-tin ceiling, wood grain and a rich interior. The one weak spot is the vault door surface at 24.75 s, which is a flat grey slab with only mottled shading and no rivets or bevel relief. PACK's doors are heavier and chunkier. That is a note, not blocking."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "24.75",
+    "what": "The vault door's outer face is a plain grey slab with little relief (no rivets or bevels), flatter than the PACK vault door.",
+    "fix": "Optional: add a raised rim, bolts or hinge-strap detail."
+   },
+   {
+    "severity": "note",
+    "time": "0.92",
+    "what": "The BANK sign is dark and shaded under the canopy. The word and the 1901 panel are sourced or marked [A] as assumed. The sign reads but is dim.",
+    "fix": "None required."
+   },
+   {
+    "severity": "note",
+    "time": "28.42",
+    "what": "The safe interior is shallow, with a few cylinders and bundles. It still reads as a real inside.",
+    "fix": "None required."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.92.jpg",
+  "t02.75.jpg",
+  "t04.58.jpg",
+  "t06.42.jpg",
+  "t08.25.jpg",
+  "t10.08.jpg",
+  "t11.92.jpg",
+  "t13.75.jpg",
+  "t15.58.jpg",
+  "t17.42.jpg",
+  "t19.25.jpg",
+  "t21.08.jpg",
+  "t22.92.jpg",
+  "t24.75.jpg",
+  "t26.58.jpg",
+  "t28.42.jpg",
+  "t30.25.jpg",
+  "t32.08.jpg",
+  "t33.92.jpg",
+  "t35.75.jpg",
+  "t37.58.jpg",
+  "t39.42.jpg",
+  "t41.25.jpg",
+  "t43.08.jpg",
+  "side_by_side.jpg"
+ ]
+}

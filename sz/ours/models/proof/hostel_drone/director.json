@@ -1,0 +1,56 @@
+{
+ "id": "hostel_drone",
+ "module_sha": "471e6ba75a9c9e55",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "471e6ba75a9c9e55",
+  "sight": "5762",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, it reads as a home-made quad of the 450-600 mm class. It has four thin flat arms, a motor with a flange and a prop on each, and a dome body that is clearly a hand-built shell. A blue battery pack with yellow and red leads hangs under the body. Nothing belongs to another type, era or region. There is no wing, no rotor head, no fuel engine and no modern camera gimbal. The bicycle bell on top, the kitchen ladle, the umbrella rib with black cloth, the table-fan blades and the paper sign all fit an Indian hostel build. The ladle and the umbrella rib double as legs. The arms are in the 0.61 m diagonal class. The facts' broken state (lying on its nose, one arm snapped) is not in these three stills, so I could not judge it.",
+   "2": "Nothing floats, clips or shows a hole. The bowl of the ladle is open by design: its rim is clean and the ground shows through it. The open gaps between arms and body are the normal quad layout. In t2.00 the orange blade passes in front of the dome, not through it. Two small looks only: the paper sign is a zero-thickness plane whose eyelet shows no visible cord in t1.00, though in t0.00 it hangs from the black ring. The black umbrella cloth in t1.00 is speckled with grain that reads as noise.",
+   "3": "The scale is right. It is drawn 0.69 m across the blades, with motors 0.43 m apart along a side, so the diagonal is about 0.61 m. That matches the film's wish of 0.70 m and sits at the top of the class. That is the held-hero-prop allowance, and no figure stands beside it to check against. The bell, ladle and sign sit in believable proportion to the body.",
+   "4": "Yes. The lighting, shadows and PBR materials match the look_pack (warm sun, soft shadow, glossy dome, metal bell, matte paper). The dome, blades, ladle and motor can bells catch light on bevelled edges, and the shapes read at phone size. It is not a stack of raw primitives.",
+   "5": "Ours holds up beside the PACK coffee pot in shape, materials and lighting. Two things are weaker. The paper sign is a flat plane with no thickness or edge bevel. The black umbrella cloth is noisy and loses its folds. The ladle strap is also a flat band with little bevel. None of these reads as a fault on a phone."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t1.00",
+    "what": "The teal three-blade fan prop has very wide, flat, leaf-like blades. The colour is marked [A] in the facts, so it is not sourced.",
+    "fix": "Optional: narrow the chord a little and give the blades a slight twist and thickness."
+   },
+   {
+    "severity": "note",
+    "time": "t1.00",
+    "what": "The black umbrella cloth has speckle or grain around it and the folds are hard to read.",
+    "fix": "Optional: cleaner cloth shading and fewer grain particles."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00-t1.00",
+    "what": "The paper sign has zero thickness and its eyelet shows no cord in t1.00. It hangs from the ring in t0.00.",
+    "fix": "Optional: add a thin loop of string and a slight paper thickness."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The broken state (lies on its nose, one arm snapped beside it) was not among the stills, so I judged only the intact model.",
+    "fix": "Check the broken pose in the film step."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

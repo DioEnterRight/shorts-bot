@@ -1,0 +1,136 @@
+{
+ "id": "sentry_box",
+ "module_sha": "a43a0b1a698985fc",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 22,
+ "worked": "4 of 4",
+ "starts": {
+  "latch spindle": 7.02,
+  "entry door": 9.62,
+  "side casement": 1.76,
+  "firebox door": 19.08
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "22.0 s, never within 5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "guard room",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "8.4 s inside, 16 of 22 named parts in the picture"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 14985 rays meet the back of a face"
+  },
+  {
+   "what": "latch spindle",
+   "rule": "works",
+   "ok": true,
+   "detail": "7.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    7.02,
+    7.92
+   ],
+   "box": [
+    [
+     -0.483,
+     -0.211,
+     0.182,
+     -0.147
+    ],
+    [
+     -0.409,
+     -0.387,
+     0.085,
+     -0.127
+    ]
+   ]
+  },
+  {
+   "what": "entry door",
+   "rule": "works",
+   "ok": true,
+   "detail": "9.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    9.62,
+    10.52
+   ],
+   "box": [
+    [
+     -0.605,
+     -0.691,
+     0.641,
+     0.644
+    ],
+    [
+     -0.963,
+     -0.938,
+     -0.468,
+     0.552
+    ]
+   ]
+  },
+  {
+   "what": "side casement",
+   "rule": "works",
+   "ok": true,
+   "detail": "1.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    1.76,
+    2.66
+   ],
+   "box": [
+    [
+     -0.636,
+     -0.354,
+     0.515,
+     0.423
+    ],
+    [
+     -0.764,
+     -0.431,
+     -0.473,
+     0.412
+    ]
+   ]
+  },
+  {
+   "what": "firebox door",
+   "rule": "works",
+   "ok": true,
+   "detail": "19.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    19.08,
+    19.98
+   ],
+   "box": [
+    [
+     -0.884,
+     -0.228,
+     0.803,
+     0.442
+    ],
+    [
+     -0.965,
+     -0.018,
+     -0.816,
+     0.736
+    ]
+   ]
+  }
+ ]
+}

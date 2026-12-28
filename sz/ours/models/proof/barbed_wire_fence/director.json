@@ -1,0 +1,44 @@
+{
+ "id": "barbed_wire_fence",
+ "module_sha": "fc973a344604b121",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "fc973a344604b121",
+  "sight": "5239",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as one row of a Stalag Luft III-style fence: upright wooden posts, a 3 m class height, level horizontal strands with vertical stays, and an inward-leaning arm at the top that carries three overhang wires. I see no feature of another type, era or region (no concrete or steel posts, no coil, no electric insulators). The arms lean the same way on all three posts. The coil and the second row are left out on purpose, as the facts say.",
+   "2": "Nothing floats, and no solid part has a hole or a tear. The see-through spaces between strands are the real open design of a wire fence, with the background clean through them. The wires lie on the post faces as if stapled, and the barbs stay on the wire. In the t2.00 close-up the arm's rusty strap bracket sits tight on the post head with no gap. The dark diagonal streaks on the post in t2.00 look like aging stains or cracks. They read as wear, not as a fault.",
+   "3": "Plausible. The 3.05 m height is the only sourced size, and the posts read as about that tall next to the trees and grass. The 8 mm wire is deliberately thick so it shows on camera, and it still reads well. No figure stands beside it, so I could not check against a person.",
+   "4": "Yes. The textured wood, the rusty strap and base discs, the twisted wire with barbs and the soft-lit grass and sky fit the look_pack's clean PBR world. Chamfered post tops catch the light. It is a little more realistic than the cartoon soldiers frame, but it sits well beside the train and vault-door look.",
+   "5": "Ours looks as well made as the PACK models. The wood grain, strap bracket, twisted wire and barbs, and the post base discs all have good detail. Nothing is clearly worse. The PACK models are more stylised and heavily bevelled, while ours is slightly more photoreal, which is a taste difference and not a fault."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t2.00",
+    "what": "Dark diagonal streaks on the post read as stains or cracks. They are fine as wear, but are slightly graphic.",
+    "fix": "Optional: soften or break up the streaks."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The demo background trees are broadleaf, while the real camp sat in pine forest. This is the demo stage, not the model, and the facts do not source it.",
+    "fix": "None needed for the model."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

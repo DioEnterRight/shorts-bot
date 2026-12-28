@@ -1,0 +1,1115 @@
+{
+ "size": [
+  12.5139,
+  8.106,
+  5.0084
+ ],
+ "min": [
+  -6.4751,
+  0,
+  -2.5042
+ ],
+ "max": [
+  6.0388,
+  8.106,
+  2.5042
+ ],
+ "triangles": 208882,
+ "meshes": 455,
+ "names": [
+  "aft wall lining",
+  "aft window frame",
+  "alarm clock",
+  "alarm clock face",
+  "anchor",
+  "anchor chain",
+  "anchor chock",
+  "barometer case",
+  "barometer face",
+  "battery",
+  "battery box",
+  "beam shelf",
+  "bell bracket",
+  "bevel box",
+  "bilge stringer",
+  "bilge suction pipe",
+  "binoculars",
+  "blanket left",
+  "blanket right",
+  "blowlamp",
+  "boat-hook chock",
+  "boat-hook pole",
+  "bollard",
+  "boom",
+  "boom cleat",
+  "boom iron",
+  "boom lift",
+  "bottom planking",
+  "bucket",
+  "bulb hood",
+  "bulwark",
+  "bulwark stanchion",
+  "bunk",
+  "bunk drawer",
+  "bunk front",
+  "buoy bracket",
+  "cabin light switch",
+  "cap rail",
+  "catch 1 flat",
+  "catch 1 round",
+  "catch 2 flat",
+  "catch 2 round",
+  "catch 4 flat",
+  "catch 4 round",
+  "chain locker bulkhead",
+  "chain pipe",
+  "chain plate",
+  "chart shelf",
+  "clock case",
+  "clock face",
+  "coat hook",
+  "companion door hinge",
+  "companion door knob",
+  "companion door left",
+  "companion door right",
+  "companion hood",
+  "companion runner",
+  "companion slide",
+  "compass bowl",
+  "compass box",
+  "compass card",
+  "compass glass",
+  "cooling pipe",
+  "cooling water valve",
+  "cork float",
+  "corner post",
+  "covering board",
+  "crankcase door",
+  "cupboard",
+  "cupboard bottle",
+  "cupboard door",
+  "dan buoy 1 flag",
+  "dan buoy 1 float",
+  "dan buoy 1 pole",
+  "dan buoy 2 flag",
+  "dan buoy 2 float",
+  "dan buoy 2 pole",
+  "dan buoy crutch",
+  "deadwood",
+  "deck",
+  "deck beam",
+  "deck edge",
+  "deck pump",
+  "deck pump handle",
+  "deck underside",
+  "door handle",
+  "door hinge",
+  "door pane",
+  "door sill",
+  "door stop",
+  "drawer jersey",
+  "dynamo",
+  "dynamo belt",
+  "dynamo pulley",
+  "engine bed",
+  "engine crankcase",
+  "engine cylinder",
+  "engine hatch",
+  "engine room floor",
+  "engine room ladder",
+  "engine room lamp base",
+  "engine room lamp glass",
+  "engine room lamp guard",
+  "exhaust pipe",
+  "fender 1",
+  "fender 2",
+  "fender 3",
+  "fender 4",
+  "fish box 1",
+  "fish box 2",
+  "fish box 3",
+  "fish box 3 fish flat",
+  "fish box 3 fish round",
+  "fish box 3 ice",
+  "fish box 4",
+  "float net",
+  "flywheel",
+  "flywheel rim",
+  "fore wall lining",
+  "forecastle bulkhead",
+  "forecastle floor",
+  "forecastle ladder",
+  "forecastle lamp base",
+  "forecastle lamp glass",
+  "forecastle lamp guard",
+  "frame",
+  "front shaft",
+  "front window frame",
+  "fuel filler cap",
+  "fuel lever",
+  "fuel lever cable",
+  "fuel lever quadrant",
+  "fuel pipe",
+  "fuel pump",
+  "fuel pump lever",
+  "fuel tank",
+  "fuel valve",
+  "glass float",
+  "hatch beam",
+  "hatch coaming",
+  "hatch ring",
+  "hawse plate",
+  "heel iron",
+  "helm column",
+  "hold batten",
+  "hold box 1",
+  "hold box 2",
+  "hold box 2 fish flat",
+  "hold box 2 fish round",
+  "hold box 2 ice",
+  "hold box 3",
+  "hold box 4",
+  "hold box 4 fish flat",
+  "hold box 4 fish round",
+  "hold box 4 ice",
+  "hold bulkhead",
+  "hold floor",
+  "hold hatch lid left",
+  "hold hatch lid right",
+  "hold ladder",
+  "hold lamp base",
+  "hold lamp glass",
+  "hold lamp guard",
+  "hot bulb",
+  "house floor",
+  "house glass",
+  "house lamp base",
+  "house lamp glass",
+  "house lamp guard",
+  "hull planking",
+  "ice 1",
+  "ice 2",
+  "ice 3",
+  "ice 4",
+  "ice shovel",
+  "inner planking",
+  "jersey hook",
+  "keel",
+  "keel block",
+  "keelson",
+  "kettle",
+  "knife switch",
+  "lantern switch",
+  "lever stand",
+  "lid hinge",
+  "lid lift",
+  "lid light bars",
+  "lid light glass",
+  "lid light rim",
+  "lid ring",
+  "lifebuoy",
+  "loaf",
+  "log book",
+  "loose pound board",
+  "lubricator",
+  "mast",
+  "mast band",
+  "mast collar",
+  "mast lamp",
+  "mast lamp bracket",
+  "mast lamp bulb",
+  "mast lamp glass",
+  "mast step",
+  "mattress left",
+  "mattress right",
+  "net head rope",
+  "net heap",
+  "oil can 1",
+  "oil can 2",
+  "oilskin coat",
+  "paint drum 1",
+  "paint drum 2",
+  "pillow left",
+  "pillow right",
+  "pitch crank",
+  "pitch crank stand",
+  "pitch lever",
+  "pitch lever quadrant",
+  "pitch rod",
+  "pitch sleeve",
+  "port lamp",
+  "port lamp bulb",
+  "port lamp glass",
+  "port lamp screen",
+  "pound board",
+  "pound post",
+  "pound shelf",
+  "propeller blade 1",
+  "propeller blade 2",
+  "propeller boss",
+  "propeller shaft",
+  "registration",
+  "roof beam",
+  "roof edge",
+  "roof rail",
+  "rope coil 1",
+  "rope coil 2",
+  "rope coil 3",
+  "rubbing strake",
+  "rudder blade",
+  "rudder gudgeon",
+  "rudder strap",
+  "samson post",
+  "sea bag",
+  "sea boot left",
+  "sea boot right",
+  "shaft coupling",
+  "ship's bell",
+  "shore",
+  "shore foot",
+  "shore pad",
+  "side lining",
+  "side pane left",
+  "side pane right",
+  "side stringer",
+  "side window frame",
+  "side window left",
+  "side window rail",
+  "side window right",
+  "silencer",
+  "skylight coaming",
+  "skylight lid left",
+  "skylight lid right",
+  "skylight ridge",
+  "song book",
+  "sou'wester",
+  "spanner 1",
+  "spanner 2",
+  "spanner 3",
+  "spanner 4",
+  "spanner 5",
+  "spanner rack",
+  "spare float",
+  "starboard lamp",
+  "starboard lamp bulb",
+  "starboard lamp glass",
+  "starboard lamp screen",
+  "stay wire",
+  "steering block",
+  "steering lead",
+  "steering wheel",
+  "steering wire left",
+  "steering wire right",
+  "stem",
+  "stem iron",
+  "stern bearing",
+  "stern lamp",
+  "stern lamp bracket",
+  "stern lamp bulb",
+  "stern lamp glass",
+  "sternpost",
+  "stool",
+  "store bulkhead",
+  "store coil",
+  "store floor",
+  "store hatch",
+  "store hatch rim",
+  "store hatch ring",
+  "store hatch strap",
+  "stove",
+  "stove door",
+  "stove embers",
+  "switch board",
+  "switchboard",
+  "switchboard dial",
+  "table",
+  "tackle block",
+  "tackle rope",
+  "tank bearer",
+  "tank gauge",
+  "thrust block",
+  "tiller",
+  "tin mug",
+  "tin of tea",
+  "tool box",
+  "turnbuckle",
+  "vice",
+  "vice handle",
+  "water line",
+  "wheelhouse aft wall",
+  "wheelhouse ceiling",
+  "wheelhouse door",
+  "wheelhouse fore wall",
+  "wheelhouse roof",
+  "wheelhouse side",
+  "winch brake band",
+  "winch brake lever",
+  "winch cheek",
+  "winch clutch lever",
+  "winch drive shaft",
+  "winch gear case",
+  "winch pinion",
+  "winch shaft",
+  "window box",
+  "work bench"
+ ],
+ "handles": [
+  {
+   "name": "door handle",
+   "min": [
+    -2.5114,
+    3.5283,
+    0.7271
+   ],
+   "max": [
+    -2.374,
+    3.5717,
+    0.8509
+   ]
+  },
+  {
+   "name": "deck pump handle",
+   "min": [
+    -4.0406,
+    3.1527,
+    -1.27
+   ],
+   "max": [
+    -3.41,
+    3.2702,
+    -1.21
+   ]
+  },
+  {
+   "name": "deck pump handle",
+   "min": [
+    -4.0806,
+    3.2419,
+    -1.2555
+   ],
+   "max": [
+    -3.9494,
+    3.2778,
+    -1.2245
+   ]
+  },
+  {
+   "name": "vice handle",
+   "min": [
+    -1.799,
+    1.5884,
+    -0.83
+   ],
+   "max": [
+    -1.641,
+    1.6116,
+    -0.775
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "name": "steering wheel rim",
+   "part": "steering wheel",
+   "kind": "handle",
+   "at": {
+    "x": -1.9,
+    "y": 3.45,
+    "z": 0.315
+   }
+  },
+  {
+   "name": "wheelhouse door handle",
+   "part": "wheelhouse door",
+   "kind": "handle",
+   "at": {
+    "x": -2.46,
+    "y": 3.55,
+    "z": 0.845
+   }
+  },
+  {
+   "name": "pitch lever knob",
+   "part": "pitch lever",
+   "kind": "knob",
+   "at": {
+    "x": -1.93,
+    "y": 3.31,
+    "z": 0.36
+   }
+  },
+  {
+   "name": "hold hatch ring",
+   "part": "hold hatch lid right",
+   "kind": "pull",
+   "at": {
+    "x": 0.95,
+    "y": 3.06,
+    "z": 0.3
+   }
+  },
+  {
+   "name": "winch clutch lever grip",
+   "part": "winch clutch lever",
+   "kind": "pull",
+   "at": {
+    "x": -0.17,
+    "y": 3.39,
+    "z": 0.275
+   }
+  },
+  {
+   "name": "deck pump grip",
+   "part": "deck pump handle",
+   "kind": "handle",
+   "at": {
+    "x": -4.02,
+    "y": 3.27,
+    "z": -1.24
+   }
+  }
+ ],
+ "opens": [
+  {
+   "name": "wheelhouse door",
+   "part": "wheelhouse door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     95
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "house floor",
+    "steering wheel",
+    "helm column",
+    "side lining",
+    "fore wall lining",
+    "aft wall lining",
+    "chart shelf",
+    "compass box",
+    "pitch lever",
+    "fuel lever",
+    "lever stand",
+    "stool",
+    "oilskin coat",
+    "wheelhouse ceiling",
+    "roof beam",
+    "engine hatch",
+    "house lamp glass",
+    "clock case",
+    "barometer case"
+   ]
+  },
+  {
+   "name": "side window right",
+   "part": "side window right",
+   "kind": "push",
+   "motion": "let down",
+   "limits": {
+    "m": [
+     0,
+     0.46
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "side window left",
+   "part": "side window left",
+   "kind": "push",
+   "motion": "let down",
+   "limits": {
+    "m": [
+     0,
+     0.46
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "engine hatch",
+   "part": "engine hatch",
+   "kind": "hinge",
+   "motion": "lifted, leans on the aft wall",
+   "limits": {
+    "deg": [
+     0,
+     91
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "engine room floor",
+    "engine crankcase",
+    "engine cylinder",
+    "hot bulb",
+    "flywheel",
+    "engine bed",
+    "propeller shaft",
+    "fuel tank",
+    "work bench",
+    "engine room ladder",
+    "store bulkhead",
+    "hold bulkhead",
+    "inner planking",
+    "frame",
+    "deck beam",
+    "deck underside",
+    "silencer",
+    "dynamo",
+    "switchboard",
+    "pitch sleeve",
+    "keelson",
+    "side stringer",
+    "bilge stringer",
+    "thrust block",
+    "battery box",
+    "pitch rod",
+    "fuel pump",
+    "lubricator",
+    "bulb hood",
+    "dynamo belt",
+    "flywheel rim"
+   ]
+  },
+  {
+   "name": "skylight lid right",
+   "part": "skylight lid right",
+   "kind": "hinge",
+   "motion": "lifted",
+   "limits": {
+    "deg": [
+     0,
+     62
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "engine room floor",
+    "engine crankcase",
+    "engine cylinder",
+    "hot bulb",
+    "flywheel",
+    "engine bed",
+    "propeller shaft",
+    "fuel tank",
+    "work bench",
+    "engine room ladder",
+    "store bulkhead",
+    "hold bulkhead",
+    "inner planking",
+    "frame",
+    "deck beam",
+    "deck underside",
+    "silencer",
+    "dynamo",
+    "switchboard",
+    "pitch sleeve",
+    "keelson",
+    "side stringer",
+    "bilge stringer",
+    "thrust block",
+    "battery box",
+    "pitch rod",
+    "fuel pump",
+    "lubricator",
+    "bulb hood",
+    "dynamo belt",
+    "flywheel rim"
+   ]
+  },
+  {
+   "name": "skylight lid left",
+   "part": "skylight lid left",
+   "kind": "hinge",
+   "motion": "lifted",
+   "limits": {
+    "deg": [
+     0,
+     62
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "engine room floor",
+    "engine crankcase",
+    "engine cylinder",
+    "hot bulb",
+    "flywheel",
+    "engine bed",
+    "propeller shaft",
+    "fuel tank",
+    "work bench",
+    "engine room ladder",
+    "store bulkhead",
+    "hold bulkhead",
+    "inner planking",
+    "frame",
+    "deck beam",
+    "deck underside",
+    "silencer",
+    "dynamo",
+    "switchboard",
+    "pitch sleeve",
+    "keelson",
+    "side stringer",
+    "bilge stringer",
+    "thrust block",
+    "battery box",
+    "pitch rod",
+    "fuel pump",
+    "lubricator",
+    "bulb hood",
+    "dynamo belt",
+    "flywheel rim"
+   ]
+  },
+  {
+   "name": "hold hatch lid right",
+   "part": "hold hatch lid right",
+   "kind": "turn",
+   "motion": "tipped over the coaming, leans on it",
+   "limits": {
+    "deg": [
+     0,
+     207
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hold hatch lid left",
+   "part": "hold hatch lid left",
+   "kind": "turn",
+   "motion": "tipped over the coaming, leans on it",
+   "limits": {
+    "deg": [
+     0,
+     207
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "store hatch",
+   "part": "store hatch",
+   "kind": "hinge",
+   "motion": "laid over",
+   "limits": {
+    "deg": [
+     0,
+     178
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "store floor",
+    "store coil",
+    "paint drum 1",
+    "paint drum 2",
+    "spare float",
+    "inner planking",
+    "frame",
+    "keelson",
+    "bilge stringer",
+    "side stringer",
+    "store bulkhead"
+   ]
+  },
+  {
+   "name": "companion slide",
+   "part": "companion slide",
+   "kind": "push",
+   "motion": "pushed forward",
+   "limits": {
+    "m": [
+     0,
+     0.36
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "companion door right",
+   "part": "companion door right",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "forecastle floor",
+    "forecastle ladder",
+    "bunk",
+    "bunk front",
+    "mattress right",
+    "mattress left",
+    "blanket right",
+    "blanket left",
+    "pillow right",
+    "pillow left",
+    "stove",
+    "cupboard",
+    "cupboard door",
+    "table",
+    "sea bag",
+    "inner planking",
+    "frame",
+    "deck beam",
+    "deck underside",
+    "forecastle bulkhead",
+    "chain locker bulkhead",
+    "bunk drawer",
+    "kettle",
+    "companion hood"
+   ]
+  },
+  {
+   "name": "companion door left",
+   "part": "companion door left",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "forecastle floor",
+    "forecastle ladder",
+    "bunk",
+    "bunk front",
+    "mattress right",
+    "mattress left",
+    "blanket right",
+    "blanket left",
+    "pillow right",
+    "pillow left",
+    "stove",
+    "cupboard",
+    "cupboard door",
+    "table",
+    "sea bag",
+    "inner planking",
+    "frame",
+    "deck beam",
+    "deck underside",
+    "forecastle bulkhead",
+    "chain locker bulkhead",
+    "bunk drawer",
+    "kettle",
+    "companion hood"
+   ]
+  },
+  {
+   "name": "steering wheel",
+   "part": "steering wheel",
+   "kind": "turn",
+   "motion": "turns the rudder",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "rudder",
+   "part": "rudder",
+   "kind": "turn",
+   "motion": "steers",
+   "limits": {
+    "deg": [
+     0,
+     35
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "pitch lever",
+   "part": "pitch lever",
+   "kind": "turn",
+   "motion": "ahead to astern",
+   "limits": {
+    "deg": [
+     0,
+     55
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "fuel lever",
+   "part": "fuel lever",
+   "kind": "turn",
+   "motion": "slow to full",
+   "limits": {
+    "deg": [
+     0,
+     50
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "flywheel",
+   "part": "flywheel",
+   "kind": "turn",
+   "motion": "runs",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "propeller",
+   "part": "propeller",
+   "kind": "turn",
+   "motion": "runs",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "winch shaft",
+   "part": "winch shaft",
+   "kind": "turn",
+   "motion": "winds in",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "winch clutch lever",
+   "part": "winch clutch lever",
+   "kind": "turn",
+   "motion": "thrown out",
+   "limits": {
+    "deg": [
+     0,
+     22
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "winch brake lever",
+   "part": "winch brake lever",
+   "kind": "turn",
+   "motion": "pulled on",
+   "limits": {
+    "deg": [
+     0,
+     30
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "boom",
+   "part": "boom",
+   "kind": "turn",
+   "motion": "swings over the side",
+   "limits": {
+    "deg": [
+     0,
+     70
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "deck pump handle",
+   "part": "deck pump handle",
+   "kind": "turn",
+   "motion": "pumps",
+   "limits": {
+    "deg": [
+     0,
+     40
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "knife switch",
+   "part": "knife switch",
+   "kind": "turn",
+   "motion": "pulled out",
+   "limits": {
+    "deg": [
+     0,
+     70
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "fuel valve",
+   "part": "fuel valve",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "cooling water valve",
+   "part": "cooling water valve",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "fuel pump lever",
+   "part": "fuel pump lever",
+   "kind": "turn",
+   "motion": "pumped by hand",
+   "limits": {
+    "deg": [
+     0,
+     26
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "vice handle",
+   "part": "vice handle",
+   "kind": "turn",
+   "motion": "turns",
+   "limits": {
+    "deg": [
+     0,
+     180
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "pound board",
+   "part": "pound board",
+   "kind": "push",
+   "motion": "lifted out of its grooves",
+   "limits": {
+    "m": [
+     0,
+     0.35
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "bunk drawer",
+   "part": "bunk drawer",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.13
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "stove door",
+   "part": "stove door",
+   "kind": "turn",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "cupboard door",
+   "part": "cupboard door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "cupboard",
+    "tin mug",
+    "tin of tea",
+    "cupboard bottle",
+    "loaf"
+   ]
+  },
+  {
+   "name": "cabin light switch",
+   "part": "cabin light switch",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     60
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "lantern switch",
+   "part": "lantern switch",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     60
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [
+  "wheelhouse",
+  "engine room",
+  "fish hold",
+  "forecastle"
+ ],
+ "spec": null
+}

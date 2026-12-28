@@ -1,0 +1,6 @@
+stagecheck: 0 figures, 13 objects, 155 frames at 10 fps .......
+places: P0@0.00s · shots: 1 · cuts listed: 0 (0 jump in time)
+declared exceptions:
+  free: /^clay pots$/ 3.8–4.7 · the full-model test works 'saucer lid' by itself
+  free: /^saucer lid \(in clay pots\)$/ 3.8–4.7 · the full-model test works 'saucer lid' by itself
+STAGECHECK: pass (no findings)

@@ -1,0 +1,77 @@
+{
+ "id": "bank",
+ "stage": "mid",
+ "module_sha": "e445939d2df475ba",
+ "film_sha": "1b7b38d57aa744cc",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e445939d2df475ba+1b7b38d57aa744cc+mid",
+  "sight": "6151",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. All eight parts open about a hinge and none slide, shrink or vanish. Front door: both leaves swing inward together (strip1 3.0-4.0 s). Counter gate: swings on its post (13-14 s). Cash drawer: slides straight out (17.5-18.5 s). Vault door: swings out on its side hinges (20-23 s). Inner barred door: swings into the vault (25-26.5 s). Safe door: swings on its right-hand hinge (28-30 s). Office door: swings inward (35-36 s). Rear door: swings inward on its hinges (42-44 s).",
+   "2": "Yes, each opening has a real inside. Front door: checkerboard floor, teller cages with spiked tops, counter, stools, pendant lamp and the office door at the back. Vault: shelves with money sacks and black cash cases, a green safe, and a wall of numbered deposit boxes. Safe: a shelf with three gold coin stacks and two bars, one white and one brown. Cash drawer: coin cups. Office: desk, paper, green lamp, chair, rug and a brick fireplace. Rear door: grass and trees beyond the frame.",
+   "3": "I see no real fault. The see-through parts are design: the glazed door lights, the barred teller cages, the vault inner door (bars above a solid lower panel) and the glazed office door. They show the background through clean edges, as on a 1901 bank. Nothing clips through anything while the parts move. The black rectangle at the top left of the vault frame at 22.5 s is a lintel or sign seen up close, not a hole. The rear door opening shows a hard dark shadow on the lawn, which is lighting and not a gap.",
+   "4": "Yes. The pairs sheet and the half-second stills show each opening lit and in focus, and nothing hides it. The only dim spot is the arch and sign area above the front door at 0.9 s, which is in cast shadow. That is a note, not a fault.",
+   "5": "No pair is wrong. Door pairs: the rest and moved cells show hinged rotation about the correct edge. Drawer pair: the drawer is pulled out along its rail. The vault door swings out and the thin inner door swings in, as the HABS facts describe. The degrees are assumed [A] but look plausible.",
+   "6": "No holes, torn faces, flat stand-in pictures or floating parts. The stools, tables, safe, shelves and sacks all rest on the floor. The brick fireplace, window and 1901 panel are solid.",
+   "7": "Ours is as well made as the pack. The brick, tile floor, wood grain, riveted vault door, brass dial and handles, and the barred cages all have bevels and real materials. Nothing is clearly worse. The packs are stylised and ours is realistic, but film_02 mixes the same two looks."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.9-1.5 s",
+    "what": "The arches and BANK sign sit in deep cast shadow, so the sign reads dark on dark on a phone.",
+    "fix": "Optional: lift the sign lettering or choose a shot with sun on the sign."
+   },
+   {
+    "severity": "note",
+    "time": "25.5 s",
+    "what": "The inner vault door's back face is overexposed and near-white for a moment.",
+    "fix": "Optional: tone down the specular or lamp on that face."
+   },
+   {
+    "severity": "note",
+    "time": "whole model",
+    "what": "Counter and cage sizes, floor, furniture, lamps, door leaves and the BANK word are assumed [A] in the facts.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "t00.92.jpg",
+  "t02.75.jpg",
+  "t04.58.jpg",
+  "t06.42.jpg",
+  "t08.25.jpg",
+  "t10.08.jpg",
+  "t11.92.jpg",
+  "t13.75.jpg",
+  "t15.58.jpg",
+  "t17.42.jpg",
+  "t19.25.jpg",
+  "t21.08.jpg",
+  "t22.92.jpg",
+  "t24.75.jpg",
+  "t26.58.jpg",
+  "t28.42.jpg",
+  "t30.25.jpg",
+  "t32.08.jpg",
+  "t33.92.jpg",
+  "t35.75.jpg",
+  "t37.58.jpg",
+  "t39.42.jpg",
+  "t41.25.jpg",
+  "t43.08.jpg",
+  "side_by_side.jpg"
+ ]
+}

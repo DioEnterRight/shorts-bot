@@ -1,0 +1,74 @@
+{
+ "id": "border_barrier",
+ "stage": "final",
+ "module_sha": "4f135576caebd8c9",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "4f135576caebd8c9+5363e5cede8af401+final",
+  "sight": "7609",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The pin is pulled axially out of the balance cheek at about 5.5-6.5 s (t06.12 and the 6.15 s pair). The boom then turns about its shoulder hinge from horizontal at about 9.5 s, through about 70 degrees at 10.5 s, to vertical by 11 s. It stays one rigid length, with no sliding, shrinking or vanishing. The tail and handle swing down as the arm rises (t13.71). It is a hard part, so no cloth widening applies.",
+   "2": "Mostly a solid mechanism rather than a void. At the pin you see a bronze/brass guide collar, a blued steel shank and a ribbed black knob, with a shadow cast on the cheek. The pivot shows a hex nut with a cream cap and a washer on a rounded cheek plate, plus a shoulder block, a pedestal with gussets, a base plate with bolts, and the balance handle loop with a black grip. The pedestal is a closed steel tube, which is right for the real type.",
+   "3": "I found no hole, torn face or part passing through another. The small circular outline on the tail block at t06.12 (near the top, above the cheek) reads as a small ring or eye-bolt standing off the face. It is clean and does not pierce the face, so I take it as a design detail. The gap beside the cheek at t06.12 shows grass under the tail block, which is open air under a raised arm and correct.",
+   "4": "Yes. The pin, nut and collar are lit and in focus in the close-ups (t05.54-t07.29). The boom and pedestal read clearly against the sky at 9-13.5 s. The dark knob is slightly heavy against the red but still readable.",
+   "5": "The motion pairs match the real type. The pin slides straight out along its own axis by a few cm, and the knob visibly clears the collar. The boom goes from horizontal to vertical about the shoulder hinge, as the manufacturer's instructions describe, with the base fixed. Neither motion is wrong.",
+   "6": "No hole, see-through wall, back of a face, flat-picture stand-in, floating part or clipping seen. The boom is attached at the shoulder in every frame from 9.0 to 13.5 s. The tail block at t06.12 is a plain box face with a visible bevel, which is acceptable.",
+   "7": "side_by_side.jpg was not in the files given, so I could not compare it. By the stills alone, ours looks well made: beveled plates, a bolted base with gussets, a hex nut with washer, a ribbed knob with a metal collar and a rubber-gripped handle. Nothing is clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "6.12 s",
+    "what": "The small ring above the cheek on the tail block is an unexplained detail. The facts do not name it.",
+    "fix": "Optional: say what it is (an M8 boom fixing or an eye) or remove it."
+   },
+   {
+    "severity": "note",
+    "time": "13.71 s",
+    "what": "The black pin knob and its shadow on the cheek are small at phone size.",
+    "fix": "Optional: no change needed."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "side_by_side.jpg was not supplied, so the PACK comparison in Q7 was not judged.",
+    "fix": "Supply it if a comparison is wanted."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.29.jpg",
+  "t00.88.jpg",
+  "t01.46.jpg",
+  "t02.04.jpg",
+  "t02.62.jpg",
+  "t03.21.jpg",
+  "t03.79.jpg",
+  "t04.38.jpg",
+  "t04.96.jpg",
+  "t05.54.jpg",
+  "t06.12.jpg",
+  "t06.71.jpg",
+  "t07.29.jpg",
+  "t07.88.jpg",
+  "t08.46.jpg",
+  "t09.04.jpg",
+  "t09.62.jpg",
+  "t10.21.jpg",
+  "t10.79.jpg",
+  "t11.38.jpg",
+  "t11.96.jpg",
+  "t12.54.jpg",
+  "t13.12.jpg",
+  "t13.71.jpg"
+ ]
+}

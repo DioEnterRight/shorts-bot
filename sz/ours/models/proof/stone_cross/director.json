@@ -1,0 +1,45 @@
+{
+ "id": "stone_cross",
+ "module_sha": "645031ab41c4b38d",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "645031ab41c4b38d",
+  "sight": "9996",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It is a weathered sandstone Latin cross with a long shaft and short arms, mossy top faces, chamfered arrises, an earth collar and R.I.P. over a recess, in a UK-style meadow with oaks. No feature belongs to another type, era or region. The recess is a Victorian quatrefoil and the letters are plain roman. The only unsourced extra is the small bronze-coloured cross inside the quatrefoil (t0.00, t1.00). It reads as an applied metal cross rather than carved sandstone. That is a note, not a fault.",
+   "2": "Nothing floats, passes through another part, or shows a hole in a solid face. The grass visible under the arms (t1.00, t2.00) is the real gap beside a cross, with clean edges. The quatrefoil is a carved recess with clean walls and a visible back. The bright vertical line down the base at t3.00 is the bevelled front arris seen from a corner, not a seam. Two or three tiny dark dots on the earth collar at t3.00 (about x315,y712 and x380,y683, one more at t2.00 near the base) read as pebbles or worm holes. They are barely visible at phone size. Note only: make them small stones or remove them.",
+   "3": "The size is right. The stone is drawn 0.99 x 0.50 x 0.127 m, the real listing size. At t0.00 the proportions read as a grave cross about waist to chest height against the grass and trees. The depth looks a little chunky from the front but is plausible for sandstone. No held-prop scaling applies.",
+   "4": "Yes. The look matches the pack: clean PBR sandstone with speckle grain, soft moss patches, bevelled edges that catch the light, and a readable silhouette. It sits well with the stylised grass, trees and warm light. It is not a stack of raw primitives.",
+   "5": "Ours looks as well made as the PACK models. The bevels, material variation, recess depth and the earth collar all hold up in close-up. Nothing is clearly worse. The PACK pieces have richer set dressing, but that is outside the facts for this model."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t0.00-t1.00",
+    "what": "The metal-looking cross inside the quatrefoil is not in the facts (only 'R.I.P. over a recess'). It is a stone-versus-bronze material choice.",
+    "fix": "Optional: carve it in the same sandstone as a relief, or keep it and mark it [A]."
+   },
+   {
+    "severity": "note",
+    "time": "t2.00-t3.00",
+    "what": "Small dark dots on the earth collar look like drilled holes at close range.",
+    "fix": "Optional: make them clearly pebbles or remove them."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

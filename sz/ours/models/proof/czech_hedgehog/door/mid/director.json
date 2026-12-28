@@ -1,0 +1,67 @@
+{
+ "id": "czech_hedgehog",
+ "stage": "mid",
+ "module_sha": "71c3f6ef1b438cf8",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "71c3f6ef1b438cf8+5363e5cede8af401+mid",
+  "sight": "8622",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Not applicable. A Czech hedgehog has no door or moving part, and PACKET motions is empty. The 12.7 s strip is a camera orbit of a static object. Nothing slides, shrinks or vanishes.",
+   "2": "Not applicable, since nothing opens. Seen in the strip and stills (e.g. 0.27 s): three angle-iron arms at right angles, a gusset plate with rivets and M20 bolt heads at the centre, square feet with 40 mm holes on every end, and barbed-wire notches near the ends. The L-section channel is visible as the dark inner face of the arms.",
+   "3": "No holes, torn faces or parts passing through each other in any frame. Where the arms cross, the gusset plates sit on the arms. The 40 mm foot holes show the grass behind them, which is right for the real type. The notches have clean edges.",
+   "4": "Yes. The rivets, bolts and foot holes read clearly at phone size in the 0.27, 4.06 and 12.73 s stills. The frames from about 8 s to 11 s are strongly backlit, so the arms turn near-black blue, but the shapes still read.",
+   "5": "No motion pairs were supplied and none are needed. The real type is a rigid welded and bolted assembly, so a static model is correct.",
+   "6": "No floating parts. All three arms meet at one centre, and the feet sit under the arm ends. There are no flat pictures standing in for parts.",
+   "7": "No side_by_side.jpg was supplied, so I could not compare it with the PACK model. On its own the model looks well made: it has an L-section with a visible inner channel, a rusted texture with wear, a gusset with rivets and nut-and-bolt heads, and thick feet with holes. I see nothing clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "8-11 s",
+    "what": "The shaded faces go near-black navy when the camera looks into the sun. That is darker than the look_pack frames, which are warm and light.",
+    "fix": "Optional: lift the fill light for the model proof. This is not a model fault."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The facts mark the foot size, gusset, rivet and bolt layout, notch shape and rust colour as [A]. They are plausible, and the arm length and section are sourced.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

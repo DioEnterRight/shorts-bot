@@ -1,0 +1,52 @@
+{
+ "id": "tin_sauce",
+ "stage": "mid",
+ "module_sha": "b6b510e2b7b0c17e",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "b6b510e2b7b0c17e+04acf6838a38b083+mid",
+  "sight": "9969",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Nothing opens, and nothing should. This is a sealed 211x300 can, and the strip (0-7 s) shows only an orbit: a low side view that rises to a high view of the lid. The lid stays shut, with no pull-tab and no hinge. No hand is expected, and none appears. Nothing slides, shrinks or vanishes.",
+   "2": "There is no inside to show, because a sealed tin has none. What shows is a rolled top rim, a recessed lid panel with a central disc and concentric stamped rings, a lower rolled bottom rim, and a printed label with a green band, a title, a tomato oval and a white back panel. Nothing is an empty shell or a black hole.",
+   "3": "I found no hole, no see-through wall and no part passing through another. The rims, lid and label are all closed and solid. The lid ripple at 5.83-6.61 s looks like stamped embossing and has clean edges. The white back panel at the left edge at 0.39 s and the right edge at 3.5-5.06 s is a printed label panel, not a gap.",
+   "4": "Yes. The can is lit by warm sun, in focus, and centred against the green wall and the wooden table. The lid is readable from 4.28 s to the end. The label text is sharp at 1.17-2.72 s. The glints on the rims and lid are only specular highlights.",
+   "5": "Nothing is assumed to move, and the motions list is empty. In the strip, the only movement is the camera orbit. The can stays still and sits flat on the table with a contact shadow, so no motion pair is wrong.",
+   "6": "I found no hole, no flat picture standing in for a part, no floating part and no clipping. The rolled rims have real depth, and the lid has real relief. The can sits on the table, with its shadow touching its base at 0.39 s, 4.28 s and 6.61 s.",
+   "7": "No side_by_side.jpg was in the files I was given, so I cannot compare it with the PACK model. Judged on its own, the can is well made: it has rolled rims, a recessed lid with stamped rings, brushed steel, a litho label and a lit scene that matches the look_pack's warm, soft style. Nothing is clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.39-6.61 s",
+    "what": "The size (68x76 mm), the steel can and the label match the sources and the 1920-1965 era. The brand 'Bell Orchard' and the label design are invented, which the facts mark as [A].",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "5.83-6.61 s",
+    "what": "The lid's concentric ripples are a little strong and wavy at the rim. They read as embossing, not a fault.",
+    "fix": "Optional: soften the ripple amplitude."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "t00.39.jpg",
+  "t01.17.jpg",
+  "t01.94.jpg",
+  "t02.72.jpg",
+  "t03.50.jpg",
+  "t04.28.jpg",
+  "t05.06.jpg",
+  "t05.83.jpg",
+  "t06.61.jpg"
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "czech_hedgehog",
+ "module_sha": "71c3f6ef1b438cf8",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 13,
+ "worked": "0 of 0",
+ "starts": {},
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "13.0 s, never within 5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 8910 rays meet the back of a face"
+  }
+ ]
+}

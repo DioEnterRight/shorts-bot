@@ -1,0 +1,53 @@
+{
+ "id": "old_telephone",
+ "stage": "rough",
+ "module_sha": "625e2faa42a7c097",
+ "film_sha": "2599cd160bb75448",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "625e2faa42a7c097+2599cd160bb75448+rough",
+  "sight": "2223",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The cover tips up about 30 degrees on its rear edge (t08.67 to t11.33), a clean hinge turn. It does not slide, shrink or vanish. The pair sheet matches this: the cover goes from shut to tilted with the base plate exposed. The handset lifts off the horns at 5.15 s as one piece.",
+   "2": "There is a real inside at several depths. I see two brass gongs on posts, two copper coils, a grey iron bar, a black terminal block with brass screws, coloured wires (red, green, blue, white), and a base plate with feet. The cover's dark underside is hollow, not a flat picture.",
+   "3": "I see no hole, no missing face and no part passing through another. The see-through gap under the raised cover is the real open part of the design: the cover lifts off the base. Its edges are clean and the shelf and wall show through it. The handset stays clear of the horns when lifted.",
+   "4": "Yes. The bells and coils are lit warm and are in focus at t08.67 to t11.33. The dial is readable at t02.00 and t03.33. A glare bloom on the dial glass at t00.67 and t03.33 is a minor note.",
+   "5": "All three motions fit the real type. The handset lifts from the horns. The dial is turned clockwise to the finger stop, with the finger-wheel holes showing halves of the digits on the fixed number ring, which the facts describe as right. The cover is hinged at its rear edge. Nothing slides where it should turn and nothing is blocked.",
+   "6": "No. Every part is a solid shape. The handset is not floating (it sits on the horns at rest). The cover shows no tear. The only see-through areas are the open mechanism and the base under the lifted cover, which are as on the real type.",
+   "7": "Ours looks as well made as the PACK coffee pot or better. It has bevelled bakelite edges, a nickel dial ring, brass bells, a coil and wire interior, and a fine wood table. Nothing is clearly worse. The base plate has a marble-like crack texture that reads slightly odd, but that is taste only."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "8.67-11.33",
+    "what": "The base plate has a cracked marble-like texture that reads a little like stone rather than metal or bakelite.",
+    "fix": "Optional: use a plainer dark metal or baseboard material."
+   },
+   {
+    "severity": "note",
+    "time": "0.67, 3.33",
+    "what": "A strong specular bloom washes out part of the dial glass.",
+    "fix": "Optional: lower the highlight on the dial glass."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.67.jpg",
+  "t02.00.jpg",
+  "t03.33.jpg",
+  "t04.67.jpg",
+  "t06.00.jpg",
+  "t07.33.jpg",
+  "t08.67.jpg",
+  "t10.00.jpg",
+  "t11.33.jpg",
+  "side_by_side.jpg"
+ ]
+}

@@ -1,0 +1,211 @@
+{
+ "size": [
+  0.6919,
+  0.2225,
+  0.6919
+ ],
+ "min": [
+  -0.346,
+  0,
+  -0.346
+ ],
+ "max": [
+  0.346,
+  0.2225,
+  0.346
+ ],
+ "triangles": 90970,
+ "meshes": 119,
+ "names": [
+  "battery band",
+  "battery pack",
+  "bell cup",
+  "blades 1",
+  "blades 3",
+  "blades 4",
+  "chips",
+  "circuit board",
+  "cloth pad",
+  "fan blades",
+  "hostel drone alu",
+  "hostel drone blue_can",
+  "hostel drone brass",
+  "hostel drone chip",
+  "hostel drone lampcase",
+  "hostel drone mirror",
+  "hostel drone motor_low",
+  "hostel drone motor_top",
+  "hostel drone ply",
+  "hostel drone rubber",
+  "hostel drone steel",
+  "hostel drone white",
+  "hostel drone white_box",
+  "hostel drone wire_black",
+  "hostel drone wire_red",
+  "hostel drone wire_white",
+  "hostel drone wire_yellow",
+  "ladle bowl",
+  "ladle handle",
+  "ladle rivet 1",
+  "ladle rivet 2",
+  "lamp bulb",
+  "lamp glass",
+  "motor wire 1",
+  "motor wire 2",
+  "motor wire 3",
+  "pin row",
+  "screw 1",
+  "screw 10",
+  "screw 11",
+  "screw 12",
+  "screw 13",
+  "screw 14",
+  "screw 15",
+  "screw 2",
+  "screw 3",
+  "screw 4",
+  "screw 5",
+  "screw 6",
+  "screw 7",
+  "screw 8",
+  "screw 9",
+  "speed controller 1",
+  "speed controller 2",
+  "speed controller 3",
+  "speed controller 4",
+  "strap 1",
+  "strap 2",
+  "tag",
+  "tape 1",
+  "tape 2",
+  "tape 3",
+  "tape 4",
+  "tape 5",
+  "tape 6",
+  "tape 7",
+  "tape 8",
+  "tape 9",
+  "thread",
+  "thread round the cloth",
+  "umbrella cloth",
+  "whirl of fan rotor",
+  "whirl of rotor 1",
+  "whirl of rotor 3",
+  "whirl of rotor 4",
+  "windings 1",
+  "windings 2",
+  "windings 3",
+  "windings 4"
+ ],
+ "handles": [
+  {
+   "name": "ladle handle",
+   "min": [
+    0.074,
+    0.0248,
+    0.074
+   ],
+   "max": [
+    0.2648,
+    0.1339,
+    0.2648
+   ]
+  }
+ ],
+ "grips": [],
+ "opens": [
+  {
+   "name": "hood",
+   "part": "hood",
+   "kind": "turn",
+   "motion": "tipped back on its two hinges",
+   "limits": {
+    "deg": [
+     0,
+     78
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "battery",
+   "part": "battery",
+   "kind": "push",
+   "motion": "drawn out of its strap to the back",
+   "limits": {
+    "m": [
+     0,
+     0.15
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "rotor 1",
+   "part": "rotor 1",
+   "kind": "turn",
+   "motion": "turns with its motor",
+   "limits": {
+    "deg": [
+     0,
+     330
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "fan rotor",
+   "part": "fan rotor",
+   "kind": "turn",
+   "motion": "turns with its motor",
+   "limits": {
+    "deg": [
+     0,
+     330
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "rotor 3",
+   "part": "rotor 3",
+   "kind": "turn",
+   "motion": "turns with its motor",
+   "limits": {
+    "deg": [
+     0,
+     330
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "rotor 4",
+   "part": "rotor 4",
+   "kind": "turn",
+   "motion": "turns with its motor",
+   "limits": {
+    "deg": [
+     0,
+     330
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "bell striker",
+   "part": "bell striker",
+   "kind": "turn",
+   "motion": "flicked with the thumb, springs back",
+   "limits": {
+    "deg": [
+     0,
+     32
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

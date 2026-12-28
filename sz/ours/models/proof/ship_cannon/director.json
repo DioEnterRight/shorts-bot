@@ -1,0 +1,54 @@
+{
+ "id": "ship_cannon",
+ "module_sha": "949148f3cfd4ca8e",
+ "hands_sha": "a52adc0cf69715ca",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "949148f3cfd4ca8e+a52adc0cf69715ca",
+  "sight": "1737",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, it reads as a British 6-pounder on a sea truck carriage. The barrel has a cascabel, base ring, reinforce and chase mouldings, and a muzzle swell. The carriage is a wooden two-cheek truck on an axletree with four solid trucks, with ringbolts, a quoin and a rope breeching. Nothing belongs to another type, era or region. There are no spoked field-carriage wheels, no trail, no elevating screw and no modern parts. Note only: the broad arrow from the facts is not visible in the frames. The side-gun trunnion capsquares are small.",
+   "2": "Nothing floats, passes through another part or shows a hole. The open back of the carriage between the cheeks (t1.00) is a real open part of the design: the ground shows through and the edges are clean. The cheeks, trucks and barrel are closed solids. The breeching rope wraps the cascabel and runs through ringbolts. Its free end lies on the ground in a coil, which looks like a deliberate loose end and is not a tear.",
+   "3": "The size looks right. It is drawn 0.72 x 0.78 x 2.29 m. Against the figure in the grip crop, the trucks reach about knee height and the carriage is hip-high, which matches a 6-pounder. No exaggeration is needed.",
+   "4": "Yes. It is clean PBR with a rusty dark iron barrel, grained wood and bevelled edges that catch the light. The shapes are readable and it is not a stack of raw primitives. It is slightly more realistic and darker than the stylised look_pack, but it sits well in the world.",
+   "5": "Ours is comparable in craft. The pack models (guard_post, vault_door) have more stylised, chunky bevels and richer small detail such as studs and rivets. Ours has less saturated colour and slightly fewer bevel highlights on the wood, and the iron fittings are tiny. Nothing is clearly worse."
+  },
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "r4 t0-t3",
+    "what": "The broad arrow and the royal cypher/weight marks sourced in the facts are not legible in the frames.",
+    "fix": "Optional: make the broad arrow larger or add it on the reinforce."
+   },
+   {
+    "severity": "note",
+    "time": "r4 t3.00",
+    "what": "The breeching rope's free end lies in a coil on the ground. Fine for a loose demo gun.",
+    "fix": "None. The rope is [A] in the facts."
+   },
+   {
+    "severity": "note",
+    "time": "grips g00/g01",
+    "what": "Both crops look identical, although they are at t2.10 and t5.00. This is consistent with a steady hold. The fist rests on the rope with the rope passing through both sides, and no clipping is visible.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}

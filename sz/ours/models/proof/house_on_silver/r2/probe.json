@@ -1,0 +1,68 @@
+{
+ "size": [
+  0.3549,
+  0.106,
+  0.2095
+ ],
+ "min": [
+  -0.1774,
+  0,
+  -0.1048
+ ],
+ "max": [
+  0.1774,
+  0.106,
+  0.1048
+ ],
+ "triangles": 73120,
+ "meshes": 16,
+ "names": [
+  "house on silver silver",
+  "silver tray"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "small house",
+   "part": "small house",
+   "kind": "push",
+   "motion": "lifted off the tray",
+   "limits": {
+    "m": [
+     0,
+     0.07
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "roof",
+   "part": "roof",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     78
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "front door",
+   "part": "front door",
+   "kind": "turn",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     95
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

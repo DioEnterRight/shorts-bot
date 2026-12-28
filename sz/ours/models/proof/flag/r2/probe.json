@@ -1,0 +1,78 @@
+{
+ "size": [
+  1.6888,
+  6.144,
+  0.46
+ ],
+ "min": [
+  -0.23,
+  0,
+  -0.23
+ ],
+ "max": [
+  1.4588,
+  6.144,
+  0.23
+ ],
+ "triangles": 47912,
+ "meshes": 21,
+ "names": [
+  "belayed rope",
+  "flag alu",
+  "flag cloth",
+  "flag concrete",
+  "flag pole",
+  "flag steel",
+  "flag zinc",
+  "halyard",
+  "pole sleeve",
+  "rope tail",
+  "screw 1",
+  "screw 2"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "hoisted flag",
+   "part": "hoisted flag",
+   "kind": "push",
+   "motion": "struck and hoisted on the halyard",
+   "limits": {
+    "m": [
+     0,
+     3.36
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "truck",
+   "part": "truck",
+   "kind": "turn",
+   "motion": "turns on the pole with the wind",
+   "limits": {
+    "deg": [
+     0,
+     40
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "rope wheel",
+   "part": "rope wheel",
+   "kind": "turn",
+   "motion": "runs with the rope",
+   "limits": {
+    "deg": [
+     0,
+     330
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

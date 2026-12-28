@@ -1,0 +1,60 @@
+{
+ "id": "cash_register",
+ "module_sha": "4b1481053b354484",
+ "hands_sha": "862b9315d333eb26",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "4b1481053b354484+862b9315d333eb26",
+  "sight": "8549",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as a smooth brass amount-key register of about 1905-1915 for the US. It has five columns of four keys in cent and dollar values (1c to 50c, 75c, $1, $2, $5) with chrome stems and cream caps. It has a pop-up tablet window with $0.25 showing, a side crank with a rosette on the plate, a key lock, a plain brass case with engraved panel lines, and a wood base with a drawer and brass knob. I see nothing from another type, era or region (no electric motor, no receipt printer, no plastic). Note: a '$' tablet in the window is slightly tidier than the real thing.",
+   "2": "Nothing floats, clips or shows a hole. The tablet window is open at the front and back with clean frame edges and the background visible through it. That matches a real register, so it is a real open part, not a tear. Seams are clean and the base planks join neatly. In the back view (t4.00) the right end of the '5' tablet tucks behind the frame wall. At that angle it reads as normal, so it is a note only.",
+   "3": "The size is right. Drawn 54 x 61 x 46 cm against the sources' 50-52 cm high, 46-51 cm wide and 41 cm deep. It is about 1.2x on depth at most, and it sits in sensible proportion to the pedestal and the puppet. Note: the sources do not back the 61 cm figure, so it could come down a little.",
+   "4": "Yes. It has clean PBR brushed brass, bevelled edges that catch the sun in a warm line, readable key rows and a crisp tablet, so it is not a stack of primitives. It matches the warm, saturated, soft-lit look of the two look_pack frames.",
+   "5": "Ours is as well made as the PACK vault door or better: it has bevels, an engraved rosette, key stems with shadows, wood grain and a glass window. Nothing is clearly worse. Note: the crank in the grip crop (t2.10) looks pale and glassy next to the chrome in t2.00, which is only a look difference at that angle."
+  },
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t2.10",
+    "what": "The crank stem looks pale and translucent in the close crop, unlike the chrome in the t2.00 still. The fist closes on the stem above the knob, which is acceptable for a crank.",
+    "fix": "Optional: check the crank material's roughness and tone when it is lit from behind."
+   },
+   {
+    "severity": "note",
+    "time": "t4.90",
+    "what": "The drawer front overlaps the fist's fingertips, the known notch effect (SZ3J). It reads as a hook on the drawer's top edge, with no clip.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "t4.00",
+    "what": "The right end of the '5' tablet is hidden behind the window's side wall in the back view.",
+    "fix": "Optional: move the tablet strip about 5 mm inward."
+   },
+   {
+    "severity": "note",
+    "time": "facts",
+    "what": "Depth of 61 cm is above the cited sources, which give about 41-46 cm.",
+    "fix": "Optional: reduce the depth, or mark it [A]."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t2.00.jpg",
+  "t4.00.jpg",
+  "t5.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}

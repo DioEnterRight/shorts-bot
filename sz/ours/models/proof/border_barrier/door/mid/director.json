@@ -1,0 +1,74 @@
+{
+ "id": "border_barrier",
+ "stage": "mid",
+ "module_sha": "4f135576caebd8c9",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "4f135576caebd8c9+5363e5cede8af401+mid",
+  "sight": "3102",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The locking pin pulls axially out of the balance cheek (motion_pairs, 6.15 s) and the shaft shows. The boom then rotates about its shoulder pivot from horizontal (0 s) through about 45 deg (10.6 s) to vertical (11 s onward). It does not slide, shrink or vanish, and the tail and handle swing down beside the pedestal (13.5-14 s). No hand is expected in this test.",
+   "2": "It is a closed steel design, not a hollow shell, and the pin and bolt inside the cheek are solid. Inside the cheek I see a large hex nut and white cap on the pivot bolt, a brass collar, a blue-steel pin shaft with a ribbed black knob, a rounded cheek plate with a visible rim thickness, a base plate with four bolts and gussets, and a looped balance handle with a black grip sleeve.",
+   "3": "I see no hole, no missing face and no part passing through another, at rest or in motion. The only see-through gaps are the real open space between the handle loop and the post, and the gap under the tail. Both match the real type, with grass behind them and clean edges. At 6.5-7.0 s there is a faint darker translucent disc on the cheek around the pin. It looks like a shadow or lighting artifact on a solid face, not a hole. At 6.12 s there is a small thin ring outline at the top of the tail plate, which reads as a rivet or bolt boss.",
+   "4": "Yes. The pin, collar and nut are well lit and in focus at 5.5-7.0 s. The pedestal, handle and base plate read clearly at 13.5-14 s. The boom stripes read well at 10.6-11 s.",
+   "5": "Both pairs are right for the real type. The locking pin moves straight out along its own axis and clears the cheek by about 3 cm, which is what an indexing bolt does. The boom turns 90 deg about the shoulder pivot to vertical, and its rest and moved poses match the 0-90 deg source. Nothing hinged slides and nothing that cannot move there moves.",
+   "6": "None found. Every part sits on its neighbour: the boom on the shoulder, the pin in the cheek, the base plate on the grass, and the handle fixed to the post. No flat picture stands in for a part. The tail plate at 6 s is a plain flat slab with little detail, but it is a solid part.",
+   "7": "side_by_side.jpg was not among the files I was given, so I could not compare against the PACK model. Judged on its own against the look_pack, the model has bevelled cheek edges, a hex nut with a cap, a brass collar and knurled knob, a gusseted base with bolts and a grip sleeve. That is as detailed as the look_pack's locomotive."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "6.5-7.0 s",
+    "what": "A faint translucent darker disc shows on the cheek around the pin, probably a shadow or lighting artifact.",
+    "fix": "Optional: check the shadow bias or decal on the cheek face."
+   },
+   {
+    "severity": "note",
+    "time": "6.12 s",
+    "what": "The tail plate is a large, nearly featureless red slab with a thin ring outline near its top edge.",
+    "fix": "Optional: add a weld seam or a second fixing, or confirm the ring is a bolt boss."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "side_by_side.jpg was not provided, so question 7 was judged without the PACK comparison.",
+    "fix": "Include side_by_side.jpg in the next packet."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.29.jpg",
+  "t00.88.jpg",
+  "t01.46.jpg",
+  "t02.04.jpg",
+  "t02.62.jpg",
+  "t03.21.jpg",
+  "t03.79.jpg",
+  "t04.38.jpg",
+  "t04.96.jpg",
+  "t05.54.jpg",
+  "t06.12.jpg",
+  "t06.71.jpg",
+  "t07.29.jpg",
+  "t07.88.jpg",
+  "t08.46.jpg",
+  "t09.04.jpg",
+  "t09.62.jpg",
+  "t10.21.jpg",
+  "t10.79.jpg",
+  "t11.38.jpg",
+  "t11.96.jpg",
+  "t12.54.jpg",
+  "t13.12.jpg",
+  "t13.71.jpg"
+ ]
+}

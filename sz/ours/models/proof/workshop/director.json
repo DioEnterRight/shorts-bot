@@ -1,0 +1,51 @@
+{
+ "id": "workshop",
+ "module_sha": "33d65f3f894cbf3a",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "33d65f3f894cbf3a",
+  "sight": "2612",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It is one small joiner's workshop room with a gabled corrugated-iron roof, green clapboard walls on a brick plinth, a ledged door and a casement window. Inside are a joiner's bench with a deep peg-hole apron and two pegs, a quick-release vice, a wall tool board (saws, brace, hammer, chisel rack), a chest of drawers, a grindstone, a kindling crate and one bulb under an enamel shade. Nothing is electric-powered and no machine is present. Nothing belongs to another type, era or region. The one thing a viewer could misread is the oil can on the chest of drawers (see answer 2).",
+   "2": "No part floats, clips or shows a hole. The see-through gaps are all real design: the window panes and the open casement show sky and field, the vice bars stand clear of the bench, and the open drawers show their insides with clean edges. The roof boards, rafters and wall planks have no gaps or tears. At t3.00 the oil can on the chest reads as a small desk lamp (domed grey body, thin curved neck). That is a note, not a hole. The dark smears on the roof and wall at t0.00 are tree shadows, and they look slightly smudgy.",
+   "3": "Yes. The bench is about .81 m high and the room is 4.6 x 3.6 m. The door is about 1.9 m and the bench comes to a believable height against the window. The saws and chisels on the board read at real scale. The planes and the vice are a little oversized, which is fine for hero props. No figure is present.",
+   "4": "Yes. The model has clean PBR wood, bevelled beams and bench edges that catch the sun patches, and readable silhouettes. The bench, vice, tool board and drawers are not raw primitives. It is a little more realistic and less stylised than the PACK models, but it is consistent in light, colour and finish.",
+   "5": "Ours holds up well: it has bevels, varied materials and detailed interiors (the drawers are filled). Slightly worse than PACK: the exterior ground is a flat brown plane with sparse grass tufts, and the tree shadows on the roof and wall look like dark smudges. The oil can is a small, simple shape. None of this is blocking."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t3.00",
+    "what": "The oil can on the chest of drawers has a domed body and a long bent neck, so it reads as a gooseneck desk lamp with no cable. The facts say it is an oil can.",
+    "fix": "Optional: give it a rounder tin body, a flat base and a short thin spout with a small handle, so it reads as an oil can."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The tree shadows fall as dark smudges on the roof and wall, and the dirt ground is flat.",
+    "fix": "Optional: soften or reshape the shadows, and add some ground variation."
+   },
+   {
+    "severity": "note",
+    "time": "t1.00",
+    "what": "The shavings scattered on the floor are uniform. The sources do not name them.",
+    "fix": "Optional: vary their size and curl."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

@@ -1,0 +1,58 @@
+{
+ "id": "fruit_basket",
+ "stage": "rough",
+ "module_sha": "e298077569ed517c",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e298077569ed517c+04acf6838a38b083+rough",
+  "sight": "1243",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Not applicable. A woven basket has no door, lid or hinged part, and 'motions' is empty. The camera orbits and tilts down over the basket across 0.39-6.61 s, and the handle stays fixed and attached the whole time.",
+   "2": "Inside I see apples, oranges, pears and some yellow lemons. They are stacked at different depths, and the top-down view at 5.83 s and 6.61 s shows them heaped to the rim. Pear stems show on several fruit, and the inner rim of the basket is visible behind the fruit at 5.83 s. It is not an empty shell, a flat picture or a black hole.",
+   "3": "I see no holes, torn faces or parts passing through each other. The weave gaps between the coils are real open weave and show the same dark weave behind them, not the background. The handle's right end enters the rim at the right edge at 4.28 s and 5.06 s. At 0.39 s the handle runs behind the crate at the right, which reads as depth. Fruit rests on fruit with no visible clipping.",
+   "4": "Yes. The fruit and the rim are lit by a warm sun with soft shadows, and they are in focus in every frame. Nothing hides the inside. The camera sits high enough from 5.06 s onward to show it.",
+   "5": "There are no motion_pairs sheets, and no part of the basket moves. Nothing is wrong.",
+   "6": "Same as 3. The basket reads as a solid woven vessel with a twisted-rope handle. No part floats. The fruit is supported by other fruit and by the basket. The pear at the left rim at 4.28-5.06 s overhangs the rim a little but still rests on the fruit beneath it.",
+   "7": "I could not compare, because side_by_side.jpg is not among the files I was given. On our model alone, the weave, the twisted rim coil and the handle are well made, and the fruit has speckles, stripes and stems. I see nothing clearly worse. The fruit is more photoreal than the stylised look_pack frames, but the train in film_02 is the same kind of lit 3D prop, so it fits.",
+   "8": "The pictures match the maker's word. The pears lie on their sides with stems pointing sideways or down, and the apples are tilted with their calyx toward the camera. I see nothing else wrong that this does not explain."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "4.28-5.06 s",
+    "what": "One pear at the left sits high on the rim and sticks out past the basket edge. It is supported and plausible.",
+    "fix": "None needed. Optionally tuck it in slightly."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The fruit's shading is more realistic than the flat cartoon look of film_01. It matches the 3D prop look of film_02.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "I saw no MISTAKES-list items in these frames: no hands, no cuts, no teleports, no glare blob.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t00.39.jpg",
+  "t01.17.jpg",
+  "t01.94.jpg",
+  "t02.72.jpg",
+  "t03.50.jpg",
+  "t04.28.jpg",
+  "t05.06.jpg",
+  "t05.83.jpg",
+  "t06.61.jpg"
+ ]
+}

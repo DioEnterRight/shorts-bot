@@ -1,0 +1,55 @@
+{
+ "id": "domino",
+ "module_sha": "190459badf457a8d",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 11.5,
+ "worked": "1 of 1",
+ "starts": {
+  "tile": 9.2
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "11.5 s, never within 2.5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "one thing on its own: open air round it"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 7830 rays meet the back of a face"
+  },
+  {
+   "what": "tile",
+   "rule": "works",
+   "ok": true,
+   "detail": "9.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    9.2,
+    10.1
+   ],
+   "box": [
+    [
+     0.018,
+     -0.462,
+     1,
+     0.951
+    ],
+    [
+     -0.912,
+     -0.493,
+     0.549,
+     -0.031
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "id": "log_raft",
+ "module_sha": "932da80c911c7e2b",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": true,
+ "opens": [
+  {
+   "name": "loose log",
+   "part": "loose log",
+   "kind": "push",
+   "motion": "drawn out from under the cross poles along its length",
+   "limits": {
+    "m": [
+     0,
+     0.9
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "1 openings: loose log"
+  },
+  {
+   "opening": "loose log",
+   "rule": "part",
+   "ok": true,
+   "detail": "'loose log' is a group of its own"
+  },
+  {
+   "opening": "loose log",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "loose log",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 900.0 mm"
+  },
+  {
+   "opening": "loose log",
+   "rule": "limits",
+   "ok": true,
+   "detail": "drawn out from under the cross poles along its length: moves 90.0 cm, the real part 90.0 cm (source A)"
+  },
+  {
+   "opening": "loose log",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "406 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "logs, poles and rope: no rooms"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 0 fixed, 0 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

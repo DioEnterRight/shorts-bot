@@ -1,0 +1,10 @@
+{"key": "988dc37f705b07c8a69d", "verdict": "pass", "fixes": []}
+{"key": "99aa5e715569ebfdb5b7", "verdict": "pass", "fixes": []}
+{"key": "9aab82464ece6dfdfd66", "verdict": "pass", "fixes": []}
+{"key": "e8a2dc35e86bc2e90885", "verdict": "pass", "fixes": []}
+{"key": "7d2ae7b2eedba4e76dd4", "verdict": "pass", "fixes": []}
+{"key": "e11da06595f7a2cbd225", "verdict": "fix", "fixes": [{"kind": "judge", "what": "Windscreen reads as an opaque grey slab from inside", "where": "the windscreen glass in sz/ours/lib/hi/props/bombay_taxi_mesh.js, seen at 27.22-30.01 s", "fix": "Make it double-sided or give it a back face, lower the sheen and sun reflection, and keep it see-through from the inside like the side glass."}, {"kind": "judge:blocking", "what": "Seen from inside, the windscreen is an opaque grey, textured slab with sun glare. The street ahead is not visible through it, though it is clear from outside at 20.24 s. A viewer reads it as a solid panel or a missing glass face.", "where": "27.22-30.01 s", "fix": "Make the windscreen glass double-sided (or give it a back face) and cut the reflection and sheen so the street shows through from the inside. Check again with the camera at the driver's seat."}]}
+{"key": "813eb16cbb6e9ac7a813", "verdict": "pass", "fixes": []}
+{"key": "f36d06a9f333c50a08e0", "verdict": "pass", "fixes": []}
+{"key": "d89c4f203664d1553545", "verdict": "pass", "fixes": []}
+{"key": "c4eb0b5bdfa1e5280137", "verdict": "pass", "fixes": []}

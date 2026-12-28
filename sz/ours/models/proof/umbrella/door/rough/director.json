@@ -1,0 +1,68 @@
+{
+ "id": "umbrella",
+ "stage": "rough",
+ "module_sha": "e31ae836b3c9bb43",
+ "film_sha": "89e62d1925883381",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e31ae836b3c9bb43+89e62d1925883381+rough",
+  "sight": "6777",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The runner slides up the shaft and the cloth goes from the furled shape (t00.30, t05.14) to the open canopy (t03.93, t08.16, t09.97). The shut-to-open and open-to-shut transitions are only sampled at 0.6 s intervals, so I did not see the ribs turn about their pivots frame by frame. The end states are correct and nothing slides, shrinks or vanishes.",
+   "2": "Underneath the open canopy I see 8 ribs, the upper brass hub at the shaft top, the brass runner lower down, thin stretchers running from the runner to the ribs, a spring catch stud on the shaft, a hanging tie strap with a brass stud, the black shaft and the brass ferrule above the elmwood crook. These sit at different depths. It is not an empty shell or a flat picture.",
+   "3": "No hole, missing face or tear. The gap under the canopy is the real open underside of an umbrella, with clean edges and the wall showing through below it. The open cloth shows a wavy hem and the scalloped edge is plausible. The shut cloth is closed, with a strap and stud. Nothing passes through anything.",
+   "4": "Yes. The underside is dark but the ribs, brass hub, runner and strap read clearly against it at t03.93 and t08.16. The crook, shaft and ferrule are lit and in focus. The shut form reads clearly with the strap band.",
+   "5": "The motion_pairs sheet shows only one pair, the runner at rest (shut, left) and at the end of its travel (open, right). The runner moves up the shaft and the canopy opens, which is correct for a gents' walking umbrella. Nothing is wrong. The sheet is small and only the runner is shown.",
+   "6": "No hole, floating part or part through another. The tip finial sits on the canopy apex, the crook stands on the stand as the facts say, and the hem and strap hang naturally.",
+   "7": "Ours reads as well made. It has a brass ferrule and finial, a grained elmwood crook, textured weave cloth with seams, a strap with a stud and a clean oak stand. I see nothing clearly worse. The cloth shows a blotchy dark patchy shading in the open top view (t09.97, t11.78), which looks like wet cloth and is only a taste note.",
+   "8": "The maker's word is consistent with the pictures. The shut cloth hides the runner, the open ribs curve and the catches are small studs on the shaft. I see nothing else the word does not explain."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "9.97-11.78 s",
+    "what": "The top of the open canopy shows blotchy darker patches in the cloth shading, which reads a little like wet stains.",
+    "fix": "Optional: soften the cloth mottling."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The transition frames between shut and open are sampled sparsely, so the exact hinge motion was not seen. The oak stand and wall are not part of the model. The tie strap and finial colours are not sourced in the facts.",
+    "fix": "None required."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.30.jpg",
+  "t00.91.jpg",
+  "t01.51.jpg",
+  "t02.11.jpg",
+  "t02.72.jpg",
+  "t03.32.jpg",
+  "t03.93.jpg",
+  "t04.53.jpg",
+  "t05.14.jpg",
+  "t05.74.jpg",
+  "t06.34.jpg",
+  "t06.95.jpg",
+  "t07.55.jpg",
+  "t08.16.jpg",
+  "t08.76.jpg",
+  "t09.36.jpg",
+  "t09.97.jpg",
+  "t10.57.jpg",
+  "t11.18.jpg",
+  "t11.78.jpg",
+  "t12.39.jpg",
+  "t12.99.jpg",
+  "t13.59.jpg",
+  "t14.20.jpg"
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "id": "workshop",
+ "stage": "rough",
+ "module_sha": "33d65f3f894cbf3a",
+ "film_sha": "f4efa97f7d42b09f",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "33d65f3f894cbf3a+f4efa97f7d42b09f+rough",
+  "sight": "9247",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The front door (about 1.8 s) swings about its left hinge: the strap hinges stay fixed and the door leaf turns, narrowing in perspective. It does not slide or shrink. The window casement (about 25.8 s) swings about its side hinge into the room, and the motion_pairs sheet shows the same. The drawers slide out straight like drawers. The vice jaw is drawn out along its bars.",
+   "2": "The inside is real, with objects at different depths. Through the door: a tool board with saws, a hammer, a brace, a bow saw and a row of chisels; a six-drawer chest with a plane, an oil can and a cauldron-like pot on top; shelves with jars and tins; a stool and a bench; a crate of timber offcuts; a beamed roof and plank floor. Inside the open drawers: a green book, a brown block and box, pencils and a small round tin. Behind the vice jaw: two steel guide rods.",
+   "3": "I found no holes, torn faces or parts passing through another. The only see-through gaps are real open parts of the design. They are the open window panes (sky and trees behind, clean frames) and the open drawers (dark inside, clean edges). The gap behind the drawn-out vice jaw shows the guide rods and the bench front, as the maker says. The grindstone trough underneath has a hex-tile look that reads slightly odd, but I see no hole in it (note).",
+   "4": "Yes. The door gap, the drawers and the window are all sunlit and in focus. Sun patches fall on the bench top and the window frames. The only softness is the blurred trees outside the window, which is the intended depth of field.",
+   "5": "None are wrong. The door and window turn about their hinges. The drawers slide out straight. The vice jaw moves outward on its rods, and the handle turns the screw. The grindstone at 30 degrees looks the same as at rest, because it is a round disc; only the crank position differs. Nothing slides that should hinge, and nothing hinges that should slide.",
+   "6": "No holes, no flat pictures standing in for parts, no floating parts, no clipping. The tools on the board are 3D and hang on pegs. The vice is seated on the bench front. The plane, mallet and shavings rest on the bench top. The stool and crate stand on the floor.",
+   "7": "The side_by_side.jpg was not in the file list, so I could not compare it. On its own, ours is well made. It has bevelled drawer fronts with turned knobs, wood grain, a window with mullions, a bench with a peg board, sunlight patches, and clutter such as shavings and tools. I name nothing as clearly worse.",
+   "8": "The pictures show what the maker says. The front jaw stands out on steel rods (22.2 s: rods visible between the jaw and the vice body, the screw at the handle). The bench has a deep front apron with round peg holes, and two wooden pegs stand out of them (21.0 s and 22.2 s). The light falls in sharp patches through the window bars (21.0 s and 22.2 s). I found nothing the maker's word fails to explain."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "17.40",
+    "what": "The trough under the grindstone has a hexagonal tile texture, which looks odd for a water trough. It is also dark and hard to read.",
+    "fix": "Optional: use a plain wood or stone texture."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The colours, window, drawers and similar details are marked [A] in the facts. They look coherent and plausible for a 19th-century joiner's shop.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.60.jpg",
+  "t01.80.jpg",
+  "t03.00.jpg",
+  "t04.20.jpg",
+  "t05.40.jpg",
+  "t06.60.jpg",
+  "t07.80.jpg",
+  "t09.00.jpg",
+  "t10.20.jpg",
+  "t11.40.jpg",
+  "t12.60.jpg",
+  "t13.80.jpg",
+  "t15.00.jpg",
+  "t16.20.jpg",
+  "t17.40.jpg",
+  "t18.60.jpg",
+  "t19.80.jpg",
+  "t21.00.jpg",
+  "t22.20.jpg",
+  "t23.40.jpg",
+  "t24.60.jpg",
+  "t25.80.jpg",
+  "t27.00.jpg",
+  "t28.20.jpg"
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "id": "mail_van",
+ "stage": "rough",
+ "module_sha": "2e7e7b67a137bf66",
+ "film_sha": "0a2e40c22acded35",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "2e7e7b67a137bf66+0a2e40c22acded35+rough",
+  "sight": "1919",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. At about 0.9 s the main door has slid back inside the body, so the opening sits deep in the side. At 2.6 s the end door has slid sideways into its frame and the gangway is open. The crew door at 41.3 s swings about its hinge edge (the hinge side, with the handle on the free edge). In the motion_pairs sheet the cupboard door swings on its hinge, and the table drawer comes straight out. Nothing shrinks or vanishes. I opened 13 of the 25 stills plus the sheet. I did not open the rest, so all 25 stills are not checked.",
+   "2": "There is a real inside at different depths. I saw a sorting frame of pigeonholes with stacked letter bundles, and a counter with a raised lip and a cupboard under it. Behind the counter are books and a blue box, and the cupboard door is open. There are MAIL sacks, a cardboard box, a round stool and a table with a mug, letter, stamp, tray and drawer. The ceiling has curved ribs and lamps, the walls are cream panelling, the floor is plank, and there is a heater grille. The far end shows a red door with a window.",
+   "3": "No hole, torn face or part clipping through another. The see-through parts are open on purpose and have clean edges. These are the open sliding door, the crew door opening (the green field shows through), the lowered windows with their guard bars, and the open end-door frame. In the 2.6 s view the end-door frame reads as a thick, dark grey-brown slab. That is the end-door jamb and the frame around it, seen in shadow, so it is a style note and not a hole.",
+   "4": "Yes. The opening and the inside are warmly lit and in focus. The pigeonholes, counter, stool, sacks and table all read clearly at phone size. The 11.4 s view looks in from a dark exterior and the lit interior stands out well.",
+   "5": "None are wrong for the real type. The main doors and end doors slide, as on the LMS TPO. The crew door and cupboard door swing on hinges. The windows drop, the drawer slides out and the stool turns. The brake handle is pulled down, the wheel turns, the switch knob rotates, and the screw coupling lifts. The bogie (3 deg) and wheelset (30 deg round) pairs barely differ, which is expected for such small movements.",
+   "6": "No holes, see-through walls, backs of faces, flat pictures standing in for parts, floating parts or parts passing through others. The footboards and the end-door recess read as solid. The cupboard door, windows and drawer stay attached to their frames. I found no clipping at the hinges.",
+   "7": "The side_by_side.jpg was not among the files supplied, so I could not compare it and I am not making a claim. On the evidence I did see, ours has rivets, bevelled frames, wood-grain materials, a modelled interior and underframe detail. I saw nothing that looks clearly worse than the look_pack standard.",
+   "8": "The pictures match the maker's word. The load doors sit in a recess because they slide inside the body (0.9 s, 11.4 s). The gangway door is offset to one side (2.6 s). The windows are high and narrow, with the sorting frame beneath them. I found no extra fault the explanation leaves out. The only thing I noticed is that the buffers read as plain flat discs (2.6 s), which is a style note and not a fault."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "2.64",
+    "what": "Buffer heads are plain flat discs and the end-door jamb is a thick dark slab. This is acceptable for the look.",
+    "fix": "Optional: add a slight dish and rim to the buffer face if time allows."
+   },
+   {
+    "severity": "note",
+    "time": "motion_pairs",
+    "what": "The bogie, wheelset and stool pairs show almost no visible difference between rest and moved (3 to 30 deg).",
+    "fix": "None needed. The movements are small by design."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "side_by_side.jpg was not supplied, so Q7 is unjudged. I opened only 13 of the 25 door stills.",
+    "fix": "None for the builder."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.88.jpg",
+  "t02.64.jpg",
+  "t04.40.jpg",
+  "t06.15.jpg",
+  "t07.91.jpg",
+  "t09.67.jpg",
+  "t11.43.jpg",
+  "t13.19.jpg",
+  "t14.95.jpg",
+  "t16.70.jpg",
+  "t18.46.jpg",
+  "t20.22.jpg",
+  "t21.98.jpg",
+  "t23.74.jpg",
+  "t25.50.jpg",
+  "t27.25.jpg",
+  "t29.01.jpg",
+  "t30.77.jpg",
+  "t32.53.jpg",
+  "t34.29.jpg",
+  "t36.05.jpg",
+  "t37.80.jpg",
+  "t39.56.jpg",
+  "t41.32.jpg"
+ ]
+}

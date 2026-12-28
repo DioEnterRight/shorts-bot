@@ -1,0 +1,74 @@
+{
+ "id": "cabin",
+ "stage": "rough",
+ "module_sha": "8bbdca22a65ba256",
+ "film_sha": "4641b2dfb8434b57",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "8bbdca22a65ba256+4641b2dfb8434b57+rough",
+  "sight": "7930",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In motion_pairs the front door swings about its hinge edge and ends open at an angle (t13.22: leaf turned in, hinge side fixed). Front and side shutters swing out on their strap hinges and stay solid. The stove door swings open on its left hinge, and the chest lid lifts on its back edge. The table drawer slides out, which is right for a drawer. The stove damper turns, and the latch lifts. Nothing slides, shrinks or vanishes.",
+   "2": "Real inside. Through the open door (t13.22): a lit oil lamp, a shelf with jars, a book row, a jug, a sack and a green tin, a grey chest, a striped rug, a bucket, a boot, a bunk and plank floor. Stove (t22.96): a firebox with glowing coals, the kettle, a stone hearth with a wooden curb. Table (t20.18): a drawer with items inside, a loaf, a mug, a lamp and a log crate. Chest open: a bread loaf is inside.",
+   "3": "No holes, torn faces or clipping seen. The window glass is frosted and the room can be seen through it, which is right for glazing. The door gap, the open stove firebox and the open chest are real openings with clean edges. At rest the shutters and door close their openings.",
+   "4": "Yes. The door opening, stove firebox, drawer and chest interior are lit warm and in focus and are not blocked. The latch pair is dark and hard to read, but it is a small part and it does show a lifted latch.",
+   "5": "All eight pairs are plausible for a log cabin with a stove. The door and shutters are hinged and swing. The stove door is hinged. The chest lid is hinged at the back. The drawer slides. The damper turns on its rod. No hinged part slides and no part moves where it cannot.",
+   "6": "No hole, back face, flat stand-in or floating part is seen. The log crate at t18.79 sits beside the table and reads as standing on the floor. The log ends where the walls meet pass through each other as saddle notches should, not as a fault.",
+   "7": "Not judged in detail: side_by_side.jpg was not among the files supplied. From the stills alone, the cabin has bevelled round logs, a snow roof with a thin edge, a framed window with muntins, strap hinges, a stove with legs and a hearth, and varied materials. Nothing looks clearly worse than a typical library model.",
+   "8": "The maker's word is borne out. The log ends at the corner (t00.70) are rounded and battered, not flat. The sun patches on the chest (t27.14) and the wall (t31.31, a wavy pale patch beside the snowshoes) match low sun through the window. I did not see a stove pipe in the exterior stills, so the thin snow there is unchecked. Nothing in these stills is unexplained."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "31.31",
+    "what": "The sun patch on the wall under the snowshoes has a wavy, glowing edge that looks slightly odd. It is consistent with light through the window shutter slats, so I count it as explained.",
+    "fix": "None needed; optionally soften the patch."
+   },
+   {
+    "severity": "note",
+    "time": "4.87",
+    "what": "The window glass is heavily frosted and the lamp inside is only faintly visible. It is a taste point.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "12.05",
+    "what": "The latch pair is very dark, so the lift is hard to read at phone size.",
+    "fix": "Optional: brighten the light on the latch for the proof."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.70.jpg",
+  "t02.09.jpg",
+  "t03.48.jpg",
+  "t04.87.jpg",
+  "t06.26.jpg",
+  "t07.65.jpg",
+  "t09.05.jpg",
+  "t10.44.jpg",
+  "t11.83.jpg",
+  "t13.22.jpg",
+  "t14.61.jpg",
+  "t16.00.jpg",
+  "t17.40.jpg",
+  "t18.79.jpg",
+  "t20.18.jpg",
+  "t21.57.jpg",
+  "t22.96.jpg",
+  "t24.35.jpg",
+  "t25.75.jpg",
+  "t27.14.jpg",
+  "t28.53.jpg",
+  "t29.92.jpg",
+  "t31.31.jpg",
+  "t32.70.jpg"
+ ]
+}

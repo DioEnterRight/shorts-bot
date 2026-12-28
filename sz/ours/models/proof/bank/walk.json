@@ -1,0 +1,248 @@
+{
+ "id": "bank",
+ "module_sha": "e445939d2df475ba",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 44,
+ "worked": "8 of 8",
+ "starts": {
+  "front door L": 2.6,
+  "counter gate": 13.4,
+  "cash drawer": 17.4,
+  "vault door": 22.6,
+  "vault inner door": 25,
+  "safe door": 28.2,
+  "office door": 35,
+  "rear door": 42.2
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "44.0 s, never within 5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "one thing on its own: open air round it"
+  },
+  {
+   "what": "banking room",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "31.8 s inside, 16 of 17 named parts in the picture"
+  },
+  {
+   "what": "vault",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "3.6 s inside, 6 of 8 named parts in the picture"
+  },
+  {
+   "what": "back office",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "6.6 s inside, 13 of 16 named parts in the picture"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 29835 rays meet the back of a face"
+  },
+  {
+   "what": "front door L",
+   "rule": "works",
+   "ok": true,
+   "detail": "2.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    2.6,
+    3.5
+   ],
+   "box": [
+    [
+     -0.445,
+     -0.706,
+     0.16,
+     0.52
+    ],
+    [
+     -0.66,
+     -0.84,
+     -0.441,
+     0.681
+    ]
+   ]
+  },
+  {
+   "what": "counter gate",
+   "rule": "works",
+   "ok": true,
+   "detail": "13.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    13.4,
+    14.3
+   ],
+   "box": [
+    [
+     -0.739,
+     -0.755,
+     -0.011,
+     0.256
+    ],
+    [
+     -1,
+     -0.487,
+     -0.431,
+     0.304
+    ]
+   ]
+  },
+  {
+   "what": "cash drawer",
+   "rule": "works",
+   "ok": true,
+   "detail": "17.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    17.4,
+    18.3
+   ],
+   "box": [
+    [
+     -0.28,
+     -0.137,
+     0.369,
+     -0.005
+    ],
+    [
+     -0.456,
+     -0.3,
+     0.446,
+     -0.013
+    ]
+   ]
+  },
+  {
+   "what": "vault door",
+   "rule": "works",
+   "ok": true,
+   "detail": "22.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    22.6,
+    23.5
+   ],
+   "box": [
+    [
+     -0.849,
+     -0.926,
+     0.508,
+     0.902
+    ],
+    [
+     0.77,
+     -0.749,
+     0.94,
+     -0.034
+    ]
+   ]
+  },
+  {
+   "what": "vault inner door",
+   "rule": "works",
+   "ok": true,
+   "detail": "25.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    25,
+    25.9
+   ],
+   "box": [
+    [
+     -1,
+     -0.91,
+     0.556,
+     -0.025
+    ],
+    [
+     0.753,
+     -0.677,
+     0.97,
+     0.32
+    ]
+   ]
+  },
+  {
+   "what": "safe door",
+   "rule": "works",
+   "ok": true,
+   "detail": "28.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    28.2,
+    29.1
+   ],
+   "box": [
+    [
+     -0.843,
+     -0.538,
+     0.742,
+     0.166
+    ],
+    [
+     0.492,
+     -0.928,
+     0.843,
+     0.025
+    ]
+   ]
+  },
+  {
+   "what": "office door",
+   "rule": "works",
+   "ok": true,
+   "detail": "35.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    35,
+    35.9
+   ],
+   "box": [
+    [
+     -0.289,
+     -0.943,
+     -0.204,
+     0.963
+    ],
+    [
+     -0.845,
+     -0.985,
+     -0.488,
+     0.115
+    ]
+   ]
+  },
+  {
+   "what": "rear door",
+   "rule": "works",
+   "ok": true,
+   "detail": "42.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    42.2,
+    43.1
+   ],
+   "box": [
+    [
+     -0.048,
+     -0.473,
+     0.894,
+     0.726
+    ],
+    [
+     -0.815,
+     -0.644,
+     -0.069,
+     0.836
+    ]
+   ]
+  }
+ ]
+}

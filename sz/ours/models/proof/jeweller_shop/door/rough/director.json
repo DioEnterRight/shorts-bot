@@ -1,0 +1,75 @@
+{
+ "id": "jeweller_shop",
+ "stage": "rough",
+ "module_sha": "0ab199299fe1b0f5",
+ "film_sha": "63e0e90d51fe54ce",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "0ab199299fe1b0f5+63e0e90d51fe54ce+rough",
+  "sight": "4407",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The front door (4.05 s) swings out on its right-hand hinge to about 86 deg, and its frame, glass and handle stay whole. Showcase doors (13.4-21.6 s) swing on side hinges with the glass pane intact, and the safe door (15.25 s) swings fully clear. Drawers and counter trays slide out straight, which is right for them. Nothing slides, shrinks or vanishes.",
+   "2": "The safe has three shelves: red jewellery boxes on top, gold bars and a banded cash bundle in the middle, and two red ledgers at the bottom. The showcase shows necklace busts with beaded and ruby-pendant necklaces on glass shelves, a maroon back panel and a wooden base. The drawers hold gold rings in a maroon lined tray. The counter trays hold a ring grid, chain loops and earrings. Each has its own shape at a different depth, so none is an empty shell.",
+   "3": "I found no faulty hole and no clipping. The see-through areas are glass: the counter top and sides, the showcase doors, the glass shelves, the shop window and the door glass. All have clean frames and edges. The open front is the real open window, and the open door, drawers and safe are real openings. The gold-leaf words floating in the window are what the maker says they are.",
+   "4": "Yes. The open safe (15.75 s), the open showcase and drawers (18-21 s) and the pulled-out trays (20-25 s) are lit, in focus and unobstructed. The shop reads well through the open door at 4-5 s. At 3 s the door frame covers part of the view, which is fine.",
+   "5": "None is wrong. The door pivots on its hinge, the showcase door turns on its edge, and the drawer and tray slide out straight. The safe door swings clear and the safe wheel is a 3-spoke wheel that rotates about its centre. The stool seat is round, so a 30 deg turn looks almost the same, which is right. The ceiling fan blades are in a different place, and the balance beam is nearly the same at rest and moved (small travel of 9 deg, assumed).",
+   "6": "No hole, flat stand-in or floating part is visible. Every see-through gap is glass or a real opening. The only overlap I saw is a view-angle effect in side_by_side.jpg, where the gold-leaf subtitle sits in front of the wall clock. That is the explained gold-leaf-on-glass effect and not a fault.",
+   "7": "Ours is not worse. It has bevelled wood frames with grain, terrazzo floor, glass with reflections, a worn marble plinth, a quilted safe texture and detailed props inside. It looks more photoreal than the PACK pieces, which are stylised. The only thing worse is that the cash bundle and gold bars in the safe are simple boxes (minor).",
+   "8": "The maker's word covers the floating JEWELLERS and Ornaments words. At 0.58 s and 1.75 s they hang in front of the back wall, and from some angles they overlap the wall clock and the portrait. A gold-leaf layer on the glass explains that. Nothing else is left unexplained. The only odd thing is the street background, covered in the findings."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.58 s, 2.92 s",
+    "what": "The street backdrop shows tiled pitched roofs and brick chimney stacks, which read as European or British and not as a 1980s Bombay street. This is the demo stage, not the shop module.",
+    "fix": "Use flat concrete roofs or water tanks in the demo stage backdrop if the film shows this angle."
+   },
+   {
+    "severity": "note",
+    "time": "side_by_side",
+    "what": "The gold-leaf 'Ornaments made to order' line overlaps the wall clock from some angles. The maker's gold-leaf-on-glass explanation covers this.",
+    "fix": "Optional: shift the clock a little to the side."
+   },
+   {
+    "severity": "note",
+    "time": "15.75 s",
+    "what": "The cash bundle and gold bars in the safe are plain boxes. The facts do not source them in detail.",
+    "fix": "Optional polish only."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.58.jpg",
+  "t01.75.jpg",
+  "t02.92.jpg",
+  "t04.08.jpg",
+  "t05.25.jpg",
+  "t06.42.jpg",
+  "t07.58.jpg",
+  "t08.75.jpg",
+  "t09.92.jpg",
+  "t11.08.jpg",
+  "t12.25.jpg",
+  "t13.42.jpg",
+  "t14.58.jpg",
+  "t15.75.jpg",
+  "t16.92.jpg",
+  "t18.08.jpg",
+  "t19.25.jpg",
+  "t20.42.jpg",
+  "t21.58.jpg",
+  "t22.75.jpg",
+  "t23.92.jpg",
+  "t25.08.jpg",
+  "t26.25.jpg",
+  "t27.42.jpg",
+  "side_by_side.jpg"
+ ]
+}

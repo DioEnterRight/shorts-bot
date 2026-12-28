@@ -1,0 +1,74 @@
+{
+ "id": "stone_cross",
+ "stage": "final",
+ "module_sha": "645031ab41c4b38d",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "645031ab41c4b38d+5363e5cede8af401+final",
+  "sight": "2932",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Not applicable. The model is a solid sandstone Latin cross with no door or hinged part, and the packet's motions list is empty. It correctly does not open, slide, shrink or vanish. The strip is a camera orbit and push-in from 0 to 13.7 s, and the cross stays rigid and planted in its earth collar throughout.",
+   "2": "Not applicable, because it is a solid monument. What shows is a recessed quatrefoil panel on the stem/arm junction with a raised bronze-coloured cross in a ring inside it (t04.38, t13.12). Above it is a carved R.I.P. The stone has weathered pits, moss on the arm tops, and a mound of earth at the foot with a few pebbles (t09.04). This matches the facts: R.I.P. over a recess, weathered, earth collar.",
+   "3": "No hole, tear or see-through wall. The dark crescents around the recess at t13.12 are the recess's side wall in shadow, with clean edges. The dark top patch on the right arm at t04.38 is shadow, not a gap. The arms meet the stem without gaps or clipping, and the base sits in the earth.",
+   "4": "Yes. The cross is large in frame, sharp, and lit by a clear sun with a hard shadow. The R.I.P. and the recess read on every pass. The back and side faces are dark but still show texture (t13.12, t13.50).",
+   "5": "Nothing moves, and no motion_pairs sheet is listed or needed. Nothing here is wrong for a fixed gravestone.",
+   "6": "No hole, flat picture standing in for a part, floating part or pass-through. The bronze cross sits inside the recess, and the earth collar covers the base. The proportions are right for a 39 x 19.75 in Latin cross: tall stem, short arms, upright slab.",
+   "7": "Ours looks well made next to the PACK frames: bevelled edges, a pitted weathered texture, moss on the arm tops, a recessed panel with real depth, and a soil collar. Slightly weaker points are that the arms are rather boxy and flat, and the blotchy brown texture repeats on the broad faces. The PACK set is richer in stone-block variety and has a warmer, more graded light. Nothing is clearly worse, and none of this is blocking."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "4.38 s, 13.12 s",
+    "what": "The bronze cross in a ring inside the quatrefoil is not in the facts, which give only 'R.I.P. over a recess'. It reads as an invented emblem on the real stone, and the recess rim is jagged where it bleeds across the stem/arm join.",
+    "fix": "Optional: mark it [A] in the facts, or reduce it to a plain recess. No change is required."
+   },
+   {
+    "severity": "note",
+    "time": "4.38 s",
+    "what": "A small dark notch under the left arm where it meets the stem, and slightly lumpy arm top edges. Both read as weathering.",
+    "fix": "Optional polish only."
+   },
+   {
+    "severity": "note",
+    "time": "9.04 s",
+    "what": "Tiny dark cube-like bits in the earth at the base look like pebbles or bolts at close range.",
+    "fix": "Optional: round them or remove them."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "t00.29.jpg",
+  "t00.88.jpg",
+  "t01.46.jpg",
+  "t02.04.jpg",
+  "t02.62.jpg",
+  "t03.21.jpg",
+  "t03.79.jpg",
+  "t04.38.jpg",
+  "t04.96.jpg",
+  "t05.54.jpg",
+  "t06.12.jpg",
+  "t06.71.jpg",
+  "t07.29.jpg",
+  "t07.88.jpg",
+  "t08.46.jpg",
+  "t09.04.jpg",
+  "t09.62.jpg",
+  "t10.21.jpg",
+  "t10.79.jpg",
+  "t11.38.jpg",
+  "t11.96.jpg",
+  "t12.54.jpg",
+  "t13.12.jpg",
+  "t13.71.jpg",
+  "side_by_side.jpg"
+ ]
+}

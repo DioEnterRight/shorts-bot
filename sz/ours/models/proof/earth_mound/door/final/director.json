@@ -1,0 +1,67 @@
+{
+ "id": "earth_mound",
+ "stage": "final",
+ "module_sha": "3d073f0c860da24c",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "3d073f0c860da24c+5363e5cede8af401+final",
+  "sight": "7245",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Not applicable. A spoil mound has no hinged or opening part, and no motion is expected. The orbit (strip1, t00.38 to t17.62) shows the mound as one solid piece with no part sliding, shrinking or vanishing.",
+   "2": "Not applicable. It is a solid heap of soil, so there is no inside to show. The surface has real relief: clods, loose stones, a few pale flints, grass turves lying on the flank with dark undercut shadows beneath them, and small stray clods at the toe. It reads as a grave's spoil, not a flat picture.",
+   "3": "No hole, tear, see-through wall or part passing through another in any frame I opened (strip1, t00.38, t05.62, t10.12, t17.62). The dark gaps under the turves are shadow under real overhanging sods, with clean edges. The mound base meets the grass without a visible gap.",
+   "4": "Yes. The mound is in focus and readable in every frame. The side facing away from the sun goes quite dark from about 9 s to 14 s, but clod relief still reads against it.",
+   "5": "No motions are listed and none are expected, so there are no motion_pairs to judge. Nothing is wrong.",
+   "6": "No hole, floating part, flat stand-in or clipping. The turves sit on the slope, the stones sit on the surface, and the grass tufts at the toe are rooted in the ground. At t00.38 a few small clods lie on the grass just outside the base. That is plausible scatter, not a floating part.",
+   "7": "I could not check this. side_by_side.jpg was not in the files I was given. From the stills, the mound has varied clod sizes, shaded relief and layered turves, and nothing looks poorly made."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "9-14 s",
+    "what": "The shaded flank of the mound goes very dark against the bright grass. Detail is still readable.",
+    "fix": "Optional: lift the fill light a little on the shadow side."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The size (4.2 x 0.95 x 2.7 m), the 35 degree slope and the outline, clods, turves and grass all match the facts. The look is realistic 3D and matches the look_pack's painted 3D settings. I did not open the other 22 mid-orbit frames individually, only the strip, which shows all of them.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "t00.38.jpg",
+  "t01.12.jpg",
+  "t01.88.jpg",
+  "t02.62.jpg",
+  "t03.38.jpg",
+  "t04.12.jpg",
+  "t04.88.jpg",
+  "t05.62.jpg",
+  "t06.38.jpg",
+  "t07.12.jpg",
+  "t07.88.jpg",
+  "t08.62.jpg",
+  "t09.38.jpg",
+  "t10.12.jpg",
+  "t10.88.jpg",
+  "t11.62.jpg",
+  "t12.38.jpg",
+  "t13.12.jpg",
+  "t13.88.jpg",
+  "t14.62.jpg",
+  "t15.38.jpg",
+  "t16.12.jpg",
+  "t16.88.jpg",
+  "t17.62.jpg"
+ ]
+}

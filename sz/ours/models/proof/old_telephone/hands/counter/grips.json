@@ -1,0 +1,22 @@
+{
+ "mode": "counter",
+ "stagecheck_pass": true,
+ "module_sha": "625e2faa42a7c097",
+ "fixture": "hand-test ready",
+ "grips": [
+  {
+   "file": "sz/ours/models/proof/old_telephone/hands/counter/g00_t2.10.jpg",
+   "t": 2.1,
+   "prop": "handset",
+   "moment": "grip",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/old_telephone/hands/counter/g01_t5.00.jpg",
+   "t": 5.0,
+   "prop": "handset",
+   "moment": "grip",
+   "hands": "hero R"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "id": "mailbox_red",
+ "stage": "rough",
+ "module_sha": "a74212c7e3ed6922",
+ "film_sha": "9715f06661e23e37",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "a74212c7e3ed6922+9715f06661e23e37+rough",
+  "sight": "9085",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The letter lid hinges at its top bar and pulls down: closed at 0.39 and 3.47 s, open at 4.24 s and in the pairs sheet, tilted out as a solid slab with its edge swinging. The collection door swings open on its left hinge (8.86, 11.18 s, and 18.11 s from the side), and its hinge barrels and lock side stay in place. Neither part slides, shrinks or vanishes.",
+   "2": "Collection compartment: a blue-lit floor, a dark back wall, side walls and a loose pile of envelopes with stamps, postmarks and address lines at different depths. Letter slot behind the lid: only a dark chute, with no named parts. That reads as a real chute, but it is plain.",
+   "3": "No hole, torn face or part passing through another that I can point at. The see-through gaps are the letter mouth and the collection opening, and both are real openings with clean edges, as on a Style B box. The pole, the body and the U.S. MAIL side panel are all closed.",
+   "4": "Yes. The compartment is well lit and in focus at 8.86 and 11.18 s, and the opened letter mouth is readable at 4.24 s. The letter chute is dark, which is natural.",
+   "5": "Both are right for the real type. The lid rotates about its top bar, 0-66 deg, and the door swings about its left hinge, 0-110 deg, so both are hinged parts that turn. Nothing slides.",
+   "6": "No fault. The lid reads as a solid slab, the door is a solid panel, and the posts, rails and rivets all sit on their faces. Nothing floats.",
+   "7": "side_by_side.jpg was not among the images I was given, so I cannot compare it. On its own the model reads well made: bevelled rails, rivets, a collection plate with a readable card, lettering in relief, scuffed paint, tile reflections, and fitting style to the look pack."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "4.24 s / pairs sheet",
+    "what": "With the lid open, the letter chute is an almost empty dark box, and the 'PULL DOWN' lettering on the dropped lid is squashed under its lip, so it reads as yellow dots in the pairs cell.",
+    "fix": "Optional: add a chute floor or slope and a faint rim light inside, and keep the lettering clear of the lip."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The post, its height and the hinges are marked [A] in the facts. They look plausible and the red matches spring 1913.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.39.jpg",
+  "t01.16.jpg",
+  "t01.93.jpg",
+  "t02.70.jpg",
+  "t03.47.jpg",
+  "t04.24.jpg",
+  "t05.01.jpg",
+  "t05.78.jpg",
+  "t06.55.jpg",
+  "t07.32.jpg",
+  "t08.09.jpg",
+  "t08.86.jpg",
+  "t09.64.jpg",
+  "t10.41.jpg",
+  "t11.18.jpg",
+  "t11.95.jpg",
+  "t12.72.jpg",
+  "t13.49.jpg",
+  "t14.26.jpg",
+  "t15.03.jpg",
+  "t15.80.jpg",
+  "t16.57.jpg",
+  "t17.34.jpg",
+  "t18.11.jpg"
+ ]
+}

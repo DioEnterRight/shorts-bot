@@ -1,0 +1,50 @@
+{
+ "id": "cabin",
+ "module_sha": "8bbdca22a65ba256",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "8bbdca22a65ba256",
+  "sight": "8680",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It is a one-room cabin of round peeled logs with saddle notches and rounded, battered log ends (t0, t8). It has a wide-eaved gable roof, a pole porch gable with a tie beam and posts, a plank porch deck and a plank door. Inside are a cast-iron wood stove on a brick hearth, a kerosene lantern, a pole bunk, a plank table and chair, shelves, a chest and a wool blanket. None of this needs power. Nothing belongs to another type, era or region. The only borderline item is the green board shutters with strap hinges, which look slightly Alpine but were common on US park cabins. That is a note, not a fault.",
+   "2": "I found no floating parts, clipping, holes or seams. The open door (t4) shows the room through a clean frame, which is a real open part of the design. The window panes show background or interior with clean frames (t6, t7). The stove firebox is open on purpose and shows embers (t3). The chest lid is open on purpose (t5). The log corners at the rear (t8) are closed. The porch deck rests on its posts and beams.",
+   "3": "Yes. The door is about 1.9 m and the porch posts are about 2.3 m. The chest, table, bunk and stove are in believable proportion to each other and to the room. No figure stands beside it, but nothing looks too large or too small. The overall 6.2 x 4.35 x 7.4 m fits the facts.",
+   "4": "Yes. Logs have bevelled, rounded ends and plank grain. The snow, trees and sky match the soft, warm light of the look frames. Interior props such as the kettle, jars, bowls, books, candle and rug are readable and well finished. They are not raw primitives.",
+   "5": "Ours looks as well made as the PACK models. It has detailed materials (wood grain, brick hearth, woven rug), clear shapes and a rich interior. The PACK models are more stylised and have chunkier bevels. Ours is more realistic, with thinner edges, but nothing is clearly worse. The interior is darker and more saturated orange than the PACK pieces, which is lighting and not a model fault."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t7",
+    "what": "Green strap-hinge shutters read slightly Alpine. The facts mark shutters as [A], so they are an assumed choice.",
+    "fix": "Optional: keep them. They are plausible on a 1930 US park cabin."
+   },
+   {
+    "severity": "note",
+    "time": "t0, t4",
+    "what": "The porch deck is bare while the yard and roof are snowy. It is under the porch roof, so this is plausible.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "t4.00.jpg",
+  "t5.00.jpg",
+  "t6.00.jpg",
+  "t7.00.jpg",
+  "t8.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

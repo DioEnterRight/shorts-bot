@@ -1,0 +1,116 @@
+{
+ "size": [
+  0.3935,
+  1.5234,
+  0.2426
+ ],
+ "min": [
+  -0.1968,
+  0,
+  -0.1185
+ ],
+ "max": [
+  0.1968,
+  1.5234,
+  0.124
+ ],
+ "triangles": 103984,
+ "meshes": 30,
+ "names": [
+  "back plate",
+  "bottom plate",
+  "bracket",
+  "card frame",
+  "chute floor",
+  "collection card",
+  "flange",
+  "frame",
+  "guard plate",
+  "letters 1",
+  "letters 2",
+  "letters 3",
+  "lock",
+  "mailbox gilt",
+  "mailbox iron",
+  "mailbox paint",
+  "post",
+  "saddle",
+  "side plate L",
+  "side plate R"
+ ],
+ "handles": [],
+ "grips": [
+  {
+   "name": "lid bar",
+   "part": "letter lid",
+   "kind": "bar",
+   "at": {
+    "x": 0,
+    "y": 1.5142192565429593,
+    "z": 0.072262454387477
+   }
+  },
+  {
+   "name": "door lock",
+   "part": "collection door",
+   "kind": "knob",
+   "at": {
+    "x": 0,
+    "y": 1.1380000000000001,
+    "z": 0.126
+   }
+  }
+ ],
+ "opens": [
+  {
+   "name": "letter lid",
+   "part": "letter lid",
+   "kind": "hinge",
+   "motion": "pulled down by its bar",
+   "limits": {
+    "deg": [
+     0,
+     66
+    ]
+   },
+   "source": "USPS Historian: a lid near the top that pulls down; travel A",
+   "inside": [
+    "chute floor",
+    "letters 1",
+    "letters 2",
+    "letters 3",
+    "back plate",
+    "side plate L",
+    "side plate R",
+    "guard plate",
+    "bottom plate"
+   ]
+  },
+  {
+   "name": "collection door",
+   "part": "collection door",
+   "kind": "hinge",
+   "motion": "swung open on its left side with the carrier's key",
+   "limits": {
+    "deg": [
+     0,
+     110
+    ]
+   },
+   "source": "A (a collection door with an inside lock: USPS Historian)",
+   "inside": [
+    "chute floor",
+    "letters 1",
+    "letters 2",
+    "letters 3",
+    "back plate",
+    "side plate L",
+    "side plate R",
+    "guard plate",
+    "bottom plate"
+   ]
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

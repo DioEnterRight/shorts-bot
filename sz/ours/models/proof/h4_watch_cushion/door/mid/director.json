@@ -1,0 +1,69 @@
+{
+ "id": "h4_watch_cushion",
+ "stage": "mid",
+ "module_sha": "d7b74457cb274258",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "d7b74457cb274258+04acf6838a38b083+mid",
+  "sight": "4687",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The glass in its ring swings open about a hinge at nine (4.06-5.15 s) as a rigid ring, without sliding or shrinking. The movement then swings out on a hinge at twelve (7.31-8.40 s), and the inner watch lifts out of the outer case (11.65-12.73 s). The bow swivels on its pendant. The motion pairs show the same hinge motion.",
+   "2": "Yes. With the glass open you see the dial, the hands and a minute track. At 7.85-9.48 s the movement is a gilt plate with engraved scrollwork. On it are a balance cock, red jewels, black screws, a regulator dial numbered 1-6, a winding square, and stacked pillar plates seen on edge. Below it sits a silver inner case with a real cup depth. At 12.73 s the outer case is a second cup below the lifted inner case. Nothing is a black hole or a flat picture.",
+   "3": "No faults. The clear glass is a real open part: the wood shows through it and its ring edge is clean. The hollow cases are open cups with a visible rim thickness and a floor. The movement hinge at twelve stays attached to the case and clears the rim. The glass ring passes in front of the dial, not through it. I saw no missing faces or clipping.",
+   "4": "Yes. The glass opening, the movement and both cups are lit and sharp in the 4.60, 7.85 and 12.73 s stills. The cup floors are bright with a warm glare but still show their shape.",
+   "5": "All the pairs fit the real type. The bezel hinges, the movement swings on a hinge, the bow swivels, and the hands turn about the arbor. The regulator dial turns and the winding square rotates, and the inner watch lifts straight up out of the outer case. The balance and winding-square pairs differ only slightly, which is expected for small parts. None of them slides, shrinks or cannot move there.",
+   "6": "No hole, floating part, flat stand-in or pass-through is visible. The lifted inner case at 12.19-12.73 s floats on purpose as the lift-out demo, with a clear gap above the outer case. The movement edge meets the inner case at its hinge.",
+   "7": "No side_by_side.jpg was among the images, so I could not compare. Judged against the look_pack, the case metal, the velvet cushion with gold cord and tassel, the dial and the engraved movement are detailed and well beveled. This is a more realistic render than the flat cartoon look_pack frames. I saw nothing clearly worse.",
+   "8": "The pictures match the maker's word. At 0.27 s and 4.60 s XII at the top reads upright and the numerals near VI to VIII are inverted, so the feet point to the middle. I found nothing the maker's word fails to explain. Separately, the chain and fusee named in the motions line are not clearly visible on the movement. That is a note, not a fault."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "7.85-9.48 s",
+    "what": "The fusee and chain named in the motions line are not clearly visible on the movement. The balance and winding-square pairs show very small change.",
+    "fix": "Optional: make the fusee and chain, or the balance swing, more visible."
+   },
+   {
+    "severity": "note",
+    "time": "9.48-12.19 s",
+    "what": "The inner case floor is overexposed to a white glare but its shape still reads.",
+    "fix": "Optional: lower the floor's specular highlight."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "id": "striped_scarf",
+ "stage": "rough",
+ "module_sha": "e8fc747550ebf392",
+ "film_sha": "177b0e7dff1dae5a",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e8fc747550ebf392+177b0e7dff1dae5a+rough",
+  "sight": "8379",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "The door-open test does not apply: a scarf has no opening part. The test film is a camera move (0.56 s to 9.44 s) from the full hang down to close-ups of the bar and the drape. The scarf stays draped over the brass bar the whole time, with no sliding, shrinking or vanishing.",
+   "2": "There is no cavity to open. The 'inside' is the fold over the bar: at 5.00 s and 6.11 s the front layer wraps over the brass bar and a shorter back layer hangs behind it, so there are two layers at different depths. The knit has real relief (stitch rows, darker shadow between them), and the fringe has separate strands.",
+   "3": "I see no hole, tear or missing face. At 5.00 s the cloth wraps over the bar, and the bar shows only on either side of it, which is right. The gap between the front and back layers shows the wall and the back layer, with clean edges. Nothing passes through the bar or the board. A few stray fibre hairs stick out at the fold edge (5.00 s, 6.11 s); that looks like wool fuzz and is not a fault.",
+   "4": "Yes. The scarf is lit by warm side light and is sharp at every stop, and the bar, the fold and the stripes are all readable. There is a bright specular bloom on the brass bar at 3.89 s and 5.00 s. It is strong but reads as a polished knob, so it is a note.",
+   "5": "There are no motion_pairs sheets and the packet lists no motions. The scarf is a soft cloth that hangs and sways slightly (the lower hem shifts between 0.56 s and 2.78 s, and the lower body takes a gentle S-curve at 3.89 s). That is right for the real type, and nothing hinged slides.",
+   "6": "I see no hole, back of a face, flat stand-in or floating part. The scarf hangs from the bar with the fold at the top, and the board and bar are solid. The shorter back layer is visible beside the front layer, with its stripes offset from the front ones, which is a real unequal drop.",
+   "7": "There is no side_by_side image in the files I was given, so I cannot compare it with the PACK model. On the look frames, the scarf has more material detail than the house look (knit relief, fringe, wood grain on the board). Nothing is clearly worse.",
+   "8": "The pictures show what the maker says. At 0.56 s the back layer is visibly shorter than the front, with its stripes offset. At 5.00 s and 6.11 s the cloth is narrower where it bunches at the bar. I see no fault beyond that. One thing I could not confirm: whether the short end also carries the fringe, because only the long front end's fringe is clearly visible."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "3.89-5.00 s",
+    "what": "Strong specular glow on the brass bar ends. It is bright but reads as polished brass.",
+    "fix": "Optional: lower the bar's specular a little."
+   },
+   {
+    "severity": "note",
+    "time": "5.00-6.11 s",
+    "what": "Stray fibre hairs stick out at the fold edge and the side edge. They read as wool fuzz.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "0.56 s",
+    "what": "The fringe is visible only on the long end. I could not see the shorter back end's hem, so I cannot say whether it has fringe.",
+    "fix": "If the back end is meant to show, check that it has the 10 cm fringe from the facts."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t00.56.jpg",
+  "t01.67.jpg",
+  "t02.78.jpg",
+  "t03.89.jpg",
+  "t05.00.jpg",
+  "t06.11.jpg",
+  "t07.22.jpg",
+  "t08.33.jpg",
+  "t09.44.jpg"
+ ]
+}

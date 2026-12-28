@@ -1,0 +1,54 @@
+{
+ "id": "toaster",
+ "module_sha": "fc56a56ff12b51ed",
+ "hands_sha": "e0d8a763ac3e6243",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "fc56a56ff12b51ed+e0d8a763ac3e6243",
+  "sight": "3581",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It is a two-slice pop-up toaster with a chrome-cream body and rounded shoulders. It has three art-deco side lines, a dark bakelite end plate, a lever with a handle, a browning knob, two screws, a black base, a cloth cord with a plug, and a slide-out crumb tray. I see no feature from another type, era or region: no oven, no 4-slice body, no digital or plastic modern styling, and no gas parts.",
+   "2": "I see no float, clip, seam or hole. The open slots (t1.00) show the elements and the bread guide wires, with clean rims. They are real open parts, so that is right. The lever slot on the end plate (t2.00) is a clean open design feature. The crumb tray at t3.00 sits at the base and has no gap against it. Two minor notes: the tray's faceted stone-like pattern reads a little odd, and the body reflection has slight smeared streaks at t1.00 and t2.00.",
+   "3": "The size is right. It is drawn 0.32 x 0.20 x 0.25 m against a real 0.248 x 0.19 x 0.143 m, so it is up to 13% larger with the lever. That is a mild prop exaggeration. Beside the figure and the counter box (grip crops) it reads as a normal kitchen toaster.",
+   "4": "Yes. It has clean PBR chrome, bevelled edges that catch the light, readable shapes, a warm key light and a wood counter. It matches the look_pack's glossy, warm 3D world, and the figure is in the house flat style.",
+   "5": "Ours is as well made as the PACK coffee_pot or better. It has bevels, a separate bakelite plate, screws, a knob, an inside with elements and a crumb tray. Nothing is clearly worse. The only weaker spot is the streaky chrome reflection."
+  },
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t3.00",
+    "what": "The crumb tray has a faceted, cracked stone-like texture with crumbs on it. It is not a real crumb tray's flat metal.",
+    "fix": "Optional: use a plain brushed-metal texture."
+   },
+   {
+    "severity": "note",
+    "time": "t1.00-t2.00",
+    "what": "The chrome reflection is slightly streaky and smeared on the body.",
+    "fix": "Optional: soften the anisotropic streaks."
+   },
+   {
+    "severity": "note",
+    "time": "t2.10, t5.00",
+    "what": "The mitten rests on the lever and plate, and the card is drawn over the toaster. It reads as touching, with no clip and no gap.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}

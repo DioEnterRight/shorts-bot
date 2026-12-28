@@ -1,0 +1,74 @@
+{
+ "id": "fruit_basket",
+ "what": "The grocery's willow basket full of apples, oranges, pears and lemons lying as they came to rest, with shiny skins.",
+ "module": "sz/ours/lib/en/props/fruit_basket.js",
+ "episode_path": "props/fruit_basket.js",
+ "demo": "m=props/fruit_basket",
+ "tags": {
+  "kind": "basket",
+  "power": "none",
+  "era": [
+   1900,
+   2030
+  ],
+  "region": "US",
+  "scale": 1.0
+ },
+ "type": "willow basket with a bound handle, full of fruit",
+ "copy_for": null,
+ "replaces": [
+  "basket__fruit"
+ ],
+ "target_m": [
+  0.405,
+  0.381,
+  0.406
+ ],
+ "source": "the grocery's basket and fruit (shop_goods) combined for Cons & Coins, 27 December 2026",
+ "licence": "own work (Cons & Coins) on the ORG engine",
+ "proof": "sz/ours/models/proof/fruit_basket/",
+ "facts": "[A] the basket is the corner grocery's own, 41 cm across and 38 cm to the top of its handle (spares table); apples 7.7 cm, oranges 7.6 cm, pears 9 cm long, lemons 10 cm long [A]. Looks strange but is right: fruit in a filled basket lies tilted and on its side, not stalk up.",
+ "needs": [
+  "sz/ours/lib/en/props/shop_goods.js",
+  "sz/ours/lib/en/props/shop_goods_mesh.js",
+  "sz/ours/lib/en/props/shop_goods_labels.js",
+  "sz/ours/lib/en/props/shop_goods_fonts.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/meshpack.js",
+  "sz/ours/lib/stage.js (demo only)"
+ ],
+ "grips": [
+  {
+   "name": "handle",
+   "part": "basket",
+   "kind": "bar",
+   "at": [
+    0,
+    0.378,
+    0
+   ]
+  }
+ ],
+ "budget": 150000,
+ "film": {
+  "set": "small_counter",
+  "at": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0,
+  "beside": {
+   "pack": [
+    [
+     "coffee_pot",
+     "0,1"
+    ]
+   ],
+   "ours": [
+    "t0.00",
+    "t1.00"
+   ]
+  }
+ }
+}

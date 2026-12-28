@@ -1,0 +1,55 @@
+{
+ "id": "umbrella",
+ "module_sha": "e31ae836b3c9bb43",
+ "hands_sha": "e6e65fdef1bbdf39",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e31ae836b3c9bb43+e6e65fdef1bbdf39",
+  "sight": "7884",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as a gents' manual walking umbrella: a human-powered folding umbrella with a steel shaft, a dark navy cloth with 8 gores, a furled cloth with a strap and button, a brass ferrule and top tip, and an elmwood J crook with a brass collar. Nothing belongs to another type, era or region. Everything is manual (no motor, no automatic button, no telescopic or compact folding), and it is the classic UK style.",
+   "2": "Nothing floats, clips or shows a hole. At t0.00 the strap sits on the furled cloth with the button. At t4.00, t5.00 and t6.00 the cloth hangs in folds between the ribs, and the 8 rib tips sit along the rim (a small tip is visible at the right of t5.00). The dark gap under the half-open canopy is the real open underside, with the background showing through and clean edges. Not seen: the stretchers under the canopy are too dark to read at t6.00. That is a note, not a fault.",
+   "3": "Drawn 0.22 x 0.93 x 0.22 m, the real size, and the facts give it as correct. In the grip crops it reads as a normal umbrella next to the figure. It is not scaled up the 1.3-1.5x a hero prop usually gets, so it may look a little small in a wide shot. Taste only.",
+   "4": "Yes. It has clean PBR with a woven cloth texture, a polished wood crook, bevelled brass fittings that catch the light, and shapes that read clearly. It is not a stack of raw primitives. Its lighting matches the green panelled room in the look_pack.",
+   "5": "Nothing is clearly worse. Ours has a comparable level of material finish, bevels and detail to the PACK coffee pot (the engine's own closest model). The cloth folds and wood grain are well made."
+  },
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t0.00-t6.00",
+    "what": "The tip ferrule is very bright and glowing, like an emissive glint.",
+    "fix": "Optional: lower the specular on the tip."
+   },
+   {
+    "severity": "note",
+    "time": "t6.00",
+    "what": "The stretchers and runner under the open canopy are too dark to read.",
+    "fix": "Optional: lift the fill light under the canopy for the proof frame."
+   },
+   {
+    "severity": "note",
+    "time": "grips",
+    "what": "The hero prop is drawn at real size, not scaled up for a held prop.",
+    "fix": "Optional: scale it 1.3x in the film if it reads small."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t4.00.jpg",
+  "t5.00.jpg",
+  "t6.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}

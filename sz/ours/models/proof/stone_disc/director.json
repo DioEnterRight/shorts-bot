@@ -1,0 +1,44 @@
+{
+ "id": "stone_disc",
+ "module_sha": "50720b0d0e0559b0",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "50720b0d0e0559b0",
+  "sight": "7921",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, it reads as a rai stone: an upright limestone disc about 1.8 m across with a central hole of about 1/6 of the diameter (29 cm). It has a thickened lip around the hole, an irregular, chipped, cracked rim, sparkly flecks, and a carrying pole through the hole. It rests on two small wedge stones at the base. I see nothing from another type, era or region: no metal, no carving, no wheel hub. The pole is plain bamboo (real rai were carried on poles), and the thin gold ring on its end cap is a minor [A] detail.",
+   "2": "Nothing floats, clips or shows a seam. The hole is a real open part of the design: grass shows through it (t0.00, t1.00), its edges are clean, and it has the lip. The pole passes through the hole at t0.00 and t2.00 without clipping the stone. The two base wedge stones touch the disc and the ground (t0.00, t2.00). At t1.00 the lip shows faint radial texture smearing at close range, which is polish only.",
+   "3": "The size is right. A 1.8 m disc matches the 6 ft rai in the sources (about 20 cm thick against 17.8 cm sourced), and the hole is exactly 1/6 of the diameter. In t0.00 the tree and grass tufts give a plausible scale. The pole is slim against the 29 cm hole, which is fine.",
+   "4": "Yes. The lighting is clean, the shadows are crisp, the grass is stylised and the sky is soft. The stone has a hand-sculpted, bevelled feel with soft mottling and cracks, so it is not a raw primitive. It is slightly more realistic and noisier in texture than the cartoon look frames, but it fits the same world.",
+   "5": "Ours looks as well made as the PACK models. It has a sculpted irregular rim, a lip, cracks, chips and a working pole hole, and the grass and sun lighting match. Nothing is clearly worse. The PACK models have crisper stylised bevels and hand-painted detail, while ours is more naturalistic, which suits a stone."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t1.00",
+    "what": "Faint radial texture smearing on the lip around the hole at close range.",
+    "fix": "Optional: a planar or triplanar UV on the lip to reduce stretching."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The lean, the wedge stones, the gold pole-end ring and the tool marks are [A] and not in the sources.",
+    "fix": "None required."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

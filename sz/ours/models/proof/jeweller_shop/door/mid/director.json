@@ -1,0 +1,77 @@
+{
+ "id": "jeweller_shop",
+ "stage": "mid",
+ "module_sha": "0ab199299fe1b0f5",
+ "film_sha": "63e0e90d51fe54ce",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "0ab199299fe1b0f5+63e0e90d51fe54ce+mid",
+  "sight": "8166",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The front door (about 3.5-4.5 s) swings out on its hinge edge, and the frame and glass stay one piece. The showcase door (18-22 s) swings on its side hinge with the knob riding the arc. The safe door (about 15 s) swings open on the hinge edge, and the wheel turns. Counter trays and drawers slide out straight. Nothing slides, shrinks or vanishes. No hand is shown, as expected.",
+   "2": "Safe: three shelves. The top has stacks of red jewellery boxes with gold clasps, the middle has gold bars and a banded stack of green notes, and the bottom has two red ledgers. It has a back wall and a thick door frame. Showcase: bust stands with gold and gem necklaces on glass shelves, a maroon back panel, and a drawer under it holding a bangle tray. Counter: trays of rings, pearl strands and chain loops, plus a white pad and spools of gold wire.",
+   "3": "No faults. The see-through glass is real design: the clear shop window, the showcase glass and the glass counter top. Their edges are clean and framed, and the background shows through as on a real jeweller's counter. The open drawer and tray cavities are boxes with floors and walls. I saw no missing faces, tears or clipping while parts move. Small note: around t20-21.5 the open drawer shows a dark slab at its rear-left, which reads as the drawer's inner back panel and not a hole.",
+   "4": "Yes. The open safe (15.75 s), the pulled tray (25.08 s) and the opened showcase (19-22 s) are all lit, in focus and unobstructed. The only dim spots are the showcase interior at 20-21 s, where the door and glass partly cover it, and the drawer interior. Both are acceptable.",
+   "5": "All pairs are right for the type. The front door and showcase door are hinged swings. The safe door is a hinged swing and the wheel is a rotation. The trays and drawers are straight pull-outs. The stool seat and fan turn about their axes. The balance beam tips a few degrees, with the right pan lower. The balance cell is small and blurry but plausible, and the tilt is subtle.",
+   "6": "No holes, back-of-face problems, flat pictures standing in for parts, floating parts or pass-through. The framed portrait and its small shelf are fixed to the wall. The glass counter and showcase are solid, with edges and frames. Drawers and trays sit inside their carcasses when open.",
+   "7": "Ours is at least as well made. It has bevelled counter edges, wood grain, terrazzo floor, leather-look stools and a detailed interior with jewellery, shelves and wall items. Nothing is clearly worse. The PACK pieces are stylised stone and iron, and ours is a realistic Indian shop interior.",
+   "8": "The maker's word explains the floating gold JEWELLERS and 'Ornaments made to order' in the street view. The pictures match it: the words sit on the glass plane in front of the room, with the wall behind them. Not explained by it, but only notes. The demo street at 0.58 s shows pitched brick roofs, chimneys and dormers, which read as British and not Bombay, though that is the stage's backdrop and not the shop model. In side_by_side the wall clock overlaps the lettering a little."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.58 s",
+    "what": "The demo backdrop behind the shop (chimney-pot roofs, pitched brick houses) looks British, not a 1980s Bombay street. This is stage dressing and not part of the shop model.",
+    "fix": "Use an Indian street backdrop when the model is staged in a film."
+   },
+   {
+    "severity": "note",
+    "time": "3.9 s balance",
+    "what": "The balance beam tilt is barely visible at the pair's size.",
+    "fix": "Optional: show a larger tilt or a closer crop in the proof."
+   },
+   {
+    "severity": "note",
+    "time": "20-21.5 s",
+    "what": "A dark slab is visible at the rear-left of the open showcase drawer. It reads as the drawer's inner back panel, not a hole.",
+    "fix": "Optional: lighten the drawer interior."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.58.jpg",
+  "t01.75.jpg",
+  "t02.92.jpg",
+  "t04.08.jpg",
+  "t05.25.jpg",
+  "t06.42.jpg",
+  "t07.58.jpg",
+  "t08.75.jpg",
+  "t09.92.jpg",
+  "t11.08.jpg",
+  "t12.25.jpg",
+  "t13.42.jpg",
+  "t14.58.jpg",
+  "t15.75.jpg",
+  "t16.92.jpg",
+  "t18.08.jpg",
+  "t19.25.jpg",
+  "t20.42.jpg",
+  "t21.58.jpg",
+  "t22.75.jpg",
+  "t23.92.jpg",
+  "t25.08.jpg",
+  "t26.25.jpg",
+  "t27.42.jpg",
+  "side_by_side.jpg"
+ ]
+}

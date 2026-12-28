@@ -1,0 +1,21 @@
+{
+ "id": "striped_scarf",
+ "stage": "rough",
+ "module_sha": "e8fc747550ebf392",
+ "film_sha": "177b0e7dff1dae5a",
+ "opencheck": true,
+ "walkcheck": true,
+ "files": [
+  "t00.56.jpg",
+  "t01.67.jpg",
+  "t02.78.jpg",
+  "t03.89.jpg",
+  "t05.00.jpg",
+  "t06.11.jpg",
+  "t07.22.jpg",
+  "t08.33.jpg",
+  "t09.44.jpg"
+ ],
+ "holds": [],
+ "stagecheck": true
+}

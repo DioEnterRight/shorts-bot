@@ -1,0 +1,58 @@
+{
+ "id": "wallet_card",
+ "stage": "rough",
+ "module_sha": "2fc91a01093e3241",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "2fc91a01093e3241+04acf6838a38b083+rough",
+  "sight": "2334",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, as far as the stills show. The wallet is shut at 0.67 s with its rounded spine at the left. At 2.00 s the cover lies open to the left with the spine fold in the middle, so it has swung on the spine and not slid, shrunk or vanished. The test stills have no frame between 0.67 s and 2.00 s, so I could not see the swing itself. The cards slide up out of their pockets from about 3.3 s to 6.0 s. The folded note is drawn out at 8.67-11.33 s.",
+   "2": "Yes. The inside has a left leaf with a stitched pocket edge. The right leaf has a tan cloth lining and three stepped card slots with leather lips. Three cards sit in the slots at different depths: blue PAY CARD with a chip and card number, red SAVINGS CLUB, cream PUBLIC LIBRARY with a barcode. A sage-green folded note sits behind the cards in its own pocket. The edges of the leather layers and the stitching are visible.",
+   "3": "No hole, tear or missing face seen. The slots and the note pocket are open parts of the design, with the cloth lining behind them and clean edges. Cards and note stay inside or on top of their pockets with no clipping. There is a faint scalloped, dotted edge along the top of the library card at 4.67 s. It looks like a small aliasing or z-fight artifact and is not a missing face.",
+   "4": "Yes. Warm light falls on the cards and pockets, the card text is sharp, and nothing hides the opening. The 2.00 s and 3.33 s stills are the clearest. The left leaf is somewhat dark with a shadow, but it is readable.",
+   "5": "All three pairs are right for a bifold wallet. The cover rests closed and then lies open on its spine, which is how it works. In the card pair the cards sit lower at rest and higher at the end of travel, and each card moves straight out of its pocket along its length. The folded-notes pair shows the note drawn out of its pocket upward. Nothing is hinged that slides, and no part moves where it cannot.",
+   "6": "No hole, floating part, flat stand-in or pass-through seen. Cards rest on the pocket lips, the note rests in its pocket, and the cover lies flat on the table. The wood-grain table shows around the wallet only as background, with clean edges.",
+   "7": "side_by_side.jpg was not in the files given to me, so I cannot compare against the PACK model. Judged alone, ours looks well made: grained leather, stitching, layered edges, a cloth lining and printed cards with a chip and barcode. It fits the look_pack's warm 3D render style. Nothing is clearly worse that I can see."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "8.67-11.33",
+    "what": "The packet facts say two notes, but only one green folded note shows. It is a plain, featureless sheet and large next to the cards.",
+    "fix": "Optional: show the second note and add a slight fold or edge detail. The [A] inside is not sourced."
+   },
+   {
+    "severity": "note",
+    "time": "4.67",
+    "what": "A dotted scalloped edge shows along the top of the library card, probably aliasing.",
+    "fix": "Optional: check for a z-fight between the card edge and the pocket lip."
+   },
+   {
+    "severity": "note",
+    "time": "0.67-2.00",
+    "what": "The test stills have no mid-swing frame, so the hinge arc could not be checked by eye.",
+    "fix": "Optional: add a 1.0-1.3 s still to the next door test."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.67.jpg",
+  "t02.00.jpg",
+  "t03.33.jpg",
+  "t04.67.jpg",
+  "t06.00.jpg",
+  "t07.33.jpg",
+  "t08.67.jpg",
+  "t10.00.jpg",
+  "t11.33.jpg"
+ ]
+}

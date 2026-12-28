@@ -1,0 +1,71 @@
+{
+ "id": "jeweller_shop",
+ "stage": "final",
+ "module_sha": "0ab199299fe1b0f5",
+ "film_sha": "63e0e90d51fe54ce",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "0ab199299fe1b0f5+63e0e90d51fe54ce+final",
+  "sight": "9600",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The front door (4.0-4.5 s) swings out about its right-hand hinge with its frame and handle intact. The safe door (15.0 s) swings on its left hinge. The showcase door (18-22 s) swings on its hinge, and the drawers and counter trays (19-27 s) slide out. Nothing slides sideways, shrinks or vanishes. The safe wheel, stool seats, balance beam and ceiling fan also turn in the motion_pairs sheet.",
+   "2": "Yes. Inside the safe (t15.75) are three shelves holding red jewellery boxes, gold bars, a green cash bundle and two red ledgers, at different depths. Inside the showcase are glass shelves and busts with necklaces on a maroon back wall, with ring-lined drawers below. The drawers hold bangles on velvet. The counter trays hold rings, pearls and chains.",
+   "3": "No faults found. The only see-through parts are the glass shop window, the door pane, the showcase panes, the counter's glass case and the shelves. All are glass on the real type, with clean wood frames and the background showing through. At t25.08 the glass pane crosses the drawn-out tray and the part still in the case, as the maker says. Nothing passes through anything, and I saw no missing face or tear.",
+   "4": "Yes. The door is lit from the warm interior and reads clearly. The safe interior, showcase interior and trays are lit and in focus. The glass takes a lavender tint, but the contents stay readable at phone size.",
+   "5": "All nine motions look right for a 1980s Bombay jeweller. The door and showcase doors are hinged and swing, and the drawers and trays slide out. The safe wheel turns on its hub. The stool seats and ceiling fan rotate. The balance beam tips a few degrees. Stool seat, fan and wheel look almost identical because they are round, but the marks and blades show the turn.",
+   "6": "No. Every glass gap is a real open part of the design: the window, the door and showcase panes, the glass-top counter and the open seller's side with drawn-out trays. The wood, safe and shutter faces are solid, and no flat picture stands in for a part. Nothing floats. The balance rests on a wooden base on the counter.",
+   "7": "Ours is at least as well made as the PACK models. It has bevelled frames, wood grain, terrazzo floor, a readable sign and rate board, glass with reflections, and a full interior. I see nothing clearly worse. The look is more realistic than the cartoon PACK stones, but the packet says not to compare type or style.",
+   "8": "The pictures match the maker's word. The gold-leaf JEWELLERS and Ornaments made to order words hang on the window glass (t00.58). The counter case has glass on top and at the customers' side and ends, and it is open on the seller's side. The trays are drawn out through that opening, and the part still inside is seen through the glass top, as the maker says (t25.08, t23.5-27.5). I saw nothing the maker's word does not explain."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "18.0-22.0 s",
+    "what": "One necklace on the middle bust in the showcase sits slightly off-centre on the bust's shoulder.",
+    "fix": "Optional: centre the necklace on the bust."
+   },
+   {
+    "severity": "note",
+    "time": "0-3 s",
+    "what": "The sign's gold-leaf wording is [A] and invented, as the facts say.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.58.jpg",
+  "t01.75.jpg",
+  "t02.92.jpg",
+  "t04.08.jpg",
+  "t05.25.jpg",
+  "t06.42.jpg",
+  "t07.58.jpg",
+  "t08.75.jpg",
+  "t09.92.jpg",
+  "t11.08.jpg",
+  "t12.25.jpg",
+  "t13.42.jpg",
+  "t14.58.jpg",
+  "t15.75.jpg",
+  "t16.92.jpg",
+  "t18.08.jpg",
+  "t19.25.jpg",
+  "t20.42.jpg",
+  "t21.58.jpg",
+  "t22.75.jpg",
+  "t23.92.jpg",
+  "t25.08.jpg",
+  "t26.25.jpg",
+  "t27.42.jpg",
+  "side_by_side.jpg"
+ ]
+}

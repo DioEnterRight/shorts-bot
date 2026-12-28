@@ -1,0 +1,68 @@
+{
+ "id": "auction_clock",
+ "stage": "mid",
+ "module_sha": "f7d51489b4238f73",
+ "film_sha": "dae005fc34d8ea57",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "f7d51489b4238f73+dae005fc34d8ea57+mid",
+  "sight": "5374",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The front bezel ring swings on its left hinge from 2.5 s to about 4 s, turning about the hinge, not sliding or shrinking (t3.21 shows it edge-on in front of the dial). The rear hatch swings on its right-hand brass hinges from about 8 s to 9.6 s, and its panel, knob and hinge barrels stay solid throughout. At 9.62 s it is about 90 deg open and still attached.",
+   "2": "There is a real inside behind the hatch, at several depths. A dark iron frame on a textured back wall holds a perforated brake disc with a grey brake lever and red pad. Beside them are a gold spoked escapement wheel with a toothed rim and spring, copper coils on a bracket, and a copper-ringed motor or magnet. A row of three numbered lot drums sits in a tray, with cream and black wires hanging below. It is not an empty shell.",
+   "3": "No fault found. The only see-through gap is the open bezel ring at 3-4 s, where the dial shows through. That is a real open part of the design (a hinged glass ring), the edges are clean, and the dial is complete behind it. At the 3.21 s mid-swing the glass pane is not visible in the ring. That is acceptable, and I treat it as a note. The hatch opening has a proper recess with a wall. Nothing passes through anything.",
+   "4": "Yes. The dial, hand, lot drums and bell are lit by warm sun and in focus at 0-2 s. The works at 9.6-13.7 s are lit and readable, with the camera close and nothing in front. The strip at 6.5-8 s is mostly side-on drum and stand, which is expected for the orbit to the back.",
+   "5": "None is wrong. The bezel moves on a hinge. The hand turns about its pivot (100 to about 90). The button sinks a few mm. The brake lever tilts a few degrees about its pivot. The bell hammer swings to the bell. The lot wheel turns to the next digit (7 to 8). Nothing slides that should hinge.",
+   "6": "No hole, back of a face, flat picture standing in for a part, or floating part. The brake disc and lever are flat plates, as sheet-metal parts would be, and they read as intended. The hatch is a solid slab with a visible edge.",
+   "7": "side_by_side.jpg was not in the files supplied, so I did not compare against PACK. In the views I could see, the materials are good: wood grain, brass bevels, a cast-textured back wall, copper coils and numbered drums. I name nothing as clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "3.21 s",
+    "what": "The glass pane in the open bezel ring is not visible. The ring looks empty, so the glass is either fully clear or absent.",
+    "fix": "Optional: add a faint reflection or edge tint on the pane so it reads as glass."
+   },
+   {
+    "severity": "note",
+    "time": "12.65 s",
+    "what": "The brake lever and disc are flat, pale grey plates with little bevel, plainer than the brass works around them. The sources do not specify them, and the angle is [A].",
+    "fix": "Optional polish: a slight bevel or a darker metal material."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.29.jpg",
+  "t00.88.jpg",
+  "t01.46.jpg",
+  "t02.04.jpg",
+  "t02.62.jpg",
+  "t03.21.jpg",
+  "t03.79.jpg",
+  "t04.38.jpg",
+  "t04.96.jpg",
+  "t05.54.jpg",
+  "t06.12.jpg",
+  "t06.71.jpg",
+  "t07.29.jpg",
+  "t07.88.jpg",
+  "t08.46.jpg",
+  "t09.04.jpg",
+  "t09.62.jpg",
+  "t10.21.jpg",
+  "t10.79.jpg",
+  "t11.38.jpg",
+  "t11.96.jpg",
+  "t12.54.jpg",
+  "t13.12.jpg",
+  "t13.71.jpg"
+ ]
+}

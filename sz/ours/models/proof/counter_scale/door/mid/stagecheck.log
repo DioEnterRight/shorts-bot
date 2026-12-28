@@ -1,0 +1,16 @@
+stagecheck: 0 figures, 5 objects, 140 frames at 10 fps ......
+places: P0@0.00s · shots: 1 · cuts listed: 0 (0 jump in time)
+declared exceptions:
+  free: /^counter scale$/ 1.6–2.5 · the full-model test works 'scale pan' by itself
+  free: /^scale pan \(in counter scale\)$/ 1.6–2.5 · the full-model test works 'scale pan' by itself
+  free: /^counter scale$/ 5–5.9 · the full-model test works 'levelling foot 1' by itself
+  free: /^levelling foot 1 \(in counter scale\)$/ 5–5.9 · the full-model test works 'levelling foot 1' by itself
+  free: /^counter scale$/ 5.9–6.800000000000001 · the full-model test works 'levelling foot 2' by itself
+  free: /^levelling foot 2 \(in counter scale\)$/ 5.9–6.800000000000001 · the full-model test works 'levelling foot 2' by itself
+  free: /^counter scale$/ 10.8–11.700000000000001 · the full-model test works 'levelling foot 3' by itself
+  free: /^levelling foot 3 \(in counter scale\)$/ 10.8–11.700000000000001 · the full-model test works 'levelling foot 3' by itself
+  free: /^counter scale$/ 12.8–13.700000000000001 · the full-model test works 'levelling foot 4' by itself
+  free: /^levelling foot 4 \(in counter scale\)$/ 12.8–13.700000000000001 · the full-model test works 'levelling foot 4' by itself
+  free: /^counter scale$/ 9.2–10.1 · the full-model test works 'rear door' by itself
+  free: /^rear door \(in counter scale\)$/ 9.2–10.1 · the full-model test works 'rear door' by itself
+STAGECHECK: pass (no findings)

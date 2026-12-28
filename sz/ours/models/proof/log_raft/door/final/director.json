@@ -1,0 +1,68 @@
+{
+ "id": "log_raft",
+ "stage": "final",
+ "module_sha": "932da80c911c7e2b",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "932da80c911c7e2b+5363e5cede8af401+final",
+  "sight": "7113",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The loose log is drawn out along its own length from under the cross poles. At rest (strip 0.3 s) it is the outer-left log. By about 3.5 to 4 s (t03.52 and the motion pair) it lies out toward the camera along the raft's side, still parallel to the other logs. It slides lengthwise, as the motions line says; it does not shrink or vanish. This is a log, so there is no hinge.",
+   "2": "A raft has no inside, so none is expected. The open undersides show nine round logs with end-grain rings, three dark cross poles, and rope lashings over each log at each pole. The logs overlap the poles at different depths. Nothing is an empty shell or a black hole.",
+   "3": "No hole, tear or missing face. Each end cap shows rings. The thin gaps between logs show only shadow and grass, which is right for a raft. The loose log passes cleanly beside the lashed logs, not through them or the poles. The tan pole rests on the cross poles. I saw no clipping in the strip or in t03.52 and t06.77.",
+   "4": "Yes. The raft fills the frame, and the logs, lashings and loose log are sharp and lit. The overhead frames (about 6 to 9 s) read clearly. The grass is a little bright and flat next to the warm look-pack frame, but that is set dressing and not part of the model.",
+   "5": "The single pair (loose log, at rest vs. end of travel) is right for the real type. A free log slides out lengthwise. At rest it sits flush with the others, and at the end it extends about 0.9 m. Nothing hinged is wrongly shown sliding.",
+   "6": "No. I saw no flat stand-in, floating part, hole or pass-through. The loose log lies on the grass at the end of its travel, and the lashings sit on the logs and poles. The light-tan pole is a different colour from the dark cross poles and sticks out past the raft edge in the 6 to 8 s overhead frames. It still looks held on the raft, and it is not in the facts list, so it is only a note.",
+   "7": "side_by_side.jpg was not in the files I was given, so I cannot compare against PACK. On its own the model looks well made: the logs are round with bark grain and end rings, the lashings are knotted rope, and the shadows are soft. I see nothing clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "3.5-9 s",
+    "what": "The light-tan pole is not in the facts (nine logs, three poles). It is a lighter colour and sticks out past the raft edge. It is not a sourced part.",
+    "fix": "Optional: say what it is (a steering or punting pole) in the facts, or darken it to match the cross poles."
+   },
+   {
+    "severity": "note",
+    "time": "whole strip",
+    "what": "The bright green grass is flatter and more saturated than the warm look-pack frames. This is set dressing for the demo, not part of the model.",
+    "fix": "None needed for the model."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

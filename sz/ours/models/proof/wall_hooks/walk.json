@@ -1,0 +1,212 @@
+{
+ "id": "wall_hooks",
+ "module_sha": "dd7569c94e54be71",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 12,
+ "worked": "8 of 8",
+ "starts": {
+  "screw 1": 1.4,
+  "screw 2": 2,
+  "screw 3": 3.2,
+  "screw 4": 3.9,
+  "screw 5": 5,
+  "screw 6": 5.7,
+  "screw 7": 6.9,
+  "screw 8": 7.6
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "12.0 s, never within 2.5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 8235 rays meet the back of a face"
+  },
+  {
+   "what": "screw 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "1.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    1.4,
+    2.3
+   ],
+   "box": [
+    [
+     -0.78,
+     0.096,
+     -0.706,
+     0.175
+    ],
+    [
+     -0.558,
+     0.128,
+     -0.376,
+     0.234
+    ]
+   ]
+  },
+  {
+   "what": "screw 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "2.0 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    2,
+    2.9
+   ],
+   "box": [
+    [
+     -0.509,
+     -0.407,
+     -0.402,
+     -0.323
+    ],
+    [
+     -0.994,
+     -0.419,
+     -0.994,
+     -0.419
+    ]
+   ]
+  },
+  {
+   "what": "screw 3",
+   "rule": "works",
+   "ok": true,
+   "detail": "3.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    3.2,
+    4.1
+   ],
+   "box": [
+    [
+     0.898,
+     0.199,
+     0.996,
+     0.311
+    ],
+    [
+     -0.177,
+     0.168,
+     0.025,
+     0.285
+    ]
+   ]
+  },
+  {
+   "what": "screw 4",
+   "rule": "works",
+   "ok": true,
+   "detail": "3.9 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    3.9,
+    4.8
+   ],
+   "box": [
+    [
+     -0.146,
+     -0.444,
+     -0.048,
+     -0.343
+    ]
+   ]
+  },
+  {
+   "what": "screw 5",
+   "rule": "works",
+   "ok": true,
+   "detail": "5.0 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    5,
+    5.9
+   ],
+   "box": [
+    [
+     -0.086,
+     0.172,
+     0.026,
+     0.287
+    ]
+   ]
+  },
+  {
+   "what": "screw 6",
+   "rule": "works",
+   "ok": true,
+   "detail": "5.7 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    5.7,
+    6.6
+   ],
+   "box": [
+    [
+     -0.047,
+     -0.444,
+     0.023,
+     -0.347
+    ],
+    [
+     -0.966,
+     -0.45,
+     -0.833,
+     -0.354
+    ]
+   ]
+  },
+  {
+   "what": "screw 7",
+   "rule": "works",
+   "ok": true,
+   "detail": "6.9 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    6.9,
+    7.8
+   ],
+   "box": [
+    [
+     0.432,
+     0.158,
+     0.498,
+     0.247
+    ]
+   ]
+  },
+  {
+   "what": "screw 8",
+   "rule": "works",
+   "ok": true,
+   "detail": "7.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    7.6,
+    8.5
+   ],
+   "box": [
+    [
+     0.3,
+     -0.408,
+     0.486,
+     -0.351
+    ],
+    [
+     0.086,
+     -0.428,
+     0.203,
+     -0.326
+    ]
+   ]
+  }
+ ]
+}

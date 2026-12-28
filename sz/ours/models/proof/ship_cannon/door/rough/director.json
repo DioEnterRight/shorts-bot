@@ -1,0 +1,67 @@
+{
+ "id": "ship_cannon",
+ "stage": "rough",
+ "module_sha": "949148f3cfd4ca8e",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "949148f3cfd4ca8e+5363e5cede8af401+rough",
+  "sight": "2339",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "No door on this model. The motions list only gun elevation (0-5 deg on the trunnions, quoin drawn back) and truck rolling. Elevation is too small to see in the motion_pairs gun cell, as expected for 5 deg, and nothing slides or vanishes. Both truck cells show the same wheel turned about its axletree, centred on the hub, with no slide or shrink.",
+   "2": "Not applicable: it is a solid cast-iron gun on a wooden carriage, with no cavity to open. The parts I can see are the stepped wooden cheeks, a trunnion cap-square with its eye-bolt, an iron ring bolt, a rope breeching with a coiled end, bolt heads, an axletree end with a linchpin, and a truck face with a ring and rivets. These sit at different depths, so it reads as a real object and not a flat picture.",
+   "3": "None found in the frames I opened (t00.38, t04.12, t08.62, t13.12, t17.62 and the motion_pairs sheet). The cheek-to-axletree gap and the gap between the cheeks show the grass behind them with clean edges, which fits a truck carriage. The rope and ring bolt touch the cheek and do not pass through it.",
+   "4": "Mostly. From t08.62 on, the wood, iron and rope are lit and in focus. At t00.38 and t04.12 the barrel is almost black in shadow, so its mouldings and its broad arrow are hard to read. This is a stage-light issue, not a model fault.",
+   "5": "Nothing wrong. The gun pivots on its trunnions and the trucks rotate about their axles. Both match a naval truck carriage, and the pairs show no slide or part that cannot move there.",
+   "6": "No hole, torn face, floating part or part passing through another in the frames I opened. The far-side truck is visible and sits under the cheek. The barrel rests in the trunnion seat. I did not open every frame of the 25-frame strip.",
+   "7": "Not judged: side_by_side.jpg was not in my file list. On the stills alone, the make quality is good: wood grain, a bevelled stepped cheek, a bored iron surface, rope with twist, truck rings and rivets. I see nothing clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.38-4.12 s",
+    "what": "The barrel is nearly black in these frames, so the mouldings and broad arrow barely read on a phone.",
+    "fix": "Optional: lift the fill light, or move the camera so the barrel catches the sun, as in t08.62-t17.62."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The model matches the facts: a 6-pounder naval gun on a truck carriage with two fore and two hind trucks, trunnions, rope breeching and ring bolts. The emblem and rope details are assumed [A], not sourced.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.38.jpg",
+  "t01.12.jpg",
+  "t01.88.jpg",
+  "t02.62.jpg",
+  "t03.38.jpg",
+  "t04.12.jpg",
+  "t04.88.jpg",
+  "t05.62.jpg",
+  "t06.38.jpg",
+  "t07.12.jpg",
+  "t07.88.jpg",
+  "t08.62.jpg",
+  "t09.38.jpg",
+  "t10.12.jpg",
+  "t10.88.jpg",
+  "t11.62.jpg",
+  "t12.38.jpg",
+  "t13.12.jpg",
+  "t13.88.jpg",
+  "t14.62.jpg",
+  "t15.38.jpg",
+  "t16.12.jpg",
+  "t16.88.jpg",
+  "t17.62.jpg"
+ ]
+}

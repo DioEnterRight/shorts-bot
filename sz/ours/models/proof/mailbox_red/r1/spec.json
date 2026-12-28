@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "4 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'mailbox', 'power': 'none', 'era': [1913, 1955], 'region': 'US', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [0.3935, 1.5234, 0.2426] m vs target [0.394, 1.52, 0.241] (worst 0.7%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "103984 triangles (budget 150000)"
+  },
+  {
+   "rule": "motions",
+   "ok": true,
+   "detail": "2 parts work, 0 without motion, limits or source"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "2 grip points (not hand-held)"
+  }
+ ],
+ "angles": 4,
+ "size": [
+  0.3935,
+  1.5234,
+  0.2426
+ ],
+ "triangles": 103984
+}

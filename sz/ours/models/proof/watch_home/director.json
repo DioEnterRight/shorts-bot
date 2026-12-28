@@ -1,0 +1,54 @@
+{
+ "id": "watch_home",
+ "module_sha": "7d7baa8de06fdc82",
+ "hands_sha": "de591034a28a823c",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "7d7baa8de06fdc82+de591034a28a823c",
+  "sight": "6622",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, it reads as an English pair-cased verge of about 1772. It has a silver outer case and a separate inner bezel ring (t0, t1), a bow and pendant ring, and a beetle hour hand with a poker minute hand. The Roman numerals stand radially with VI, VII and VIII on their heads, as on real verge dials. The Arabic minute track outside them is right for the period. The open view (t2) shows a hinged gilt movement with engraved foliage, a pierced balance cock with spring and a small regulator dial, which is verge-style. Nothing belongs to another type, era or region. Notes only: the dial is cream with a gold sunburst, where the facts say white enamel, and the sunburst is unsourced. The hands are black rather than blued steel.",
+   "2": "Nothing floats, tears or shows a hole. The gap between the inner bezel and the outer case is a real step in the design with clean edges. The lifted movement in t2 hangs on a hinge at the case rim, and the empty case bowl is a real open part. The small gold tab at the bezel top at t0 and t1 reads as a hinge or catch. In t1 the bow ring crosses the lens because of the close camera, which is fine. No seams or unfinished parts.",
+   "3": "The 0.05 x 0.02 x 0.07 m scale matches the 50.5 mm real watch. On the mitten in the grip crops the watch is about 40% of the mitten width, which fits a held hero prop at 1.3-1.5x real size and reads clearly on a phone.",
+   "4": "Yes. The silver has soft bevels that catch the light, the enamel dial and gilt engraved movement are readable, and the shapes are clean PBR. The wood table is more muted and blurred than the look pack's saturated flats, but it works as a backdrop. The cool silver sits well against the warm wood.",
+   "5": "Ours is at least as well made as the coffee_pot. It has bevelled bezels, a detailed dial with a minute track and numerals, and an engraved interior that the pot lacks. Nothing is clearly worse. The silver is slightly flat and grey in the wide shot, which is a taste point."
+  },
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "r8 t0-t1",
+    "what": "The dial reads cream with a gold sunburst. The facts say white enamel, and the sunburst is unsourced.",
+    "fix": "Optional: whiten the dial and drop or tone down the sunburst."
+   },
+   {
+    "severity": "note",
+    "time": "r8 t2",
+    "what": "The movement shows no fusee or chain, which a verge normally has. The facts do not source the works' layout [A].",
+    "fix": "Optional detail only."
+   },
+   {
+    "severity": "note",
+    "time": "2.1 s and 5.0 s",
+    "what": "The watch lies face-on on the open mitten, as the facts describe. It rests on the palm with no clipping and no gap. Both crops are identical, with no jump.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}

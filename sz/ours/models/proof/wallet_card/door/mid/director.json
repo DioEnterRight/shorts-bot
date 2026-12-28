@@ -1,0 +1,54 @@
+{
+ "id": "wallet_card",
+ "stage": "mid",
+ "module_sha": "2fc91a01093e3241",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "2fc91a01093e3241+04acf6838a38b083+mid",
+  "sight": "1620",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. At 1.5 s the cover lifts from its right edge and swings up on the spine at the left, standing almost upright at about 1.5 s (strip1, frame 4). It then lies open to the left of the base by 2.0 s. It turns about the hinge and does not slide, shrink or vanish. The spine fold is visible in the closed frames at 0.5 to 1.0 s. The folded notes are drawn up out of the note pocket at 9 to 11 s and sink back by 12 s.",
+   "2": "Yes, a real inside at several depths. The right half has a linen-lined pocket block with a stitched leather front and two thin slot edges. Three cards sit in it, stacked at different depths: blue PAY CARD, red SAVINGS CLUB and cream PUBLIC LIBRARY. A sage-green folded note stands behind them. The left half has a slip pocket panel with a gold edge line. The spine band between the halves is dark leather.",
+   "3": "No hole, see-through wall or clipping that I can see. The beige linen rim around the pockets is a real lining edge, and the cards come out of behind the leather pocket front cleanly. The cover swings without passing through the base. The dark left panel at 2.0 s is cast shadow, not a missing face.",
+   "4": "Yes. The pockets, the card faces and the printing (chip, number dots, barcode, READER/MEMBER) are lit and sharp at every still. The left panel is darker at 2.0 s but still readable, and it is lighter by 3.3 s. The look matches the warm, soft light of the two look_pack frames.",
+   "5": "The three pairs are right for a bifold wallet. The cover swings up on the spine, not slides. The card slides out of its slot, and the folded notes come up out of their pocket. Nothing is a hinged part that slides or a part that cannot move there.",
+   "6": "No hole, flat picture standing in for a part, floating part or pass-through. The card faces are thin solid slabs with rounded corners and visible edges. The notes have a folded sheet with a thick edge. The cards and notes at 8.7 to 10.0 s lie over the leather and do not sink into it.",
+   "7": "side_by_side.jpg was not among the files given, so I cannot compare it. I will not invent a finding."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "2.0 s",
+    "what": "The left slip-pocket panel is a plain flat panel with one edge line and little depth. It is also in shadow from the lifted cover. This is acceptable for a slip pocket.",
+    "fix": "Optional: add a visible pocket-mouth thickness."
+   },
+   {
+    "severity": "note",
+    "time": "whole",
+    "what": "Size is 11.6 x 9.8 cm with three cards and two notes, matching the facts. The inside contents are marked [A] in the facts, so the card names and colours are taste, not faults.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.67.jpg",
+  "t02.00.jpg",
+  "t03.33.jpg",
+  "t04.67.jpg",
+  "t06.00.jpg",
+  "t07.33.jpg",
+  "t08.67.jpg",
+  "t10.00.jpg",
+  "t11.33.jpg"
+ ]
+}

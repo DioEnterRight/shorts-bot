@@ -1,91 +1,97 @@
-// props/mail_van.js (Cons & Coins, on the ORG engine): a 1960s RAILWAY MAIL VAN with a SLIDING SIDE DOOR on each side and MAIL SACKS inside.
-// Made for the staging rule "a prop comes out of a vehicle through an opening that is open" (sz/ours/CONTINUITY.md §2): the doors are real parts that slide
-// open along their top rail, the doorway is a real hole in the side wall, the sacks sit on the floor and on racks inside and can be handed out one by one.
-// Steel body with a ribbed lower panel, a maroon livery with a cream line and 'ROYAL MAIL'-free fictional lettering ('MAIL'), arched roof with vents, sorting racks
-// (pigeon holes) along the far wall, a warm lamp inside at night, bogies like props/coach.js. Clean PBR 3D (kit/mat.js), small bevels, no outlines.
-// Units: metres. Local frame as props/coach.js: +X forward, +Y up, y = 0 = top of the rail, van centre at x = 0, track centre z = 0; the +Z side faces the camera.
-//   const V = await build(ctx, { livery = 'maroon' | 'green', sacks = 12, text = 'MAIL', parent })  → { group, dims, anchors, sacks, set, doorOpen }
-//   V.set({ door = 0..1 (both doors, or { L, R } with R = the +Z side), lit = 0..1, wheel })     door 0 = closed, 1 = open (slides toward -X by DOOR_W)
-//   anchors (LOCAL; group.localToWorld for world): doorSill (centre of the +Z doorway on the floor edge), doorSillB (the -Z side), handOut (where a hand inside
-//     passes a sack out, 1.0 m above the floor in the +Z doorway), floor (centre of the floor), stack (top of the sack stack behind the +Z door)
-//   sacks = [Mesh …] named 'mail sack N', children of the van group; take one out with lib/staging.js track (its first key: { t, rest: world point } = where it lies).
-//   doorOpen(i) = the opening share of door i ('R' or 'L'); use with lib/staging.js doorGate(() => V.doorOpen('R'), t) before anything passes.
-// demo(ctx): ?m=props/mail_van — t 0–1 closed / door opening (+Z side, three-quarter), 2 open door close, 3 night with the lamp lit.
-import * as M from '../kit/mat.js';
-import * as L from '../core/layout.js';
-import * as Lt from '../kit/letter.js';
-const { THREE, G } = M;
-const PI = Math.PI;
-const BL = 12.4, HL = BL / 2, BW = 2.82, HW = BW / 2, FLOOR = 1.22, WALLT = 3.55, DOOR_W = 1.7, DOOR_H = 2.05, DOOR_X = 1.2, TRKX = 4.6, AXB = 1.05, RW = .46, ZW = L.GAUGE / 2 + .0425;
-export const LIVERY = { maroon: { body: '#6e1f24', line: '#e7d7b0', roof: '#2e2b2b', text: 'MAIL' }, green: { body: '#1f5c3a', line: '#e7d7b0', roof: '#2b2f2c', text: 'MAIL' } };
+// props/mail_van.js (Cons & Coins, on the ORG engine): a 50 ft bogie railway MAIL VAN of the 1950s and 1960s, whole, after the LMS Post Office Sorting Van of diagram 2052; maroon (or green), a fictional railway,
+// lettered 'MAIL' and nothing else. Load doors that slide inside the body on their rails, a crew door, barred windows that drop, end doors in their gangways, two bogies with turning wheels, brake gear, screw couplings.
+// Inside: sorting frame with letters over its counter, cupboard, table with a drawer, stool, open bags on hooks, twelve sacks, parcels, heater, brake valve, lamps. Shapes: sz/ours/blender/mail_van.py.
+// Facts, sources and what is assumed: sz/ours/models/proof/mail_van/rounds.md. The big travelling post office of 1963 is another model (props/br_pos_van.js).
+// Units: metres. Local frame: +X forward, +Y up, y = 0 = top of the rail, van centre at x = 0, track centre z = 0; the +Z side faces the camera. 16.36 over buffers, body 15.24 x 2.74.
+//   const V = await build(ctx, { livery = 'maroon' | 'green', sacks = 12, text = 'MAIL', lit = 1, scale = 1, parent })  → { group, dims, anchors, sacks, doors, set, doorOpen, opens, sections, walk }
+//   V.set({ door = 0..1 (both load doors, or { R, L } with R = the +Z side), lit = 0..1 (roof lamps), wheel = radians the wheels have turned, bogie = [degrees, degrees], open = { '<part>': 0..1 } })
+//   the load doors slide towards -X behind the side. Parts: main door right|left, crew door, crew window, window right|left, end door 1|2 (1 = +X), cupboard door, table drawer, stool seat, heater wheel, emergency brake handle,
+//   light switch (0 = half the lamps' light, 1 = all of it), bogie 1|2, wheelset 1..4, screw coupling 1|2
+//   anchors (LOCAL; group.localToWorld for world): doorSill (centre of the +Z doorway on the floor edge), doorSillB (the -Z side), handOut (where a hand inside passes a sack out), floor, stack (top of the sacks beside the +Z door),
+//     crewDoor, sorter (where a sorter stands), table
+//   sacks = [Group …] named 'mail sack N', children of the van; take one out with lib/staging.js track (its first key: { t, rest: world point } = where it lies). 9 and 10 stand free behind the +Z door.
+//   doorOpen(i) = the opening share of load door i ('R' or 'L'); use with lib/staging.js doorGate(() => V.doorOpen('R'), t) before anything passes.
+import * as THREE from 'three';
+import * as MESH from './mail_van_mesh.js';
+import { kit, own, painted, used, thing, finer, RAD } from '../lib/thing.js';
 
-function sackGeo(seed) {   // a canvas mail sack: a soft rounded body, a gathered neck, a tied top
-  const pts = []; for (let i = 0; i <= 14; i++) { const u = i / 14, r = u < .78 ? .21 * Math.sin(Math.min(1, u / .78 * 1.15) * PI * .5 + .25) * (1 - .1 * Math.sin(u * 9 + seed)) : .21 * (1 - (u - .78) / .22 * .78); pts.push(new THREE.Vector2(Math.max(.035, r), u * .62)); }
-  const g = new THREE.LatheGeometry(pts, 18); g.scale(1, 1, .82); const p = g.attributes.position;
-  for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setX(i, p.getX(i) * (1 + .06 * Math.sin(y * 17 + seed * 3))); p.setY(i, y - .03 * Math.max(0, 1 - y / .2) * Math.cos(p.getX(i) * 8)); }
-  g.computeVertexNormals(); return g;
+export const LIVERY = { maroon: { body: '#6e1f24', line: '#e7d7b0', roof: '#4a4846', text: 'MAIL' }, green: { body: '#1f5c3a', line: '#e7d7b0', roof: '#4a4c4a', text: 'MAIL' } };
+const BL = 15.24, BW = 2.743, HW = BW / 2, FL = 1.27, DX = 1.20, DW = 1.14, DH = 1.81, ZI = 1.235, BY = FL + 1.18, V3 = (x, y, z) => new THREE.Vector3(x, y, z), plain = { normalMap: null, roughnessMap: null, clearcoatNormalMap: null };
+
+const letters = (text, col) => painted(1024, 256, (c, w, h, R) => { c.clearRect(0, 0, w, h); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 210px "Gill Sans", "Gill Sans MT", Arial, sans-serif'; const n = [...text], a = n.map(s => c.measureText(s).width), gap = Math.min(70, (w - 60 - a.reduce((p, q) => p + q, 0)) / Math.max(1, n.length - 1)); let x = (w - a.reduce((p, q) => p + q, 0) - gap * (n.length - 1)) / 2;
+  n.forEach((s, i) => { c.fillStyle = '#1b0d0c'; c.fillText(s, x + a[i] / 2 + 7, h / 2 + 15); c.fillStyle = col; c.fillText(s, x + a[i] / 2, h / 2 + 8); x += a[i] + gap; }); c.globalCompositeOperation = 'source-atop'; used(c, w, h, R, { stains: 26, a: .22, scratches: 160 }); }, { seed: 71 });
+const cloth = text => painted(1024, 512, (c, w, h, R) => { c.fillStyle = '#cdc3a8'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 4) { c.fillStyle = `rgba(110,96,70,${.03 + R() * .05})`; c.fillRect(0, y, w, 1.5); } for (let x = 0; x < w; x += 4) { c.fillStyle = `rgba(255,250,235,${.04 + R() * .06})`; c.fillRect(x, 0, 1.5, h); }
+  const g = c.createLinearGradient(0, h, 0, 0); g.addColorStop(0, 'rgba(70,55,35,.45)'); g.addColorStop(.28, 'rgba(70,55,35,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); used(c, w, h, R, { stains: 46, stain: '96,74,44', a: .16, scratches: 60 });
+  c.strokeStyle = 'rgba(84,70,46,.45)'; c.lineWidth = 3; c.setLineDash([10, 8]); for (const x of [4, 512]) { c.beginPath(); c.moveTo(x, 20); c.lineTo(x, 500); c.stroke(); } c.setLineDash([]); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 104px Arial, Helvetica, sans-serif';
+  for (const x of [256, 768]) { c.fillStyle = 'rgba(30,28,30,.80)'; c.fillText(text, x, 262); for (let i = 0; i < 130; i++) { c.fillStyle = `rgba(205,195,168,${.06 + R() * .12})`; c.fillRect(x - 150 + R() * 280, 208 + R() * 108, 16 + R() * 30, 1.5); } } }, { seed: 72 });
+const edges = () => painted(128, 128, (c, w, h, R) => { c.fillStyle = '#efe9da'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 5) { const v = 205 + R() * 45; c.fillStyle = `rgb(${v},${v - 6},${v - 22 - R() * 14})`; c.fillRect(0, y, w, 4); c.fillStyle = `rgba(70,56,38,${.35 + R() * .3})`; c.fillRect(0, y + 4, w, 1.2); } }, { seed: 73 });
+const envelope = k => painted(512, 256, (c, w, h, R) => { c.fillStyle = ['#eee7d5', '#d9c9a4', '#e6e2d8'][k]; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(28,34,70,.85)'; c.lineWidth = 3.5; for (let i = 0; i < 4; i++) { let x = 190 + i * 14; const y = 112 + i * 32, e = x + 150 + R() * 90; c.beginPath(); c.moveTo(x, y); while (x < e) { x += 5 + R() * 5; c.lineTo(x, y + (R() - .5) * 13); } c.stroke(); }
+  c.fillStyle = ['#8c2b2b', '#2f5a86', '#3f6b46'][k]; c.fillRect(424, 24, 62, 74); c.strokeStyle = '#f2ecdc'; c.lineWidth = 4; c.strokeRect(428, 28, 54, 66); c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.arc(455, 58, 17, 0, 7); c.fill(); c.strokeStyle = 'rgba(20,20,20,.6)'; c.lineWidth = 3; c.beginPath(); c.arc(408, 66, 36, 0, 7); c.stroke(); for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(300, 44 + i * 13); c.bezierCurveTo(325, 36 + i * 13, 348, 54 + i * 13, 372, 45 + i * 13); c.stroke(); } used(c, w, h, R, { stains: 8, a: .1, scratches: 12 }); }, { seed: 74 + k });
+const dial = () => painted(512, 512, (c, w) => { c.fillStyle = '#ece6d4'; c.fillRect(0, 0, w, w); c.strokeStyle = c.fillStyle = '#1b1814'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 46px Arial, sans-serif'; for (let i = 0; i <= 30; i++) { const a = (135 + i * 9) * RAD, q = i % 5 ? 20 : 40; c.lineWidth = i % 5 ? 4 : 9; c.beginPath(); c.moveTo(256 + Math.cos(a) * 222, 256 + Math.sin(a) * 222); c.lineTo(256 + Math.cos(a) * (222 - q), 256 + Math.sin(a) * (222 - q)); c.stroke(); if (i % 5 === 0) c.fillText(String(i), 256 + Math.cos(a) * 150, 256 + Math.sin(a) * 150); }
+  c.strokeStyle = '#a3221a'; c.lineWidth = 11; c.lineCap = 'round'; const a = (135 + 21 * 9) * RAD; c.beginPath(); c.moveTo(256 - Math.cos(a) * 44, 256 - Math.sin(a) * 44); c.lineTo(256 + Math.cos(a) * 178, 256 + Math.sin(a) * 178); c.stroke(); c.beginPath(); c.arc(256, 256, 20, 0, 7); c.fillStyle = '#a3221a'; c.fill(); }, { seed: 77 });
+
+export async function build(ctx, { parent = null, scale = 1, livery = 'maroon', sacks = 12, text = null, lit = 1 } = {}) {
+  const S = await kit(ctx), lv = LIVERY[livery] || LIVERY.maroon, steelPaint = (c, o, m = {}) => own(S.paint(c, o), { ...plain, ...m });
+  const canvas = c => own(S.cotton, { color: c, roughness: .95 }), sackM = own(S.cotton, { roughness: .95 }, cloth(lv.text)), N = S.cotton.normalMap.clone(); N.repeat.set(5, 2.4); N.needsUpdate = true; sackM.normalMap = N;
+  const opal = new THREE.MeshPhysicalMaterial({ color: '#efe9da', roughness: .35, clearcoat: .6, emissive: '#ffd9a0', emissiveIntensity: 0 }), clean = (m, g, w = .1, tone = .05) => { m.aged.U.uAgK.value.set(g, w, .4, 1); m.aged.U.uAgT.value.x = tone; return m; }, boards = clean(S.planks(steelPaint('#d9d0ae', { wear: .1, gloss: .35 }, { roughness: .62 }), { w: .115, len: 0, gap: .0035, bevel: .007, tone: .035 }), .10);   // clean() last: planks() makes a new material
+  const black = steelPaint('#35312d', { wear: .3, gloss: .25 }, { roughness: .72 }), teak = own(S.oak, { color: '#7d5231', roughness: .5 });
+  const mats = { maroon: clean(steelPaint(lv.body, { wear: .10, gloss: .75 }, { roughness: .40, envMapIntensity: 1.2 }), .45, .14, .06), cream: steelPaint(lv.line, { wear: .12, gloss: .6 }), roof: steelPaint(lv.roof, { wear: .2, gloss: .15 }, { roughness: .8 }), end_paint: steelPaint('#3b3533', { wear: .2, gloss: .35 }), black, door_paint: (m => { m.aged.U.uAgK.value.z = 0; return m; })(clean(steelPaint(lv.body, { wear: 0, gloss: .3 }, { roughness: .72, clearcoat: 0, envMapIntensity: .7 }), .3, 0, .06)),
+    lining: boards, ceiling: clean(steelPaint('#e2dcc8', { wear: .05, gloss: .1 }, { roughness: .92, clearcoat: 0 }), .10, .05, .04), teak, frame_wood: own(S.oak, { color: '#a87c48', roughness: .55 }), counter_top: own(S.oak_dark, { color: '#6a4526', roughness: .42 }), step_wood: S.timber_weathered, planks: S.planks(own(S.oak, { color: '#7a6248', roughness: .78 }), { w: .14, len: 2.4, gap: .004, bevel: .005, tone: .22 }),
+    tread: steelPaint('#5b5a57', { wear: .7, gloss: .2 }, { roughness: .7, metalness: .4 }), steel: S.steel, iron: S.cast_iron, spring: own(S.iron, { color: '#5a5450' }), buffer_steel: own(S.steel, { ...plain, roughness: .36, envMapIntensity: 1.1 }), axle_steel: S.iron, wheel_black: own(S.cast_iron, { color: '#2b2826' }), tyre: own(S.steel, { ...plain, color: '#8f8f8d', roughness: .38 }), brass: own(S.brass, { roughness: .34 }), copper: S.copper, bellows: own(S.leather, { color: '#262322', roughness: .8 }), rubber: S.rubber, slot: S.slot,
+    glass: own(S.glass, { opacity: .05 }), opal, bakelite: S.enamel_black, pipe: steelPaint('#8b887c', { wear: .3, gloss: .4 }), guard_green: steelPaint('#59624c', { wear: .35, gloss: .35 }), red_paint: steelPaint('#a3231b', { wear: .25, gloss: .6 }), barrow_paint: steelPaint('#3d5463', { wear: .5, gloss: .35 }), tin: S.paint('#2c3a33', { wear: .5, gloss: .4 }), enamel: S.enamel_white, tea: new THREE.MeshPhysicalMaterial({ color: '#3b1d0e', roughness: .08, clearcoat: 1 }),
+    canvas: canvas('#a79a7c'), sack: sackM, string: own(S.cotton, { color: '#8a7048' }), label: own(S.paper, { color: '#e2d6ba' }), paper: S.paper, kraft: S.kraft, book_green: own(S.leather, { color: '#2f4636' }), book_red: own(S.leather, { color: '#6e2620' }), bottle: own(S.celluloid, { color: '#23353f', roughness: .16 }), cork: own(S.oak, { color: '#b08a5a', roughness: .9 }) };
+  const num = (n, k) => Array.from({ length: k }, (_, i) => `${n} ${i + 1}`), sackN = num('mail sack', 12), bagN = num('hanging bag', 10), room = ['plank floor', 'lining', 'ceiling', 'sorting frame', 'sorting counter', 'counter leg', 'hook board', 'table top', 'table leg', 'stool', 'heater guard', 'heater pipe', 'letters', 'fire extinguisher', 'sack barrow', 'main door left', 'main door right', 'end door 1', 'end door 2', 'end lining', 'cupboard side', 'cupboard door', 'roof batten', 'window architrave', 'letter bundle 1', 'letter bundle 2', 'letter bundle 3', ...sackN, ...bagN, ...num('parcel', 4)];
+  const slab = (x0, x1, z) => [[x0, FL + .03, z], [x1, FL + .03, z], [x1, FL + DH - .02, z], [x0, FL + DH - .02, z]], turn = (name, deg, axis, motion, o = {}) => ({ name, deg, axis, motion, ...o });
+  const moves = [];
+  for (const [nm, s] of [['right', 1], ['left', -1]]) moves.push({ name: `main door ${nm}`, m: 1.18, axis: [-1, 0, 0], kind: 'slide', motion: 'slide', source: 'R', outline: slab(DX - DW / 2 + .01, DX + DW / 2 - .01, s * 1.215), eye: [DX + .07, 2.27, s * 4.2], inside: room.filter(n => n !== `main door ${nm}`), linked: num(`main door ${nm} roller`, 2) });
+  for (const [i, e] of [[1, 1], [2, -1]]) moves.push({ name: `end door ${i}`, m: .72, axis: [0, 0, -1], kind: 'slide', motion: 'slide', source: 'D', outline: [[e * 7.47, FL + .03, .06], [e * 7.47, FL + .03, .70], [e * 7.47, 3.15, .70], [e * 7.47, 3.15, .06]], eye: [e * 9.5, 2.23, .38], inside: room.filter(n => n !== `end door ${i}`), linked: num(`end door ${i} roller`, 2) });
+  moves.push({ name: 'crew door', deg: 88, axis: [0, -1, 0], kind: 'hinge', motion: 'swing', outline: slab(5.37, 5.99, 1.262), eye: [5.62, 2.2, 3.4], inside: room }, { name: 'crew window', m: .47, axis: [0, -1, 0], motion: 'let down' }, { name: 'window right', m: .63, axis: [0, -1, 0], motion: 'let down', behind: 'the wall it goes down into' }, { name: 'window left', m: .63, axis: [0, -1, 0], motion: 'let down', behind: 'the wall it goes down into' },
+    { name: 'cupboard door', deg: 100, axis: [0, 1, 0], kind: 'hinge', motion: 'swing', outline: [[-1.47, FL + .08, -.655], [-.93, FL + .08, -.655], [-.93, FL + .66, -.655], [-1.47, FL + .66, -.655]], eye: [-1.25, 2.0, .45], inside: ['ledger 1', 'ledger 2', 'tin box', 'ball of string', 'ink bottle 1', 'ink bottle 2', 'cupboard shelf', 'cupboard back', 'cupboard side'] },
+    { name: 'table drawer', m: .30, axis: [0, 0, 1], motion: 'drawn out' }, turn('stool seat', 360, [0, 1, 0], 'turns', { at: 'middle' }), turn('heater wheel', 270, [0, 1, 0], 'wheel', { at: 'middle' }), turn('emergency brake handle', 70, [0, 0, 1], 'pulled down'), turn('light switch', 60, [0, 0, 1], 'knob', { at: 'middle' }),
+    turn('bogie 1', 3, [0, 1, 0], 'steers in a curve', { at: 'middle', min: 2 }), turn('bogie 2', 3, [0, -1, 0], 'steers in a curve', { at: 'middle', min: 2 }), ...[1, 2, 3, 4].map(i => turn(`wheelset ${i}`, 360, [0, 0, -1], 'rolls', { at: 'middle', behind: 'the bogie frame, its axle boxes and springs' })), turn('screw coupling 1', 70, [0, 0, 1], 'lifted to the next hook'), turn('screw coupling 2', 70, [0, 0, -1], 'lifted to the next hook'));
+  const lamps = [], Z = V3(0, 0, 1), Y = V3(0, 1, 0), X = V3(1, 0, 0), q = new THREE.Quaternion();
+  const K = thing('mail van', { MESH, mats, parent, scale, moves, state: { lit, wheel: 0, bogie: [0, 0] },
+    after: (st, node, home, k) => { const on = st.lit * (.55 + .45 * k('light switch')); for (const l of lamps) l.intensity = l.userData.full * on; opal.emissiveIntensity = 2.0 * on; for (let i = 1; i < 5; i++) node[`wheelset ${i}`].quaternion.setFromAxisAngle(Z, -st.wheel - 360 * RAD * k(`wheelset ${i}`)); for (const i of [1, 2]) node[`bogie ${i}`].quaternion.setFromAxisAngle(Y, RAD * (st.bogie[i - 1] + (i === 1 ? 3 : -3) * k(`bogie ${i}`)));
+      for (const n of ['right', 'left']) for (const i of [1, 2]) node[`main door ${n} roller ${i}`].quaternion.setFromAxisAngle(Z, 1.18 * k(`main door ${n}`) / .030); for (const e of [1, 2]) for (const i of [1, 2]) node[`end door ${e} roller ${i}`].quaternion.setFromAxisAngle(X, -.72 * k(`end door ${e}`) / .030); },
+    sections: [{ name: 'mail room', box: [[-7.42, FL + .01, -1.2], [7.42, 3.6, 1.2]], eye: [.2, 2.75, .15], parts: room }],
+    fixed: { 'door jamb': 'built', 'door rail': 'the door runs on it', 'door guide': 'the door runs in it', 'window architrave': 'built', 'window bar': 'screwed on, against thieves', 'crew window bar': 'screwed on', 'crew door stop': 'built', 'crew door hinge': 'its leaf turns', 'heater valve': 'its wheel turns', 'brake valve': 'its handle turns', 'switch box': 'its knob turns', 'end jamb': 'built' },
+    drawn: { lettering: 'paint on the side', 'gauge dial': 'a printed dial', 'envelope face': 'ink and a stamp on paper' },
+    anchors: { doorSill: [DX, FL, HW], doorSillB: [DX, FL, -HW], handOut: [DX, FL + 1.0, HW - .1], floor: [0, FL, 0], stack: [2.62, FL + .70, .88], crewDoor: [5.68, FL, HW], sorter: [-3.9, FL, -.25], table: [3.1, FL + .755, -.93] },
+    walk: { legs: [{ name: 'along the van', keys: [[0.0, -10.3, 2.15, 0.62, -7.6, 2.05, 0.37, 44], [2.0, -10.7, 2.0, 1.5, -7.8, 1.6, 0.28, 44], [4.0, -8.9, 1.5, 3.5, -7.1, 1.1, 0.7, 44], [6.2, -5.4, 1.0, 3.9, -5.2, 0.75, 0.9, 48], [8.6, -1.8, 1.7, 5.0, -2.4, 1.6, 0.9, 46], [11.0, 1.9, 2.0, 4.9, 1.2, 1.9, 0.6, 46], [13.4, 4.1, 2.1, 4.6, 3.8, 2.0, 1.2, 46], [15.6, 5.9, 2.0, 4.0, 5.65, 1.9, 1.2, 42], [17.6, 5.7, 1.0, 3.9, 4.7, 0.75, 0.9, 47], [19.6, 9.4, 1.2, 3.6, 6.6, 0.8, 0.8, 44], [21.6, 10.4, 2.1, 0.85, 7.6, 2.0, 0.36, 44], [24, 11.0, 2.0, 1.7, 7.9, 1.5, 0.25, 44]] },
+      { name: 'inside', keys: [[24.1, -6.95, 2.95, .40, -4.4, 2.35, -.6, 62], [27.0, -4.8, 2.90, .42, -2.6, 2.2, -.8, 62], [29.6, -2.5, 2.78, .50, -1.2, 1.75, -.85, 60], [32.2, -.5, 2.80, .42, .85, 2.2, -1.1, 62], [34.8, 1.5, 2.85, .30, 3.0, 2.15, -1.1, 60], [37.4, 2.9, 2.85, .35, 3.9, 1.8, -1.1, 58], [39.8, 4.3, 2.85, -.10, 5.1, 2.4, 1.1, 58], [42.2, 6.3, 2.85, -.30, 6.4, 2.55, 1.1, 56]] }],
+      at: { 'screw coupling 1': 22.9, 'end door 1': 21.4, 'wheelset 1': 18.75, 'bogie 1': 17.5, 'wheelset 2': 16.8, 'crew window': 14.6, 'crew door': 15.7, 'window right': 13.1, 'main door right': 11.1, 'wheelset 3': 6.9, 'bogie 2': 6.1, 'wheelset 4': 5.2, 'screw coupling 2': 2.2, 'end door 2': 0.5, 'cupboard door': 28.8, 'main door left': 31.3, 'window left': 33.2, 'table drawer': 34.4, 'stool seat': 35.3, 'heater wheel': 36.8, 'light switch': 39.0, 'emergency brake handle': 41.0 } } });
+  delete K.plain;
+  // ── paint and prints ──
+  const print = (map, geo, at, ry, name, o = {}) => { const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ map, roughness: .45, ...o })); m.name = name; m.receiveShadow = true; m.position.set(...at); m.rotation.y = ry; K.inner.add(m); return m; };
+  const mail = letters(text ?? lv.text, lv.line); for (const s of [1, -1]) print(mail, new THREE.PlaneGeometry(1.76, .44), [-3.12, 2.375, s * (HW + .0015)], s > 0 ? 0 : Math.PI, 'lettering', { transparent: true, alphaTest: .4, clearcoat: .4 }).renderOrder = 1;
+  print(dial(), new THREE.CircleGeometry(.068, 48), [6.46, BY + .37, 1.1885], Math.PI, 'gauge dial');
+  // ── the letters: one bundle and one loose letter in most pigeon holes ──
+  const R = (() => { let s = 20527; return () => (s = (s * 16807) % 2147483647) / 2147483647; })(), M4 = new THREE.Matrix4(), e = new THREE.Euler(), tones = ['#f3ecd9', '#e9dfc4', '#d9c49a', '#f5f1e6', '#cfb487', '#e6e3da'].map(c => new THREE.Color(c)), stack = new THREE.MeshStandardMaterial({ map: edges(), roughness: .9, envMapIntensity: .5 });
+  { const A = []; for (let b = 0; b < 3; b++) for (let i = 0; i < 16; i++) for (let j = 0; j < 6; j++) { if (R() < .14) continue; const x = -6.9 + 2 * b + (i + .5) / 8, w = .088 + R() * .016, h = .016 + R() * R() * .075, y = FL + .8175 + .125 * j, z = -.935 - .118 - R() * .025, edge = i === 0 ? .010 : i === 15 ? -.010 : 0; A.push([x + edge, y + h / 2, z, w - Math.abs(edge) * .6, h, .20 + R() * .02, (R() - .5) * .04]); if (R() < .72) A.push([x + edge, y + h + .0022, z + .004 + R() * .012, w - .008 - Math.abs(edge), .004, .205, (R() - .5) * .05]); }
+    const m = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), stack, A.length); A.forEach(([x, y, z, w, h, d, r], i) => { m.setMatrixAt(i, M4.compose(V3(x, y, z), q.setFromEuler(e.set(0, r, 0)), V3(w, h, d))); m.setColorAt(i, tones[Math.floor(R() * 6)]); }); m.name = 'letters'; m.castShadow = m.receiveShadow = true; m.computeBoundingBox(); m.computeBoundingSphere(); K.inner.add(m); }
+  // ── bundles and single letters that lie about: each a thing of its own ──
+  const faces = [0, 1, 2].map(k => new THREE.MeshStandardMaterial({ map: envelope(k), roughness: .9, envMapIntensity: .5 })), side = [0, 1, 2].map(k => { const m = stack.clone(); m.color.copy(tones[k]); return m; }), box = (w, h, d, k) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [side[k], side[k], faces[k], side[k], side[k], side[k]]);
+  const lay = (name, x, y, z, ry, h, k, tied) => { const g = new THREE.Group(); g.name = name; g.position.set(x, y, z); g.rotation.y = ry; const b = box(.225, h, .112, k); b.position.y = h / 2; g.add(b); if (tied) for (const [w, d] of [[.227, .003], [.003, .114]]) { const s = new THREE.Mesh(new THREE.BoxGeometry(w, h + .003, d), mats.string); s.position.y = h / 2; g.add(s); } g.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.name = name; } }); K.inner.add(g); };
+  const CT = FL + .80, TY = FL + .755; [[-6.45, CT, -.79, .2, .075, 0, 1], [-5.35, CT, -.80, -.25, .060, 1, 1], [-4.35, CT, -.78, .1, .085, 2, 1], [-3.35, CT, -.80, 1.3, .055, 0, 1], [-2.05, CT, -.79, -.1, .070, 1, 1], [3.44, TY + .009, -1.08, .05, .045, 0, 1], [3.44, TY + .009, -.92, -.06, .032, 2, 1], [3.44, TY + .009, -.80, .03, .022, 1, 1]].forEach((a, i) => lay(`letter bundle ${i + 1}`, ...a));
+  [[-5.95, CT, -.76, .5, 0], [-5.75, CT, -.80, -.3, 2], [-4.85, CT, -.75, .15, 1], [-3.85, CT, -.78, -.6, 0], [-2.75, CT, -.77, .35, 2], [-2.50, CT, -.80, -.15, 0], [-1.45, CT, -.78, .2, 1], [2.80, TY, -.80, .25, 0]].forEach(([x, y, z, r, k], i) => lay(`letter ${i + 1}`, x, y, z, r, .0026, k, 0));
+  // ── light of its own ──
+  for (const x of [-5.6, -2.2, 1.4, 4.9]) { const l = new THREE.PointLight('#ffdca6', 0, 7, 1.5); l.userData.full = 6; l.position.set(x, 3.02, .05); K.inner.add(l); lamps.push(l); }
+  for (const n of ['table drawer', 'main door right', 'main door left', 'end door 1', 'end door 2', 'window right', 'window left', 'crew window', ...bagN]) K.node[n].userData.szFixed = true;   // they hang in runners or on hooks
+  for (const n of bagN) K.node[n].traverse(o => { if (o.isMesh) o.castShadow = false; });   // thin limp cloth: its own shadow fell on its bends in steps
+  // ── what the films call ──
+  const all = sackN.map(n => K.node[n]); all.forEach((g, i) => { if (i >= sacks) g.removeFromParent(); }); K.sacks = all.slice(0, sacks); K.doors = { R: K.node['main door right'], L: K.node['main door left'] };
+  const pose = K.set; K.set = ({ door, ...p } = {}) => { if (door != null) { const d = typeof door === 'number' ? { R: door, L: door } : door; p.open = { ...p.open }; for (const [k, n] of [['R', 'main door right'], ['L', 'main door left']]) if (d[k] != null) p.open[n] = Math.max(0, Math.min(1, d[k])); } pose(p); return K; };
+  K.doorOpen = k => K.state.open[k === 'L' ? 'main door left' : 'main door right'] ?? 0;
+  K.dims = { ...K.dims, L: BL, W: BW, floorY: FL, roofTop: 3.775, door: { x: DX, w: DW, h: DH } }; return K.set({});
 }
-
-export async function build(ctx, o = {}) {
-  await Lt.ready();
-  const lv = LIVERY[o.livery || 'maroon'], group = new THREE.Group(); group.name = 'mail van'; (o.parent || ctx.scene).add(group);
-  const body = M.paint(lv.body, { rough: .3, coat: .8 }), line = M.paint(lv.line, { rough: .35, coat: .6 }), roofM = M.paint(lv.roof, { rough: .62, coat: .2 }), dark = M.paint('#17181c', { rough: .45, coat: .3 }),
-    iron = M.iron(.55), steel = M.steel(), wood = M.timber('#7a5634'), canvas = M.paint('#b9a274', { rough: .92, coat: 0 }), canvasD = M.paint('#9c875d', { rough: .95, coat: 0 }), rope = M.paint('#5b4630', { rough: .9, coat: 0 });
-  const add = (geo, mat, par = group, cast = true) => { const m = new THREE.Mesh(geo, mat); m.castShadow = cast; m.receiveShadow = true; par.add(m); return m; }, box = (w, h, d, x, y, z, mat, r = .012, par) => add(G.rbox(w, h, d, r).translate(x, y, z), mat, par);
-  // ── side walls with the doorway (one board with a hole), ribbed lower panel, cream line, end walls ──
-  { const sh = new THREE.Shape(); sh.moveTo(-HL, FLOOR - .12); sh.lineTo(HL, FLOOR - .12); sh.lineTo(HL, WALLT); sh.lineTo(-HL, WALLT); sh.closePath();
-    const h = new THREE.Path(); h.moveTo(DOOR_X - DOOR_W / 2, FLOOR); h.lineTo(DOOR_X + DOOR_W / 2, FLOOR); h.lineTo(DOOR_X + DOOR_W / 2, FLOOR + DOOR_H); h.lineTo(DOOR_X - DOOR_W / 2, FLOOR + DOOR_H); h.closePath(); sh.holes.push(h);
-    const wg = new THREE.ExtrudeGeometry(sh, { depth: .06, bevelEnabled: false }); for (const s of [-1, 1]) add(wg.clone().translate(0, 0, s > 0 ? HW - .06 : -HW), body);
-    for (const s of [-1, 1]) { for (let i = 0; i < 22; i++) { const x = -HL + .35 + i * (BL - .7) / 21; if (Math.abs(x - DOOR_X) < DOOR_W / 2 + .12) continue; box(.05, .62, .025, x, FLOOR + .32, s * (HW + .01), body, .01); }
-      box(BL + .02, .05, .02, 0, FLOOR + .9, s * (HW + .014), line, .004); box(BL + .04, .14, .05, 0, FLOOR - .12, s * (HW - .02), dark);
-      box(DOOR_W + .5, .06, .07, DOOR_X - DOOR_W * .45, FLOOR + DOOR_H + .12, s * (HW + .05), iron, .01); box(DOOR_W + .5, .04, .05, DOOR_X - DOOR_W * .45, FLOOR - .02, s * (HW + .04), iron, .01); }   // door top rail and bottom guide
-    for (const s of [-1, 1]) box(.06, WALLT - FLOOR + .12, BW, s * (HL - .03), (WALLT + FLOOR - .12) / 2, 0, body); }
-  // ── lettering on the +Z side (fictional), left of the door ──
-  { const cv = Lt.canvas(1024, 160), c = cv.getContext('2d'); Lt.type(c, lv.text, 512, 80, { size: 104, maxW: 980, sp: 40, fill: lv.line, line: 'rgba(0,0,0,.4)', lw: .04 });
-    const m = new THREE.MeshStandardMaterial({ map: Lt.tex(cv), transparent: true, roughness: .4 }); const pl = add(new THREE.PlaneGeometry(2.6, .4).translate(-3.6, FLOOR + 1.55, HW + .015), m, group, false); pl.renderOrder = 1; }
-  // ── roof: an arc with torpedo vents ──
-  { const sh = new THREE.Shape(); sh.moveTo(-HW - .06, 0); sh.quadraticCurveTo(0, .55, HW + .06, 0); sh.lineTo(HW + .06, -.06); sh.quadraticCurveTo(0, .48, -HW - .06, -.06); sh.closePath();
-    add(new THREE.ExtrudeGeometry(sh, { depth: BL + .1, bevelEnabled: false, curveSegments: 16 }).rotateY(PI / 2).translate(-HL - .05, WALLT, 0), roofM);
-    for (let i = 0; i < 5; i++) { const v = add(new THREE.CylinderGeometry(.09, .11, .2, 12).translate(-HL + 1.6 + i * 2.3, WALLT + .58, 0), dark); v.castShadow = false; } }
-  // ── the doors: one panel per side in its own group (slides along -X), a window and a handle ──
-  const doors = {};
-  for (const [k, s] of [['R', 1], ['L', -1]]) { const d = new THREE.Group(); d.name = `mail van door ${k}`; d.position.set(DOOR_X, FLOOR, s * (HW + .045)); group.add(d);
-    box(DOOR_W + .04, DOOR_H + .04, .04, 0, DOOR_H / 2, 0, body, .012, d); for (let i = 0; i < 6; i++) box(.05, .62, .02, -DOOR_W / 2 + .2 + i * (DOOR_W - .4) / 5, .32, s * .025, body, .01, d);
-    box(.6, .42, .02, 0, DOOR_H * .72, s * .025, dark, .02, d); box(.05, .34, .05, DOOR_W / 2 - .14, DOOR_H * .45, s * .04, steel, .015, d);
-    for (const dx of [-DOOR_W * .38, DOOR_W * .38]) { const w = add(new THREE.CylinderGeometry(.05, .05, .04, 12).rotateX(PI / 2).translate(dx, DOOR_H + .12, 0), iron, d); w.castShadow = false; }
-    doors[k] = d; }
-  // ── inside: floor, sorting racks along the far wall, a lamp, sacks on the floor behind the +Z door and on the racks ──
-  box(BL - .12, .08, BW - .12, 0, FLOOR - .04, 0, wood);
-  for (let i = 0; i < 8; i++) for (let j = 0; j < 3; j++) box(.04, .4, .42, -HL + 1.0 + i * .5, FLOOR + 1.16 + j * .42, -HW + .3, wood, .006);   // pigeon holes, below the roof
-  for (let j = 0; j < 4; j++) box(3.6, .03, .44, -HL + 2.75, FLOOR + .95 + j * .42, -HW + .3, wood, .006);
-  const lampM = new THREE.MeshStandardMaterial({ color: '#fff1c8', emissive: new THREE.Color('#ffd58a'), emissiveIntensity: 0 }); add(new THREE.SphereGeometry(.09, 12, 8).translate(DOOR_X - .3, WALLT - .12, 0), lampM, group, false);
-  const lamp = new THREE.PointLight('#ffcf86', 0, 7, 1.6); lamp.position.set(DOOR_X - .3, WALLT - .3, 0); group.add(lamp);
-  const sacks = []; const n = o.sacks ?? 12;
-  for (let i = 0; i < n; i++) { const g = sackGeo(i * 1.7 + 1), m = add(g, i % 3 ? canvas : canvasD); m.name = `mail sack ${i + 1}`;
-    const row = Math.floor(i / 4), col = i % 4; m.position.set(DOOR_X - .66 + col * .44 + (row % 2) * .18, FLOOR, HW - .55 - row * .5); m.rotation.set(0, i * 1.3, (col % 2 ? .05 : -.04));   // one layer on the floor: every sack rests on the floor
-    const tie = add(new THREE.TorusGeometry(.045, .012, 6, 12).rotateX(PI / 2).translate(0, .55, 0), rope, m); tie.castShadow = false; sacks.push(m); }
-  // ── frame, buffers, bogies (as props/coach.js) ──
-  for (const s of [-1, 1]) { box(BL + .4, .22, .14, 0, FLOOR - .22, s * (HW - .3), dark); for (const z of [-.6, .6]) { add(new THREE.CylinderGeometry(.16, .16, .1, 16).rotateZ(PI / 2).translate(s * (HL + .5), .98, z), steel); box(.4, .12, .12, s * (HL + .3), .98, z, iron, .02); } }
-  const axles = [];
-  for (const tx of [-TRKX, TRKX]) { box(.34, .18, BW - .5, tx, .84, 0, dark); for (const s of [-1, 1]) box(2.6, .24, .1, tx, .5, s * (ZW + .15), dark, .02);
-    for (const ax of [-AXB, AXB]) { const a = new THREE.Group(); a.position.set(tx + ax, RW, 0); add(new THREE.CylinderGeometry(.055, .055, 1.6, 8).rotateX(PI / 2), iron, a);
-      for (const s of [-1, 1]) { add(new THREE.CylinderGeometry(RW, RW, .11, 28).rotateX(PI / 2).translate(0, 0, s * ZW), dark, a); add(new THREE.TorusGeometry(RW - .012, .028, 8, 32).translate(0, 0, s * (ZW + .03)), steel, a); }
-      group.add(a); axles.push(a); } }
-  const st = { R: 0, L: 0 };
-  const set = (p = {}) => { if (p.door != null) { const d = typeof p.door === 'number' ? { R: p.door, L: p.door } : p.door; for (const k of ['R', 'L']) if (d[k] != null) { st[k] = Math.max(0, Math.min(1, d[k])); doors[k].position.x = DOOR_X - st[k] * DOOR_W; } }
-    if (p.lit != null) { lamp.intensity = 9 * p.lit; lampM.emissiveIntensity = 2.5 * p.lit; } if (p.wheel != null) for (const a of axles) a.rotation.z = -p.wheel; return api; };
-  const api = { group, sacks, set, doorOpen: k => st[k || 'R'], doors,
-    dims: { L: BL, W: BW, floorY: FLOOR, roofTop: WALLT + .55, door: { x: DOOR_X, w: DOOR_W, h: DOOR_H } },
-    anchors: { doorSill: new THREE.Vector3(DOOR_X, FLOOR, HW), doorSillB: new THREE.Vector3(DOOR_X, FLOOR, -HW), handOut: new THREE.Vector3(DOOR_X, FLOOR + 1.0, HW - .1),
-      floor: new THREE.Vector3(0, FLOOR, 0), stack: new THREE.Vector3(DOOR_X, FLOOR + .7, HW - .9) } };
-  return api;
-}
-
+// the bench: the pack's hill line without its meadow (lib/stage.js asks for the meadow as well, and the bench episode has none)
 export async function demo(ctx) {
-  const { showcase } = await import('../world/showcase.js'), TR = await import('./train.js');
-  const V = await build(ctx, { parent: ctx.scene }); V.group.position.set(0, L.RAIL_TOP, 0); TR.track(ctx, { x0: -16, x1: 16, ballast: true });
-  const box = new THREE.Box3().setFromObject(V.group);
-  const views = [{ pos: [-7, 2.6, 9], look: [0, 2.0, 0], fov: 44 }, { pos: [-6, 2.4, 8.5], look: [0, 2.0, 0], fov: 44 }, { pos: [2.6, 2.3, 4.6], look: [1.0, 2.0, 0], fov: 42 }, { pos: [-5, 2.4, 8], look: [.5, 2.1, 0], fov: 42, state: 'moon' }];
-  const S = await showcase(ctx, V.group, { front: 'x', box, groundY: 0, views });
-  return { ...S, update(t) { S.update(t); const i = Math.max(0, Math.min(3, Math.floor(t + 1e-6))); V.set({ door: i === 0 ? 0 : i === 1 ? Math.min(1, (t - 1) * 1.2) : 1, lit: i === 3 ? 1 : 0 }); } };
+  const { roomLight, shadowAt } = await import('../lib/stage.js'), HL = await import('../sets/hill_line.js'), K = await build(ctx, { parent: ctx.scene }), shut = Object.fromEntries(K.opens.map(o => [o.name, 0])), x0 = HL.CRESTS[1];
+  const line = await HL.build(ctx, { origin: [-x0, -HL.trackY(x0), 0], state: 'hill' }); ctx.scene.add(line.group, new THREE.HemisphereLight('#c4ccff', '#8a6650', .2)); ctx.defaultDome.visible = false;
+  const views = [{ pos: [-14.5, 3.1, 7.6], look: [-3.4, 1.9, 0], fov: 54, set: { open: shut } }, { pos: [2.9, 2.2, 6.4], look: [1.5, 2.0, 0], fov: 50, set: { open: { ...shut, 'main door right': 1, 'window right': 1 } } }, { pos: [-.7, 2.95, .55], look: [-4.6, 2.15, -.72], fov: 62, inside: true, set: { open: { ...shut, 'cupboard door': .9 } } },
+    { pos: [-10.6, 1.9, 3.0], look: [-7.3, 1.6, .2], fov: 50, set: { open: { ...shut, 'end door 2': .8 } } }, { pos: [1.0, 2.95, .35], look: [4.4, 1.95, -.6], fov: 62, inside: true, set: { open: { ...shut, 'table drawer': .8, 'window left': 1 } } }, { pos: [-.9, 2.9, -.35], look: [-4.4, 2.2, .95], fov: 62, inside: true, set: { open: shut } },
+    { pos: [4.2, 2.9, -.45], look: [6.1, 2.35, 1.0], fov: 60, inside: true, set: { open: { ...shut, 'emergency brake handle': .7 } } }, { pos: [-8.3, .95, 3.3], look: [-5.7, .66, .95], fov: 48, set: { open: shut } }];
+  let cur = -1; return { dur: views.length, views, model: K.group, api: K, update(t) { const i = Math.max(0, Math.min(views.length - 1, Math.floor(t + 1e-6))), v = views[i]; if (i === cur) return; cur = i;
+    line.group.visible = !v.inside; if (line.sky?.dome) line.sky.dome.visible = !v.inside; if (v.inside) { ctx.setRange(); ctx.setState(roomLight(ctx, { size: 3 }), false, true); } else { ctx.setRange(.2, 4000); line.state('hill'); }
+    shadowAt(ctx, v.inside ? v.look : [0, 1.9, 0], v.inside ? 5 : 11, { deep: v.inside ? 0 : 20 }); K.set(v.set); K.group.updateMatrixWorld(true); ctx.setCam(v.pos, v.look, v.fov); ctx.setFocus(Math.hypot(...v.pos.map((a, k) => a - v.look[k])), { range: v.inside ? 2.5 : 8, max: v.inside ? 2.4 : 1.6, farK: 1.7, nearK: .8, sky: .6 }); } };
 }

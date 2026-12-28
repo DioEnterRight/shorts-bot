@@ -1,0 +1,77 @@
+{
+ "id": "flag",
+ "stage": "final",
+ "module_sha": "622aebc5c889e05d",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "622aebc5c889e05d+5363e5cede8af401+final",
+  "sight": "1337",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "There is no door. The moving parts are the flag, the truck and the rope wheel. The flag is hoisted and struck on the halyard: it is high at 0-4 s, passes the truck at 6-8 s, is at half-mast at 13.75 s, and is down at the cleat at 17-18 s. The truck swings about the pole axis (motion_pairs: the arm and pulley bracket turn round the pole, they do not slide or shrink). The rope wheel is a real round sheave with a rope in its groove.",
+   "2": "Nothing is meant to open, so there is no inside. The masthead is solid and detailed: a gold ball finial, a collar with a ringed truck, a swivel arm with an eye, a sheave with a striped rope, and a rope-wheel plate with three dots (t07.92-t08.50). The base shows a concrete block, a steel base plate, gussets and bolts (strip2 t19.50).",
+   "3": "I found no hole, missing face or tear. The flag cloth is closed and has stitched edges. The halyard rope reaches the flag clip and the cleat. The only see-through parts are the open halyard loop between the pole and the rope, and the eye on the truck arm, which are open by design. The flag passes the pole when it is hoisted (t10-t12). I saw no hard clipping, only the cloth overlapping its own hoist edge.",
+   "4": "Yes. The truck and sheave are lit and in focus at 7-8.5 s. The flag is clear at 0-4 s and 17 s. The half-mast shot at 13.75 s reads cleanly against the sky. The camera goes very close at 17.5-18 s, so the pole fills the frame, but the cleat and rope still read.",
+   "5": "No pair is wrong. The hoisted flag is high at rest and gone from the crop at the end of travel, which is right for a hoisted flag. The truck arm turns about the pole by about 40 degrees, as a masthead truck vane does. The rope wheel turns in place and its rope stripes shift. Nothing hinged slides.",
+   "6": "No hole, floating part or flat stand-in. The ball, collar, arm and sheave all sit on the pole. The halyard hangs from the sheave to the cleat. The flag hangs on the pole side with its hoist edge against the halyard. The dark vertical band on the flag in side_by_side is a soft shadow from the pole or masthead, not a hole.",
+   "7": "Ours is a different type, so I did not compare type or colour. Detail is comparable or better: the ball has a gold reflection, the rope is a twisted two-colour strand, the base has bolts and gussets, and the cloth has stitching and soft folds. Slightly worse: the grass and tree backdrop looks flatter than the PACK stone scenes, and the pole shaft is a plain smooth tube with no seams. These are notes, not faults.",
+   "8": "The maker's word explains the cloth hanging straight down beside the pole in folds at 13.75-15 s and at 17-18 s. It does not need further explaining and the pictures show it. Nothing else is left unexplained. The one possible exception is the dark smear on the flag in side_by_side, which I read as the pole's shadow, so I put it down as a note."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "side_by_side OURS",
+    "what": "A dark vertical smear lies across the flag cloth, probably the pole's or masthead's shadow. At phone size it could read as a stain.",
+    "fix": "Optional: move the sun or camera so the pole shadow does not fall across the flag."
+   },
+   {
+    "severity": "note",
+    "time": "7.92-8.50 s",
+    "what": "The rear face of the truck shows a plate with a white tab and three dots that looks like a small hatch. It is [A] detail and is not in the facts.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "17.50-18.00 s",
+    "what": "The camera is so close that the pole fills the frame and the flag is cropped. It is fine as a demo.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.42.jpg",
+  "t01.25.jpg",
+  "t02.08.jpg",
+  "t02.92.jpg",
+  "t03.75.jpg",
+  "t04.58.jpg",
+  "t05.42.jpg",
+  "t06.25.jpg",
+  "t07.08.jpg",
+  "t07.92.jpg",
+  "t08.75.jpg",
+  "t09.58.jpg",
+  "t10.42.jpg",
+  "t11.25.jpg",
+  "t12.08.jpg",
+  "t12.92.jpg",
+  "t13.75.jpg",
+  "t14.58.jpg",
+  "t15.42.jpg",
+  "t16.25.jpg",
+  "t17.08.jpg",
+  "t17.92.jpg",
+  "t18.75.jpg",
+  "t19.58.jpg",
+  "side_by_side.jpg"
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "id": "thumb_ruler",
+ "stage": "mid",
+ "module_sha": "fc855f7ee746a5bc",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "fc855f7ee746a5bc+04acf6838a38b083+mid",
+  "sight": "9683",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "There is no hinged door. The only moving part is the brass thumb slide, and it slides along the rule, which is correct for this type. In the strips it stays seated on the rule from rest at the 0 end (0 to 4 s) out to the 24 to 27 cm end (about 5.75 to 7 s). It then travels back (about 8.3 to 10.9 s). It does not shrink, vanish or pass through the rule.",
+   "2": "The rule is solid boxwood and has no inside to open. The slide is a brass frame with a clear window. Through the window you see the rule's own scale, the centre line and the numerals (24, 25 and so on). A thumb-rest block with ridged grips sits on top of the frame, and a round brass pin or screw head sticks out of the front rail. The rule also has a brass end cap with a rivet at the far end.",
+   "3": "No holes, torn faces or clipping. The only see-through gap is the slide's window, and it is a real open part of the design. It shows the rule's scale, its edges are clean, and the slide's rails sit on the rule surface.",
+   "4": "Yes. The slide, the scale and the 'BOXWOOD · WARRANTED' marking are lit and in focus in t05.75, t07.03 and t08.31. The table behind is softly blurred, which is fine.",
+   "5": "The only pair is the thumb slide, at rest on the left and at the end of its travel on the right. The slide moves along the rule and stays on it, as a real slide does. Nothing is wrong.",
+   "6": "No holes, flat stand-ins, floating parts or pass-through. The slide frame sits on the rule at every sampled time, and the rule lies flat on the table.",
+   "7": "Ours holds up well against the PACK coffee pot (a different type, so colour and type are not compared). Ours has bevelled brass rails, engraved numerals, tick marks of several lengths, a ridged thumb rest, a pin head and an end cap. Nothing is clearly worse. Only the table wood looks a little noisy and bumpy at t10.86, and that is not part of the model."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The rule's boxwood is a saturated gold-yellow. Next to the brass slide it can read slightly as metal rather than pale wood. The facts only source the boxwood, and the colour is a taste call.",
+    "fix": "Optional: make the boxwood paler and less saturated so it separates from the brass."
+   },
+   {
+    "severity": "note",
+    "time": "t00.64-t01.92",
+    "what": "The brass pin on the slide's front rail overhangs the rule's front edge. This matches a real thumb-slide pin, and the facts mark the slide and its thumb rest as assumed [A].",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.64.jpg",
+  "t01.92.jpg",
+  "t03.19.jpg",
+  "t04.47.jpg",
+  "t05.75.jpg",
+  "t07.03.jpg",
+  "t08.31.jpg",
+  "t09.58.jpg",
+  "t10.86.jpg",
+  "side_by_side.jpg"
+ ]
+}

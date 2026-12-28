@@ -1,0 +1,82 @@
+{
+ "id": "watch_home",
+ "stage": "final",
+ "module_sha": "7d7baa8de06fdc82",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "7d7baa8de06fdc82+04acf6838a38b083+final",
+  "sight": "8861",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The bezel (glass in its ring) swings open on a hinge: 4.06-5.69 s the ring tilts up and the glass pane rides with it, and it stays one rigid piece. The movement then swings out on a hinge at twelve (6.77-8.40 s, 7.85 s clearest). From 12.19 s the inner watch lifts out of the outer case. Nothing slides, shrinks or vanishes.",
+   "2": "Yes. Under the bezel is the gold movement: an engraved, pierced plate with leaf-and-scroll engraving, a balance cock with a white-jewel centre, red jewels, black screws, a brass square, and a small silver second dial with a keyed centre, numbered 1-6. The stacked dial plate and top plate sit at different depths with pillars between. Below is the inner silver case wall, and below that the outer case cup. The outer cup is empty and plain, as a pair-case outer cup is.",
+   "3": "No faults found. The only see-through gaps are real parts of the design. The bezel glass is a clean-edged pane with the wood behind it. The open inner and outer cases show the background through them, and that is correct for a pair-case verge. No back-face or missing-face problem is visible, and nothing passes through anything. At 12.19-12.73 s the lifted inner case hovers above the outer case, which is the stated lift motion.",
+   "4": "Yes. The opening and inside are lit and in focus. The works are bright and sharp at 8.94-11.65 s. The 7.85 s frame is a tight, tilted shot that crops the works, but it is a brief transit frame and the works are readable in the frames either side.",
+   "5": "None is wrong for the real type. Inner watch: rest versus lifted out, correct. Movement: closed versus swung out on its hinge, correct. Bow: swivels on the pendant, correct. Minute hand: turns about its square, correct. Winding square: rotates 30 degrees, correct. Regulator: dial turned, numbers rotated, correct. Bezel: hinged ring and glass, correct. Balance: the two cells look almost identical because the swing is small and fast. That is a weak demonstration, not a fault.",
+   "6": "No hole, floating part or part passing through another. The bow ring overlaps the dial in the 2.98-5.69 s frames, but it is a separate swiveling part seen in front of the dial. The hovering inner case at the end is the intended lift. The silver outer cup shows no tear or missing face.",
+   "7": "Ours looks at least as well made as the PACK coffee pot. It has bevelled bezel rings, an engraved dial with minute track, hinge pin and bow, and a detailed engraved movement with jewels and screws. The one thing clearly plainer is the empty, untextured outer cup interior. The pack pot has no inside to compare.",
+   "8": "The pictures match the maker's word. At 0.27 s and 5.15 s, XII is upright at the top and VI, VII and VIII are inverted with their feet to the middle. The numerals are consistent and radial, and IIII is used for four as on period dials. Nothing else is left unexplained, apart from the notes below."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "side_by_side.jpg",
+    "what": "OURS in the side-by-side has a gold/brass case and a sunburst centre on the dial. The film frames show a silver case and a plain dial. The facts say silver pair cases, and no sunburst is sourced. This is probably a stale or differently lit render.",
+    "fix": "Regenerate side_by_side.jpg from the current module. If the sunburst is intended, mark it [A]."
+   },
+   {
+    "severity": "note",
+    "time": "9.25 s (balance pair)",
+    "what": "The balance motion is hard to see in the rest and moved cells.",
+    "fix": "Optional: pick a time with a larger balance swing, or zoom closer on the balance."
+   },
+   {
+    "severity": "note",
+    "time": "7.85 s",
+    "what": "The frame is tilted and tightly cropped, so the hinge is not fully legible.",
+    "fix": "Optional: pull the camera back slightly at the movement swing-out."
+   },
+   {
+    "severity": "note",
+    "time": "12.19-12.73 s",
+    "what": "The outer cup interior is plain and smooth.",
+    "fix": "Optional: add a rim or a faint engraving."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg",
+  "side_by_side.jpg"
+ ]
+}

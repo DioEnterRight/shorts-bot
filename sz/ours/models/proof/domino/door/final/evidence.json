@@ -1,0 +1,35 @@
+{
+ "id": "domino",
+ "stage": "final",
+ "module_sha": "190459badf457a8d",
+ "film_sha": "04acf6838a38b083",
+ "opencheck": true,
+ "walkcheck": true,
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "t00.64.jpg",
+  "t01.92.jpg",
+  "t03.19.jpg",
+  "t04.47.jpg",
+  "t05.75.jpg",
+  "t07.03.jpg",
+  "t08.31.jpg",
+  "t09.58.jpg",
+  "t10.86.jpg"
+ ],
+ "holds": [],
+ "film": {
+  "file": "domino.mp4",
+  "width": 1080,
+  "height": 1920,
+  "frames": 345,
+  "seconds": 11.5,
+  "expect": 11.5,
+  "quality": "s=2&mb=6&mbmax=32&sh=.7",
+  "bytes": 13812078
+ },
+ "stagecheck": true
+}

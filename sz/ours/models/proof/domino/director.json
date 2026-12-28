@@ -1,0 +1,51 @@
+{
+ "id": "domino",
+ "module_sha": "190459badf457a8d",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "190459badf457a8d",
+  "sight": "4572",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. A bone face with a bone side band, an ebony back and a brass spinner on both faces match the facts and a 1850-1960 hand-pushed tile. Nothing belongs to another type, era or region (no electronics, no plastic, no modern glare). Note: the face carries a tank picture and the word TANK instead of pips, and its bone is a raised frame around inset panels. That is a picture-domino choice for the story, and the facts do not source it, so it is not a fix.",
+   "2": "No floating part, no hole, no tear and no missing face. The spinner sits on the bone divider on the face (t0) and on the ebony back (t1, t3). At t2 (mid-tilt, motion blur) the bottom corner touches the table with a contact shadow, so it is not floating. The grey-brown banded patch at the top end in t2 reads as a reflection or blur on the ebony cap, not a hole. There are no see-through gaps on this model.",
+   "3": "The drawn size is 30 x 50 x 10 mm against a real 25 x 50 x 10 mm, so about 1.2x wide. That is fine for a held hero prop. The thickness ratio looks right in t3. No figure is in frame.",
+   "4": "Yes. The bevelled bone edge catches warm light, the brass spinner is glossy, and the shapes read clearly and match the table and the green wall of the look_pack. It is a clean, readable PBR object with no raw-primitive look.",
+   "5": "Ours looks as well made as the PACK coffee pot: it has bevels, a spinner, a printed face and a warm bone. The only clearly weaker spots are the ebony texture, which shows blocky vertical streaks and low resolution in t1, and a stair-stepped shadow edge at the lower left of t1. Both are polish only."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t1.00",
+    "what": "The ebony back texture is blocky and streaky at low resolution, and the contact shadow edge is stair-stepped.",
+    "fix": "Optional: a higher-resolution ebony grain texture and a softer shadow."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The face is a pictorial tile (tank icon and TANK) with no pips, and its bone frame is raised around inset panels like a card. The facts do not source this.",
+    "fix": "None needed if the story wants a labelled tile. Pips would be the plain-domino alternative."
+   },
+   {
+    "severity": "note",
+    "time": "t2.00",
+    "what": "The grey banded patch on the top end cap looks odd in motion blur.",
+    "fix": "Optional: check that the cap material is ebony-brown and not a grey metallic reflection."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

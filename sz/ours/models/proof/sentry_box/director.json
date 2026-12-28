@@ -1,0 +1,46 @@
+{
+ "id": "sentry_box",
+ "module_sha": "a43a0b1a698985fc",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "a43a0b1a698985fc",
+  "sight": "2520",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as an enclosed timber sentry hut: square plan, gabled felt roof with a gable vent, a half-glazed door that swings open, a side casement, and a small stove with a flue through the roof. That matches the facts (1.2 m square, felt roof, heated). No steam, diesel, electric or horse feature is present. The only thing that does not come from a source is the red-white-blue diagonal paint, which the facts mark [A]. It could read as a barber pole or a ceremonial box rather than a plain 1948-1989 border cabin, so I give it as a note only. The flue top, interior bulb, shelf, bench and hooks are also unsourced [A] details.",
+   "2": "Nothing floats, clips or shows a hole. The see-through areas are all real open parts: the open entry door, the open side casement, the glazed door pane and the stove firebox door. Each shows background or interior through clean edges. The roof, walls, stove and flue meet cleanly. In the t3 view, the grey back plate behind the stove is flat and plain but not broken.",
+   "3": "Size is right. The drawn size is 1.31 x 2.48 x 1.30 m. The 2.48 m height is the 2.147 m ridge plus the 333 mm flue, and the door is about 1.6 m, which suits a standing guard. No figure is in shot, but the proportions read as a one-person box.",
+   "4": "Yes. It has clean PBR wood, bevelled trim and frames that catch the light, black iron hinges, readable stripes, a lit stove with coals, and a lamp. It is not a stack of raw primitives and fits the look_pack's saturated, soft-lit stylized world.",
+   "5": "Ours looks at least as well made as the PACK models. Its shapes, bevels, wood grain, metal and interior are detailed. Nothing is clearly worse. The stove back wall in t3 is a flat grey slab, which is minor."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t0-t1",
+    "what": "The red-white-blue diagonal stripes look like a barber pole or a British/US box rather than a plain Czechoslovak border hut. The facts mark the colour layout [A], so they do not source it.",
+    "fix": "Optional: use a muted green, grey or tricolour-panel scheme if a more period-neutral look is wanted. Not required."
+   },
+   {
+    "severity": "note",
+    "time": "t3",
+    "what": "The wall behind the stove is a flat grey plate with little detail.",
+    "fix": "Optional: add a texture or a heat-shield seam."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "t4.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

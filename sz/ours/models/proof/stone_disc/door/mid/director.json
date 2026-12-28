@@ -1,0 +1,70 @@
+{
+ "id": "stone_disc",
+ "stage": "mid",
+ "module_sha": "50720b0d0e0559b0",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "50720b0d0e0559b0+5363e5cede8af401+mid",
+  "sight": "9428",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "The stone has no door, and none is expected. The only moving part is the carrying pole, and it slides out of the hole, which is right for a loose pole. At 0-2 s it lies through the hole. At 2.5-4 s it is drawn out and swings across the hole. At 5-6 s it lies on the grass. It does not shrink or vanish, and the stone stays put.",
+   "2": "There is no hollow inside. The hole goes straight through the slab. You see sunlit grass and background through it, and a short rough barrel wall with a lip ring around it. It is a clean through-hole with no black void and no flat picture.",
+   "3": "The only see-through gap is the central hole, and it is a real open part of the design. The edges are clean, the background shows through, and the hole is about a sixth of the diameter (29 cm on 1.8 m), as the sources say. I saw no torn face, no back-face gap and no pole clipping through the stone. The pole passes through the hole cleanly at 3.0-4.0 s. The prop rocks are wedged under the foot.",
+   "4": "Yes. The hole and the pole are lit and sharp in the 0-6 s frames. At 9-12 s the back face is dark blue because it is in the stone's own shadow, but the hole still reads clearly.",
+   "5": "The motion_pairs sheet shows the pole at rest, through the hole, and at the end of its travel, on the ground. That matches a loose carrying pole drawn out and laid down, so nothing is wrong. The stone has no hinged or sliding part.",
+   "6": "No holes, torn faces, floating parts or flat stand-ins. The stone stands on small wedge rocks and nothing passes through anything. At 7.5-8.0 s the edge-on view shows a solid, uneven rim.",
+   "7": "Ours is a realistic, speckled stone. The PACK frames are stylised cartoon, so it is a different style, but ours looks as well made: it has a pronounced lip around the hole, cracks, moss patches and an uneven rim. Nothing in ours is clearly worse. It is a little more photoreal than the pack, which is a note and not a fault.",
+   "8": "The pictures match the maker's word. The stone is taller than a person, has a hole sized for a carrying pole, and has an uneven, chipped rim. Nothing is left unexplained. The deep blue shading at 8.5-12.5 s is back-face shadow from the camera orbit, not a model fault."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "8.5-12.5 s",
+    "what": "The back face reads as very dark navy against sunlit grass and rocks. It is shadow-side lighting only, not a geometry fault.",
+    "fix": "Optional: lift the fill light on the shadow side of the demo."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "Style is more photoreal than the cartoon look_pack frames, with tiny white speckles.",
+    "fix": "Optional: slightly soften the speckles to match the house look."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.29.jpg",
+  "t00.88.jpg",
+  "t01.46.jpg",
+  "t02.04.jpg",
+  "t02.62.jpg",
+  "t03.21.jpg",
+  "t03.79.jpg",
+  "t04.38.jpg",
+  "t04.96.jpg",
+  "t05.54.jpg",
+  "t06.12.jpg",
+  "t06.71.jpg",
+  "t07.29.jpg",
+  "t07.88.jpg",
+  "t08.46.jpg",
+  "t09.04.jpg",
+  "t09.62.jpg",
+  "t10.21.jpg",
+  "t10.79.jpg",
+  "t11.38.jpg",
+  "t11.96.jpg",
+  "t12.54.jpg",
+  "t13.12.jpg",
+  "t13.71.jpg",
+  "side_by_side.jpg"
+ ]
+}

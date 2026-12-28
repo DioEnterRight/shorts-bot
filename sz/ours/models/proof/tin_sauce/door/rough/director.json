@@ -1,0 +1,51 @@
+{
+ "id": "tin_sauce",
+ "stage": "rough",
+ "module_sha": "b6b510e2b7b0c17e",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "b6b510e2b7b0c17e+04acf6838a38b083+rough",
+  "sight": "2883",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Nothing opens, and that is correct. This is a sealed 211x300 tin of tomato sauce with no hinged part and no door, and the nine frames from 0.39 to 6.61 s show only a camera orbit and a tilt up. The lid stays shut and attached the whole way. There is nothing to slide, shrink or vanish.",
+   "2": "There is no inside, and the real type has none either. A sealed can is a solid body. What is visible is the double-seamed rim, the recessed lid with a concentric centre panel, the bottom rolled rim, and the printed label with its green bands, tomato oval and a white panel on the back (about 3.5 to 5 s).",
+   "3": "No hole, see-through wall, missing face or part passing through another. The lid is closed and the rims are continuous. The label wraps the body with no gap and sits flat on the steel. The can rests on the table with a contact shadow.",
+   "4": "Yes. The can is in focus and well lit in every frame. The label is readable ('Bell Orchard / TOMATO SAUCE'), the lid is visible from the 3.5 s frame onward, and the look matches the warm ORG light. The background is a soft green wall.",
+   "5": "No motions are listed and none are expected for a sealed can. The motion_pairs sheets were not in my image list, so I could not check them. Nothing in the frames shows any part moving.",
+   "6": "Same as 3. There is no flat picture standing in for a part. The rims, the lid rings and the bottom ring are real geometry, and nothing floats. The only see-through look is the glossy lid reflection (about 4.3 to 5.06 s), which reads as a metal sheen and not as a hole.",
+   "7": "side_by_side.jpg was not in the images I was given, so I cannot compare it with the PACK model. In the frames I could see, the can looks well made: bevelled rims, brushed steel, a printed label with a back panel. I name nothing as clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "4.28-5.06 s",
+    "what": "The top-down lid reflection looks wavy and crinkled, a little like a dented lid, with a small white sparkle on the rim.",
+    "fix": "Optional: calm the lid normal noise or env reflection. It reads as shiny metal and is not a fault."
+   },
+   {
+    "severity": "note",
+    "time": "whole film",
+    "what": "The label, the brand 'Bell Orchard' and the artwork are invented. The facts mark them [A], and the 68x76 mm can size matches the source.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t00.39.jpg",
+  "t01.17.jpg",
+  "t01.94.jpg",
+  "t02.72.jpg",
+  "t03.50.jpg",
+  "t04.28.jpg",
+  "t05.06.jpg",
+  "t05.83.jpg",
+  "t06.61.jpg"
+ ]
+}

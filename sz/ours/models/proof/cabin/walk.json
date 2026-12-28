@@ -1,0 +1,286 @@
+{
+ "id": "cabin",
+ "module_sha": "8bbdca22a65ba256",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 33.4,
+ "worked": "10 of 10",
+ "starts": {
+  "door latch": 11.6,
+  "front door": 12.6,
+  "front shutter a": 7.2,
+  "front shutter b": 8.2,
+  "side shutter a": 3,
+  "side shutter b": 3.9,
+  "stove door": 22.8,
+  "stove damper": 25,
+  "table drawer": 19.6,
+  "chest lid": 27.2
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "33.4 s, never within 5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "room",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "16.6 s inside, 24 of 24 named parts in the picture"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "2 of 22680 rays meet the back of a face (split log \u00d72)"
+  },
+  {
+   "what": "door latch",
+   "rule": "works",
+   "ok": true,
+   "detail": "11.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    11.6,
+    12.5
+   ],
+   "box": [
+    [
+     -0.421,
+     0.014,
+     -0.348,
+     0.03
+    ],
+    [
+     -0.337,
+     0.01,
+     -0.262,
+     0.034
+    ]
+   ]
+  },
+  {
+   "what": "front door",
+   "rule": "works",
+   "ok": true,
+   "detail": "12.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    12.6,
+    13.5
+   ],
+   "box": [
+    [
+     -0.478,
+     -0.817,
+     0.657,
+     0.629
+    ],
+    [
+     0.674,
+     -0.744,
+     0.835,
+     0.633
+    ]
+   ]
+  },
+  {
+   "what": "front shutter a",
+   "rule": "works",
+   "ok": true,
+   "detail": "7.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    7.2,
+    8.1
+   ],
+   "box": [
+    [
+     -0.334,
+     -0.112,
+     -0.009,
+     0.24
+    ],
+    [
+     -0.895,
+     -0.121,
+     -0.547,
+     0.264
+    ]
+   ]
+  },
+  {
+   "what": "front shutter b",
+   "rule": "works",
+   "ok": true,
+   "detail": "8.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    8.2,
+    9.1
+   ],
+   "box": [
+    [
+     -0.238,
+     -0.103,
+     0.083,
+     0.256
+    ],
+    [
+     -0.125,
+     -0.101,
+     0.226,
+     0.28
+    ]
+   ]
+  },
+  {
+   "what": "side shutter a",
+   "rule": "works",
+   "ok": true,
+   "detail": "3.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    3,
+    3.9
+   ],
+   "box": [
+    [
+     -0.258,
+     -0.155,
+     0.018,
+     0.189
+    ],
+    [
+     -0.619,
+     -0.157,
+     -0.243,
+     0.23
+    ]
+   ]
+  },
+  {
+   "what": "side shutter b",
+   "rule": "works",
+   "ok": true,
+   "detail": "3.9 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    3.9,
+    4.8
+   ],
+   "box": [
+    [
+     0.079,
+     -0.187,
+     0.492,
+     0.25
+    ],
+    [
+     0.213,
+     -0.241,
+     0.612,
+     0.299
+    ]
+   ]
+  },
+  {
+   "what": "stove door",
+   "rule": "works",
+   "ok": true,
+   "detail": "22.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    22.8,
+    23.7
+   ],
+   "box": [
+    [
+     -0.412,
+     -0.292,
+     -0.141,
+     -0.069
+    ],
+    [
+     -0.961,
+     -0.344,
+     -0.679,
+     -0.199
+    ]
+   ]
+  },
+  {
+   "what": "stove damper",
+   "rule": "works",
+   "ok": true,
+   "detail": "25.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    25,
+    25.9
+   ],
+   "box": [
+    [
+     0.005,
+     0.4,
+     0.312,
+     0.433
+    ],
+    [
+     -0.664,
+     0.437,
+     -0.546,
+     0.532
+    ]
+   ]
+  },
+  {
+   "what": "table drawer",
+   "rule": "works",
+   "ok": true,
+   "detail": "19.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    19.6,
+    20.5
+   ],
+   "box": [
+    [
+     -0.548,
+     -0.167,
+     0.19,
+     -0.065
+    ],
+    [
+     -0.744,
+     -0.285,
+     0.044,
+     -0.088
+    ]
+   ]
+  },
+  {
+   "what": "chest lid",
+   "rule": "works",
+   "ok": true,
+   "detail": "27.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    27.2,
+    28.1
+   ],
+   "box": [
+    [
+     -0.831,
+     -0.321,
+     1,
+     0.045
+    ],
+    [
+     -0.976,
+     0.012,
+     -0.082,
+     0.472
+    ]
+   ]
+  }
+ ]
+}

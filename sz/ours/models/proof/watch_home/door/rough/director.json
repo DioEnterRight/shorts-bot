@@ -1,0 +1,75 @@
+{
+ "id": "watch_home",
+ "stage": "rough",
+ "module_sha": "7d7baa8de06fdc82",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "7d7baa8de06fdc82+04acf6838a38b083+rough",
+  "sight": "9714",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. Bezel (4.06-4.60 s): the glass ring swings up about the hinge at nine and stays one piece, so it does not slide or shrink. Movement (7.31-7.85 s): the plate swings out about its hinge at twelve and stays attached. Inner watch (9.48-12.73 s): the inner case lifts straight out of the outer case. Bow: the ring tips up about the pendant.",
+   "2": "Inside the outer case (9.48 s) there are two nested silver bowls with a lit floor each. The movement plate above them carries an engraved gold plate with leaf borders, a big balance cock with a centre jewel, red jewels, black screws, a small silver second dial with numbers 1-6 and a key square, a regulator pointer, and a gold pillar between the plates. These are separate shapes at different depths, not an empty shell. The silver bowls are the real hollow of a pair case.",
+   "3": "No hole, torn face or clipping found. The see-through parts are the bezel glass (background visible through it, clean ring edge) and the open case bowls. Both are right for a verge pair case. At 0.27 s the glass shows a faint reflection and some bevel shimmer, which is fine.",
+   "4": "Yes. The movement and both bowls are well lit and in focus at 7.85-12.73 s. At 4.60 s the bow ring passes in front of the dial for a moment, but it is a brief transit, not a lasting block.",
+   "5": "Nothing is wrong for the type. The inner watch lifts out, the movement hinges out, the bezel hinges open, the bow swivels, the minute hand turns and the regulator dial and winding square turn. The balance pair looks almost the same left and right, because the balance sits under the cock and a swing is hard to read at this size. This is a note only, since the machine check measured the pivot.",
+   "6": "None found. The dial, hands, cases and movement plates all have solid faces and clean edges. Nothing floats and nothing passes through anything. The winding square cube sits on the plate at the fusee position.",
+   "7": "Ours holds up well against the pack coffee pot: soft bevels on the cases, a lit enamel-like dial, engraved movement detail and a believable inside. Nothing is clearly worse. One note: in side_by_side the case reads brass or gold, while the door stills show silver and the facts say silver pair cases. The warm light there probably causes it, and the colour should read silver.",
+   "8": "The maker's word explains the numerals. In the stills VI, VII and VIII stand feet-to-centre, which matches it. Nothing else is left unexplained. Two notes the facts do not source: the dial reads cream rather than white, and the sunburst on the dial centre in side_by_side is not in the facts."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "side_by_side",
+    "what": "The case reads gold or brass, but the facts say silver pair cases. The door stills show silver.",
+    "fix": "Optional: check that the side_by_side light does not tint the silver."
+   },
+   {
+    "severity": "note",
+    "time": "0.27 s",
+    "what": "The dial is cream, where the facts say white enamel. A gold sunburst on the dial centre in side_by_side is not in the facts.",
+    "fix": "Optional: whiten the dial slightly, and keep or drop the sunburst."
+   },
+   {
+    "severity": "note",
+    "time": "9.25 s",
+    "what": "The balance motion pair shows almost no visible difference between rest and end of travel.",
+    "fix": "Optional: pick a frame where the balance arm is clearly displaced."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg",
+  "side_by_side.jpg"
+ ]
+}

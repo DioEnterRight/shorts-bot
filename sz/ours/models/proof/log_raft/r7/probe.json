@@ -1,0 +1,101 @@
+{
+ "size": [
+  2.612,
+  0.3512,
+  1.8195
+ ],
+ "min": [
+  -1.306,
+  -0.0036,
+  -0.9165
+ ],
+ "max": [
+  1.306,
+  0.3476,
+  0.903
+ ],
+ "triangles": 123788,
+ "meshes": 40,
+ "names": [
+  "cross pole 1",
+  "cross pole 1 end",
+  "cross pole 1 rim",
+  "cross pole 2",
+  "cross pole 2 end",
+  "cross pole 2 rim",
+  "cross pole 3",
+  "cross pole 3 end",
+  "cross pole 3 rim",
+  "lashing 1",
+  "lashing 2",
+  "lashing 3",
+  "log 1",
+  "log 1 end",
+  "log 1 rim",
+  "log 2",
+  "log 2 end",
+  "log 2 rim",
+  "log 3",
+  "log 3 end",
+  "log 3 rim",
+  "log 4",
+  "log 4 end",
+  "log 4 rim",
+  "log 5",
+  "log 5 end",
+  "log 5 rim",
+  "log 6",
+  "log 6 end",
+  "log 6 rim",
+  "log 7",
+  "log 7 end",
+  "log 7 rim",
+  "log 8",
+  "log 8 end",
+  "log 8 rim",
+  "loose log",
+  "loose log end",
+  "loose log rim",
+  "punt pole"
+ ],
+ "handles": [],
+ "grips": [
+  {
+   "name": "punt pole",
+   "part": "punt pole",
+   "kind": "bar",
+   "at": {
+    "x": -0.75,
+    "y": 0.322,
+    "z": -0.306
+   }
+  },
+  {
+   "name": "loose log end",
+   "part": "loose log",
+   "kind": "pull",
+   "at": {
+    "x": 1.2,
+    "y": 0.1,
+    "z": 0.8
+   }
+  }
+ ],
+ "opens": [
+  {
+   "name": "loose log",
+   "part": "loose log",
+   "kind": "push",
+   "motion": "drawn out from under the cross poles along its length",
+   "limits": {
+    "m": [
+     0,
+     0.9
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

@@ -1,0 +1,39 @@
+{
+ "size": [
+  4.1934,
+  0.9504,
+  2.6685
+ ],
+ "min": [
+  -2.0524,
+  -0.0849,
+  -1.335
+ ],
+ "max": [
+  2.141,
+  0.8655,
+  1.3336
+ ],
+ "triangles": 50692,
+ "meshes": 18,
+ "names": [
+  "big clods",
+  "big stones",
+  "clods",
+  "crumbs",
+  "grass",
+  "heap",
+  "small stones",
+  "turf 1",
+  "turf 2",
+  "turf 3",
+  "turf 4",
+  "turf 5",
+  "turf 6"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [],
+ "sections": [],
+ "spec": null
+}

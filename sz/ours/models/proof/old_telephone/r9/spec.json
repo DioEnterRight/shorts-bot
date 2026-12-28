@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "4 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'telephone', 'power': 'line current', 'era': [1938, 1995], 'region': 'any', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [0.33, 0.1482, 0.2285] m vs target [0.333, 0.15, 0.229] (worst 1.2%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "53630 triangles (budget 150000)"
+  },
+  {
+   "rule": "motions",
+   "ok": true,
+   "detail": "3 parts work, 0 without motion, limits or source"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "1 grip points (not hand-held)"
+  }
+ ],
+ "angles": 4,
+ "size": [
+  0.33,
+  0.1482,
+  0.2285
+ ],
+ "triangles": 53630
+}

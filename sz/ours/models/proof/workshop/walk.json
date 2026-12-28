@@ -1,0 +1,305 @@
+{
+ "id": "workshop",
+ "module_sha": "33d65f3f894cbf3a",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 28.8,
+ "worked": "11 of 11",
+ "starts": {
+  "front door": 1.4,
+  "window casement": 25.1,
+  "vice jaw": 21.7,
+  "vice handle": 20.6,
+  "grindstone": 16.8,
+  "drawer 1": 12.9,
+  "drawer 2": 13.8,
+  "drawer 3": 11.1,
+  "drawer 4": 12,
+  "drawer 5": 9.3,
+  "drawer 6": 10.2
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "28.8 s, never within 5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "workshop",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "24.2 s inside, 16 of 16 named parts in the picture"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 19575 rays meet the back of a face"
+  },
+  {
+   "what": "front door",
+   "rule": "works",
+   "ok": true,
+   "detail": "1.4 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    1.4,
+    2.3
+   ],
+   "box": [
+    [
+     -0.402,
+     -0.778,
+     0.938,
+     0.754
+    ]
+   ]
+  },
+  {
+   "what": "window casement",
+   "rule": "works",
+   "ok": true,
+   "detail": "25.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    25.1,
+    26
+   ],
+   "box": [
+    [
+     -0.544,
+     -0.228,
+     0.209,
+     0.539
+    ],
+    [
+     -0.433,
+     -0.26,
+     0.163,
+     0.504
+    ]
+   ]
+  },
+  {
+   "what": "vice jaw",
+   "rule": "works",
+   "ok": true,
+   "detail": "21.7 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    21.7,
+    22.6
+   ],
+   "box": [
+    [
+     -0.057,
+     -0.098,
+     0.583,
+     0.345
+    ],
+    [
+     -0.239,
+     -0.182,
+     0.719,
+     0.304
+    ]
+   ]
+  },
+  {
+   "what": "vice handle",
+   "rule": "works",
+   "ok": true,
+   "detail": "20.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    20.6,
+    21.5
+   ],
+   "box": [
+    [
+     0.103,
+     -0.137,
+     0.683,
+     -0.029
+    ],
+    [
+     0.342,
+     -0.183,
+     0.767,
+     0.239
+    ]
+   ]
+  },
+  {
+   "what": "grindstone",
+   "rule": "works",
+   "ok": true,
+   "detail": "16.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    16.8,
+    17.7
+   ],
+   "box": [
+    [
+     -0.291,
+     -0.189,
+     0.546,
+     0.145
+    ],
+    [
+     -0.426,
+     -0.221,
+     0.478,
+     0.143
+    ]
+   ]
+  },
+  {
+   "what": "drawer 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "12.9 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    12.9,
+    13.8
+   ],
+   "box": [
+    [
+     -0.976,
+     -0.137,
+     -0.59,
+     0.055
+    ],
+    [
+     -1,
+     -0.383,
+     -0.406,
+     -0.014
+    ]
+   ]
+  },
+  {
+   "what": "drawer 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "13.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    13.8,
+    14.7
+   ],
+   "box": [
+    [
+     -0.261,
+     -0.101,
+     0.994,
+     0.103
+    ],
+    [
+     0.095,
+     -0.324,
+     0.914,
+     0.058
+    ]
+   ]
+  },
+  {
+   "what": "drawer 3",
+   "rule": "works",
+   "ok": true,
+   "detail": "11.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    11.1,
+    12
+   ],
+   "box": [
+    [
+     -1,
+     -0.349,
+     -0.643,
+     -0.146
+    ],
+    [
+     -0.938,
+     -0.646,
+     -0.67,
+     -0.25
+    ]
+   ]
+  },
+  {
+   "what": "drawer 4",
+   "rule": "works",
+   "ok": true,
+   "detail": "12.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    12,
+    12.9
+   ],
+   "box": [
+    [
+     -0.634,
+     -0.356,
+     0.527,
+     -0.1
+    ],
+    [
+     -0.581,
+     -0.637,
+     0.798,
+     -0.206
+    ]
+   ]
+  },
+  {
+   "what": "drawer 5",
+   "rule": "works",
+   "ok": true,
+   "detail": "9.3 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    9.3,
+    10.2
+   ],
+   "box": [
+    [
+     -0.968,
+     -0.594,
+     -0.382,
+     -0.396
+    ],
+    [
+     -0.959,
+     -0.836,
+     -0.503,
+     -0.452
+    ]
+   ]
+  },
+  {
+   "what": "drawer 6",
+   "rule": "works",
+   "ok": true,
+   "detail": "10.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    10.2,
+    11.1
+   ],
+   "box": [
+    [
+     -0.49,
+     -0.54,
+     0.525,
+     -0.32
+    ],
+    [
+     -0.571,
+     -0.822,
+     0.602,
+     -0.372
+    ]
+   ]
+  }
+ ]
+}

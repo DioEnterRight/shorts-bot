@@ -1,0 +1,60 @@
+{
+ "id": "old_telephone",
+ "module_sha": "625e2faa42a7c097",
+ "hands_sha": "1606c7c5d862138f",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "625e2faa42a7c097+1606c7c5d862138f",
+  "sight": "5350",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as a GPO-232-type bakelite desk telephone. The tapered black case has a stepped foot, a rotary dial with a finger stop and a centre card, and a cradle with four horns. The handset has two domed caps with bands and a curly cord. In t0 the handset rests on the horns with its handle on top and the caps facing down, as the facts say. The dial layout is correct: 1 at 3 o'clock, counter-clockwise over the top, 0 at the bottom, and the finger stop between 0 and 1. Nothing belongs to another power type, era or region. Two small round metal buttons sit on the front top (t1). They are not in the facts and are a minor note only.",
+   "2": "No float, no hole, no unfinished face. t1 shows halves of digits in the holes while the wheel is turned, and the facts mark that as right. In t2 the handset is lifted off the horns with no hand drawn, and the cord stays attached. I read this as the lift demo, and the film's grips hold it, so I did not block. In t3 the cover is raised and shows the bell set: two brass gongs, a copper coil, wires and a plate. The inside of the cover is dark with clean edges, so this is a real opening and not a tear.",
+   "3": "Drawn 0.33 x 0.15 x 0.23 m. The base is close to the sourced 15 x 16 x 23 cm. The extra width is the handset overhanging the case. That is plausible for a held hero prop. Beside the figure in the grip crops it reads as a normal desk phone.",
+   "4": "Yes. The look is clean PBR: bevelled foot and lip, bright speculars on bakelite and brass, a readable dial and card, wood-grain table, and warm light like the look_pack frames. It is not a stack of primitives.",
+   "5": "Ours is at least as well made as the coffee pot. It has bevels, believable materials and a modelled interior with the bell set. Nothing is clearly worse."
+  },
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "g00 t2.10, g01 t5.00",
+    "what": "In the left panel the red mitten sits on top of the handset handle, with both caps showing on either side. That reads as a person's grip, with no gap and no clipping. The zoomed right panel shows only the cap, cord and base with no hand, because the puppet hand is a 2D layer.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "t1",
+    "what": "Two small metal push buttons sit on the front top of the case. The facts do not source them, and a GPO 232 has no such buttons.",
+    "fix": "Optional: remove them, or mark them [A] in the facts."
+   },
+   {
+    "severity": "note",
+    "time": "t0",
+    "what": "The handset overhangs the case on both sides. The handset length is marked [A] in the facts.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "t2",
+    "what": "The handset is shown lifted with no hand in frame. I read it as the demo lift, not a film moment.",
+    "fix": "In the film, always show the hand on the handle during a lift."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}

@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "5 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'crypt', 'power': 'none', 'era': [1850, 2026], 'region': 'US', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [4.94, 5.545, 6.7715] m vs target [4.88, 5.55, 6.7] (worst 1.2%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "140504 triangles (budget 150000)"
+  },
+  {
+   "rule": "motions",
+   "ok": true,
+   "detail": "1 parts work, 0 without motion, limits or source"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "1 grip points (not hand-held)"
+  }
+ ],
+ "angles": 5,
+ "size": [
+  4.94,
+  5.545,
+  6.7715
+ ],
+ "triangles": 140504
+}

@@ -1,0 +1,56 @@
+{
+ "id": "striped_scarf",
+ "what": "A knitted woollen scarf with college stripes and knotted fringe, folded over the brass bar of a small oak hall rail; a setting wears it round a neck (ours, real size).",
+ "module": "sz/ours/lib/en/props/striped_scarf.js",
+ "episode_path": "props/striped_scarf.js",
+ "demo": "m=props/striped_scarf",
+ "tags": {
+  "kind": "scarf",
+  "power": "none",
+  "era": [
+   1900,
+   2030
+  ],
+  "region": "UK",
+  "scale": 1.0
+ },
+ "type": "garter stitch college scarf, 22 x 180 cm, fringed",
+ "target_m": [
+  0.34,
+  1.02,
+  0.12
+ ],
+ "source": "built by sz/ours/blender/striped_scarf.py for Cons & Coins, 27 December 2026",
+ "licence": "own work (Cons & Coins) on the ORG engine",
+ "proof": "sz/ours/models/proof/striped_scarf/",
+ "facts": "22 cm wide and 180 cm long in garter stitch (Christine Boggis's college scarf, ravelry.com and exeter.ox.ac.uk, read as a search summary). [A] 10 cm knotted fringe, 6 mm knit, the colours, the oak hall rail with its brass bar, the turned bust of setting 'neck'. Looks strange but is right: folded over the bar its two ends are of unequal length, and it is narrower where it bunches on the bar than at its ends.",
+ "needs": [
+  "sz/ours/lib/en/props/striped_scarf_mesh.js",
+  "sz/ours/lib/thing.js",
+  "sz/ours/lib/meshpack.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/stage.js (demo only)"
+ ],
+ "grips": [],
+ "film": {
+  "set": "shop_wall",
+  "at": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0,
+  "beside": {
+   "pack": [
+    [
+     "coffee_pot",
+     "0,1"
+    ]
+   ],
+   "ours": [
+    "t0.00",
+    "t1.00"
+   ]
+  }
+ }
+}

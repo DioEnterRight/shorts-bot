@@ -11,5 +11,11 @@
 - Closest pack module: none is a park bench (props/coach.js has plain coach benches). model_lib.py beside not run (no entry for new ids).
 
 ## r1 (sheet r1/sheet.jpg; spec ok, 2.00 x 1.00 x 0.62, 15220 tri) - only picture round
-Defects: the oak is near black with no grain; Japy bolts are bright silver dots; the castings read as smooth bent pipe, no moulded relief or sand-cast surface; the seated figure fills and cuts the close views. Not at the pack's level (pack_closest.jpg).
+- defects: the oak is near black with no grain; Japy bolts are bright silver dots; the castings read as smooth bent pipe, no moulded relief or sand-cast surface; the seated figure fills and cuts the close views. Not at the pack's level (pack_closest.jpg).
 After it: cause of the black oak found by reading kit/mat.js woodTex: gap: 0 divides by zero and darkens every pixel as the gap between boards. Set to .004 in the module; not rendered.
+
+## r2
+- defects: two of three views cut the bench off; the paint is worn to one even pale line on every edge.
+
+## r3
+- defects: none that stops it; the pale line along worn edges is still very even.

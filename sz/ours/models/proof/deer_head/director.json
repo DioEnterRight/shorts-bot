@@ -1,0 +1,45 @@
+{
+ "id": "deer_head",
+ "module_sha": "2027810548c4402a",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "2027810548c4402a",
+  "sight": "8072",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It is a taxidermy shoulder mount: a white-tail buck head and neck on a layered, shield-shaped mahogany board with a brass name plate, hung on a wall. I see nothing of another type, era or region. The wallpaper, wood veneer and plate wording fit a US home from 1890 to 2030. The eyes sit on the sides of the head, as the facts say. The antlers have a main beam plus tines, with burrs at the base. There is no power, so no machinery to get wrong.",
+   "2": "Nothing floats, clips or shows a hole. The fur skirt lies on the board and casts a contact shadow (t3.00). The antler bases sit in burrs on the skull (t1.00, t2.00). The plate has two screws and sits flat on the board. The only see-through areas are the gaps between antler tines, which show the wall and are real open design. The ear fur edges look streaky and jagged (t0.00, t2.00). That reads as hair, so it is a note, not a fault.",
+   "3": "The drawn size is 0.48 x 0.80 x 0.33 m, which matches the chairish listing (19 x 13 x 31.5 in). Proportions are right: the head is about one third of the shield height, and the antlers have a natural spread. No figure stands beside it, and none is needed.",
+   "4": "Yes. It uses soft PBR lighting with a warm sun, wood grain with bevelled shield tiers that catch the light, and a brass plate with readable lettering. The shapes read clearly. It matches the house look of the soft-lit, stylised 3D in the look_pack. The fur is dense strand work, not raw primitives.",
+   "5": "Ours looks as well made as the PACK vault_door, and in places better. Fur, wood, brass and antler materials are all distinct, and the bevels and plate are detailed. The only weaker spots are the ear fur edges (streaky) and the eye reflection, which shows a window-grid look. Both are minor polish."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t0.00, t2.00",
+    "what": "The ear fur edge is streaky and jagged, with hard stripe lines on the inner ear.",
+    "fix": "Optional: soften the strand alpha at the ear rim."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The plate text 'Birch Hollow · November 1937', the eight points and the coat colours are [A] assumed, not sourced.",
+    "fix": "None required. Keep them marked as assumed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

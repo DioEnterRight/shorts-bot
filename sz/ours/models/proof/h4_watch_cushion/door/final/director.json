@@ -1,0 +1,69 @@
+{
+ "id": "h4_watch_cushion",
+ "stage": "final",
+ "module_sha": "d7b74457cb274258",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "d7b74457cb274258+04acf6838a38b083+final",
+  "sight": "1086",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The bezel glass ring swings open about its hinge at nine from roughly 3.5 to 7 s, and it stays one ring the whole way, with no sliding, shrinking or vanishing. The movement swings up on its hinge at twelve from about 7.3 to 9 s. The inner watch then lifts straight out of the outer case at about 12 s. The bow swivels on its pendant. All of these read as turning or lifting, not as appearing or disappearing.",
+   "2": "Yes, there is a real inside. Under the bezel there is a cream dial with a ring of Roman numerals, a minute track, and a scroll pattern. It carries a minute hand, an hour hand and a seconds hand on a centre boss. On the swung-out movement there is a gold plate with engraved scrolls and a leaf border. On the plate I can see a bridge, a balance with its spring, black and red-jewel screws and a small regulator dial. I can also see a square winding arbor and stacked plates at different depths. Below it are the empty inner cup and the outer case on a red cushion. Those two are plain bowls, which is right for a pair case.",
+   "3": "I found no hole, tear or missing face. The bezel glass is clear with clean edges and the background shows through it as it should. The open pair-case cups have solid inner walls. The lifted inner case floats above the outer case only because the watch is shown lifted, which is intended. I saw no part passing through another.",
+   "4": "Yes. The opening and the inside are lit, in focus and not hidden. The movement is clear at 8.9 to 12.7 s. The inner cup floor is bright, and it is slightly overexposed to a warm white glow. That is cosmetic only.",
+   "5": "None is wrong for the real type. The bezel turns about its hinge, the bow swivels, and the inner watch and the watch lift straight up. The movement hinges out from twelve. The minute and seconds hands, the winding square and the regulator dial all turn in place. One note on the balance: its rest and moved cells look almost identical, so the 270 degree swing is hard to see in the sheet. That is a note only.",
+   "6": "Same as answer 3. I see no hole, no see-through solid wall, no flat picture standing in for a part, no floating part except the intended lifts, and no clipping.",
+   "7": "I could not check this. side_by_side.jpg was not in the image list, so I did not see it and make no claim about it.",
+   "8": "The maker's word explains the upside-down VI, VII and VIII at the bottom of the dial. The numerals are consistently radial with their feet to the middle, as the maker says (t00.27, t04.60). I found nothing besides it that it fails to explain."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "11.65-12.73 s",
+    "what": "The inner cup floor is blown out to a warm white glow, so it looks a little flat.",
+    "fix": "Optional: lower the key light or the floor's specular so the floor keeps some tone."
+   },
+   {
+    "severity": "note",
+    "time": "balance pair",
+    "what": "The balance's rest and moved cells are nearly identical, so the swing is not visible.",
+    "fix": "Optional: capture the balance at a larger angle in the sheet."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

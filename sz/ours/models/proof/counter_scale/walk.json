@@ -1,0 +1,180 @@
+{
+ "id": "counter_scale",
+ "module_sha": "fbbab36a965a78f1",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 14,
+ "worked": "6 of 6",
+ "starts": {
+  "scale pan": 1.6,
+  "levelling foot 1": 5,
+  "levelling foot 2": 5.9,
+  "levelling foot 3": 10.8,
+  "levelling foot 4": 12.8,
+  "rear door": 9.2
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "14.0 s, never within 2.5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "lever works",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "looked into, 8 of 8 named parts in the picture"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 9585 rays meet the back of a face"
+  },
+  {
+   "what": "scale pan",
+   "rule": "works",
+   "ok": true,
+   "detail": "1.6 s: seen at 5 of 5 moments, moves 100 % of its way",
+   "t": [
+    1.6,
+    2.5
+   ],
+   "box": [
+    [
+     -0.977,
+     -0.519,
+     -0.236,
+     -0.346
+    ],
+    [
+     -0.987,
+     -0.55,
+     -0.21,
+     -0.377
+    ]
+   ]
+  },
+  {
+   "what": "levelling foot 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "5.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    5,
+    5.9
+   ],
+   "box": [
+    [
+     -0.945,
+     -0.434,
+     -0.683,
+     -0.34
+    ],
+    [
+     -0.992,
+     -0.355,
+     -0.659,
+     -0.253
+    ]
+   ]
+  },
+  {
+   "what": "levelling foot 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "5.9 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    5.9,
+    6.8
+   ],
+   "box": [
+    [
+     0.838,
+     -0.315,
+     0.896,
+     -0.298
+    ]
+   ]
+  },
+  {
+   "what": "levelling foot 3",
+   "rule": "works",
+   "ok": true,
+   "detail": "10.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    10.8,
+    11.7
+   ],
+   "box": [
+    [
+     0.516,
+     -0.314,
+     0.937,
+     -0.211
+    ],
+    [
+     0.402,
+     -0.181,
+     0.838,
+     -0.061
+    ]
+   ]
+  },
+  {
+   "what": "levelling foot 4",
+   "rule": "works",
+   "ok": true,
+   "detail": "12.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    12.8,
+    13.7
+   ],
+   "box": [
+    [
+     -0.167,
+     -0.124,
+     0.188,
+     -0.007
+    ],
+    [
+     -0.264,
+     -0.133,
+     0.124,
+     -0.012
+    ]
+   ]
+  },
+  {
+   "what": "rear door",
+   "rule": "works",
+   "ok": true,
+   "detail": "9.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    9.2,
+    10.1
+   ],
+   "box": [
+    [
+     -0.958,
+     -0.256,
+     0.812,
+     0.086
+    ],
+    [
+     -0.993,
+     -0.327,
+     0.914,
+     -0.187
+    ]
+   ]
+  }
+ ]
+}

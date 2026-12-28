@@ -1,0 +1,64 @@
+{
+ "id": "deer_head",
+ "stage": "rough",
+ "module_sha": "2027810548c4402a",
+ "film_sha": "177b0e7dff1dae5a",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "2027810548c4402a+177b0e7dff1dae5a+rough",
+  "sight": "5870",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "This model has no door or opening part. The test film is an orbit and push-in on the mount, so there is nothing to open. Nothing slides, shrinks or vanishes in the 9 stills (0.53-8.97 s).",
+   "2": "Nothing opens, so there is no inside to judge. The solid parts read as real shapes at different depths: shield with a stepped moulded border, a fur-covered neck, and antlers with separate tines. The engraved plate 'WHITE-TAILED BUCK' sits on the lower shield.",
+   "3": "No hole, tear, see-through wall or clipping seen. The neck meets the shield flat with a fur fringe and is not floating. Antler bases sit on the skull with burr rings. The only see-through gaps are the spaces between antler tines, with clean edges and the wall showing through, as on a real mount.",
+   "4": "Yes. The face, eyes, nose and antlers are lit by warm window light, in focus, and not hidden. The antler shadows on the striped wallpaper read well. The 6.86 and 7.92 s close-ups soften the fur, but this is a deliberate push-in.",
+   "5": "The packet's 'motions' list is empty and no motion_pairs sheets were given. This model has no moving parts, so nothing is wrong there.",
+   "6": "No hole, flat stand-in, floating part or part passing through another. Ears, antlers, eyes and nose are all attached. The far eye shows only its edge at 2.64 s (right side of the head) and 3.69 s (left side), which is correct for side-set eyes.",
+   "7": "I could not check this. side_by_side.jpg was not among the files I was given, so I make no claim about quality against the PACK model.",
+   "8": "The maker's word is borne out. At 2.64 s the far eye shows only a thin edge at the head's right side. At 0.53 s and 8.97 s the neck rises from the flat shield. It explains everything. The only other things I see are notes: streaky fur and ear strands at close range, and ribbed reflections in the eyes. The reflections look like window-blind slats, not a fault."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "6.86-7.92 s",
+    "what": "At extreme close range the fur strands stretch into streaks with banding on the neck and cheek. The ears at 2.64-4.75 s have scribbled, painterly hair strokes, and a few white strands stick out like spikes at the ear base and tip.",
+    "fix": "Optional. Keep the camera back from the muzzle, or shorten and thicken the fur at close range. The ear strands could be tidied."
+   },
+   {
+    "severity": "note",
+    "time": "2.64-6.86 s",
+    "what": "The eyes show a ribbed, slatted reflection. It reads as a window reflection, but it looks like a mechanical lens at the closest distance. The nose is a very glossy black ball and reads toy-like.",
+    "fix": "Optional. Soften the eye reflection map and slightly matte the nose."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The realistic fur look is a different style from the look_pack's flat cartoon puppets and painted 3D. It reads as a prop in the same warm light, so I treat it as taste.",
+    "fix": "None required."
+   },
+   {
+    "severity": "note",
+    "time": "0.53 s",
+    "what": "The facts mark eight points, the shield size, the coat colours and the plate's words as [A], so they are unsourced. They look plausible. I did not count the points.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t00.53.jpg",
+  "t01.58.jpg",
+  "t02.64.jpg",
+  "t03.69.jpg",
+  "t04.75.jpg",
+  "t05.81.jpg",
+  "t06.86.jpg",
+  "t07.92.jpg",
+  "t08.97.jpg"
+ ]
+}

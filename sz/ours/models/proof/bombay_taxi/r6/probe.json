@@ -1,0 +1,450 @@
+{
+ "size": [
+  3.9338,
+  1.4692,
+  1.5032
+ ],
+ "min": [
+  -1.9669,
+  -0.0012,
+  -0.7518
+ ],
+ "max": [
+  1.9669,
+  1.468,
+  0.7514
+ ],
+ "triangles": 148020,
+ "meshes": 127,
+ "names": [
+  "bombay taxi amber",
+  "bombay taxi bakelite",
+  "bombay taxi black",
+  "bombay taxi brass",
+  "bombay taxi carpet",
+  "bombay taxi chrome",
+  "bombay taxi enamel",
+  "bombay taxi engine_blue",
+  "bombay taxi engine_grey",
+  "bombay taxi iron",
+  "bombay taxi lamp_red",
+  "bombay taxi lens",
+  "bombay taxi mirror",
+  "bombay taxi plate_back",
+  "bombay taxi plate_front",
+  "bombay taxi radiator",
+  "bombay taxi rubber",
+  "bombay taxi vinyl_cream",
+  "bombay taxi wheel_grey",
+  "bonnet",
+  "boot lid",
+  "corner sheet left",
+  "corner sheet right",
+  "dashboard",
+  "fare drums",
+  "fare meter",
+  "footwell side",
+  "front door card left",
+  "front door card right",
+  "front door left",
+  "front door right",
+  "front panel",
+  "front seat",
+  "front wing left",
+  "front wing right",
+  "head lining",
+  "jamb left",
+  "jamb right",
+  "number plate",
+  "rear deck",
+  "rear door card left",
+  "rear door card right",
+  "rear door left",
+  "rear door right",
+  "rear pillar left",
+  "rear pillar right",
+  "rear screen",
+  "rear seat",
+  "rear wing left",
+  "rear wing right",
+  "roof",
+  "roof gutter left",
+  "roof gutter right",
+  "roof rail left",
+  "roof rail right",
+  "screen pillar left",
+  "screen pillar right",
+  "scuttle",
+  "side post left",
+  "side post right",
+  "sill left",
+  "sill right",
+  "speedometer dial",
+  "tail panel",
+  "wheel arch",
+  "windscreen"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "front door right",
+   "part": "front door right",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     66
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "front seat",
+    "rear seat",
+    "dashboard",
+    "steering wheel",
+    "gear lever",
+    "pedal",
+    "head lining",
+    "bombay taxi carpet",
+    "bombay taxi vinyl_cream",
+    "bombay taxi iron",
+    "bombay taxi black",
+    "front door",
+    "rear door",
+    "sill",
+    "side post",
+    "screen pillar",
+    "rear pillar"
+   ]
+  },
+  {
+   "name": "front window right",
+   "part": "front window right",
+   "kind": "push",
+   "motion": "wound down",
+   "limits": {
+    "m": [
+     0,
+     0.12
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "rear door right",
+   "part": "rear door right",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     66
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "front seat",
+    "rear seat",
+    "dashboard",
+    "steering wheel",
+    "gear lever",
+    "pedal",
+    "head lining",
+    "bombay taxi carpet",
+    "bombay taxi vinyl_cream",
+    "bombay taxi iron",
+    "bombay taxi black",
+    "front door",
+    "rear door",
+    "sill",
+    "side post",
+    "screen pillar",
+    "rear pillar"
+   ]
+  },
+  {
+   "name": "rear window right",
+   "part": "rear window right",
+   "kind": "push",
+   "motion": "wound down",
+   "limits": {
+    "m": [
+     0,
+     0.12
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "front door left",
+   "part": "front door left",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     66
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "front seat",
+    "rear seat",
+    "dashboard",
+    "steering wheel",
+    "gear lever",
+    "pedal",
+    "head lining",
+    "bombay taxi carpet",
+    "bombay taxi vinyl_cream",
+    "bombay taxi iron",
+    "bombay taxi black",
+    "front door",
+    "rear door",
+    "sill",
+    "side post",
+    "screen pillar",
+    "rear pillar"
+   ]
+  },
+  {
+   "name": "front window left",
+   "part": "front window left",
+   "kind": "push",
+   "motion": "wound down",
+   "limits": {
+    "m": [
+     0,
+     0.12
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "rear door left",
+   "part": "rear door left",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     66
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "front seat",
+    "rear seat",
+    "dashboard",
+    "steering wheel",
+    "gear lever",
+    "pedal",
+    "head lining",
+    "bombay taxi carpet",
+    "bombay taxi vinyl_cream",
+    "bombay taxi iron",
+    "bombay taxi black",
+    "front door",
+    "rear door",
+    "sill",
+    "side post",
+    "screen pillar",
+    "rear pillar"
+   ]
+  },
+  {
+   "name": "rear window left",
+   "part": "rear window left",
+   "kind": "push",
+   "motion": "wound down",
+   "limits": {
+    "m": [
+     0,
+     0.12
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "bonnet",
+   "part": "bonnet",
+   "kind": "hinge",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     64
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "bombay taxi iron",
+    "bombay taxi engine_grey",
+    "bombay taxi engine_blue",
+    "bombay taxi radiator",
+    "bombay taxi bakelite",
+    "engine fan",
+    "bombay taxi rubber",
+    "bombay taxi black"
+   ]
+  },
+  {
+   "name": "boot lid",
+   "part": "boot lid",
+   "kind": "hinge",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     64
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "bombay taxi carpet",
+    "bombay taxi rubber",
+    "bombay taxi wheel_grey",
+    "bombay taxi iron",
+    "bombay taxi engine_blue",
+    "wheel arch",
+    "rear wing"
+   ]
+  },
+  {
+   "name": "steering wheel",
+   "part": "steering wheel",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "gear lever",
+   "part": "gear lever",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     34
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "meter flag",
+   "part": "meter flag",
+   "kind": "turn",
+   "motion": "turned down when the cab is hired",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "glove box",
+   "part": "glove box",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     80
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "wiper 1",
+   "part": "wiper 1",
+   "kind": "turn",
+   "motion": "wipes",
+   "limits": {
+    "deg": [
+     0,
+     75
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "wiper 2",
+   "part": "wiper 2",
+   "kind": "turn",
+   "motion": "wipes",
+   "limits": {
+    "deg": [
+     0,
+     75
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "pedal 1",
+   "part": "pedal 1",
+   "kind": "turn",
+   "motion": "pedal",
+   "limits": {
+    "deg": [
+     0,
+     16
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "pedal 2",
+   "part": "pedal 2",
+   "kind": "turn",
+   "motion": "pedal",
+   "limits": {
+    "deg": [
+     0,
+     16
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "pedal 3",
+   "part": "pedal 3",
+   "kind": "turn",
+   "motion": "pedal",
+   "limits": {
+    "deg": [
+     0,
+     16
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "engine fan",
+   "part": "engine fan",
+   "kind": "turn",
+   "motion": "fan",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [
+  "cabin"
+ ],
+ "spec": null
+}

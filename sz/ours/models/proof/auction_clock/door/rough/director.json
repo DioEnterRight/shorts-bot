@@ -1,0 +1,73 @@
+{
+ "id": "auction_clock",
+ "stage": "rough",
+ "module_sha": "f7d51489b4238f73",
+ "film_sha": "dae005fc34d8ea57",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "f7d51489b4238f73+dae005fc34d8ea57+rough",
+  "sight": "5737",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes for the rear hatch. It is hinged at the right edge (two brass hinges) and swings out: edge-on at 5.54 s, wide open at 9.62 s. It turns about the hinge and does not slide, shrink or vanish. The front bezel is the weakest read. At 2.62 s the gold ring stands out as a near edge-on fin at the right of the dial, which fits a ring swung on a side hinge. In the 3.25 s pair cell the dial looks almost the same as at rest, so the swing is hard to see. This is a note, not a fault.",
+   "2": "Yes, a real inside at several depths. It has a dark textured back plate, a black iron frame, a tan slotted disc (4 holes) with a pale brake lever and a red tip, a large orange spoked gear with a spring coil, a copper-wound motor or magnet drum at the right, two copper coils on a shelf, three white lot-number drums (1/0/3, 7/8/4, 5/6/…) in a dark tray, and cream, black and green wires. It is lit and in focus at 8.46 s and 11.38 s.",
+   "3": "No hole, tear or pass-through found. The hatch is a solid panel with a knob. When open, the opening shows the inside, with no missing face. The gap between the bezel and the dial at 2.62 s is the ring's real open space, with clean edges. The dial face, drum and posts are closed solids.",
+   "4": "Yes. The dial, hand, lot drums and bell are crisp and warm-lit. The hatch interior is clearly lit at 8.46 s, 9.62 s and 11.38 s. Only the first frames of the hatch (5.54 s, edge-on) show little, which is expected.",
+   "5": "The pairs read right. The hand turns about its pivot (pointer at 100 on the left, about 30 deg round on the right). The lot wheel scrolls 7→8 as a drum turns. The button presses down a few mm (red cap sinks into its collar). The brake lever pivots a few degrees. The bell hammer swings its ball toward the bell. The rear hatch is hinged and open on the right. The bezel pair is subtle: the two cells look nearly the same, so the open state is not clear there (note).",
+   "6": "No. No flat picture stands in for a part, nothing floats and nothing passes through another. The bell hammer is attached by its pivot. The button sits in a bracket on the post with a visible cable. The brass and wood parts are closed solids.",
+   "7": "side_by_side.jpg was not in the files I was given, so I could not compare. From the stills alone, the materials (brass, wood grain, enamel dial, copper coil) are well made and fit the look pack. The only weak spots are the plain flat tan lever and disc inside, and the plain flat green wainscot. These are notes, not faults."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "3.25 s / 2.62 s",
+    "what": "Front bezel swing is hard to read in the pair sheet: the left and right cells look almost the same.",
+    "fix": "Optional: pick a pair frame or camera angle where the open ring is clearly visible, e.g. the 2.62 s view."
+   },
+   {
+    "severity": "note",
+    "time": "8.46-11.38 s",
+    "what": "Inner lever and disc are flat pale tan with little bevel next to the detailed gear and coils.",
+    "fix": "Optional polish: bevel and darken them. The facts do not source their look."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "side_by_side.jpg was not provided, so question 7 was not judged.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.29.jpg",
+  "t00.88.jpg",
+  "t01.46.jpg",
+  "t02.04.jpg",
+  "t02.62.jpg",
+  "t03.21.jpg",
+  "t03.79.jpg",
+  "t04.38.jpg",
+  "t04.96.jpg",
+  "t05.54.jpg",
+  "t06.12.jpg",
+  "t06.71.jpg",
+  "t07.29.jpg",
+  "t07.88.jpg",
+  "t08.46.jpg",
+  "t09.04.jpg",
+  "t09.62.jpg",
+  "t10.21.jpg",
+  "t10.79.jpg",
+  "t11.38.jpg",
+  "t11.96.jpg",
+  "t12.54.jpg",
+  "t13.12.jpg",
+  "t13.71.jpg"
+ ]
+}

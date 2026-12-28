@@ -1,0 +1,100 @@
+{
+ "size": [
+  0.3301,
+  0.1622,
+  0.2289
+ ],
+ "min": [
+  -0.1293,
+  0,
+  -0.1379
+ ],
+ "max": [
+  0.2008,
+  0.1622,
+  0.091
+ ],
+ "triangles": 45222,
+ "meshes": 37,
+ "names": [
+  "brass gong 1",
+  "brass gong 2",
+  "handset",
+  "handset cord",
+  "number card",
+  "old telephone bakelite",
+  "old telephone brass",
+  "old telephone copper",
+  "old telephone cord",
+  "old telephone rubber",
+  "old telephone steel",
+  "old telephone tin",
+  "old telephone wire_blue",
+  "old telephone wire_green",
+  "old telephone wire_red",
+  "old telephone wire_white",
+  "printed ring",
+  "screw 1",
+  "screw 2",
+  "screw 3",
+  "screw 4",
+  "screw 5",
+  "telephone cover"
+ ],
+ "handles": [],
+ "grips": [
+  {
+   "name": "handset handle",
+   "part": "handset",
+   "kind": "bar",
+   "at": {
+    "x": 0,
+    "y": 0.1515,
+    "z": -0.027
+   }
+  }
+ ],
+ "opens": [
+  {
+   "name": "handset",
+   "part": "handset",
+   "kind": "push",
+   "motion": "lifted off the cradle",
+   "limits": {
+    "m": [
+     0,
+     0.1
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "telephone dial",
+   "part": "telephone dial",
+   "kind": "turn",
+   "motion": "dialled round to the stop, runs back by itself",
+   "limits": {
+    "deg": [
+     0,
+     328
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "telephone cover",
+   "part": "telephone cover",
+   "kind": "turn",
+   "motion": "tipped up on its rear edge",
+   "limits": {
+    "deg": [
+     0,
+     44
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

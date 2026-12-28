@@ -1,0 +1,67 @@
+{
+ "id": "stone_crypt",
+ "stage": "rough",
+ "module_sha": "913ad723c70f3cd4",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "913ad723c70f3cd4+5363e5cede8af401+rough",
+  "sight": "6015",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The iron door (t00.69 shut, t03.44 open) swings out on its left-side hinge pins, with the strap hinges visible at the jamb. In the open frame it is foreshortened on the left with real thickness and no sliding or shrinking. The motion_pairs sheet shows the same: shut on the left, swung out about 105 deg on the right.",
+   "2": "There is a real inside. At t03.44 and t06.19 I see two wooden coffins on stone shelves with corbel brackets, a third coffin on a four-legged wooden bier, a stone plaque with a cross on the back wall, and a hanging lantern with a lit candle. The floor is slab tiles with joints, and the ceiling is plain stone. Several things sit at different depths, so it is not an empty shell.",
+   "3": "No hole, tear or pass-through in the frames I opened. The see-through at the open doorway is the real door opening, with clean jamb edges and the lit interior behind it. In t10.31 the camera is outside the open door, and the wall and jamb read as solid stone with a visible reveal. The back of the swung door is dark iron with no missing face. The roof and walls seen from outside at t15.81 are closed.",
+   "4": "Yes. At t03.44 the opening and inside are warm-lit by the lantern, in focus and unobstructed. At t06.19 the coffin and shelves are readable but the room is dim and bluish. That is a mood choice, not a fault.",
+   "5": "Nothing is wrong. The only moving part is the vault door, and a hinged door that swings on pins is right for a receiving vault. In the pairs sheet it turns about the hinge side, with its far edge swinging out and no slide. The hinge side and the 105 deg travel are marked A (assumed) and are plausible.",
+   "6": "No hole, flat stand-in or floating part. The coffins rest on the shelves and bier, the lantern hangs from the ceiling, and the plaque is flush on the wall. The door and jamb do not clip. In the frames I opened, the only see-through gaps are the open doorway and the pediment recess, and both are clean.",
+   "7": "side_by_side.jpg was not in the supplied files, so I could not compare. Against the look_pack, the stone, iron door and interior are more realistic and painterly than the flat cartoon house look. That is a taste difference, so it is a note only."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t06.19-t08.94",
+    "what": "Interior is dim and blue-grey, with low light away from the lantern.",
+    "fix": "Optional: lift the fill light a little for phone reading. Not required."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "I opened 9 of the 26 door frames plus the pairs sheet, not every frame. None of those showed a fault.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.69.jpg",
+  "t02.06.jpg",
+  "t03.44.jpg",
+  "t04.81.jpg",
+  "t06.19.jpg",
+  "t07.56.jpg",
+  "t08.94.jpg",
+  "t10.31.jpg",
+  "t11.69.jpg",
+  "t13.06.jpg",
+  "t14.44.jpg",
+  "t15.81.jpg",
+  "t17.19.jpg",
+  "t18.56.jpg",
+  "t19.94.jpg",
+  "t21.31.jpg",
+  "t22.69.jpg",
+  "t24.06.jpg",
+  "t25.44.jpg",
+  "t26.81.jpg",
+  "t28.19.jpg",
+  "t29.56.jpg",
+  "t30.94.jpg",
+  "t32.31.jpg"
+ ]
+}

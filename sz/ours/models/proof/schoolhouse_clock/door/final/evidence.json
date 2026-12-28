@@ -1,0 +1,35 @@
+{
+ "id": "schoolhouse_clock",
+ "stage": "final",
+ "module_sha": "ae02bf2838ec13bb",
+ "film_sha": "ad8197030d08e991",
+ "opencheck": true,
+ "walkcheck": true,
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "t00.58.jpg",
+  "t01.73.jpg",
+  "t02.89.jpg",
+  "t04.04.jpg",
+  "t05.20.jpg",
+  "t06.36.jpg",
+  "t07.51.jpg",
+  "t08.67.jpg",
+  "t09.82.jpg"
+ ],
+ "holds": [],
+ "film": {
+  "file": "schoolhouse_clock.mp4",
+  "width": 1080,
+  "height": 1920,
+  "frames": 312,
+  "seconds": 10.4,
+  "expect": 10.4,
+  "quality": "s=2&mb=6&mbmax=32&sh=.7",
+  "bytes": 14152915
+ },
+ "stagecheck": true
+}

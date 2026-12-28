@@ -1,0 +1,58 @@
+{
+ "id": "wall_hooks",
+ "stage": "rough",
+ "module_sha": "dd7569c94e54be71",
+ "film_sha": "177b0e7dff1dae5a",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "dd7569c94e54be71+177b0e7dff1dae5a+rough",
+  "sight": "8932",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Not applicable: a wall hook rail has no door or opening part. The only mechanism is the screws. In motion_pairs the screw slot turns about the screw's own axis, from about 80 deg off vertical at rest to horizontal at the end of travel. It stays seated in its plate and does not slide, shrink or vanish.",
+   "2": "Not applicable, since nothing opens and there is no interior. What shows is solid: a layered, moulded oak board, a hammered cast-iron back plate with two brass slotted screws, a hooked arm with a collar, a ball tip and a lower short hook with its own ball. The hooks sit proud of the board, and the wallpaper is behind them.",
+   "3": "No hole, missing face, back-face or pass-through in any frame (0.67 s to 11.33 s). The board is solid on its top, front and bottom edges. The plate sits flat on the board, and the arm joins the plate at a boss with no gap. The only see-through space is between the hook arm and the board, which is a real open part of a coat hook.",
+   "4": "Yes. The hooks and screws are well lit and in focus on the frames where they matter (2.00 s, 4.67 s, 6.00 s, 7.33 s). The warm side light matches the look pack. The cast shadows are clean and sit on the board, which anchors the hooks.",
+   "5": "Screw: it rotates about its axis in place, which is right for a wood screw. The sheet shows only the screw pair. Its end-of-travel pose is only about 90 deg from rest, against the assumed 0-270 deg range. That is assumed (A) and does not matter visually. No part is wrong for the real type.",
+   "6": "None found. No flat stand-in parts, floating parts or pass-through. The screw heads are real round domes with a slot, and the plates, collars and balls all join their arms. The brass screw heads are slightly proud of the plate, as on the real type.",
+   "7": "side_by_side.jpg was not among the files provided, so I could not compare ours with the PACK model. On the frames I saw, the shapes, hammered-iron material, collar details, brass screws and board moulding read as well made and match the look pack's richer 3D style."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "7.33 s, 10.00 s",
+    "what": "The board shows four hooks in the facts, and these frames show only 2-3 hooks at a time. The rail seems to run on past the edge of frame, so I could not count four.",
+    "fix": "Optionally add a wide frame that shows all four hooks."
+   },
+   {
+    "severity": "note",
+    "time": "motion_pairs",
+    "what": "The screw's end-of-travel pose is only about 90 deg of the assumed 270 deg. The travel is assumed (A).",
+    "fix": "None required."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The brass screws, hammered texture and hook shapes are not sourced beyond the size facts, so they are taste.",
+    "fix": "None required."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.67.jpg",
+  "t02.00.jpg",
+  "t03.33.jpg",
+  "t04.67.jpg",
+  "t06.00.jpg",
+  "t07.33.jpg",
+  "t08.67.jpg",
+  "t10.00.jpg",
+  "t11.33.jpg"
+ ]
+}

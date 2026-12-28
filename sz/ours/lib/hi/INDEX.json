@@ -3772,6 +3772,99 @@
     "part_of": "hospital_ward"
    },
    "status": "to rebuild"
+  },
+  {
+   "id": "ours:bombay_taxi",
+   "name": "bombay_taxi",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/bombay_taxi.js",
+   "tags": {
+    "kind": "taxi",
+    "power": "petrol",
+    "era": [
+     1964,
+     2010
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "status": "ready"
+  },
+  {
+   "id": "ours:clay_pots",
+   "name": "clay_pots",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/clay_pots.js",
+   "tags": {
+    "kind": "clay pots",
+    "power": "none",
+    "era": [
+     1900,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "replaces": [
+    "blend/pots__clay"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:kattumaram",
+   "name": "kattumaram",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/kattumaram.js",
+   "tags": {
+    "kind": "kattumaram",
+    "power": "paddle",
+    "era": [
+     1900,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "status": "ready"
+  },
+  {
+   "id": "ours:jeweller_shop",
+   "name": "jeweller_shop",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/jeweller_shop.js",
+   "tags": {
+    "kind": "jeweller shop",
+    "power": "none",
+    "era": [
+     1960,
+     1999
+    ],
+    "region": "India",
+    "scale": 1
+   },
+   "status": "ready"
+  },
+  {
+   "id": "ours:hostel_drone",
+   "name": "hostel_drone",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/hostel_drone.js",
+   "tags": {
+    "kind": "drone",
+    "power": "battery",
+    "era": [
+     2012,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "status": "ready"
   }
  ]
 }

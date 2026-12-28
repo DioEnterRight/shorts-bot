@@ -1,0 +1,74 @@
+{
+ "id": "ship_cannon",
+ "stage": "final",
+ "module_sha": "949148f3cfd4ca8e",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "949148f3cfd4ca8e+5363e5cede8af401+final",
+  "sight": "1419",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Nothing here is meant to open. The mechanisms are the gun tilting on its trunnions (0-5 deg) and the trucks rolling. Both turn about their pivots; none slides, shrinks or vanishes. The gun tilt is very small. The motion_pairs left and right cells of the gun differ only slightly, and the barrel stays seated on the trunnion bed.",
+   "2": "There is no door or opening. The solid parts are real shapes at different depths: a stepped wooden cheek with quoin steps, trunnion caps with eyebolts, an axletree and a ringbolt with the breeching rope. The rope hangs from the ringbolt to a coil on the ground. The wheel hubs carry a linchpin and an iron washer ring. The barrel has cascabel-end reinforce rings and a broad-arrow mark (seen about 4-5 s and 13 s). Nothing is an empty shell or a black hole.",
+   "3": "I found no hole, missing face or part passing through another, in any frame. The gap between the two cheeks and the axletree beams at 0-3 s shows grass through it. It is a real open frame with clean edges, as on a ship truck carriage. The rope sits on the carriage side without clipping. The muzzle end at 10-11 s is a clean round face, and the ball with rope sits in front of it.",
+   "4": "It reads. Frames at about 0-9 s, in the shadow side, are dark. The barrel is near-black blue, and the cheek wood is dim but its grain and the rope stay readable. From about 12 s the light is good and the textures are clear: cast-iron pitting, wood grain, rope twist. In the dark span the lines of the model are still readable. I note it as a light matter, not a model fault.",
+   "5": "The gun at rest vs 5 deg shows only a tiny change, which is correct for a quoin run of 5 deg. The trucks at 30 deg rotation look the same, which is correct for round discs; the hub linchpin turns slightly. All three motions are right for a naval truck carriage. Nothing hinged slides, and nothing is a part that cannot move there.",
+   "6": "I found no hole, see-through wall, back-face, flat picture standing in for a part, or floating part. The wheels sit on the axletrees, the trunnion caps sit on the cheeks, and the rope hangs from the ring with a real coil. The only see-through gap is the carriage frame between the cheeks, which is a real design opening with the background clean through it.",
+   "7": "Ours looks well made, and no PACK image was among the files I could open, so I judged it against the look_pack frames. It has bevelled cheek steps, a pitted iron barrel, wood grain, a rope with a real twist and eyebolts. I could not name anything that is clearly worse. Only the dark exposure in shadow, at 0-9 s, is weaker than the bright look frames."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0-9 s",
+    "what": "The shadow-side frames are dark and blue-black, so the barrel loses its detail. It is darker than the bright look_pack frames.",
+    "fix": "If the proof is reused in the film, light the shadow side a little or turn the camera so the sun reaches the barrel."
+   },
+   {
+    "severity": "note",
+    "time": "3-8 s, 13-17 s",
+    "what": "The breeching rope hangs from the ringbolt straight down to a coil on the grass. The facts mark the rope as [A], so this is not sourced.",
+    "fix": "Optional: tuck the rope tail up so it does not lie on the ground."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The quoin is not clearly visible under the breech. The facts mark its run as [A].",
+    "fix": "Optional: show the quoin wedge more clearly."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.38.jpg",
+  "t01.12.jpg",
+  "t01.88.jpg",
+  "t02.62.jpg",
+  "t03.38.jpg",
+  "t04.12.jpg",
+  "t04.88.jpg",
+  "t05.62.jpg",
+  "t06.38.jpg",
+  "t07.12.jpg",
+  "t07.88.jpg",
+  "t08.62.jpg",
+  "t09.38.jpg",
+  "t10.12.jpg",
+  "t10.88.jpg",
+  "t11.62.jpg",
+  "t12.38.jpg",
+  "t13.12.jpg",
+  "t13.88.jpg",
+  "t14.62.jpg",
+  "t15.38.jpg",
+  "t16.12.jpg",
+  "t16.88.jpg",
+  "t17.62.jpg"
+ ]
+}

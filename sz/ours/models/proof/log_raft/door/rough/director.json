@@ -1,0 +1,67 @@
+{
+ "id": "log_raft",
+ "stage": "rough",
+ "module_sha": "932da80c911c7e2b",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "932da80c911c7e2b+5363e5cede8af401+rough",
+  "sight": "1342",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The loose log is drawn out along its length, from under the cross poles toward the camera. In motion_pairs it goes from flush at rest to about 0.9 m clear at the end of travel. It slides, as a real log would, and does not shrink or vanish. No hinge applies to a raft.",
+   "2": "Real depth is visible. There are nine round logs with bark and end grain, three dark cross poles on top, rope lashings looped over each pole at every log, and a lighter punt pole lying across the deck. The gap left by the drawn-out log shows the neighbouring logs' round sides and end grain. It is not an empty shell.",
+   "3": "I see no hole, no missing face and no part passing through another. The gaps between the round logs are real open parts of a log raft: grass shows through, the edges are clean, and the logs are solid. In the t06.77 top view the lashings sit over the logs and the poles, with no clipping.",
+   "4": "Yes. The logs and lashings are lit and in focus in every frame from t00.27 to t12.73. Nothing hides the loose log's movement. The end grain is quite dark in the shaded frames (t02.44, t04.06), but it still reads.",
+   "5": "The only mover is the loose log, and it is correct for the type: a straight slide along its own axis, not a hinge. The pair sheet shows it at rest and at the end of travel from one camera. It stays parallel to the other logs and moves out from under the cross poles without crossing them.",
+   "6": "None found. No floating part: the lighter pole rests on the deck, and the lashings hug the poles. No flat picture stands in for a part, since the log ends show real cut-grain discs. The see-through gaps between logs are the real design.",
+   "7": "Ours holds up. The log bark has texture and variation, the end grain has rings, the lashings are modelled rope, and the shading and shadows are consistent with the house look. The side_by_side image is not in my file list, so I could not compare it directly, and I name nothing as clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t02.44-t04.06",
+    "what": "In the darker shaded views the rope lashings read as small dark hunched figures, and the end-grain discs are almost black.",
+    "fix": "Optional: lighten the rope colour a little and the end-grain tone so they read the same in shade as in the lit frames (t12.73)."
+   },
+   {
+    "severity": "note",
+    "time": "t00.27, t04.60",
+    "what": "The light orange punt pole is a fourth pole. The facts list three poles, and the pole is not in them. It overhangs the deck edge while resting on the cross poles, which is acceptable.",
+    "fix": "Optional: mark it [A] in the facts, or drop it if the story does not use it."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

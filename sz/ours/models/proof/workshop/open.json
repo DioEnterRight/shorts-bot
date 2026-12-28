@@ -1,0 +1,549 @@
+{
+ "id": "workshop",
+ "module_sha": "33d65f3f894cbf3a",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": true,
+ "opens": [
+  {
+   "name": "front door",
+   "part": "front door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "window casement",
+   "part": "window casement",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     70
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "vice jaw",
+   "part": "vice jaw",
+   "kind": "push",
+   "motion": "drawn out by its quick release",
+   "limits": {
+    "m": [
+     0,
+     0.2
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "vice handle",
+   "part": "vice handle",
+   "kind": "turn",
+   "motion": "turns the screw",
+   "limits": {
+    "deg": [
+     0,
+     330
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "grindstone",
+   "part": "grindstone",
+   "kind": "turn",
+   "motion": "turns",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "drawer 1",
+   "part": "drawer 1",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.3
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "drawer 2",
+   "part": "drawer 2",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.3
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "drawer 3",
+   "part": "drawer 3",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.3
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "drawer 4",
+   "part": "drawer 4",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.3
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "drawer 5",
+   "part": "drawer 5",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.3
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "drawer 6",
+   "part": "drawer 6",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.3
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "11 openings: front door, window casement, vice jaw, vice handle, grindstone, drawer 1, drawer 2, drawer 3, drawer 4, drawer 5, drawer 6"
+  },
+  {
+   "opening": "front door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'front door' is a group of its own"
+  },
+  {
+   "opening": "front door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.9 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "front door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 92\u00b0 (60 at least)"
+  },
+  {
+   "opening": "front door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 92.0\u00b0, the real part 92.0\u00b0 (source A)"
+  },
+  {
+   "opening": "front door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "front door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 81 % of the rays land on 10 inside parts (floor boards, drawer chest, tool board, tie beam, back wall, wall post, wall shelf, sawing trestle, shelf bracket, stored board), 19 depths"
+  },
+  {
+   "opening": "front door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "front door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "2187 points move clear of every fixed part"
+  },
+  {
+   "opening": "window casement",
+   "rule": "part",
+   "ok": true,
+   "detail": "'window casement' is a group of its own"
+  },
+  {
+   "opening": "window casement",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "window casement",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 70\u00b0 (60 at least)"
+  },
+  {
+   "opening": "window casement",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 70.0\u00b0, the real part 70.0\u00b0 (source A)"
+  },
+  {
+   "opening": "window casement",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 99 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "window casement",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 67 % of the rays land on 7 inside parts (back wall, tool board, rip saw, offcut crate, hand saw, tie beam, tenon saw), 24 depths"
+  },
+  {
+   "opening": "window casement",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "window casement",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "349 points move clear of every fixed part"
+  },
+  {
+   "opening": "vice jaw",
+   "rule": "part",
+   "ok": true,
+   "detail": "'vice jaw' is a group of its own"
+  },
+  {
+   "opening": "vice jaw",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "vice jaw",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 200.0 mm"
+  },
+  {
+   "opening": "vice jaw",
+   "rule": "limits",
+   "ok": true,
+   "detail": "drawn out by its quick release: moves 20.0 cm, the real part 20.0 cm (source A)"
+  },
+  {
+   "opening": "vice jaw",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1079 points move clear of every fixed part"
+  },
+  {
+   "opening": "vice handle",
+   "rule": "part",
+   "ok": true,
+   "detail": "'vice handle' is a group of its own"
+  },
+  {
+   "opening": "vice handle",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 14.8 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "vice handle",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 330\u00b0 (30 at least)"
+  },
+  {
+   "opening": "vice handle",
+   "rule": "limits",
+   "ok": true,
+   "detail": "turns the screw: moves 330.0\u00b0, the real part 330.0\u00b0 (source A)"
+  },
+  {
+   "opening": "vice handle",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "391 points move clear of every fixed part"
+  },
+  {
+   "opening": "grindstone",
+   "rule": "part",
+   "ok": true,
+   "detail": "'grindstone' is a group of its own"
+  },
+  {
+   "opening": "grindstone",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 22.7 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "grindstone",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "grindstone",
+   "rule": "limits",
+   "ok": true,
+   "detail": "turns: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "grindstone",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "397 points move clear of every fixed part"
+  },
+  {
+   "opening": "drawer 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'drawer 1' is a group of its own"
+  },
+  {
+   "opening": "drawer 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "drawer 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 300.0 mm"
+  },
+  {
+   "opening": "drawer 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "drawn out: moves 30.0 cm, the real part 30.0 cm (source A)"
+  },
+  {
+   "opening": "drawer 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "844 points move clear of every fixed part"
+  },
+  {
+   "opening": "drawer 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'drawer 2' is a group of its own"
+  },
+  {
+   "opening": "drawer 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "drawer 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 300.0 mm"
+  },
+  {
+   "opening": "drawer 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "drawn out: moves 30.0 cm, the real part 30.0 cm (source A)"
+  },
+  {
+   "opening": "drawer 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "977 points move clear of every fixed part"
+  },
+  {
+   "opening": "drawer 3",
+   "rule": "part",
+   "ok": true,
+   "detail": "'drawer 3' is a group of its own"
+  },
+  {
+   "opening": "drawer 3",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "drawer 3",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 300.0 mm"
+  },
+  {
+   "opening": "drawer 3",
+   "rule": "limits",
+   "ok": true,
+   "detail": "drawn out: moves 30.0 cm, the real part 30.0 cm (source A)"
+  },
+  {
+   "opening": "drawer 3",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1646 points move clear of every fixed part"
+  },
+  {
+   "opening": "drawer 4",
+   "rule": "part",
+   "ok": true,
+   "detail": "'drawer 4' is a group of its own"
+  },
+  {
+   "opening": "drawer 4",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "drawer 4",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 300.0 mm"
+  },
+  {
+   "opening": "drawer 4",
+   "rule": "limits",
+   "ok": true,
+   "detail": "drawn out: moves 30.0 cm, the real part 30.0 cm (source A)"
+  },
+  {
+   "opening": "drawer 4",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1189 points move clear of every fixed part"
+  },
+  {
+   "opening": "drawer 5",
+   "rule": "part",
+   "ok": true,
+   "detail": "'drawer 5' is a group of its own"
+  },
+  {
+   "opening": "drawer 5",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "drawer 5",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 300.0 mm"
+  },
+  {
+   "opening": "drawer 5",
+   "rule": "limits",
+   "ok": true,
+   "detail": "drawn out: moves 30.0 cm, the real part 30.0 cm (source A)"
+  },
+  {
+   "opening": "drawer 5",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "690 points move clear of every fixed part"
+  },
+  {
+   "opening": "drawer 6",
+   "rule": "part",
+   "ok": true,
+   "detail": "'drawer 6' is a group of its own"
+  },
+  {
+   "opening": "drawer 6",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "drawer 6",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 300.0 mm"
+  },
+  {
+   "opening": "drawer 6",
+   "rule": "limits",
+   "ok": true,
+   "detail": "drawn out: moves 30.0 cm, the real part 30.0 cm (source A)"
+  },
+  {
+   "opening": "drawer 6",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "956 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "1 rooms: workshop"
+  },
+  {
+   "opening": "workshop",
+   "rule": "section",
+   "ok": true,
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 15 named things seen (6 at least)"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 12 fixed, 3 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

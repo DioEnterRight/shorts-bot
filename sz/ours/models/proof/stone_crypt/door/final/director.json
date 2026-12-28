@@ -1,0 +1,81 @@
+{
+ "id": "stone_crypt",
+ "stage": "final",
+ "module_sha": "913ad723c70f3cd4",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "913ad723c70f3cd4+5363e5cede8af401+final",
+  "sight": "4884",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. From about 3.5 s to 4.05 s the iron door swings outward on its left-hand pins (hinge straps visible at rest in t00.69). Its top edge rises toward the camera as it swings. The leaf keeps its size and does not slide, shrink or vanish. By 4.81 s it stands open at roughly 105 deg, showing its dark hammered inner face. It stays open through 6-8 s and again at 28-29.5 s.",
+   "2": "Yes, a real inside. I see a lit lantern hanging from the ceiling, two stone shelves with brackets carrying wooden coffins with handles, and a coffin on a wooden trestle in the middle. On the back wall there is a stone plaque with a cross. The floor is paving slabs and the walls are plastered stone. Everything sits at different depths. It is not a shell or a black hole.",
+   "3": "No hole, tear or missing face on the vault or the door. The doorway is a real open part of the design: clean jamb edges, the interior visible through it, and the door leaf solid on both faces. One demo-camera moment: at 23-24 s the camera passes through the side wall into the meadow, which is the proof camera and not the model. The wall reads solid from outside at 28-32 s.",
+   "4": "Yes. The opening is readable in t04.81 and t06.19, with the lantern warm and the coffin and shelves visible in the cool light. The lantern is slightly blown out at 7-9 s but legible. 11-17 s is a close, darker pass along the shelves, still readable.",
+   "5": "The motion_pairs sheet shows the vault door at rest (left) and at 4.05 s (right). It is a hinged leaf swung out on its two pins, which is correct for a receiving-vault door. It rotates about the hinge side and does not slide. Nothing else is claimed to move.",
+   "6": "Nothing floats or passes through anything. The coffin on the trestle rests on the trestle rails. Shelf coffins sit on the shelf slabs. The brackets are attached to the wall. The one thing that could read oddly is the bright orange band between the trestle coffin's lid and body (see the note). It is lit and sits on the coffin, not a hole.",
+   "7": "side_by_side.jpg was not among the images I was given, so I cannot compare it and will not invent a finding. Judged on its own, the stone blocks, arch moulding, door straps and rivets, steps, shelves and coffins are well shaped and textured, with bevels."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "7-11 s",
+    "what": "The coffin on the trestle has a bright orange glowing band between lid and body. It reads like an emissive gap or a lantern-lit lid edge.",
+    "fix": "Optional: make the lid seam darker or less emissive so it reads as wood."
+   },
+   {
+    "severity": "note",
+    "time": "30-32.3 s",
+    "what": "The roof and side wall are strongly blue and dark against the warm front, and the sky blows out to cream. This is a light and time-of-day shift in the demo, and the slate roof is quite saturated blue.",
+    "fix": "Optional: tone the roof to a grey slate and keep the light consistent with the front view."
+   },
+   {
+    "severity": "note",
+    "time": "23-24 s",
+    "what": "The proof camera passes through the side wall of the vault.",
+    "fix": "Demo camera only; in a film, keep the camera outside walls."
+   },
+   {
+    "severity": "note",
+    "time": "28 s",
+    "what": "The open door leaf is a plain dark slab with no visible detail from this angle.",
+    "fix": "Optional: add edge or strap detail on the outer face."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.69.jpg",
+  "t02.06.jpg",
+  "t03.44.jpg",
+  "t04.81.jpg",
+  "t06.19.jpg",
+  "t07.56.jpg",
+  "t08.94.jpg",
+  "t10.31.jpg",
+  "t11.69.jpg",
+  "t13.06.jpg",
+  "t14.44.jpg",
+  "t15.81.jpg",
+  "t17.19.jpg",
+  "t18.56.jpg",
+  "t19.94.jpg",
+  "t21.31.jpg",
+  "t22.69.jpg",
+  "t24.06.jpg",
+  "t25.44.jpg",
+  "t26.81.jpg",
+  "t28.19.jpg",
+  "t29.56.jpg",
+  "t30.94.jpg",
+  "t32.31.jpg"
+ ]
+}

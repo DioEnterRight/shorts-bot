@@ -1,0 +1,219 @@
+{
+ "size": [
+  1.6645,
+  2.531,
+  0.68
+ ],
+ "min": [
+  -0.794,
+  0,
+  -0.36
+ ],
+ "max": [
+  0.8705,
+  2.531,
+  0.32
+ ],
+ "triangles": 75900,
+ "meshes": 59,
+ "names": [
+  "back board",
+  "bell",
+  "bell post",
+  "button body",
+  "button collar",
+  "button cord",
+  "button hook",
+  "button wire",
+  "dial",
+  "dial back",
+  "dial bezel ring",
+  "dial plate",
+  "dial seat",
+  "drum bracket",
+  "drum wall",
+  "felt pads",
+  "hammer seat",
+  "hanging bolts",
+  "magnet yoke",
+  "magnets",
+  "motor",
+  "motor windings",
+  "return spring",
+  "stand posts",
+  "terminal screws",
+  "terminal strip",
+  "wire black",
+  "wire cream",
+  "wire green",
+  "wire red",
+  "works frame"
+ ],
+ "handles": [],
+ "grips": [
+  {
+   "name": "buyer button",
+   "part": "buyer button",
+   "kind": "knob",
+   "at": {
+    "x": 0.825,
+    "y": 1.11,
+    "z": 0
+   }
+  },
+  {
+   "name": "front catch",
+   "part": "front bezel",
+   "kind": "knob",
+   "at": {
+    "x": -0.65,
+    "y": 1.7,
+    "z": 0.16499999999999998
+   }
+  },
+  {
+   "name": "hatch knob",
+   "part": "rear hatch",
+   "kind": "knob",
+   "at": {
+    "x": 0.32799999999999996,
+    "y": 1.7,
+    "z": -0.16499999999999998
+   }
+  }
+ ],
+ "opens": [
+  {
+   "name": "front bezel",
+   "part": "front bezel",
+   "kind": "turn",
+   "motion": "the glass in its ring swings open on its hinge",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "rear hatch",
+   "part": "rear hatch",
+   "kind": "hinge",
+   "motion": "swings open on its hinge",
+   "limits": {
+    "deg": [
+     0,
+     110
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "works frame",
+    "motor",
+    "great wheel",
+    "magnets",
+    "terminal strip",
+    "return spring",
+    "brake disc",
+    "dial back",
+    "dial seat"
+   ]
+  },
+  {
+   "name": "hand",
+   "part": "hand",
+   "kind": "turn",
+   "motion": "falls from a hundred against the clock until a buyer stops it",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "nl.wikipedia.org/wiki/Veilingklok"
+  },
+  {
+   "name": "buyer button",
+   "part": "buyer button",
+   "kind": "push",
+   "motion": "pressed by a buyer to stop the hand",
+   "limits": {
+    "m": [
+     0,
+     0.006
+    ]
+   },
+   "source": "nl.wikipedia.org/wiki/Veilingklok"
+  },
+  {
+   "name": "brake lever",
+   "part": "brake lever",
+   "kind": "turn",
+   "motion": "the magnets draw it onto the disc",
+   "limits": {
+    "deg": [
+     0,
+     4
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "bell hammer",
+   "part": "bell hammer",
+   "kind": "turn",
+   "motion": "strikes the bell",
+   "limits": {
+    "deg": [
+     0,
+     17
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "lot wheel 1",
+   "part": "lot wheel 1",
+   "kind": "turn",
+   "motion": "turned to the next lot number",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "lot wheel 2",
+   "part": "lot wheel 2",
+   "kind": "turn",
+   "motion": "turned to the next lot number",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "lot wheel 3",
+   "part": "lot wheel 3",
+   "kind": "turn",
+   "motion": "turned to the next lot number",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [
+  "works behind the dial"
+ ],
+ "spec": null
+}

@@ -1,0 +1,68 @@
+{
+ "id": "auction_clock",
+ "stage": "final",
+ "module_sha": "f7d51489b4238f73",
+ "film_sha": "dae005fc34d8ea57",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "f7d51489b4238f73+dae005fc34d8ea57+final",
+  "sight": "5768",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The front bezel (glass ring) swings open on its hinge, seen at 2.5-3.5 s and again from the side at 5.5-7.5 s. It stays a rigid ring and turns, with no sliding or shrinking. The rear hatch swings on two brass hinges on its right edge (about 8-10 s, the open leaf is clearest at 9.62 s). It stays a solid wooden leaf with a knob and ends open at about 100 deg.",
+   "2": "Yes, the inside is real and at several depths. Seen through the rear hatch from 9.5 s: a dark ladder frame, a cream brake disc with holes and a bent brake lever, a gold spoked wheel with a spring, a copper-wound motor, two copper coils, three numbered lot drums on a bracket, and green, red, black and white cables. Behind the front bezel: the dial, the pointer with its counterweight, and the three lot windows (digits 1-4-7).",
+   "3": "No fault found. The hatch opening shows the dark back wall and the works, with clean edges. The inside face of the hatch leaf is a plain pale cream, which is flat and slightly different from the wood outside, but it is a solid face with no hole. The open bezel ring is see-through because it is a ring that holds the glass. Nothing clips through anything, shut or moving.",
+   "4": "Yes. The dial, hand and bell are lit warmly and in focus at 0-2.5 s. The hatch interior at 9.5-13 s is darker, but the gears, drums and coils all read clearly. Nothing hides the opening apart from the hatch leaf itself while it is still swinging, at 8.5-9 s.",
+   "5": "All seven pairs are right for the real type. Bezel: a hinged ring that swings. Hatch: hinged. Hand: rotates about the centre, 30 deg shown. Button: a tiny 6 mm press, hard to see but correct for a push button. Brake lever: pivots about 4 deg. Bell hammer: swings about its pivot toward the bell. Lot wheel: rotates, the digits roll 7 to 8 to 9. Nothing slides that should turn and nothing moves where it cannot.",
+   "6": "No hole, torn face, flat stand-in or floating part. The brass knob on the bezel rim at 3.0-3.2 s sits on the rim and swings with it. The bell and hammer sit on the top of the case. The pointer hub and counterweight are attached to the dial. The buyer button sits on a post on the stand.",
+   "7": "side_by_side.jpg was not among the files, so I could not compare. Judging only from the proof frames, the shapes, brass bevels, wood grain and inside detail look well made and match the look_pack's warm house look."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "8.5-10 s",
+    "what": "The inside face of the rear hatch leaf is plain pale cream, not matching the wood outside. It is a solid face, not a hole.",
+    "fix": "Optional: texture it as wood or a painted inner panel."
+   },
+   {
+    "severity": "note",
+    "time": "6.85 s",
+    "what": "The buyer button's 6 mm travel is barely visible in the pair crop.",
+    "fix": "Optional: a larger travel or a closer crop in the pair sheet."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.29.jpg",
+  "t00.88.jpg",
+  "t01.46.jpg",
+  "t02.04.jpg",
+  "t02.62.jpg",
+  "t03.21.jpg",
+  "t03.79.jpg",
+  "t04.38.jpg",
+  "t04.96.jpg",
+  "t05.54.jpg",
+  "t06.12.jpg",
+  "t06.71.jpg",
+  "t07.29.jpg",
+  "t07.88.jpg",
+  "t08.46.jpg",
+  "t09.04.jpg",
+  "t09.62.jpg",
+  "t10.21.jpg",
+  "t10.79.jpg",
+  "t11.38.jpg",
+  "t11.96.jpg",
+  "t12.54.jpg",
+  "t13.12.jpg",
+  "t13.71.jpg"
+ ]
+}

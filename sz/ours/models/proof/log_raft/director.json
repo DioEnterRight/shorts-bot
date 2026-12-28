@@ -1,0 +1,48 @@
+{
+ "id": "log_raft",
+ "module_sha": "932da80c911c7e2b",
+ "hands_sha": "8b3565ffb297fb3a",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "932da80c911c7e2b+8b3565ffb297fb3a",
+  "sight": "7333",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It is a flat raft of nine round bark logs in a single layer, with three cross strips lashed on top with rope, a loose log and a punt pole. I see no engine, sail, mast or deck, and nothing of another era or region. A raft like this fits 1500-2026 anywhere. No MISTAKES item is visible (no model mismatch, no popping props, no hole).",
+   "2": "Nothing floats or passes through anything. The log ends show clean ring cut faces. The gaps between logs and under the cross strips show the ground, which is right for a lashed raft. No solid part has a missing face or a tear. The pole is lying on the logs (t0.00, t1.00). Small note: some rope lashings at t1.00 and t2.00 hang as loose tassels beside the cross strip instead of wrapping fully round it. This is taste, not a fault.",
+   "3": "2.6 x 1.8 m with logs about 0.3 m thick. That is plausible for a small raft and fits the figure beside it in the grip crop, where the logs are about knee height. The punt pole is long enough for a person to hold.",
+   "4": "Yes. It has bark texture, ring-patterned end grain, darker edge bevels that catch the light and readable rope. It sits in the clean look_pack world (the stylised floor, the figure's outlined hand). It is not a stack of raw primitives.",
+   "5": "Ours is on par with the PACK models: it has textured bark, rope detail and bevelled log ends. Nothing is clearly worse. The one area for polish is the rope knots, which are a bit repetitive and simple."
+  },
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t1.00-t2.00",
+    "what": "Rope lashings read as short hanging tassels, repeated identically on every log.",
+    "fix": "Optional: vary the knots and wrap the rope fully round the log."
+   },
+   {
+    "severity": "note",
+    "time": "grip t2.10 / t5.00",
+    "what": "The mitten rests on the punt pole and the pole passes in front of the thumb, which reads as a wrap. The two crops look identical, so the hand does not jump.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}

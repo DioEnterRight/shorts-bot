@@ -1,0 +1,44 @@
+{
+ "id": "jeweller_shop",
+ "module_sha": "0ab199299fe1b0f5",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "0ab199299fe1b0f5",
+  "sight": "7544",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as a small street-front Indian jeweller's shop from the 1980s, one room. Features that fit: the sign board with gold lettering and ESTD. 1938, the wood-framed shop window with a bust display, a glass-and-teak counter, a wall cabinet with glass doors, a chalkboard gold rate board, red vinyl stools with chrome bases, a green steel safe, terrazzo flooring, a ceiling fan and a framed deity picture. I see nothing from another type, era or region, such as a modern LED look, a Western shopfront or an old gas lamp. The gold-leaf JEWELLERS lettering on the window is sourced in the facts and shows from the street as described.",
+   "2": "Nothing floats, passes through another part or shows a hole. The glass counter has panes on top, at the customer side and at the ends. The seller's side is open between brass rails, with the trays drawn out through that opening. This is a real open part of the design, the edges are clean, and the tray parts under the top show through the glass as the facts say. The cabinet door standing open in the t2.00 view is a real open door with a clean frame. The open shop door shows the interior wall behind it. The small clock overlaps the 'Ornaments made to order' line in the window, which is only a minor note.",
+   "3": "The size is right. The counter is 95 x 56 cm, and the stools, the counter and the door read at real scale against each other. The shop is 3.6 x 5.1 x 2.9 m inside. The door is about 2 m high and the sign sits at a normal fascia height. No figure stands beside it and no hero prop is held, so no 1.3-1.5x scale is needed.",
+   "4": "Yes. It has clean PBR materials: wood grain, terrazzo, brass, glass and vinyl. The edges catch the light, the shapes read clearly and the colours are warm. It is not a stack of raw primitives. The facade is painterly like the look pack's foliage, and it holds up beside the town_soldiers and train_sand frames.",
+   "5": "Ours looks as well made as the PACK models. The wood, glass and brass finish, the tray contents, the stool details and the interior are more detailed than the pack's stylised stone. I see nothing clearly worse. Minor taste point: the cracked stone plinth under the window is a little flat and repetitive."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The wall clock overlaps the small gold-leaf line 'Ornaments made to order' in the window, so that line is hard to read.",
+    "fix": "Optional: move the clock a few cm right or raise the text. It is not blocking."
+   },
+   {
+    "severity": "note",
+    "time": "t2.00",
+    "what": "The bangle rolls and the pad on the counter top are seen through the glass at several depths, which is a little busy. Nothing clips.",
+    "fix": "Optional: none needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

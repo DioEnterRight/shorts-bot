@@ -1,0 +1,75 @@
+{
+ "id": "stone_disc",
+ "stage": "rough",
+ "module_sha": "50720b0d0e0559b0",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "50720b0d0e0559b0+5363e5cede8af401+rough",
+  "sight": "6290",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "There is no hinged part. The carrying pole is the only mover, and it slides out of the hole as a pole should. It starts through the hole (0.3-1.5 s), turns toward the camera (2.6-3.8 s) and ends lying on the grass by 4.4 s (motion_pairs right cell). It is a clean slide along its own axis: it does not shrink or vanish, and it keeps its shape and size. I opened 11 of the 26 frames and the pole was clean in each.",
+   "2": "The inside is the hole's own tunnel, about 20 cm deep. It has a dark shaded wall and a pale lit lip, and grass and a blue flower show through it. It is a real bore with depth, not a flat picture. In the 5.5 s and 8.5 s frames the bore reads as a short dark tunnel, and in the 8.5 s frame it reads as a plain dark hole.",
+   "3": "No broken hole, torn face or clipping in the frames I opened. The only see-through gap is the 29 cm axle hole. It shows grass through it, has clean rounded edges and a raised lip, and matches a real Rai stone. The pole enters it without cutting into the rim, and the stone's two small base rocks sit under its edge with no gap or overlap.",
+   "4": "Yes in the day frames (0.3-4.4 s, 11.4 s, 13.7 s): the hole and the pole are lit, sharp and unobstructed. The 5.5 s and 8.5 s frames are a dim blue dusk, and the whole stone goes dark and low in contrast. Everything is still readable, but it is darker than the look_pack frames.",
+   "5": "The pole at rest (through the hole) and at the end of its travel (on the ground) is right for the real type: a carrying pole is drawn out of the stone's hole and laid down. Nothing slides that should hinge, and no part is moving where it cannot.",
+   "6": "None found. The stone is solid and closed with no missing face. The pole has an open hollow end that looks like a bamboo cut, which is correct. The stone rests on two small wedge rocks and does not float. There is no flat picture standing in for a part.",
+   "7": "Ours looks as well made as the PACK models. It has a scalloped broken rim, chipped sparkles, cross-hatch cracks, moss tint, a lip around the hole, a bamboo pole with nodes, and a cast shadow. Nothing is clearly worse. The surface is slightly soft in the close-up (side_by_side right cell), but that is a taste point.",
+   "8": "The pictures show what the maker says. The stone is taller than a man (about 1.8 m). It has a hole for the pole, and the broken rim shows in the side_by_side and the 2.0 s frames. The hole sits near the middle and is about a sixth of the diameter, which matches the facts line. Nothing is left unexplained."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "5.5 s, 8.5 s",
+    "what": "The stone and the whole frame go very dark blue in the dusk frames, which is darker and flatter than the look_pack frames. The stone is still readable.",
+    "fix": "If these lighting states are used in a film, lift the key light a little to match the look frame."
+   },
+   {
+    "severity": "note",
+    "time": "11.4 s",
+    "what": "Seen at an angle, the hole reads as a dark tunnel with no see-through. This is correct for a 20 cm bore.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The pole's colour, the bamboo nodes and the exact lip width are marked [A] (assumed) in the facts line.",
+    "fix": "None needed. Taste only."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.29.jpg",
+  "t00.88.jpg",
+  "t01.46.jpg",
+  "t02.04.jpg",
+  "t02.62.jpg",
+  "t03.21.jpg",
+  "t03.79.jpg",
+  "t04.38.jpg",
+  "t04.96.jpg",
+  "t05.54.jpg",
+  "t06.12.jpg",
+  "t06.71.jpg",
+  "t07.29.jpg",
+  "t07.88.jpg",
+  "t08.46.jpg",
+  "t09.04.jpg",
+  "t09.62.jpg",
+  "t10.21.jpg",
+  "t10.79.jpg",
+  "t11.38.jpg",
+  "t11.96.jpg",
+  "t12.54.jpg",
+  "t13.12.jpg",
+  "t13.71.jpg",
+  "side_by_side.jpg"
+ ]
+}

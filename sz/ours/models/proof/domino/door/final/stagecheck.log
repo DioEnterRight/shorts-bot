@@ -1,0 +1,6 @@
+stagecheck: 0 figures, 4 objects, 115 frames at 10 fps .....
+places: P0@0.00s · shots: 1 · cuts listed: 0 (0 jump in time)
+declared exceptions:
+  free: /^domino$/ 9.2–10.1 · the full-model test works 'tile' by itself
+  free: /^tile \(in domino\)$/ 9.2–10.1 · the full-model test works 'tile' by itself
+STAGECHECK: pass (no findings)

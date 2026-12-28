@@ -1,0 +1,68 @@
+{
+ "id": "stone_cross",
+ "stage": "mid",
+ "module_sha": "645031ab41c4b38d",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "645031ab41c4b38d+5363e5cede8af401+mid",
+  "sight": "3188",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Not applicable. A c.1860 sandstone grave cross has no door or hinged part, and PACKET 'motions' is empty. The strip is a 14 s orbit of the fixed stone and nothing slides, shrinks or vanishes.",
+   "2": "Not applicable: it is a solid monolith, as the real type is. What is on it: a carved 'R.I.P.' at the top of the stem, a quatrefoil recess in the cross centre holding a small raised metal cross inside a ring (t00.29, t04.96), a chipped lower-left arm edge, moss on the arm tops, and a trodden-earth collar with pebbles at the foot.",
+   "3": "No hole, tear or missing face seen. The orbit shows the front, both sides, the top faces and the back (t09.04, t13.71). All are closed and solid, and the back is plain and flat. The arms join the stem cleanly. The only see-through space is the grass between the arms and the ground, which is correct for a cross. Nothing clips through anything.",
+   "4": "Yes. The front, recess and 'R.I.P.' are lit and sharp at 0.3-5 s and 11-12.5 s. The shadowed side and back at 9-14 s are dark but still read as a solid stone with its mottled texture.",
+   "5": "No motion_pairs sheets were supplied. The packet lists no moving parts and the real stone has none, so there is nothing to be wrong.",
+   "6": "None. No floating part, flat picture standing in for a part, or see-through wall. The recess is a carved depression with a raised cross inside it, with clean edges. The earth collar sits on the ground with no gap under the stone.",
+   "7": "Ours holds up beside PACK, which is a different type, so I did not compare type or colour. The stone has chamfered edges, lit arm tops, believable carved lettering, a recessed medallion with a real metal cross, and a mound with pebbles. It matches the house look: saturated green grass, a painterly sky, a soft low-poly background. The only weak spot is the mottled noise texture. It is slightly repetitive and blotchy next to PACK's clean hand-modelled stone, which I note as taste, not a fault. Nothing is clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0-5 s, 11-12.5 s",
+    "what": "The quatrefoil medallion with a small metal cross in a ring is not in the facts, which only name 'R.I.P. over a recess'. It is a plausible reading of the recess and looks good, but it is an unsourced addition. It is not a Latin-cross fault and does not break the 'no initials' assumption.",
+    "fix": "None required. Optionally tag it [A] in the facts."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The weathering texture is a repeating mottled noise and reads a little uniform on the large stem faces. The shadow-side faces at 9-14 s go very dark.",
+    "fix": "Optional polish only: vary the stain scale and lift the shadow-side ambient."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "t00.29.jpg",
+  "t00.88.jpg",
+  "t01.46.jpg",
+  "t02.04.jpg",
+  "t02.62.jpg",
+  "t03.21.jpg",
+  "t03.79.jpg",
+  "t04.38.jpg",
+  "t04.96.jpg",
+  "t05.54.jpg",
+  "t06.12.jpg",
+  "t06.71.jpg",
+  "t07.29.jpg",
+  "t07.88.jpg",
+  "t08.46.jpg",
+  "t09.04.jpg",
+  "t09.62.jpg",
+  "t10.21.jpg",
+  "t10.79.jpg",
+  "t11.38.jpg",
+  "t11.96.jpg",
+  "t12.54.jpg",
+  "t13.12.jpg",
+  "t13.71.jpg",
+  "side_by_side.jpg"
+ ]
+}

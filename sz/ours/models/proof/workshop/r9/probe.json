@@ -1,0 +1,306 @@
+{
+ "size": [
+  5.22,
+  3.7996,
+  4.4712
+ ],
+ "min": [
+  -2.61,
+  0,
+  -2.1612
+ ],
+ "max": [
+  2.61,
+  3.7996,
+  2.31
+ ],
+ "triangles": 149600,
+ "meshes": 244,
+ "names": [
+  "back sheathing",
+  "back wall",
+  "barge board",
+  "bench apron",
+  "bench leg",
+  "bench peg",
+  "bench shelf",
+  "bench stop",
+  "bench top",
+  "brick foot",
+  "chisel rack",
+  "corner board",
+  "cramp rail",
+  "door brace",
+  "door frame",
+  "door ledge",
+  "door pull",
+  "door sill",
+  "door step",
+  "drawer 1",
+  "drawer 2",
+  "drawer 3",
+  "drawer 4",
+  "drawer 5",
+  "drawer 6",
+  "drawer chest",
+  "fascia board",
+  "fixed light",
+  "floor boards",
+  "front door",
+  "front sheathing",
+  "front wall",
+  "gable sheathing",
+  "grindstone",
+  "grindstone stand",
+  "hanging lamp",
+  "hook board",
+  "iron nail",
+  "iron roof",
+  "joiner's tool box",
+  "king post",
+  "lamp bulb",
+  "left wall",
+  "rafter",
+  "ridge beam",
+  "right wall",
+  "roof boards",
+  "screw 1",
+  "screw 2",
+  "screw 3",
+  "screw 4",
+  "screw 5",
+  "screw 6",
+  "screw 7",
+  "screw 8",
+  "shelf bracket",
+  "stored board",
+  "strap hinge",
+  "tie beam",
+  "timber rack",
+  "tool board",
+  "treadle",
+  "treadle rod",
+  "vice body",
+  "vice handle",
+  "vice jaw",
+  "wall plate",
+  "wall post",
+  "wall shelf",
+  "weatherboard",
+  "window board",
+  "window casement",
+  "window frame",
+  "window pane",
+  "wood shaving",
+  "wooden peg",
+  "work piece"
+ ],
+ "handles": [
+  {
+   "name": "vice handle",
+   "min": [
+    -0.105,
+    0.8202,
+    0.7943
+   ],
+   "max": [
+    -0.055,
+    0.8698,
+    0.8353
+   ]
+  },
+  {
+   "name": "vice handle",
+   "min": [
+    -0.228,
+    0.8315,
+    0.8015
+   ],
+   "max": [
+    0.068,
+    0.8585,
+    0.8281
+   ]
+  }
+ ],
+ "grips": [],
+ "opens": [
+  {
+   "name": "front door",
+   "part": "front door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "floor boards",
+    "back wall",
+    "wall post",
+    "wall shelf",
+    "shelf bracket",
+    "sawing trestle",
+    "drawer chest",
+    "tool board",
+    "stored board",
+    "tie beam",
+    "screw jar 1",
+    "tin red",
+    "tin green",
+    "tin plain"
+   ]
+  },
+  {
+   "name": "window casement",
+   "part": "window casement",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     70
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "back wall",
+    "tool board",
+    "bench top",
+    "drawer chest",
+    "wall post",
+    "tie beam",
+    "rip saw",
+    "hand saw",
+    "tenon saw",
+    "brace",
+    "chisel rack",
+    "offcut crate"
+   ]
+  },
+  {
+   "name": "vice jaw",
+   "part": "vice jaw",
+   "kind": "push",
+   "motion": "drawn out by its quick release",
+   "limits": {
+    "m": [
+     0,
+     0.2
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "vice handle",
+   "part": "vice handle",
+   "kind": "turn",
+   "motion": "turns the screw",
+   "limits": {
+    "deg": [
+     0,
+     330
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "grindstone",
+   "part": "grindstone",
+   "kind": "turn",
+   "motion": "turns",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "drawer 1",
+   "part": "drawer 1",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.3
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "drawer 2",
+   "part": "drawer 2",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.3
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "drawer 3",
+   "part": "drawer 3",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.3
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "drawer 4",
+   "part": "drawer 4",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.3
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "drawer 5",
+   "part": "drawer 5",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.3
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "drawer 6",
+   "part": "drawer 6",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.3
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [
+  "workshop"
+ ],
+ "spec": null
+}

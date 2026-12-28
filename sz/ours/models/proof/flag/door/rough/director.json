@@ -1,0 +1,75 @@
+{
+ "id": "flag",
+ "stage": "rough",
+ "module_sha": "622aebc5c889e05d",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "622aebc5c889e05d+5363e5cede8af401+rough",
+  "sight": "5823",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "This model has no door. The working parts are the hoist, the truck and the rope wheel. In the rough strip the flag goes from the masthead (0.42 s, 2.92 s) to half-mast (13.75 s) and down to the cleat (16.25 s, 17.92 s). The truck arm turns about the pole axis: in the motion_pairs sheet the right-hand arm at rest swings to a longer left arm, which fits a 40 deg turn. The rope wheel dots rotate between rest and moved. Nothing slides, shrinks or vanishes.",
+   "2": "This is an open frame, not a hollow shell. At the top it has a gold ball finial on a collar, a truck with a short arm and eye, a sheave in a bracket, and a two-strand striped halyard running down the pole. At 17.92 s the halyard is tied off in a figure-eight knot on a small cleat plate. The base (9.58 s) has a bolted steel foot bracket with bolts on a base plate and a concrete block. The flag cloth has a hem and stitching on both faces.",
+   "3": "I saw no hole, missing face or tear. The cloth shows its back face with the hem and stitching intact (5.42 s, 7.08 s). The see-through space between the pole and the hoist edge (2.92 s) is the real gap where the halyard and toggles hold the flag, and the background shows cleanly through it. At 11.25 s and 16.25 s the cloth folds and wraps the pole. It sits in front of the pole and does not pass through it.",
+   "4": "Yes. The truck, sheave and finial are sharp and well lit at 7.08 s and 5.42 s. The cleat and knot are readable at 17.92 s. The foot is clear at 9.58 s. The 5.42 s and 11.25 s frames are soft, but that is depth of field and the subject is still readable.",
+   "5": "None is wrong. The hoisted flag moves along the pole and the pole stays still. The truck is a swivel head that turns on the pole, as on a real flagpole. The rope wheel sits in its bracket and turns on its axle, and the halyard runs over it. Nothing hinged slides and nothing is stuck.",
+   "6": "No hole, see-through wall, flat stand-in or floating part. The toggles and the cleat plate touch the pole. The halyard hangs free beside the pole, as it should. The flag wraps the pole in folds when it is low (16.25 s), with no hard clip through it.",
+   "7": "Ours looks as well made. It has a bolted base plate, a bracket, a rope with twist detail and a stitched hem, which is as much detail as the PACK items. The style differs: ours is more realistic and softer, where PACK is hand-painted. That is a taste note. Nothing is clearly worse.",
+   "8": "The maker's word explains the half-mast and low frames (13.75 s, 16.25 s, 17.92 s): the cloth hangs straight down, twisted and folded beside the pole. The frames show nothing else wrong. At wind they show a normal Czech flag with a blue wedge, white over red, flying right."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "11.25 s, 16.25 s",
+    "what": "The flag cloth is thin and folds sharply against the pole. It reads as cloth, not a fault.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "side_by_side",
+    "what": "Ours is realistic and soft against the stylised PACK. The look matches the scene backdrops.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "5.42 s, 11.25 s",
+    "what": "The backdrop mountains show faceted edges. This is scenery, not the flag model.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.42.jpg",
+  "t01.25.jpg",
+  "t02.08.jpg",
+  "t02.92.jpg",
+  "t03.75.jpg",
+  "t04.58.jpg",
+  "t05.42.jpg",
+  "t06.25.jpg",
+  "t07.08.jpg",
+  "t07.92.jpg",
+  "t08.75.jpg",
+  "t09.58.jpg",
+  "t10.42.jpg",
+  "t11.25.jpg",
+  "t12.08.jpg",
+  "t12.92.jpg",
+  "t13.75.jpg",
+  "t14.58.jpg",
+  "t15.42.jpg",
+  "t16.25.jpg",
+  "t17.08.jpg",
+  "t17.92.jpg",
+  "t18.75.jpg",
+  "t19.58.jpg",
+  "side_by_side.jpg"
+ ]
+}

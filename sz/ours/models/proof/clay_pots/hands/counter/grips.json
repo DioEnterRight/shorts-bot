@@ -1,0 +1,22 @@
+{
+ "mode": "counter",
+ "stagecheck_pass": true,
+ "module_sha": "c1e03712c0cbc672",
+ "fixture": "hand-test ready",
+ "grips": [
+  {
+   "file": "sz/ours/models/proof/clay_pots/hands/counter/g00_t2.10.jpg",
+   "t": 2.1,
+   "prop": "saucer lid",
+   "moment": "grip",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/clay_pots/hands/counter/g01_t5.00.jpg",
+   "t": 5.0,
+   "prop": "pot C",
+   "moment": "grip",
+   "hands": "hero R"
+  }
+ ]
+}

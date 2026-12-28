@@ -1,0 +1,21 @@
+{
+ "id": "deer_head",
+ "stage": "rough",
+ "module_sha": "2027810548c4402a",
+ "film_sha": "177b0e7dff1dae5a",
+ "opencheck": true,
+ "walkcheck": true,
+ "files": [
+  "t00.53.jpg",
+  "t01.58.jpg",
+  "t02.64.jpg",
+  "t03.69.jpg",
+  "t04.75.jpg",
+  "t05.81.jpg",
+  "t06.86.jpg",
+  "t07.92.jpg",
+  "t08.97.jpg"
+ ],
+ "holds": [],
+ "stagecheck": true
+}

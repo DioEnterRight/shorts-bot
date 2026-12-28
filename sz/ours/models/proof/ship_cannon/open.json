@@ -1,0 +1,249 @@
+{
+ "id": "ship_cannon",
+ "module_sha": "949148f3cfd4ca8e",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": true,
+ "opens": [
+  {
+   "name": "gun",
+   "part": "gun",
+   "kind": "turn",
+   "motion": "turns on its trunnions as the quoin is drawn back",
+   "limits": {
+    "deg": [
+     0,
+     5
+    ]
+   },
+   "source": "McBride 1976 the trunnions; Falconer the bed; the angle A"
+  },
+  {
+   "name": "fore truck L",
+   "part": "fore truck L",
+   "kind": "turn",
+   "motion": "rolls on its axletree arm",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "Falconer"
+  },
+  {
+   "name": "fore truck R",
+   "part": "fore truck R",
+   "kind": "turn",
+   "motion": "rolls on its axletree arm",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "Falconer"
+  },
+  {
+   "name": "hind truck L",
+   "part": "hind truck L",
+   "kind": "turn",
+   "motion": "rolls on its axletree arm",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "Falconer"
+  },
+  {
+   "name": "hind truck R",
+   "part": "hind truck R",
+   "kind": "turn",
+   "motion": "rolls on its axletree arm",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "Falconer"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "5 openings: gun, fore truck L, fore truck R, hind truck L, hind truck R"
+  },
+  {
+   "opening": "gun",
+   "rule": "part",
+   "ok": true,
+   "detail": "'gun' is a group of its own"
+  },
+  {
+   "opening": "gun",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 8.1 cm from the part's middle (half its size 114.5 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "gun",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 5\u00b0 (4 at least)"
+  },
+  {
+   "opening": "gun",
+   "rule": "limits",
+   "ok": true,
+   "detail": "turns on its trunnions as the quoin is drawn back: moves 5.0\u00b0, the real part 5.0\u00b0 (source McBride 1976 the trunnions; Falconer the bed; the angle A)"
+  },
+  {
+   "opening": "gun",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1031 points move clear of every fixed part"
+  },
+  {
+   "opening": "fore truck L",
+   "rule": "part",
+   "ok": true,
+   "detail": "'fore truck L' is a group of its own"
+  },
+  {
+   "opening": "fore truck L",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 18.0 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "fore truck L",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "fore truck L",
+   "rule": "limits",
+   "ok": true,
+   "detail": "rolls on its axletree arm: moves 360.0\u00b0, the real part 360.0\u00b0 (source Falconer)"
+  },
+  {
+   "opening": "fore truck L",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "332 points move clear of every fixed part"
+  },
+  {
+   "opening": "fore truck R",
+   "rule": "part",
+   "ok": true,
+   "detail": "'fore truck R' is a group of its own"
+  },
+  {
+   "opening": "fore truck R",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 18.0 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "fore truck R",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "fore truck R",
+   "rule": "limits",
+   "ok": true,
+   "detail": "rolls on its axletree arm: moves 360.0\u00b0, the real part 360.0\u00b0 (source Falconer)"
+  },
+  {
+   "opening": "fore truck R",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "332 points move clear of every fixed part"
+  },
+  {
+   "opening": "hind truck L",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hind truck L' is a group of its own"
+  },
+  {
+   "opening": "hind truck L",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 15.5 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "hind truck L",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "hind truck L",
+   "rule": "limits",
+   "ok": true,
+   "detail": "rolls on its axletree arm: moves 360.0\u00b0, the real part 360.0\u00b0 (source Falconer)"
+  },
+  {
+   "opening": "hind truck L",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "330 points move clear of every fixed part"
+  },
+  {
+   "opening": "hind truck R",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hind truck R' is a group of its own"
+  },
+  {
+   "opening": "hind truck R",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 15.5 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "hind truck R",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "hind truck R",
+   "rule": "limits",
+   "ok": true,
+   "detail": "rolls on its axletree arm: moves 360.0\u00b0, the real part 360.0\u00b0 (source Falconer)"
+  },
+  {
+   "opening": "hind truck R",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "330 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "a gun on its carriage: no rooms"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 2 fixed, 0 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

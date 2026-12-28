@@ -1,0 +1,16 @@
+{"key": "ec35903c72eb787ed1bf", "verdict": "pass", "fixes": []}
+{"key": "b0ae3b1a5726a49de48e", "verdict": "pass", "fixes": []}
+{"key": "599af847dcbbaa3eb29b", "verdict": "pass", "fixes": []}
+{"key": "09a91680ca39c471e167", "verdict": "fix", "fixes": [{"kind": "model-rule:rounds", "what": "rounds with a sheet of >= 3 angles and a defect list: [1, 2] (3 at least)", "where": "proof/flag", "fix": "make the 'rounds' row pass (sz/ours/models/MODELS.md)"}]}
+{"key": "ae81b59a23728708680e", "verdict": "fix", "fixes": [{"kind": "judge", "what": "Halyard loop detached from the sheave after the truck turns", "where": "truck at about 7.45-8.75 s (lib/en/props/flag_mesh.js, truck and rope wheel)", "fix": "Attach the rope's top to the turning truck so it keeps passing over the sheave, or limit the truck turn to what the rope can follow."}, {"kind": "judge:blocking", "what": "When the truck turns, the halyard loop stays behind. The arch hangs beside the truck, left of and below or above the sheave, and does not pass over it. It reads as a floating rope. At 7.08 s, before the turn, the rope correctly runs over the sheave.", "where": "7.92-8.75 s; motion_pairs truck cell (right)", "fix": "Make the rope's top follow the sheave: parent the halyard's top loop to the turning truck, or aim its top at the sheave's rim each frame. Or limit the truck turn so the rope still passes over the wheel. The rope should always touch the sheave's rim."}]}
+{"key": "0b5135d662ec9af285a2", "verdict": "pass", "fixes": []}
+{"key": "1c4862eb2b4f50e94aa1", "verdict": "pass", "fixes": []}
+{"key": "ff7e78365eaddd170411", "verdict": "fix", "fixes": [{"kind": "judge", "what": "Glare blob on the collar top (SZ43)", "where": "strip1 t08.00", "fix": "Camera off the sun line or reduce the collar's specular at that angle, then re-render the door test."}, {"kind": "judge:blocking", "what": "A white starburst glare sits on the collar top under the finial. It reads as a render fault (SZ43 glare blob).", "where": "8.00 s (strip1 t08.00)", "fix": "Move the camera off the line to the sun for this move, or lower the collar's gloss, so there is no glint."}]}
+{"key": "cf2933528325b99ccbc3", "verdict": "pass", "fixes": []}
+{"key": "f04735b40eb0b36cb442", "verdict": "pass", "fixes": []}
+{"key": "fed3945cac1eba22f141", "verdict": "pass", "fixes": []}
+{"key": "245a58521293205de8b7", "verdict": "fix", "fixes": [{"kind": "judge", "what": "Dark vertical band across the flag cloth", "where": "flag mesh, white and red fields at wind .62 (t0.00, t1.00)", "fix": "Find the source of the band (a self-shadow, a normal-map artefact or a shadow-casting part). Fix it so shading comes only from real folds, then re-render the r5 stills."}, {"kind": "judge:blocking", "what": "A hard-edged dark vertical band across the flying flag reads as a stain or tear, not a cloth fold.", "where": "t0.00, t1.00", "fix": "Remove the stray shadow or smear. Let the shadow follow the cloth's folds with a soft edge, or make the fold geometry match the band."}]}
+{"key": "ff52df5909ab24c6c51b", "verdict": "pass", "fixes": []}
+{"key": "4eba5dcbd5b29141f171", "verdict": "pass", "fixes": []}
+{"key": "3243cf8fa367187d461c", "verdict": "pass", "fixes": []}
+{"key": "52720d7a233b7b268030", "verdict": "pass", "fixes": []}

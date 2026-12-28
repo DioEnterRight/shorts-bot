@@ -1,0 +1,29 @@
+{
+ "id": "park_bench",
+ "module_sha": "f0cebba96b83b32b",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 13,
+ "worked": "0 of 0",
+ "starts": {},
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "13.0 s, never within 5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "one thing on its own: open air round it"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 8910 rays meet the back of a face"
+  }
+ ]
+}

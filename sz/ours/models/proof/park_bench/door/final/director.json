@@ -1,0 +1,67 @@
+{
+ "id": "park_bench",
+ "stage": "final",
+ "module_sha": "f0cebba96b83b32b",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "f0cebba96b83b32b+5363e5cede8af401+final",
+  "sight": "2561",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Nothing opens. This is a fixed Davioud-type bench with no door or hinged part, and 'motions' is empty. The test shows no sliding, shrinking or vanishing part. The orbit shows a solid bench from 0 to 12.7 s.",
+   "2": "There is no cavity to look into. The open space under the seat reads as a real open frame. Seen at 4.6 to 7.0 s, it holds two cast-iron end frames. Each has a curved scrolled leg, a ring and ball boss, a stretcher arc and a square foot plate with a bolt. The seat has two oak slats with round-head bolts, and the back is a single slat on a slanted rear post. The ground shows through the gaps between slats and legs with clean edges.",
+   "3": "No hole, torn face or see-through wall found. The only gaps are the slat gap and the open space under the seat, and both are real open parts of the design with the grass behind them. No part passes through another. The back slat is dark at 8.9 s but its face is intact.",
+   "4": "Yes. At 4.6 to 7.0 s the leg castings, slat bolts and rings are lit and in focus. At 8.4 to 11 s the back slat is underlit and nearly black, and the 0 to 3 s grazing views are motion-blurred. This reads as lighting from the orbit, not a model fault.",
+   "5": "No part works, so there are no motion pairs. Nothing is wrong for a fixed park bench.",
+   "6": "No hole, floating part, flat picture or clipping. The seat slats rest on the leg castings. The back slat is bolted to the rear posts, with bolt heads visible at 5.5 s and 12.2 s. The feet are plates on the ground with their shadow. It matches the facts: two seat slats, one back slat, moulded cast-iron legs, round-head bolts and a bottle-green finish.",
+   "7": "side_by_side.jpg was not in the image list, so I could not compare it. Not judged."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "8.4-11.1 s",
+    "what": "The back of the bench is very dark against the bright grass, and the slat face has little visible grain.",
+    "fix": "Optional: add a little fill light or a lighter slat tone. This is the orbit lighting, not the model."
+   },
+   {
+    "severity": "note",
+    "time": "whole",
+    "what": "The arms of Paris on the sides are left out. The curve and thickness of the castings, the feet and the paint colours are marked [A] in the facts.",
+    "fix": "None required."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

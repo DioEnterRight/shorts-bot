@@ -1,0 +1,68 @@
+{
+ "id": "cash_register",
+ "stage": "mid",
+ "module_sha": "4b1481053b354484",
+ "film_sha": "2599cd160bb75448",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "4b1481053b354484+2599cd160bb75448+mid",
+  "sight": "6113",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "The drawer opens at about 11-13 s. It slides straight out of the base, as a drawer should, and does not shrink or vanish. The strip also shows the crank turning at about 8.4 s (30 degrees in the pair), the lock key turning at about 7.3 s, and the amount tablets rising into the window at about 5.9-7.5 s. The keys' 7 mm travel is too small to see in the pairs sheet. That is believable for a push key.",
+   "2": "The open drawer has a real inside. It has wooden dividers, and a row of bills (1, 2, 5, 1, 2) lies flat in the back compartments, each with a wire clip above it. In the front row are round wooden coin bowls holding silver and copper coins. The drawer front has a brass cup handle and a panel moulding.",
+   "3": "I found no holes, torn faces or parts passing through each other. The see-through gaps are all real design: the glass tablet window showing the green wall behind it, the slot in the tablet shelf, and the open drawer. Their edges are clean. The wire clips over the bills are thin but they sit on the dividers, not in the air.",
+   "4": "Yes. The drawer interior is lit and readable at 11.65 s and 12.19 s. The crank and rosette are sharp at 8.40 s. The tablet window is readable at 7.0-8.0 s. Some side-lit frames are overexposed: 8.9-10.5 s on the key panel, and the keys 15 and 20 cells in the pairs sheet. This is the demo light, not the model. It is a note only.",
+   "5": "None is wrong for the real type. The drawer slides. The keys push straight in. The tablets rise from a slot. The crank rotates about its hub. The lock key rotates in its escutcheon. Keys 15 and 20 are washed out in the pairs sheet, so I could not see their motion. They are the same part as the ten keys I could read.",
+   "6": "No holes, flat stand-ins or floating parts. The key stems and knobs sit on the panel and their shadows land on it. The tablet cards sit in their slot. The crank is mounted on its rosette. The upper-right panel edge, the window frame and the side panel are all solid.",
+   "7": "No side-by-side image was provided, so I could not make this comparison. Judged alone, the model is well made. The brass has bevels and a brushed grain. The keys have rims and printed faces. The crank has a turned wooden handle. The drawer has real inside parts. I see nothing clearly weak."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "8.9-10.5 s; pairs cells for keys 15 and 20",
+    "what": "The demo light blows out the brass and washes out two motion-pair cells. It looks like a glare blob (SZ43), and I could not check keys 15 and 20.",
+    "fix": "For the proof only, move the camera off the sun line or lower the key light, and re-shoot those two cells."
+   },
+   {
+    "severity": "note",
+    "time": "8.40 s",
+    "what": "The key and tablet-window shapes come from a source summary. The key values (1c to $5 and up) and the bill designs are assumed [A].",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

@@ -1,0 +1,20 @@
+stagecheck: 0 figures, 4 objects, 130 frames at 10 fps ......
+places: P0@0.00s · shots: 1 · cuts listed: 1 (0 jump in time)
+declared exceptions:
+  free: /^pocket watch$/ 12–12.9 · the full-model test works 'inner watch' by itself
+  free: /^inner watch \(in pocket watch\)$/ 12–12.9 · the full-model test works 'inner watch' by itself
+  free: /^pocket watch$/ 7.4–8.3 · the full-model test works 'movement' by itself
+  free: /^movement \(in pocket watch\)$/ 7.4–8.3 · the full-model test works 'movement' by itself
+  free: /^pocket watch$/ 2.4–3.3 · the full-model test works 'bow' by itself
+  free: /^bow \(in pocket watch\)$/ 2.4–3.3 · the full-model test works 'bow' by itself
+  free: /^pocket watch$/ 1–1.9 · the full-model test works 'minute hand' by itself
+  free: /^minute hand \(in pocket watch\)$/ 1–1.9 · the full-model test works 'minute hand' by itself
+  free: /^pocket watch$/ 8.8–9.700000000000001 · the full-model test works 'balance' by itself
+  free: /^balance \(in pocket watch\)$/ 8.8–9.700000000000001 · the full-model test works 'balance' by itself
+  free: /^pocket watch$/ 9.8–10.700000000000001 · the full-model test works 'winding square' by itself
+  free: /^winding square \(in pocket watch\)$/ 9.8–10.700000000000001 · the full-model test works 'winding square' by itself
+  free: /^pocket watch$/ 10.8–11.700000000000001 · the full-model test works 'regulator' by itself
+  free: /^regulator \(in pocket watch\)$/ 10.8–11.700000000000001 · the full-model test works 'regulator' by itself
+  free: /^pocket watch$/ 4–4.9 · the full-model test works 'bezel' by itself
+  free: /^bezel \(in pocket watch\)$/ 4–4.9 · the full-model test works 'bezel' by itself
+STAGECHECK: pass (no findings)

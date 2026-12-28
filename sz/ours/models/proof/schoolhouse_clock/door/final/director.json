@@ -1,0 +1,62 @@
+{
+ "id": "schoolhouse_clock",
+ "stage": "final",
+ "module_sha": "ae02bf2838ec13bb",
+ "film_sha": "ad8197030d08e991",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "ae02bf2838ec13bb+ad8197030d08e991+final",
+  "sight": "6568",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The bezel (glass in its brass ring) swings open about its right-hand hinge, starting at about 1.25 s. At 1.5 s the latch side lifts toward the camera and the glass is seen in the ring. At 1.75 s the ring is nearly edge-on, then it closes by 2.0 s. It turns on the hinge and does not slide or shrink. The pendulum door opens from about 5.5 s on its right-hand hinges. It is a thin slat at the right edge at 6.0 s, and the pendulum, label and key are exposed by 6.25 s. It turns, it does not slide or vanish.",
+   "2": "Yes, a real inside. The pendulum case holds a dark walnut back wall, a paper label 'EIGHT DAY REGULATOR / Hang plumb. Wind once a week. Move the minute hand only.', a wooden pendulum rod with a split-shaded brass bob and a nut under it, a coiled wire gong with its post under the head (seen from 8.25 s), a floor ledge with a wedge block, and a brass clock key on its hook at the bottom right. Under the bezel, the dial has two winding holes with square arbors visible inside.",
+   "3": "No holes, torn faces or clipping. The only see-through areas are the glass of the bezel and of the pendulum door, which are right for the type. Their frames are clean and the interior shows through. The opened door leaves a clean opening, and the label, rod and bob sit in front of the back wall without passing through anything. The hands sit in front of the dial without cutting into it.",
+   "4": "Yes. The sunlight falls on the opened inside, the bob, label and key are lit and in focus from 6.5 s, and nothing hides the opening. Before the door opens, the glass dims the inside, as it should. The rod covers a few label letters ('EIGHT D_Y', 'Wi_ once'), which is natural since the rod hangs in front of the label.",
+   "5": "No pair is wrong. The bezel moves on its hinge, the pendulum door moves on its hinge, and the minute hand turns about the centre arbor (the hour hand follows by gearing). The pendulum swings about its top pivot. The winding square turns 30 degrees in its hole. The key slides off its hook by a few cm and drops slightly. All six match the real type, and nothing that should be fixed slides.",
+   "6": "None found. The bob, rod, label, gong, key and wedge all sit on or in front of solid faces. No flat picture stands in for a part: the label is a real thin plate, and the gold REGULATOR is lettering on the glass, as on real school clocks.",
+   "7": "side_by_side.jpg was not among the images provided, so I cannot compare against the PACK model and I make no claim. On its own, the model reads well-made: it has bevelled case mouldings, grained wood, a brass bezel, glass, a paper dial with an aged tone and a minute track.",
+   "8": "The pictures show what the maker says. XII is upright and VI, VII and VIII stand on their heads, rotated and not mirrored (they read like 'IΛ', 'IIΛ' and 'IIIΛ'). Four is written IIII, and IX and X are turned consistently around the dial. Nothing else on the dial is unexplained. The only odd points are taste: the bob's hard light/shadow split looks slightly like two halves, and the coiled gong is seen from below."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "6.5-9.8 s",
+    "what": "The bob shows a hard terminator between a dark and a lit half, so it reads a little like two parts.",
+    "fix": "Optional: soften the shading or add a seam highlight."
+   },
+   {
+    "severity": "note",
+    "time": "8.25-9.8 s",
+    "what": "The wire gong coil is a flat concentric spiral under the head. It matches the sources ('wire gong') but looks slightly like a flat decal from below.",
+    "fix": "Optional: give the coil a little depth and a visible mount."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "side_by_side.jpg was not supplied, so question 7 was not judged.",
+    "fix": "None needed for this verdict."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "t00.58.jpg",
+  "t01.73.jpg",
+  "t02.89.jpg",
+  "t04.04.jpg",
+  "t05.20.jpg",
+  "t06.36.jpg",
+  "t07.51.jpg",
+  "t08.67.jpg",
+  "t09.82.jpg"
+ ]
+}

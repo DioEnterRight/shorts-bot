@@ -1,0 +1,60 @@
+{
+ "id": "deer_head",
+ "what": "A white-tailed buck's head and neck on a walnut shield, hung on a wall: coat of real hair tufts, glass eyes, rough round eight-point antlers, engraved brass plate (invented words).",
+ "module": "sz/ours/lib/en/props/deer_head.js",
+ "episode_path": "props/deer_head.js",
+ "demo": "m=props/deer_head",
+ "tags": {
+  "kind": "trophy",
+  "power": "none",
+  "era": [
+   1890,
+   2030
+  ],
+  "region": "US",
+  "scale": 1.0
+ },
+ "type": "taxidermy shoulder mount on a wall shield",
+ "copy_for": null,
+ "replaces": [
+  "deer_head"
+ ],
+ "target_m": [
+  0.48,
+  0.8,
+  0.33
+ ],
+ "source": "built for Cons & Coins, 27 December 2026",
+ "licence": "own work (Cons & Coins) on the ORG engine",
+ "proof": "sz/ours/models/proof/deer_head/",
+ "facts": "A vintage 7-point white-tail mount on a wood shield is listed at 19 in wide, 13 in deep, 31.5 in high (chairish.com listing, read as a search summary): 48 x 33 x 80 cm. [A] eight points, shield 30 x 42 cm, coat colours, the plate's words are invented. Looks strange but is right: the eyes stand on the sides of the head, so seen from the front only their edges show; the neck grows out of a flat board.",
+ "needs": [
+  "sz/ours/lib/en/props/hand_kit.js",
+  "sz/ours/lib/en/props/clock_works.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/stage.js (demo only)"
+ ],
+ "grips": [],
+ "budget": 150000,
+ "film": {
+  "set": "shop_wall",
+  "at": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0,
+  "beside": {
+   "pack": [
+    [
+     "vault_door",
+     "0"
+    ]
+   ],
+   "ours": [
+    "t0.00",
+    "t1.00"
+   ]
+  }
+ }
+}

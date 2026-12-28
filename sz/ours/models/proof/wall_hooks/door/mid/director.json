@@ -1,0 +1,60 @@
+{
+ "id": "wall_hooks",
+ "stage": "mid",
+ "module_sha": "dd7569c94e54be71",
+ "film_sha": "177b0e7dff1dae5a",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "dd7569c94e54be71+177b0e7dff1dae5a+mid",
+  "sight": "5704",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "There is no door on this type. The only moving part is the screw (x8). In the motion_pairs sheet, screw 5 at 5.45 s turns its slot from nearly vertical to nearly horizontal, about 80 degrees. It turns about its own axis in place, and it does not slide, shrink or vanish. The hooks and board are fixed, which is right for a wall rail.",
+   "2": "There is no cavity, as expected for a solid wall rail. The depth is real. The hammered iron back plate sits proud of the oak board with a visible rim. Brass slotted screws sit in countersinks in the plate. A collar joins the long arm to the plate. The short lower arm and its ball curve forward. The board has a moulded top edge and a bottom bevel. Hooks and screws cast shadows on the board and wall.",
+   "3": "No holes, torn faces or back-of-face seen in the strip at 0.5 s steps or in the full stills (0.67 to 11.33 s). The board faces are closed. Nothing passes through the board or wall. The wall gap under the board is the real wall behind it. Minor: at 7.33 and 8.67 s a serrated, sawtooth edge shows on the lower stem and near the collar. It is hammered-texture noise, not a hole.",
+   "4": "Yes. The plates, screws and hook shapes are lit by a warm key light and are in focus. The wallpaper is slightly softer. Nothing hides the part that moves, and the screw crop is legible.",
+   "5": "The only part that moves is the screw. Its slot turn is plausible for a real slotted screw, and it is not a hinged part that slides. Nothing is wrong. The 0 to 270 degree range is assumed (A), which is fine.",
+   "6": "None found. Each hook is one piece: plate, collar, long arm with ball, short arm with ball. They are mounted on the board, with no floating parts or flat stand-ins. The board and wall are closed solids. There is no see-through gap.",
+   "7": "side_by_side.jpg was not among the images I was given, so I could not compare it. Not judged. From the stills alone, the build has hammered-iron texture, brass screws, a bevelled oak board with grain and a collar ring, which reads as well made."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "7.33 s, 8.67 s",
+    "what": "Slight serrated, sawtooth edge on the hammered texture of the lower stem and collar on the closest hooks",
+    "fix": "Optional: soften the hammer-texture displacement or normal strength on the stem so it does not alias up close"
+   },
+   {
+    "severity": "note",
+    "time": "0.67 s, 6.00 s",
+    "what": "The top ball sits above the board's top edge. This is plausible for a hat-and-coat hook, and the real sizes are in the facts (14.6 cm hook, 13 cm board).",
+    "fix": "None required"
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "Hook count (4), the 12 cm hook and the 72 x 13 cm board are assumed [A] in the facts. Hammered finish and brass screws are also unsourced.",
+    "fix": "None required"
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.67.jpg",
+  "t02.00.jpg",
+  "t03.33.jpg",
+  "t04.67.jpg",
+  "t06.00.jpg",
+  "t07.33.jpg",
+  "t08.67.jpg",
+  "t10.00.jpg",
+  "t11.33.jpg"
+ ]
+}

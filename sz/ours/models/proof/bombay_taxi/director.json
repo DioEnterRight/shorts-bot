@@ -1,0 +1,51 @@
+{
+ "id": "bombay_taxi",
+ "module_sha": "2722526d29e9c141",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "2722526d29e9c141",
+  "sight": "2584",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as a Premier Padmini / Fiat 1100 D Bombay taxi: black body with yellow roof, four doors, round headlamps, slatted grille, bumper with overriders, a thin chrome side strip, and 13-inch-style black dished wheels. The steering wheel is on the right (India). The fare meter with its red flag stands outside on the far, left side. The doors are hinged at the front edge (t1.00). The plate is yellow with black letters, reading 'MRT 1987', which fits Mumbai and the 1964-2010 era. No badge is drawn, as the facts say. I found no feature of another type, era or region.",
+   "2": "Nothing floats, clips or has a hole. The open doors (t1.00), the open boot (t2.00) and the open bonnet (t3.00) are real open parts of the design, with clean edges and the background or interior showing through. The windscreen is clear glass, and the dark bonnet underside can be read through it. Two things I could not fully judge. At t1.00 the dark slab at the top left, beside the open rear door, is hard to read: it may be a second open door or the C-pillar. The area under the seats and the floor is a black shadow, so I cannot tell if it is closed. Both are notes, not faults.",
+   "3": "The size is right at 3.93 x 1.47 x 1.46 m against the sourced 3905-3940 x 1460 x 1470 mm. The proportions look correct next to the kerb, tiles and trees. No figure stands beside it, so I could not check it against a person.",
+   "4": "Yes. It sits in the look_pack's world: warm sun, soft shadows, bevelled edges and highlights on the wings and bonnet, readable shapes. The paint is very dark, so some detail is lost in shadow at t0.00 and t2.00. That is taste.",
+   "5": "Ours is as well made as the pack models in shape and bevels. Two things are weaker: the black paint is flatter and less colourful than the pack's richly coloured materials, and the engine bay (t3.00) is sparse. It shows a blue air cleaner, a grey bar and a few blocks with little pipework. Both are polish, not faults."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t3.00",
+    "what": "The engine bay is sparse: a blue cylinder, a grey bar and a ribbed block. The facts mark the works as [A].",
+    "fix": "Optional: add hoses, a radiator and a battery for density."
+   },
+   {
+    "severity": "note",
+    "time": "t1.00",
+    "what": "The dark slab at the top left beside the open rear door is ambiguous. The floor and seat underside are pure black.",
+    "fix": "Optional: lift the interior fill light or the floor colour a little so the structure reads."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00-t2.00",
+    "what": "The black body loses detail in shadow.",
+    "fix": "Optional: a slightly lighter black or a stronger rim light."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

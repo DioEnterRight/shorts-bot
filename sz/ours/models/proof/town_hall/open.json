@@ -1,0 +1,817 @@
+{
+ "id": "town_hall",
+ "module_sha": "b794cf0f583f97c0",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": true,
+ "opens": [
+  {
+   "name": "front door L",
+   "part": "front door L",
+   "kind": "hinge",
+   "motion": "the two leaves swung together into the entrance hall",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "NRHP 96000257: two doors under a round arch with arched lights"
+  },
+  {
+   "name": "hall door L",
+   "part": "hall door L",
+   "kind": "hinge",
+   "motion": "the two leaves swung together into the hall",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "NRHP 96000257: double doors behind the entrance hall"
+  },
+  {
+   "name": "office door",
+   "part": "office door",
+   "kind": "hinge",
+   "motion": "swung on its hinges, into the office",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "NRHP 96000257: panelled doors; one leaf A"
+  },
+  {
+   "name": "back door",
+   "part": "back door",
+   "kind": "hinge",
+   "motion": "swung on its hinges, into the hall",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "vault door",
+   "part": "vault door",
+   "kind": "hinge",
+   "motion": "the iron door of the records vault, swung out into the office",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "NRHP 96000257: a built-in fireproof records vault; its door A"
+  },
+  {
+   "name": "hatch",
+   "part": "hatch",
+   "kind": "hinge",
+   "motion": "the hatch over the ladder, pushed up into the clock room",
+   "limits": {
+    "deg": [
+     0,
+     95
+    ]
+   },
+   "source": "Holley Hall, Bristol VT: stairs and ladders up to the clock; the hatch A"
+  },
+  {
+   "name": "desk drawer",
+   "part": "desk drawer",
+   "kind": "push",
+   "motion": "drawn out of the clerk\u2019s desk",
+   "limits": {
+    "m": [
+     0,
+     0.25
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "office window sash",
+   "part": "office window sash",
+   "kind": "push",
+   "motion": "the lower sash slid up behind the upper one",
+   "limits": {
+    "m": [
+     0,
+     0.6
+    ]
+   },
+   "source": "NRHP 96000257: double-hung sash"
+  },
+  {
+   "name": "hall window sash",
+   "part": "hall window sash",
+   "kind": "push",
+   "motion": "the lower sash slid up behind the upper one",
+   "limits": {
+    "m": [
+     0,
+     1.1
+    ]
+   },
+   "source": "NRHP 96000257: double-hung sash"
+  },
+  {
+   "name": "ballot box lid",
+   "part": "ballot box lid",
+   "kind": "turn",
+   "motion": "lifted on its two hinges",
+   "limits": {
+    "deg": [
+     0,
+     105
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "stove door",
+   "part": "stove door",
+   "kind": "turn",
+   "motion": "swung on its hinge pin",
+   "limits": {
+    "deg": [
+     0,
+     110
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "minute hand",
+   "part": "minute hand",
+   "kind": "turn",
+   "motion": "one turn is an hour; the hour hand and the wheels go with it",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "NRHP 83001129: a wooden clock face with Roman figures; the gearing A"
+  },
+  {
+   "name": "pendulum",
+   "part": "pendulum",
+   "kind": "turn",
+   "motion": "swings, two seconds there and back",
+   "limits": {
+    "deg": [
+     0,
+     4
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "bell",
+   "part": "bell",
+   "kind": "turn",
+   "motion": "swung on its axle by the rope",
+   "limits": {
+    "deg": [
+     0,
+     38
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "weather arrow",
+   "part": "weather arrow",
+   "kind": "turn",
+   "motion": "turns with the wind",
+   "limits": {
+    "deg": [
+     0,
+     300
+    ]
+   },
+   "source": "Holley Hall: a pierced arrow over the four letters of the compass"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "15 openings: front door L, hall door L, office door, back door, vault door, hatch, desk drawer, office window sash, hall window sash, ballot box lid, stove door, minute hand, pendulum, bell, weather arrow"
+  },
+  {
+   "opening": "front door L",
+   "rule": "part",
+   "ok": true,
+   "detail": "'front door L' is a group of its own"
+  },
+  {
+   "opening": "front door L",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "front door L",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 92\u00b0 (85 at least)"
+  },
+  {
+   "opening": "front door L",
+   "rule": "limits",
+   "ok": true,
+   "detail": "the two leaves swung together into the entrance hall: moves 92.0\u00b0, the real part 92.0\u00b0 (source NRHP 96000257: two doors under a round arch with arched lights)"
+  },
+  {
+   "opening": "front door L",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 333 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "front door L",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 74 % of the rays land on 11 inside parts (entrance floor, inner walls, umbrella stand, lower ceiling, entrance mat, hall door frame, hall door L, entrance lamp, hall door R, entrance bench, office door frame), 27 depths"
+  },
+  {
+   "opening": "front door L",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "front door L",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "368 points move clear of every fixed part"
+  },
+  {
+   "opening": "hall door L",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hall door L' is a group of its own"
+  },
+  {
+   "opening": "hall door L",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "hall door L",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 92\u00b0 (85 at least)"
+  },
+  {
+   "opening": "hall door L",
+   "rule": "limits",
+   "ok": true,
+   "detail": "the two leaves swung together into the hall: moves 92.0\u00b0, the real part 92.0\u00b0 (source NRHP 96000257: double doors behind the entrance hall)"
+  },
+  {
+   "opening": "hall door L",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 321 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "hall door L",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 78 % of the rays land on 16 inside parts (hall floor, back plaster, bench 1, bench 7, long table, bench 3, bench 5, town map, platform, dado back, armchair 3, bench 8, bench 6, bench 2, bench 4, speaker desk), 38 depths"
+  },
+  {
+   "opening": "hall door L",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "hall door L",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "367 points move clear of every fixed part"
+  },
+  {
+   "opening": "office door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'office door' is a group of its own"
+  },
+  {
+   "opening": "office door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "office door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 92\u00b0 (85 at least)"
+  },
+  {
+   "opening": "office door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swung on its hinges, into the office: moves 92.0\u00b0, the real part 92.0\u00b0 (source NRHP 96000257: panelled doors; one leaf A)"
+  },
+  {
+   "opening": "office door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 301 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "office door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 87 % of the rays land on 6 inside parts (office floor, wall R dado office, casing office side, wall R plaster, vault door, records vault), 15 depths"
+  },
+  {
+   "opening": "office door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "office door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "387 points move clear of every fixed part"
+  },
+  {
+   "opening": "back door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'back door' is a group of its own"
+  },
+  {
+   "opening": "back door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "back door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 92\u00b0 (85 at least)"
+  },
+  {
+   "opening": "back door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swung on its hinges, into the hall: moves 92.0\u00b0, the real part 92.0\u00b0 (source A)"
+  },
+  {
+   "opening": "back door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 301 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "back door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 57 % of the rays land on 10 inside parts (hall floor, stove hearth, wall R dado hall, wall R plaster, gallery front, gallery rail, stove, bench 8, ballot box, gallery posts), 42 depths"
+  },
+  {
+   "opening": "back door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "back door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "362 points move clear of every fixed part"
+  },
+  {
+   "opening": "vault door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'vault door' is a group of its own"
+  },
+  {
+   "opening": "vault door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.9 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "vault door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 100\u00b0 (90 at least)"
+  },
+  {
+   "opening": "vault door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "the iron door of the records vault, swung out into the office: moves 100.0\u00b0, the real part 100.0\u00b0 (source NRHP 96000257: a built-in fireproof records vault; its door A)"
+  },
+  {
+   "opening": "vault door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "vault door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 95 % of the rays land on 42 inside parts (vault inside, ledger 3, ledger 2, ledger 13, ledger 31, ledger 41, ledger 14, ledger 4, ledger 32, ledger 42, ledger 15, ledger 5, ledger 16, ledger 33, ledger 43, ledger 6, ledger 34, ledger 44, ledger 17, ledger 7, ledger 18, ledger 35, ledger 45, deed box 8, deed box 36, ledger 46, ledger 19, ledger 47, ledger 20, ledger 48, ledger 21, ledger 49, deed box 9, ledger 22, ledger 50, ledger 51, ledger 23, deed box 37, ledger 24, ledger 52, ledger 25, ledger 53), 8 depths"
+  },
+  {
+   "opening": "vault door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "vault door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "331 points move clear of every fixed part"
+  },
+  {
+   "opening": "hatch",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hatch' is a group of its own"
+  },
+  {
+   "opening": "hatch",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.5 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "hatch",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 95\u00b0 (85 at least)"
+  },
+  {
+   "opening": "hatch",
+   "rule": "limits",
+   "ok": true,
+   "detail": "the hatch over the ladder, pushed up into the clock room: moves 95.0\u00b0, the real part 95.0\u00b0 (source Holley Hall, Bristol VT: stairs and ladders up to the clock; the hatch A)"
+  },
+  {
+   "opening": "hatch",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "hatch",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 95 % of the rays land on 3 inside parts (tower wall L, clock weights, clock room ceiling), 31 depths"
+  },
+  {
+   "opening": "hatch",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "hatch",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "352 points move clear of every fixed part"
+  },
+  {
+   "opening": "desk drawer",
+   "rule": "part",
+   "ok": true,
+   "detail": "'desk drawer' is a group of its own"
+  },
+  {
+   "opening": "desk drawer",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "desk drawer",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 250.0 mm"
+  },
+  {
+   "opening": "desk drawer",
+   "rule": "limits",
+   "ok": true,
+   "detail": "drawn out of the clerk\u2019s desk: moves 25.0 cm, the real part 25.0 cm (source A)"
+  },
+  {
+   "opening": "desk drawer",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "553 points move clear of every fixed part"
+  },
+  {
+   "opening": "office window sash",
+   "rule": "part",
+   "ok": true,
+   "detail": "'office window sash' is a group of its own"
+  },
+  {
+   "opening": "office window sash",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "office window sash",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 600.0 mm"
+  },
+  {
+   "opening": "office window sash",
+   "rule": "limits",
+   "ok": true,
+   "detail": "the lower sash slid up behind the upper one: moves 60.0 cm, the real part 60.0 cm (source NRHP 96000257: double-hung sash)"
+  },
+  {
+   "opening": "office window sash",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "208 points move clear of every fixed part"
+  },
+  {
+   "opening": "hall window sash",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hall window sash' is a group of its own"
+  },
+  {
+   "opening": "hall window sash",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "hall window sash",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 1100.0 mm"
+  },
+  {
+   "opening": "hall window sash",
+   "rule": "limits",
+   "ok": true,
+   "detail": "the lower sash slid up behind the upper one: moves 110.0 cm, the real part 110.0 cm (source NRHP 96000257: double-hung sash)"
+  },
+  {
+   "opening": "hall window sash",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "304 points move clear of every fixed part"
+  },
+  {
+   "opening": "ballot box lid",
+   "rule": "part",
+   "ok": true,
+   "detail": "'ballot box lid' is a group of its own"
+  },
+  {
+   "opening": "ballot box lid",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 13.2 cm from the part's middle (half its size 14.0 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "ballot box lid",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 105\u00b0 (30 at least)"
+  },
+  {
+   "opening": "ballot box lid",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lifted on its two hinges: moves 105.0\u00b0, the real part 105.0\u00b0 (source A)"
+  },
+  {
+   "opening": "ballot box lid",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "436 points move clear of every fixed part"
+  },
+  {
+   "opening": "stove door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'stove door' is a group of its own"
+  },
+  {
+   "opening": "stove door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 9.5 cm from the part's middle (half its size 10.6 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "stove door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 110\u00b0 (30 at least)"
+  },
+  {
+   "opening": "stove door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swung on its hinge pin: moves 110.0\u00b0, the real part 110.0\u00b0 (source A)"
+  },
+  {
+   "opening": "stove door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "426 points move clear of every fixed part"
+  },
+  {
+   "opening": "minute hand",
+   "rule": "part",
+   "ok": true,
+   "detail": "'minute hand' is a group of its own"
+  },
+  {
+   "opening": "minute hand",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 23.2 cm from the part's middle (half its size 43.2 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "minute hand",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "minute hand",
+   "rule": "limits",
+   "ok": true,
+   "detail": "one turn is an hour; the hour hand and the wheels go with it: moves 360.0\u00b0, the real part 360.0\u00b0 (source NRHP 83001129: a wooden clock face with Roman figures; the gearing A)"
+  },
+  {
+   "opening": "minute hand",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "165 points move clear of every fixed part"
+  },
+  {
+   "opening": "pendulum",
+   "rule": "part",
+   "ok": true,
+   "detail": "'pendulum' is a group of its own"
+  },
+  {
+   "opening": "pendulum",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 90.8 cm from the part's middle (half its size 90.8 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "pendulum",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 4\u00b0 (3 at least)"
+  },
+  {
+   "opening": "pendulum",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swings, two seconds there and back: moves 4.0\u00b0, the real part 4.0\u00b0 (source A)"
+  },
+  {
+   "opening": "pendulum",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "677 points move clear of every fixed part"
+  },
+  {
+   "opening": "bell",
+   "rule": "part",
+   "ok": true,
+   "detail": "'bell' is a group of its own"
+  },
+  {
+   "opening": "bell",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 17.2 cm from the part's middle (half its size 40.8 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "bell",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 38\u00b0 (30 at least)"
+  },
+  {
+   "opening": "bell",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swung on its axle by the rope: moves 38.0\u00b0, the real part 38.0\u00b0 (source A)"
+  },
+  {
+   "opening": "bell",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "847 points move clear of every fixed part"
+  },
+  {
+   "opening": "weather arrow",
+   "rule": "part",
+   "ok": true,
+   "detail": "'weather arrow' is a group of its own"
+  },
+  {
+   "opening": "weather arrow",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.1 cm from the part's middle (half its size 59.9 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "weather arrow",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 300\u00b0 (30 at least)"
+  },
+  {
+   "opening": "weather arrow",
+   "rule": "limits",
+   "ok": true,
+   "detail": "turns with the wind: moves 300.0\u00b0, the real part 300.0\u00b0 (source Holley Hall: a pierced arrow over the four letters of the compass)"
+  },
+  {
+   "opening": "weather arrow",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "192 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "5 rooms: entrance hall, clerk\u2019s office, meeting hall, gallery, clock room"
+  },
+  {
+   "opening": "entrance hall",
+   "rule": "section",
+   "ok": true,
+   "detail": "1800 rays from inside: 0 leave the model, 0 meet the back of a face, 27 named things seen (6 at least)"
+  },
+  {
+   "opening": "clerk\u2019s office",
+   "rule": "section",
+   "ok": true,
+   "detail": "1800 rays from inside: 0 leave the model, 0 meet the back of a face, 94 named things seen (6 at least)"
+  },
+  {
+   "opening": "meeting hall",
+   "rule": "section",
+   "ok": true,
+   "detail": "1800 rays from inside: 0 leave the model, 0 meet the back of a face, 43 named things seen (6 at least)"
+  },
+  {
+   "opening": "gallery",
+   "rule": "section",
+   "ok": true,
+   "detail": "1800 rays from inside: 0 leave the model, 0 meet the back of a face, 24 named things seen (6 at least)"
+  },
+  {
+   "opening": "clock room",
+   "rule": "section",
+   "ok": true,
+   "detail": "1800 rays from inside: 0 leave the model, 0 meet the back of a face, 15 named things seen (6 at least)"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 12 fixed, 9 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

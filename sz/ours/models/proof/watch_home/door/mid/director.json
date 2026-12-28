@@ -1,0 +1,82 @@
+{
+ "id": "watch_home",
+ "stage": "mid",
+ "module_sha": "7d7baa8de06fdc82",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "7d7baa8de06fdc82+04acf6838a38b083+mid",
+  "sight": "6076",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The bezel with its glass swings open on a hinge at the left (4.1-6.8 s), a ring that turns, not a slide. The movement then swings up and out of the inner case on a hinge at twelve (7.3-9 s) and stays up. The inner watch lifts straight out of the outer case (about 12-12.7 s), which is a lift by design. The bow swivels on its pendant (2.4-4 s). Nothing shrinks or vanishes.",
+   "2": "Yes. Open at 8.4-11.6 s, the movement shows a gilt engraved plate with leaf and scroll engraving. It has a pierced, scrolled balance cock over a spoked balance wheel, red jewels, black screws and a silver second dial with numbers 1-6 and a key square. Two stacked plates with a gold pillar show at its edge. The empty silver inner case below is the real emptied case, not a hole. The open bezel at 4.6 s shows dial, hands and gilt rim with a clear glass pane.",
+   "3": "No hole, torn face or clipping found. Every see-through gap is a real opening with clean edges: the glass pane, the gap between the bezel ring and the case, the open case bowl, and the space under the lifted inner watch at 12.2-12.7 s. The bow ring passes in front of the dial only because it is in front of the camera (2.4-6 s), not through the dial. A faint gold gap shows under the bezel at rest and is the dial's gilt rim.",
+   "4": "Yes. At 4.6 s the glass and the dial under it are lit and legible. At 8.4-11.6 s the movement is well lit and in focus, with the jewels and balance readable. The only dark area is the underside of the swinging movement at 7.85 s, which is passing motion and brief.",
+   "5": "None is wrong. The bezel and movement rotate about hinges. The bow swivels. The minute hand turns on its post and the hour hand follows slightly. The regulator dial turns under a fixed pointer. The inner watch lifts out. The balance pair shows almost no visible difference between rest and travel, so the swing is hard to read on that sheet. The winding-square cube turns but looks unattached (see findings).",
+   "6": "No hole, flat stand-in, floating part or pass-through found. The cube at the left of the movement plate (8.4-11.6 s) looks loosely placed, as noted below.",
+   "7": "Ours is at least as well made as the pack coffee pot: bevelled case rolls, engraved plate, glass, jewels, and a dial with ticks and numerals. Nothing is clearly worse. Colour differs from the door stills: the side-by-side render is brass-gold while the door stills are silver, and the side-by-side dial has a sunburst in the centre that the door stills do not. Note only.",
+   "8": "The maker's word explains VI, VII and VIII reading upside down, and the strip agrees: XII upright at the top, VI inverted at the bottom, IIII at four, all radial and consistent. It does not explain the minute-track numbers (60, 35 and so on), which read upright at the top and the bottom in the strips, so they are not radial like the Roman ones. It also does not explain the colour and dial-centre difference in side_by_side.jpg. Both are notes."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "8.4-11.6 s",
+    "what": "The winding square is a tan, wood-coloured cube sitting on the plate. It does not look like a steel arbor passing through the plate, and no fusee or chain is visible although the motions list a barrel-to-fusee chain.",
+    "fix": "Optional: make the square steel, seat it in a collar, and show the fusee and chain at the plate edge."
+   },
+   {
+    "severity": "note",
+    "time": "side_by_side",
+    "what": "The render shows a gold case and a sunburst dial centre. The door stills show a silver case and a plain dial centre.",
+    "fix": "Check that the side-by-side and the door render use the same build and material. The facts say silver pair cases, and the sunburst is not sourced."
+   },
+   {
+    "severity": "note",
+    "time": "0.27 s, 4.6 s",
+    "what": "The minute-track numerals are upright while the Roman numerals are radial. This is unsourced taste.",
+    "fix": "Optional: make the minute numerals radial too."
+   },
+   {
+    "severity": "note",
+    "time": "balance pair",
+    "what": "The balance looks almost the same at rest and at the end of its travel.",
+    "fix": "Optional: pick a frame where the balance and hairspring differ more."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg",
+  "side_by_side.jpg"
+ ]
+}

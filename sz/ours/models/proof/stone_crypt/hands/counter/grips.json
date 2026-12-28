@@ -1,0 +1,22 @@
+{
+ "mode": "counter",
+ "stagecheck_pass": true,
+ "module_sha": "913ad723c70f3cd4",
+ "fixture": "hand-test ready",
+ "grips": [
+  {
+   "file": "sz/ours/models/proof/stone_crypt/hands/counter/g00_t2.10.jpg",
+   "t": 2.1,
+   "prop": "door ring",
+   "moment": "grip",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/stone_crypt/hands/counter/g01_t5.00.jpg",
+   "t": 5.0,
+   "prop": "door ring",
+   "moment": "grip",
+   "hands": "hero R"
+  }
+ ]
+}

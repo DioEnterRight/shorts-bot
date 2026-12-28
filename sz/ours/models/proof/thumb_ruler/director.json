@@ -1,0 +1,54 @@
+{
+ "id": "thumb_ruler",
+ "module_sha": "fc855f7ee746a5bc",
+ "hands_sha": "bef02253ffc7029a",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "fc855f7ee746a5bc+bef02253ffc7029a",
+  "sight": "2495",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It is a 12-inch boxwood rule with a brass thumb slide. It has a yellow wood body, an engraved scale with numbers and a 'BOXWOOD WARRANTED TRUE' legend, and a brass U-frame slide with a window, a ridged thumb rest and a side set-screw. I see nothing from another type, era or region: no plastic, no modern markings, no metric-only scale. The inch scale and the brass slide fit 1832-50 and 'any' region.",
+   "2": "No part floats, passes through another, or shows a hole or seam. The slide's window is a real open part of the design. The scale shows through it with clean edges, and the slide sits on the rule with a thin dark running gap, as on a real slide. The thumb rest is attached to the top bar. The rule's edge and underside, seen in t1 and t2, are closed. Nothing looks unfinished.",
+   "3": "The drawn size is 0.31 m, the real 12 inches, and the scale numbers and engraving are consistent. In the grip crops the visible part of the rule looks small next to the puppet. Part of it is hidden inside the fist, so it may read as nearer 20 cm than a 1.3-1.5x hero prop. This is a note for staging, not a model fault.",
+   "4": "Yes. It has clean PBR brass with bevelled edges that catch the light, readable engraved numerals and tick marks, and a ridged thumb rest. It is not a stack of raw primitives. The finish is consistent with the look_pack's soft, warm, glossy style. Boxwood is a little golden and its grain shimmers like hammered metal in t2 and t3, so it sits close to the brass of the slide. This is taste, a note only.",
+   "5": "Ours looks as well made as the PACK coffee pot. It has bevels, engraved detail, believable materials, and a slide with a window and a set-screw. Nothing is clearly worse. The pot has a more varied surface and speckle, while ours is a more uniform wood grain. t2 and t3 are the same frame, so only three distinct angles were shown."
+  },
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t2-t3",
+    "what": "t2 and t3 are identical frames, so the proof shows only the t0, t1 and t2/t3 angles. The underside and the far end are not shown.",
+    "fix": "Optional: add a different angle or a back view for the next proof."
+   },
+   {
+    "severity": "note",
+    "time": "t2.00",
+    "what": "The boxwood grain looks lumpy and metallic, close to the brass of the slide.",
+    "fix": "Optional: a calmer, paler boxwood grain to separate wood from brass."
+   },
+   {
+    "severity": "note",
+    "time": "2.1 s, 5.0 s",
+    "what": "The rule looks small in the fist. Most of the visible length is hidden or cropped. The grip is steady: both crops show the same hand position, with no jump, no clipping and no gap.",
+    "fix": "Optional: a 1.3-1.5x hero scale when held."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}
