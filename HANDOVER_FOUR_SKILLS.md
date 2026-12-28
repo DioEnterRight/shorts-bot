@@ -76,7 +76,7 @@ The checks of the last push are found by its commit: `gh api "repos/DioEnterRigh
 | Run | Branch | What | If it ends "PAUSED" |
 |---|---|---|---|
 | 52124562420 | wip/four-skills | whole small film, older package: ended PAUSED at the look (usage limit), replaced by the next one | do not resume |
-| 52230655662 | wip/four-skills-proof-film | whole small film, goes on from 52191256724 (rough passed its reading, stands before the mid), with the repaired package, started 28 Dec 2026 about 05:22 UTC | `bash sz/ours/skills/proof.sh film '["film"]' 52230655662` |
+| 52278047561 | wip/four-skills-proof-film | the small film's ONE final, goes on from 52230655662 (mid judged), with the repaired package, started 28 Dec 2026 about 10:42 UTC | `bash sz/ours/skills/proof.sh film '["film"]' 52278047561` |
 | 52262328281 | wip/four-skills-proof-free | free models, goes on from 52253109372 (English: 19 turns, script stands before its judge; Hindi: begins its talk anew, its files are kept), with the repairs of 09:05 UTC, started 28 Dec 2026, 09:04 UTC | `bash sz/ours/skills/proof.sh free '["free"]' 52262328281` |
 
 A paused run keeps its state as an artifact for some days (see `retention-days` in the workflow), so go on in time. **Never cancel a running film:** its state is packed only when it ends by itself; at the usage limit it waits or ends PAUSED. Sign of life of a film: `gh api repos/DioEnterRight/shorts-bot/commits/<head sha>/statuses` ("film proof").
