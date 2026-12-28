@@ -182,13 +182,13 @@
     "kind": "mail van",
     "power": "none",
     "era": [
-     1960,
-     1969
+     1948,
+     1977
     ],
-    "region": "generic",
+    "region": "UK",
     "scale": 1.0
    },
-   "status": "to rebuild"
+   "status": "ready"
   },
   {
    "id": "pack:cars",
@@ -1516,18 +1516,6 @@
    "reason": "scripts name it 4x; to MODEL_STANDARD, never used as-is"
   },
   {
-   "id": "kit-blender:blend/mound_dirt",
-   "name": "blend/mound_dirt",
-   "kind": "terrain",
-   "source": "kit-blender",
-   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/mound_dirt.glb",
-   "thing": "mound",
-   "uses": 2,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
-  },
-  {
    "id": "kit-blender:blend/coach_wood_red",
    "name": "blend/coach_wood_red",
    "kind": "models",
@@ -1636,30 +1624,6 @@
    "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
   },
   {
-   "id": "kit-blender:blend/flag_czech",
-   "name": "blend/flag_czech",
-   "kind": "props",
-   "source": "kit-blender",
-   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/street/flag_czech.glb",
-   "thing": "flag",
-   "uses": 2,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "kit-blender:blend/flag_tricolour_v",
-   "name": "blend/flag_tricolour_v",
-   "kind": "props",
-   "source": "kit-blender",
-   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/street/flag_tricolour_v.glb",
-   "thing": "flag",
-   "uses": 2,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
-  },
-  {
    "id": "kit-blender:blend/fence_barbed",
    "name": "blend/fence_barbed",
    "kind": "props",
@@ -1678,18 +1642,6 @@
    "source": "kit-blender",
    "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/street/rail_signal.glb",
    "thing": "rail",
-   "uses": 2,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "kit-blender:blend/mailbox_red",
-   "name": "blend/mailbox_red",
-   "kind": "props",
-   "source": "kit-blender",
-   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/street/mailbox_red.glb",
-   "thing": "mailbox",
    "uses": 2,
    "status": "to rebuild",
    "action": "rebuild",
@@ -1732,50 +1684,6 @@
    "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
   },
   {
-   "id": "kit-kaykit:graveyard/cross",
-   "name": "graveyard/cross",
-   "kind": "props",
-   "source": "kit-kaykit",
-   "path": ".claude/skills/animated-shorts-kit/code/public/models/graveyard/cross.glb",
-   "uses": 2,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "kit-kaykit:graveyard/crypt",
-   "name": "graveyard/crypt",
-   "kind": "props",
-   "source": "kit-kaykit",
-   "path": ".claude/skills/animated-shorts-kit/code/public/models/graveyard/crypt.glb",
-   "uses": 1,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "kit-kaykit:pirate/cannon",
-   "name": "pirate/cannon",
-   "kind": "props",
-   "source": "kit-kaykit",
-   "path": ".claude/skills/animated-shorts-kit/code/public/models/pirate/cannon.glb",
-   "uses": 1,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "made:made/auction_clock",
-   "name": "made/auction_clock",
-   "kind": "props",
-   "source": "made",
-   "path": "data/made_models/auction_clock.json",
-   "uses": 2,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
-  },
-  {
    "id": "made:made/deer_head",
    "name": "made/deer_head",
    "kind": "props",
@@ -1785,94 +1693,6 @@
    "status": "to rebuild",
    "action": "rebuild",
    "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "made:made/domino_broker",
-   "name": "made/domino_broker",
-   "kind": "props",
-   "source": "made",
-   "path": "data/made_models/domino_broker.json",
-   "uses": 1,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "made:made/domino_lender",
-   "name": "made/domino_lender",
-   "kind": "props",
-   "source": "made",
-   "path": "data/made_models/domino_lender.json",
-   "uses": 1,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "made:made/domino_tank",
-   "name": "made/domino_tank",
-   "kind": "props",
-   "source": "made",
-   "path": "data/made_models/domino_tank.json",
-   "uses": 1,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "made:made/h4_watch_cushion",
-   "name": "made/h4_watch_cushion",
-   "kind": "props",
-   "source": "made",
-   "path": "data/made_models/h4_watch_cushion.json",
-   "uses": 1,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "made:made/hook_wall",
-   "name": "made/hook_wall",
-   "kind": "props",
-   "source": "made",
-   "path": "data/made_models/hook_wall.json",
-   "uses": 2,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "made:made/house_on_silver",
-   "name": "made/house_on_silver",
-   "kind": "props",
-   "source": "made",
-   "path": "data/made_models/house_on_silver.json",
-   "uses": 2,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "made:made/raft_logs",
-   "name": "made/raft_logs",
-   "kind": "props",
-   "source": "made",
-   "path": "data/made_models/raft_logs.json",
-   "uses": 1,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "made:made/stone_disc",
-   "name": "made/stone_disc",
-   "kind": "props",
-   "source": "made",
-   "path": "data/made_models/stone_disc.json",
-   "uses": 1,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
   },
   {
    "id": "made:made/striped_scarf",
@@ -1886,17 +1706,6 @@
    "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
   },
   {
-   "id": "made:made/thumb_ruler",
-   "name": "made/thumb_ruler",
-   "kind": "props",
-   "source": "made",
-   "path": "data/made_models/thumb_ruler.json",
-   "uses": 1,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
-  },
-  {
    "id": "made:made/tin_sauce",
    "name": "made/tin_sauce",
    "kind": "props",
@@ -1908,77 +1717,11 @@
    "reason": "scripts name it 3x; to MODEL_STANDARD, never used as-is"
   },
   {
-   "id": "made:made/toaster",
-   "name": "made/toaster",
-   "kind": "props",
-   "source": "made",
-   "path": "data/made_models/toaster.json",
-   "uses": 1,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
-  },
-  {
    "id": "made:made/umbrella",
    "name": "made/umbrella",
    "kind": "props",
    "source": "made",
    "path": "data/made_models/umbrella.json",
-   "uses": 1,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "made:made/wall_clock",
-   "name": "made/wall_clock",
-   "kind": "props",
-   "source": "made",
-   "path": "data/made_models/wall_clock.json",
-   "uses": 1,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "made:made/wall_clock_big",
-   "name": "made/wall_clock_big",
-   "kind": "props",
-   "source": "made",
-   "path": "data/made_models/wall_clock_big.json",
-   "uses": 2,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "made:made/wallet_card",
-   "name": "made/wallet_card",
-   "kind": "props",
-   "source": "made",
-   "path": "data/made_models/wallet_card.json",
-   "uses": 1,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "made:made/watch_home",
-   "name": "made/watch_home",
-   "kind": "props",
-   "source": "made",
-   "path": "data/made_models/watch_home.json",
-   "uses": 1,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "made:made/watch_local",
-   "name": "made/watch_local",
-   "kind": "props",
-   "source": "made",
-   "path": "data/made_models/watch_local.json",
    "uses": 1,
    "status": "to rebuild",
    "action": "rebuild",
@@ -1996,28 +1739,6 @@
    "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
   },
   {
-   "id": "kit-spot:grocery_front",
-   "name": "grocery_front",
-   "kind": "places",
-   "source": "kit-spot",
-   "path": ".claude/skills/animated-shorts-kit/library/environments/spots.json",
-   "uses": 5,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 5x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "kit-spot:grocery_inside",
-   "name": "grocery_inside",
-   "kind": "places",
-   "source": "kit-spot",
-   "path": ".claude/skills/animated-shorts-kit/library/environments/spots.json",
-   "uses": 6,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 6x; to MODEL_STANDARD, never used as-is"
-  },
-  {
    "id": "kit-spot:workshop",
    "name": "workshop",
    "kind": "places",
@@ -2027,17 +1748,6 @@
    "status": "to rebuild",
    "action": "rebuild",
    "reason": "scripts name it 4x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "kit-spot:bank",
-   "name": "bank",
-   "kind": "places",
-   "source": "kit-spot",
-   "path": ".claude/skills/animated-shorts-kit/library/environments/spots.json",
-   "uses": 3,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 3x; to MODEL_STANDARD, never used as-is"
   },
   {
    "id": "kit-character:goldman",
@@ -2680,7 +2390,7 @@
     "grocery_inside",
     "grocery_front"
    ],
-   "status": "to rebuild"
+   "status": "ready"
   },
   {
    "id": "ours:cash_register",
@@ -2698,7 +2408,7 @@
     "region": "US",
     "scale": 1.0
    },
-   "status": "to rebuild"
+   "status": "ready"
   },
   {
    "id": "ours:coffee_mill",
@@ -2713,10 +2423,10 @@
      1890,
      1950
     ],
-    "region": "US, UK",
+    "region": "US",
     "scale": 1.0
    },
-   "status": "to rebuild"
+   "status": "ready"
   },
   {
    "id": "ours:counter_scale",
@@ -2731,10 +2441,10 @@
      1925,
      1960
     ],
-    "region": "US, UK",
+    "region": "US",
     "scale": 1.0
    },
-   "status": "to rebuild"
+   "status": "ready"
   },
   {
    "id": "ours:grocery_candy_jar_red",
@@ -4576,6 +4286,1552 @@
     "region": "US",
     "scale": 1.0,
     "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:barbed_wire_fence",
+   "name": "barbed_wire_fence",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/barbed_wire_fence.js",
+   "tags": {
+    "kind": "barbed wire fence",
+    "power": "none",
+    "era": [
+     1942,
+     1945
+    ],
+    "region": "Germany",
+    "scale": 1
+   },
+   "status": "ready"
+  },
+  {
+   "id": "ours:czech_hedgehog",
+   "name": "czech_hedgehog",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/czech_hedgehog.js",
+   "tags": {
+    "kind": "anti-tank obstacle",
+    "power": "none",
+    "era": [
+     1935,
+     1945
+    ],
+    "region": "Czechoslovakia",
+    "scale": 1
+   },
+   "status": "ready"
+  },
+  {
+   "id": "ours:park_bench",
+   "name": "park_bench",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/park_bench.js",
+   "tags": {
+    "kind": "park bench",
+    "power": "none",
+    "era": [
+     1860,
+     2030
+    ],
+    "region": "France",
+    "scale": 1
+   },
+   "status": "ready"
+  },
+  {
+   "id": "ours:domino",
+   "name": "domino",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/domino.js",
+   "tags": {
+    "kind": "domino tile",
+    "power": "human",
+    "era": [
+     1850,
+     1960
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "replaces": [
+    "made/domino_tank",
+    "made/domino_broker",
+    "made/domino_lender"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:toaster",
+   "name": "toaster",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/toaster.js",
+   "tags": {
+    "kind": "toaster",
+    "power": "electric",
+    "era": [
+     1948,
+     1970
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "replaces": [
+    "made/toaster"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:wall_hooks",
+   "name": "wall_hooks",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/wall_hooks.js",
+   "tags": {
+    "kind": "coat hooks",
+    "power": "none",
+    "era": [
+     1880,
+     2020
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "replaces": [
+    "made/hook_wall"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:stone_disc",
+   "name": "stone_disc",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/stone_disc.js",
+   "tags": {
+    "kind": "stone money",
+    "power": "human",
+    "era": [
+     1000,
+     2030
+    ],
+    "region": "Micronesia",
+    "scale": 1.0
+   },
+   "replaces": [
+    "made/stone_disc"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:wallet_card",
+   "name": "wallet_card",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/wallet_card.js",
+   "tags": {
+    "kind": "wallet",
+    "power": "human",
+    "era": [
+     1975,
+     2030
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "replaces": [
+    "made/wallet_card"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:thumb_ruler",
+   "name": "thumb_ruler",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/thumb_ruler.js",
+   "tags": {
+    "kind": "ruler",
+    "power": "human",
+    "era": [
+     1850,
+     1960
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "replaces": [
+    "made/thumb_ruler"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:house_on_silver",
+   "name": "house_on_silver",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/house_on_silver.js",
+   "tags": {
+    "kind": "model house on a tray",
+    "power": "human",
+    "era": [
+     1880,
+     2020
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "replaces": [
+    "made/house_on_silver"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:old_telephone",
+   "name": "old_telephone",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/old_telephone.js",
+   "tags": {
+    "kind": "telephone",
+    "power": "line current",
+    "era": [
+     1938,
+     1995
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "status": "ready"
+  },
+  {
+   "id": "ours:schoolhouse_clock",
+   "name": "schoolhouse_clock",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/schoolhouse_clock.js",
+   "tags": {
+    "kind": "wall clock",
+    "power": "spring",
+    "era": [
+     1885,
+     1950
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "replaces": [
+    "made/wall_clock",
+    "made/wall_clock_big"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:mailbox_red",
+   "name": "mailbox_red",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/mailbox_red.js",
+   "tags": {
+    "kind": "mailbox",
+    "power": "none",
+    "era": [
+     1913,
+     1955
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "replaces": [
+    "blend/mailbox_red"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:auction_clock",
+   "name": "auction_clock",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/auction_clock.js",
+   "tags": {
+    "kind": "auction clock",
+    "power": "electric",
+    "era": [
+     1903,
+     2000
+    ],
+    "region": "Netherlands",
+    "scale": 1.0
+   },
+   "replaces": [
+    "made/auction_clock"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:h4_watch_cushion",
+   "name": "h4_watch_cushion",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/h4_watch_cushion.js",
+   "tags": {
+    "kind": "marine timekeeper",
+    "power": "spring",
+    "era": [
+     1759,
+     1780
+    ],
+    "region": "England",
+    "scale": 1.0
+   },
+   "replaces": [
+    "made/h4_watch_cushion"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:watch_home",
+   "name": "watch_home",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/watch_home.js",
+   "tags": {
+    "kind": "pocket watch",
+    "power": "spring",
+    "era": [
+     1700,
+     1850
+    ],
+    "region": "England",
+    "scale": 1.0
+   },
+   "replaces": [
+    "made/watch_home",
+    "made/watch_local"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:stone_cross",
+   "name": "stone_cross",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/stone_cross.js",
+   "tags": {
+    "kind": "grave marker",
+    "power": "none",
+    "era": [
+     1860,
+     2000
+    ],
+    "region": "UK",
+    "scale": 1.0
+   },
+   "replaces": [
+    "graveyard/cross"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:ship_cannon",
+   "name": "ship_cannon",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/ship_cannon.js",
+   "tags": {
+    "kind": "cannon",
+    "power": "gunpowder",
+    "era": [
+     1660,
+     1720
+    ],
+    "region": "UK",
+    "scale": 1.0
+   },
+   "replaces": [
+    "pirate/cannon"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:log_raft",
+   "name": "log_raft",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/log_raft.js",
+   "tags": {
+    "kind": "raft",
+    "power": "pole",
+    "era": [
+     1500,
+     2030
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "replaces": [
+    "made/raft_logs"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:earth_mound",
+   "name": "earth_mound",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/earth_mound.js",
+   "tags": {
+    "kind": "earth mound",
+    "power": "none",
+    "era": [
+     1500,
+     2030
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "replaces": [
+    "blend/mound_dirt"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:stone_crypt",
+   "name": "stone_crypt",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/stone_crypt.js",
+   "tags": {
+    "kind": "crypt",
+    "power": "none",
+    "era": [
+     1850,
+     2030
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "replaces": [
+    "graveyard/crypt"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:border_barrier",
+   "name": "border_barrier",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/border_barrier.js",
+   "tags": {
+    "kind": "manual road barrier",
+    "power": "none",
+    "era": [
+     1990,
+     2030
+    ],
+    "region": "UK",
+    "scale": 1
+   },
+   "status": "ready"
+  },
+  {
+   "id": "ours:flag",
+   "name": "flag",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/flag.js",
+   "tags": {
+    "kind": "flag",
+    "power": "wind",
+    "era": [
+     1920,
+     2030
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "replaces": [
+    "blend/flag_czech",
+    "blend/flag_tricolour_v"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:striped_scarf",
+   "name": "striped_scarf",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/striped_scarf.js",
+   "tags": {
+    "kind": "scarf",
+    "power": "none",
+    "era": [
+     1900,
+     2030
+    ],
+    "region": "UK",
+    "scale": 1.0
+   },
+   "status": "ready"
+  },
+  {
+   "id": "ours:sentry_box",
+   "name": "sentry_box",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/sentry_box.js",
+   "tags": {
+    "kind": "sentry box",
+    "power": "none",
+    "era": [
+     1948,
+     1989
+    ],
+    "region": "Czechoslovakia",
+    "scale": 1
+   },
+   "status": "ready"
+  },
+  {
+   "id": "ours:fruit_basket",
+   "name": "fruit_basket",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/fruit_basket.js",
+   "tags": {
+    "kind": "basket",
+    "power": "none",
+    "era": [
+     1900,
+     2030
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "replaces": [
+    "basket__fruit"
+   ],
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:deer_head",
+   "name": "deer_head",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/deer_head.js",
+   "tags": {
+    "kind": "trophy",
+    "power": "none",
+    "era": [
+     1890,
+     2030
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "replaces": [
+    "deer_head"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:tin_sauce",
+   "name": "tin_sauce",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/tin_sauce.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "replaces": [
+    "tin_sauce"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:bank",
+   "name": "bank",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/bank.js",
+   "tags": {
+    "kind": "bank",
+    "power": "none",
+    "era": [
+     1900,
+     1940
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "replaces": [
+    "bank"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:umbrella",
+   "name": "umbrella",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/umbrella.js",
+   "tags": {
+    "kind": "umbrella",
+    "power": "human",
+    "era": [
+     1900,
+     2030
+    ],
+    "region": "UK",
+    "scale": 1.0
+   },
+   "status": "ready"
+  },
+  {
+   "id": "ours:cabin",
+   "name": "cabin",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin.js",
+   "tags": {
+    "kind": "log cabin",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "replaces": [
+    "cabin_log_snow_lit"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:workshop",
+   "name": "workshop",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop.js",
+   "tags": {
+    "kind": "workshop",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1
+   },
+   "replaces": [
+    "workshop"
+   ],
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_chair",
+   "name": "cabin_chair",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_chair.js",
+   "tags": {
+    "kind": "chair",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_coffee_pot",
+   "name": "cabin_coffee_pot",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_coffee_pot.js",
+   "tags": {
+    "kind": "coffee pot",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_tin_mug",
+   "name": "cabin_tin_mug",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_tin_mug.js",
+   "tags": {
+    "kind": "mug",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_tin_plate",
+   "name": "cabin_tin_plate",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_tin_plate.js",
+   "tags": {
+    "kind": "plate",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_bread",
+   "name": "cabin_bread",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_bread.js",
+   "tags": {
+    "kind": "food",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_oil_lamp",
+   "name": "cabin_oil_lamp",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_oil_lamp.js",
+   "tags": {
+    "kind": "lamp",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_lantern",
+   "name": "cabin_lantern",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_lantern.js",
+   "tags": {
+    "kind": "lantern",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_candlestick",
+   "name": "cabin_candlestick",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_candlestick.js",
+   "tags": {
+    "kind": "candlestick",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_log_book",
+   "name": "cabin_log_book",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_log_book.js",
+   "tags": {
+    "kind": "book",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_pencil",
+   "name": "cabin_pencil",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_pencil.js",
+   "tags": {
+    "kind": "pencil",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_book_1",
+   "name": "cabin_book_1",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_book_1.js",
+   "tags": {
+    "kind": "book",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_book_2",
+   "name": "cabin_book_2",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_book_2.js",
+   "tags": {
+    "kind": "book",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_book_3",
+   "name": "cabin_book_3",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_book_3.js",
+   "tags": {
+    "kind": "book",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_book_4",
+   "name": "cabin_book_4",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_book_4.js",
+   "tags": {
+    "kind": "book",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_pillow",
+   "name": "cabin_pillow",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_pillow.js",
+   "tags": {
+    "kind": "pillow",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_folded_blanket",
+   "name": "cabin_folded_blanket",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_folded_blanket.js",
+   "tags": {
+    "kind": "blanket",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_rag_rug",
+   "name": "cabin_rag_rug",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_rag_rug.js",
+   "tags": {
+    "kind": "rug",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_boot_1",
+   "name": "cabin_boot_1",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_boot_1.js",
+   "tags": {
+    "kind": "boot",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_boot_2",
+   "name": "cabin_boot_2",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_boot_2.js",
+   "tags": {
+    "kind": "boot",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_tin_1",
+   "name": "cabin_tin_1",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_tin_1.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_tin_2",
+   "name": "cabin_tin_2",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_tin_2.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_tin_3",
+   "name": "cabin_tin_3",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_tin_3.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_tin_4",
+   "name": "cabin_tin_4",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_tin_4.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_tin_5",
+   "name": "cabin_tin_5",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_tin_5.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_tin_6",
+   "name": "cabin_tin_6",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_tin_6.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_jar_1",
+   "name": "cabin_jar_1",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_jar_1.js",
+   "tags": {
+    "kind": "jar",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_jar_2",
+   "name": "cabin_jar_2",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_jar_2.js",
+   "tags": {
+    "kind": "jar",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_jar_3",
+   "name": "cabin_jar_3",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_jar_3.js",
+   "tags": {
+    "kind": "jar",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_flour_sack",
+   "name": "cabin_flour_sack",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_flour_sack.js",
+   "tags": {
+    "kind": "sack",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_bowl_1",
+   "name": "cabin_bowl_1",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_bowl_1.js",
+   "tags": {
+    "kind": "bowl",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_bowl_2",
+   "name": "cabin_bowl_2",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_bowl_2.js",
+   "tags": {
+    "kind": "bowl",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_bowl_3",
+   "name": "cabin_bowl_3",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_bowl_3.js",
+   "tags": {
+    "kind": "bowl",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_plate_1",
+   "name": "cabin_plate_1",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_plate_1.js",
+   "tags": {
+    "kind": "plate",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_plate_2",
+   "name": "cabin_plate_2",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_plate_2.js",
+   "tags": {
+    "kind": "plate",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_plate_3",
+   "name": "cabin_plate_3",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_plate_3.js",
+   "tags": {
+    "kind": "plate",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_plate_4",
+   "name": "cabin_plate_4",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_plate_4.js",
+   "tags": {
+    "kind": "plate",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_stone_jug",
+   "name": "cabin_stone_jug",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_stone_jug.js",
+   "tags": {
+    "kind": "jug",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_wash_basin",
+   "name": "cabin_wash_basin",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_wash_basin.js",
+   "tags": {
+    "kind": "basin",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_tin_box",
+   "name": "cabin_tin_box",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_tin_box.js",
+   "tags": {
+    "kind": "box",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_water_pail",
+   "name": "cabin_water_pail",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_water_pail.js",
+   "tags": {
+    "kind": "pail",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_split_log",
+   "name": "cabin_split_log",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_split_log.js",
+   "tags": {
+    "kind": "firewood",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_axe",
+   "name": "cabin_axe",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_axe.js",
+   "tags": {
+    "kind": "axe",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_snow_shovel",
+   "name": "cabin_snow_shovel",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_snow_shovel.js",
+   "tags": {
+    "kind": "shovel",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_snowshoe_1",
+   "name": "cabin_snowshoe_1",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_snowshoe_1.js",
+   "tags": {
+    "kind": "snowshoe",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_snowshoe_2",
+   "name": "cabin_snowshoe_2",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_snowshoe_2.js",
+   "tags": {
+    "kind": "snowshoe",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_front_door",
+   "name": "cabin_front_door",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_front_door.js",
+   "tags": {
+    "kind": "door",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cabin_window_shutter",
+   "name": "cabin_window_shutter",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cabin_window_shutter.js",
+   "tags": {
+    "kind": "shutter",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
    },
    "status": "to rebuild"
   }

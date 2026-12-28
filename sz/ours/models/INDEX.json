@@ -8369,7 +8369,7 @@
     "power": "none",
     "era": [
      1860,
-     2026
+     2030
     ],
     "region": "France",
     "scale": 1
@@ -12812,7 +12812,7 @@
     "power": "pole",
     "era": [
      1500,
-     2026
+     2030
     ],
     "region": "any",
     "scale": 1.0
@@ -12904,7 +12904,7 @@
   {
    "id": "clay_pots",
    "what": "Set of Indian unglazed earthen pots: a stack of three and two water pots side by side on straw rings, a saucer lid that slides from one water pot to the other, water inside (ours, real size)",
-   "module": "sz/ours/lib/en/props/clay_pots.js",
+   "module": "sz/ours/lib/hi/props/clay_pots.js",
    "episode_path": "props/clay_pots.js",
    "demo": "m=props/clay_pots",
    "tags": {
@@ -12912,16 +12912,16 @@
     "power": "none",
     "era": [
      1900,
-     2026
+     2030
     ],
-    "region": "IN",
+    "region": "India",
     "scale": 1.0
    },
    "type": "set of five Indian unglazed earthen water and storage pots (one measured museum pot, the others of its family)",
-   "copy_for": "sz/ours/lib/en/props/clay_pots.js",
+   "copy_for": "sz/ours/lib/hi/props/clay_pots.js",
    "needs": [
-    "sz/ours/lib/en/props/clay_pots_mesh.js",
-    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/hi/props/clay_pots_mesh.js",
+    "sz/ours/lib/hi/props/hand_kit.js",
     "sz/ours/lib/meshpack.js",
     "sz/ours/lib/aged.js",
     "sz/ours/lib/stage.js (demo only)"
@@ -13018,7 +13018,7 @@
     "power": "none",
     "era": [
      1500,
-     2026
+     2030
     ],
     "region": "any",
     "scale": 1.0
@@ -13093,7 +13093,7 @@
     "power": "none",
     "era": [
      1850,
-     2026
+     2030
     ],
     "region": "US",
     "scale": 1.0
@@ -13199,7 +13199,7 @@
   {
    "id": "kattumaram",
    "what": "Three-log raft kattumaram (chinnamaram) of the Tamil Nadu coast: squared curved logs, coir lashings, upturned stem piece, paddling oar; lashings can be cast off and one log laid apart; a patch of sea on request (ours, real size)",
-   "module": "sz/ours/lib/en/props/kattumaram.js",
+   "module": "sz/ours/lib/hi/props/kattumaram.js",
    "episode_path": "props/kattumaram.js",
    "demo": "m=props/kattumaram",
    "tags": {
@@ -13207,16 +13207,16 @@
     "power": "paddle",
     "era": [
      1900,
-     2026
+     2030
     ],
-    "region": "IN",
+    "region": "India",
     "scale": 1.0
    },
    "type": "three-log raft kattumaram (chinnamaram), Tamil Nadu",
-   "copy_for": "sz/ours/lib/en/props/kattumaram.js",
+   "copy_for": "sz/ours/lib/hi/props/kattumaram.js",
    "needs": [
-    "sz/ours/lib/en/props/kattumaram_mesh.js",
-    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/hi/props/kattumaram_mesh.js",
+    "sz/ours/lib/hi/props/hand_kit.js",
     "sz/ours/lib/meshpack.js",
     "sz/ours/lib/aged.js",
     "sz/ours/lib/stage.js (demo only)"
@@ -13303,7 +13303,7 @@
      1960,
      1999
     ],
-    "region": "IN",
+    "region": "India",
     "scale": 1
    },
    "type": "small street-front jeweller's shop, one room",
@@ -13686,7 +13686,7 @@
     "power": "battery",
     "era": [
      2012,
-     2026
+     2030
     ],
     "region": "India",
     "scale": 1.0
@@ -13858,7 +13858,7 @@
     "power": "none",
     "era": [
      1990,
-     2026
+     2030
     ],
     "region": "UK",
     "scale": 1
@@ -13998,7 +13998,7 @@
     "power": "wind",
     "era": [
      1920,
-     2026
+     2030
     ],
     "region": "any",
     "scale": 1.0
