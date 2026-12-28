@@ -20,6 +20,7 @@ export const PARTS = {
   tin_red: one('red paint tin', 'tin', 'tin red'), tin_green: one('green paint tin', 'tin', 'tin green'), tin_blue: one('blue paint tin', 'tin', 'tin blue'), tin_plain: one('plain tin', 'tin', 'tin plain'), screw_jar: one('glass jar of screws', 'jar', 'screw jar 1'),
   g_cramp_large: one('G-cramp, 6 in', 'clamp', 'g-cramp 1', { ry: -PI / 2 }), g_cramp_small: one('G-cramp, 4 in', 'clamp', 'g-cramp 2'), sawing_trestle: one('sawing trestle', 'trestle', 'sawing trestle'), offcut_crate: one('slatted crate of offcuts', 'crate', 'offcut crate'),
   tool_box: one('open wooden tool box with a carrying bar', 'tool box', 'joiner\'s tool box'), hanging_lamp: one('enamelled hanging lamp', 'lamp', 'hanging lamp', { take: ['hanging lamp', 'lamp bulb'] }),
+  broom: one('broom with an ash handle', 'broom', 'broom', { ry: -PI / 2 }), apron: one('canvas work apron', 'apron', 'canvas apron', { ry: PI / 2 }), stool: one('three-legged wooden stool', 'stool', 'three-legged stool'),
   // things that work
   grindstone: one('treadle grindstone in its stand with a water trough; it turns', 'grindstone', 'grindstone', { take: ['grindstone', 'grindstone stand', 'treadle', 'treadle rod'], opens: ['grindstone'], ry: -PI / 2, see: [.9, .5, .7] }),
   bench: one('joiner\'s bench with a quick-release vice that opens and turns', 'workbench', 'bench top', { take: ['bench top', 'bench apron', 'bench leg', 'bench shelf', 'bench stop', 'vice body', 'vice jaw'], opens: ['vice jaw', 'vice handle'], ry: PI, see: [-.35, .55, 1] }),
