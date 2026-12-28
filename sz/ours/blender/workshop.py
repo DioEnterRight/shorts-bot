@@ -128,9 +128,12 @@ def lay(n, face):
         with S.part(name="weatherboard", longest=1.7):
             m = R.uniform(-.8, .8)
             if n == "z":
-                _box(w, h, .016, (c, y + h / 2 - .003, face * (ZO + .0145)), "", "weather", 0, [("X", (4.6 + m * .3) * -face)], 1, grain(0))
+                h = min(h, roof_y(ZO + .03) - .030 - y)     # the last row ends under the roof boards
+                if h < .02:
+                    return
+                _box(w, h, .016, (c, y + h / 2 - .003, face * (ZO + .0145)), "", "weather", 0, [("X", (6.2 + m * .3) * -face)], 1, grain(0))
             else:
-                _box(.016, h, w, (face * (XO + .0145), y + h / 2 - .003, c), "", "weather", 0, [("Z", (4.6 + m * .3) * face)], 1, grain(2))
+                _box(.016, h, w, (face * (XO + .0145), y + h / 2 - .003, c), "", "weather", 0, [("Z", (6.2 + m * .3) * face)], 1, grain(2))
     return one
 
 
@@ -144,8 +147,9 @@ boards(slope, [(LZ0 - .06, LZ1 + .06, LY0 - .05, LY1 + .05)], lay("x", -1), 3.55
 boards(slope, [], lay("x", 1), 3.55)
 for sx in (-1, 1):
     for sz in (-1, 1):
-        flat(.055, 2.36, .10, (sx * (XO + .024), 1.300, sz * (ZO - .020)), "trim", name="corner board", ax=1)
-        flat(.10, 2.36, .055, (sx * (XO - .020), 1.300, sz * (ZO + .024)), "trim", name="corner board", ax=1)
+        ct = roof_y(ZO + .055) - .030                       # their tops too
+        flat(.055, ct - .12, .10, (sx * (XO + .024), (ct + .12) / 2, sz * (ZO - .020)), "trim", name="corner board", ax=1)
+        flat(.10, ct - .12, .055, (sx * (XO - .020), (ct + .12) / 2, sz * (ZO + .024)), "trim", name="corner board", ax=1)
 
 # the roof: boards, rafters, ridge, corrugated iron, barge and fascia boards
 ang = math.degrees(math.atan(TAN))

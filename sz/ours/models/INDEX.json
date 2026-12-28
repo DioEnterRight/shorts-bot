@@ -13316,8 +13316,8 @@
    "source": "built by sz/ours/blender/jeweller_shop.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/jeweller_shop/",
-   "glb": null,
-   "facts": "Counters 90 to 106 cm high and 50 to 60 cm deep (makers' lists, search summaries): ours 95 x 56 cm. The room of a small Bombay jeweller of the 1980s: no size found, so the room (3.6 x 5.1 x 2.9 m), front, sign, shutter, showcases, safe, stools, balance, lamps, travels and colours are [A]. The name is invented; it is not the shop of the 1987 robbery. Looks strange but is right: the golden words JEWELLERS and Ornaments made to order are gold leaf on the clear shop window, so from the street they seem to hang in the air before the room.",
+   "glb": "sz/ours/models/glb/jeweller_shop.glb",
+   "facts": "Counters 90 to 106 cm high and 50 to 60 cm deep (makers' lists, search summaries): ours 95 x 56 cm. The room of a small Bombay jeweller of the 1980s: no size found, so the room (3.6 x 5.1 x 2.9 m), front, sign, shutter, showcases, safe, stools, balance, lamps, travels and colours are [A]. The name is invented; it is not the shop of the 1987 robbery. Looks strange but is right: the golden words JEWELLERS and Ornaments made to order are gold leaf on the clear shop window, so from the street they seem to hang in the air before the room. The glass case of the counter has a pane on top, one towards the customers and one at each end, and none on the seller's side: there it is open between the brass rails, and the four trays are drawn out through that opening, 40 cm under the glass top. Seen from above, the part of a tray still in the case is seen through the glass top, so the top's brass edge crosses the picture of the tray, but nothing passes through glass.",
    "needs": [
     "sz/ours/lib/hi/props/jeweller_shop_mesh.js",
     "sz/ours/lib/thing.js",
@@ -13350,7 +13350,330 @@
       "t2.00"
      ]
     }
-   }
+   },
+   "poly": 137028,
+   "size_m": [
+    3.9,
+    3.42,
+    5.78
+   ],
+   "sections": [
+    "shop"
+   ],
+   "opens": [
+    {
+     "name": "front door",
+     "part": "front door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       86
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "counter tray 1",
+     "part": "counter tray 1",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.34
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "counter tray 2",
+     "part": "counter tray 2",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.34
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "counter tray 3",
+     "part": "counter tray 3",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.34
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "counter tray 4",
+     "part": "counter tray 4",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.34
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "showcase door 1",
+     "part": "showcase door 1",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       88
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "drawer 1",
+     "part": "drawer 1",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.24
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "showcase door 2",
+     "part": "showcase door 2",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       88
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "drawer 2",
+     "part": "drawer 2",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.24
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "showcase door 3",
+     "part": "showcase door 3",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       88
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "drawer 3",
+     "part": "drawer 3",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.24
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "showcase door 4",
+     "part": "showcase door 4",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       88
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "drawer 4",
+     "part": "drawer 4",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.24
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "showcase door 5",
+     "part": "showcase door 5",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       88
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "drawer 5",
+     "part": "drawer 5",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.24
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "showcase door 6",
+     "part": "showcase door 6",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       88
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "drawer 6",
+     "part": "drawer 6",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.24
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "safe door",
+     "part": "safe door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       84
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "safe wheel",
+     "part": "safe wheel",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "stool seat 1",
+     "part": "stool seat 1",
+     "kind": "turn",
+     "motion": "turns",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "stool seat 2",
+     "part": "stool seat 2",
+     "kind": "turn",
+     "motion": "turns",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "stool seat 3",
+     "part": "stool seat 3",
+     "kind": "turn",
+     "motion": "turns",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "balance beam",
+     "part": "balance beam",
+     "kind": "turn",
+     "motion": "tips to the heavier pan",
+     "limits": {
+      "deg": [
+       0,
+       9
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "ceiling fan",
+     "part": "ceiling fan",
+     "kind": "turn",
+     "motion": "fan",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "hostel_drone",
@@ -14736,7 +15059,7 @@
    "glb": null,
    "poly": null,
    "triangles": null,
-   "facts": "Round peeled logs with saddle notches and battered ends, about 12 x 14 ft inside (ours 3.66 x 4.27 m), a medium gable roof with wide eaves that runs on 4 to 6 ft as a porch (ours 1.75 m), porch gable of poles with tie beam and posts: National Park Service, National Register nomination form 64000001 (npgallery.nps.gov). Logs about 10 in thick, saddle notch, one-third roof pitch, eaves out about 18 in: USDA, Building with Logs (gutenberg.org 59380). [A] = our choice, no size found: wall height, door 0.87 x 1.91 m, windows 0.78 x 0.70 m, shutters, stove, bunk, table, shelves, chest and all things in the room, the paint colours, the snow depth of about 24 cm, all travels. No text and no maker's name on anything. Looks strange but is right: the ends of the logs are rounded, not sawn flat, as these cabins had battered log ends; and the snow is thin round the stove pipe, because the warm pipe melts it.",
+   "facts": "Round peeled logs with saddle notches and battered ends, about 12 x 14 ft inside (ours 3.66 x 4.27 m), a medium gable roof with wide eaves that runs on 4 to 6 ft as a porch (ours 1.75 m), porch gable of poles with tie beam and posts: National Park Service, National Register nomination form 64000001 (npgallery.nps.gov). Logs about 10 in thick, saddle notch, one-third roof pitch, eaves out about 18 in: USDA, Building with Logs (gutenberg.org 59380). [A] = our choice, no size found: wall height, door 0.87 x 1.91 m, windows 0.78 x 0.70 m, shutters, stove, bunk, table, shelves, chest and all things in the room, the paint colours, the snow depth of about 24 cm, all travels. No text and no maker's name on anything. Looks strange but is right: the ends of the logs are rounded, not sawn flat, as these cabins had battered log ends; and the snow is thin round the stove pipe, because the warm pipe melts it. The soft pale patches on the blue chest and on the right wall are the low sun, which shines through the side window and the front window (checked by rays), no gloss.",
    "needs": [
     "sz/ours/lib/en/props/cabin_mesh.js",
     "sz/ours/lib/thing.js",

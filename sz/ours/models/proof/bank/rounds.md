@@ -29,3 +29,7 @@ Added while building [A]: canopy 2.32 m deep on four posts; the counter stops at
 ## r6
 - after the rough film (cash drawer hung in the air when drawn out; vault nearly black): drawer support board longer, drawer drawn .22 m, lamps in all rooms brighter.
 - defects: banking room a little flat and warm with the stronger lamps; only four of the seven views drawn this round, so vault and office are checked in r7.
+
+## r7
+- all seven views on the final module: open and walk check pass, spec ok, 145,650 triangles; vault and back office read clearly.
+- defects: the money sacks look smooth, more like small jars than cloth; at the frame edge of the vault view a deposit box is cut off; faint joint line in the side brick and the canopy post over "BANK" as before.

@@ -1,0 +1,81 @@
+{
+ "id": "hostel_drone",
+ "module_sha": "3d75a40baefc03be",
+ "hands_sha": "none",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "The ladle handle clips into the bowl",
+   "where": "the ladle repair arm, handle end at the bowl (t0.00, t2.00)",
+   "fix": "Attach the handle to the outside of the bowl's rim. The strap must not enter the bowl."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The ladle handle ends inside the bowl and overlaps its interior and rim, so it reads as clipping through the bowl.",
+   "where": "t0.00, t2.00",
+   "fix": "Join the handle to the outside of the bowl's rim, or end it at the rim with a rivet plate. It must not cross the rim or enter the bowl cavity."
+  }
+ ],
+ "answer": {
+  "film_sha": "3d75a40baefc03be",
+  "sight": "2185",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Mostly yes. It reads as a home-made Indian hostel quadcopter: four long thin arms, brushless motors on round mounts, a 2-blade orange prop and a 3-blade teal fan prop, a blue ESC or battery block under the body, loose wires, and a bell and cheap repairs on top. Nothing belongs to another era or region. Two things to watch. The orange pod body is large and soft, like a fairing, and is acceptable as a home-made shell. The broken state (lying on its nose, one arm snapped beside it) is not in any image, so I could not check it.",
+   "2": "Two places. (a) The ladle handle is a flat grey strap that runs down into the bowl and ends inside it, where it overlaps the interior near the rim (t0.00, t2.00). It reads as passing through the rim, not attached to it. This is a fault. (b) The cream tag or card hangs from a small ring and eyelet, but its top edge sits apart from the ring and nothing visible carries it. It reads as floating (t0.00 left, t1.00 right). That is a note, not a fix. The see-through gaps are fine: the arms and the gap under the body show background cleanly, and the ring and eyelet holes are clean. I saw no torn faces.",
+   "3": "Size is believable. The drawn size is 0.70 m, the right class for 450 to 600 mm. No figure is in frame, so the proportions can't be checked against a person. The card (about 0.25 m) and the ladle bowl are slightly large against the 0.43 m motor spacing, but that is acceptable for a hero prop.",
+   "4": "Mostly yes. The shapes are clear and the materials are readable: glossy orange pod, brushed motor bells, taped blue strips, and an aluminium bell with clean highlights. The edges catch the light and the shadows are soft. It is not a stack of raw primitives. The proof ground is photoreal dirt rather than the flat pack look, which doesn't matter for the model. The speckled noise on the black umbrella cloth and the ladle dust looks grainy.",
+   "5": "Ours holds up well against the PACK coffee pot in shapes, bevels and materials. It is clearly worse in three places. The umbrella cloth is a noisy black blob with no folds, and it reads as unfinished. The card is a flat thin plane with no thickness. The ladle strap is a flat ribbon where the pack work has rolled, bevelled edges."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "t0.00, t2.00",
+    "what": "The ladle handle ends inside the bowl and overlaps its interior and rim, so it reads as clipping through the bowl.",
+    "fix": "Join the handle to the outside of the bowl's rim, or end it at the rim with a rivet plate. It must not cross the rim or enter the bowl cavity."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00, t1.00",
+    "what": "The tag or card looks like it floats: its top edge does not clearly touch the ring that carries it, and it is a zero-thickness plane.",
+    "fix": "Hang it from the ring with a visible loop or string, give it a few mm of thickness, and make its top edge touch the eyelet."
+   },
+   {
+    "severity": "note",
+    "time": "t1.00",
+    "what": "The black umbrella cloth is speckled with noise and has no folds.",
+    "fix": "Use a smoother material and a few rib folds."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The broken pose (on its nose, one arm snapped beside it) is not shown in these stills.",
+    "fix": "Include a broken-state proof frame next time."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "The ladle handle clips into the bowl",
+    "where": "the ladle repair arm, handle end at the bowl (t0.00, t2.00)",
+    "fix": "Attach the handle to the outside of the bowl's rim. The strap must not enter the bowl."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The ladle handle ends inside the bowl and overlaps its interior and rim, so it reads as clipping through the bowl.",
+    "where": "t0.00, t2.00",
+    "fix": "Join the handle to the outside of the bowl's rim, or end it at the rim with a rivet plate. It must not cross the rim or enter the bowl cavity."
+   }
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

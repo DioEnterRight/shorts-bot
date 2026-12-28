@@ -28,3 +28,15 @@ Pictures of r2 seen: all six, and three pieces near: auger bits lie straight in 
 - changed after it: the dirt layer of the boards' paint nearly off; a seventh view toward the right wall.
 
 Pictures of r3 seen: all six; inside nothing new wrong.
+
+## r4
+- defects: the green band across the roof is the top row of weatherboards coming through the iron; the boards' patches still stand in this picture (it was drawn before the dirt layer was changed).
+- changed after it: the last row and the corner boards end under the roof boards.
+
+Pictures of r4 seen: outside, open door, right wall with rack, broom, apron and stool, all hung or standing.
+
+## r5
+- defects: the laps of the weatherboards show only as broken thin lines.
+- changed after it: the boards lean more, so each lower edge stands out 15 mm. Good now: paint calm, no green band, right wall furnished.
+
+Pictures of r5 seen: outside, bench and window, open door, right wall.

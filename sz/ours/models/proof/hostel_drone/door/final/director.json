@@ -1,0 +1,69 @@
+{
+ "id": "hostel_drone",
+ "stage": "final",
+ "module_sha": "3d75a40baefc03be",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "3d75a40baefc03be+5363e5cede8af401+final",
+  "sight": "1871",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The hood tips back about its two gold hinge pins at the rear. It starts shut at 0.35 s and is open by about 3 s. It stays one rigid shell that swings through roughly 78 deg and is still turning at 16.65 s. It does not slide, shrink or vanish. The bell striker flicks about its pivot on the dome.",
+   "2": "There is a real inside. A round white-cream bay holds a wood-plank deck. On the deck are a green flight-controller PCB on stand-off legs with chips and a blue capacitor, four yellow ESC blocks joined by white and red/black wires, a white box (receiver or battery pack), and a black antenna wire. Wires run out to the arm roots through grey-white connector blocks. Under the bay hang a blue battery with a yellow strap, and a magnifier lens. It reads as separate parts at different depths, not an empty shell.",
+   "3": "No hole, tear or pass-through on any face. The hood is hollow with a clean rim and a thin orange inner wall. The only see-through gaps are the open bay and the space under the arms, and both are real open parts of the design with clean edges. The beige card behind the teal fan is a flat panel on purpose and reads as the sign.",
+   "4": "Yes. The bay is lit and in focus at 3.19 s, 6.73 s and 11.69 s, and nothing covers it. The hood's inner face is a little dark at 3.19 s. That is shading, not a fault.",
+   "5": "The motion pairs look right. The hood is a hinged lid, shut on the left and tipped back on the right. The battery slides straight out the back on its strap, with the yellow connector trailing. Rotor 4 is a propeller that turns about its motor, and its shadow moves with it. The fan rotor's three blades turn about the hub. The striker lever swings about its pin on the dome. Nothing hinged slides and nothing moves where it cannot.",
+   "6": "None found. There is no floating part and no part passing through another. The battery clears the body when it is drawn out. The hood clears the arms and the antenna while it swings. The ladle, the umbrella cloth and the bell are all attached to their arms or dome.",
+   "7": "I cannot answer from the images listed. side_by_side.jpg was not among them, so nothing is claimed. Judged alone, ours is well made. It has bevelled shells, a glossy hood, a believable PCB, metal-looking arms and clear materials. Nothing looks clearly worse.",
+   "8": "The pictures match what the maker says. The ladle, the umbrella-cloth fan arm with its three teal blades, the orange propeller and the bicycle bell on the dome are all visible. The front corners differ from each other, as claimed. The facts name no hood-hinge or battery-pull fault, and I see none. The broken state (on its nose, one arm snapped) is not in this door-open proof, so I cannot judge it here. Nothing visible is left unexplained."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "3.19 s",
+    "what": "The inside of the open hood is dark and shows little detail.",
+    "fix": "Optional: raise the fill light a little."
+   },
+   {
+    "severity": "note",
+    "time": "0-16 s",
+    "what": "The look is a more realistic 3D render than the flat cartoon look_pack. The colours match the house palette and the model reads clearly on a phone.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.35.jpg",
+  "t01.06.jpg",
+  "t01.77.jpg",
+  "t02.48.jpg",
+  "t03.19.jpg",
+  "t03.90.jpg",
+  "t04.60.jpg",
+  "t05.31.jpg",
+  "t06.02.jpg",
+  "t06.73.jpg",
+  "t07.44.jpg",
+  "t08.15.jpg",
+  "t08.85.jpg",
+  "t09.56.jpg",
+  "t10.27.jpg",
+  "t10.98.jpg",
+  "t11.69.jpg",
+  "t12.40.jpg",
+  "t13.10.jpg",
+  "t13.81.jpg",
+  "t14.52.jpg",
+  "t15.23.jpg",
+  "t15.94.jpg",
+  "t16.65.jpg"
+ ]
+}

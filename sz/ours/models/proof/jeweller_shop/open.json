@@ -1,6 +1,6 @@
 {
  "id": "jeweller_shop",
- "module_sha": "f59f0c235fa2d57a",
+ "module_sha": "0ab199299fe1b0f5",
  "tool_sha": "c5d8427a7d1eb4d1",
  "ok": true,
  "opens": [
@@ -430,7 +430,7 @@
    "opening": "counter tray 2",
    "rule": "no clip",
    "ok": true,
-   "detail": "1348 points move clear of every fixed part"
+   "detail": "1350 points move clear of every fixed part"
   },
   {
    "opening": "counter tray 3",
@@ -460,7 +460,7 @@
    "opening": "counter tray 3",
    "rule": "no clip",
    "ok": true,
-   "detail": "1215 points move clear of every fixed part"
+   "detail": "1213 points move clear of every fixed part"
   },
   {
    "opening": "counter tray 4",
@@ -490,7 +490,7 @@
    "opening": "counter tray 4",
    "rule": "no clip",
    "ok": true,
-   "detail": "856 points move clear of every fixed part"
+   "detail": "855 points move clear of every fixed part"
   },
   {
    "opening": "showcase door 1",

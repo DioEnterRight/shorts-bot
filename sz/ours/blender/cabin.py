@@ -227,9 +227,9 @@ n = 9
 w = (1.62 - .265) / n
 for i in range(n):
     bd(3.96 - rnd.uniform(0, .05), .034, w - .006, (rnd.uniform(-.012, .012), .205 - .017 + .0, .265 + (i + .5) * w), "porch", name="porch floor", longest=1.4, bevel=.004)
-log("x", -.05, 1.55, (.055, 1.84), .085, "step log", 545, seg=14)
+log("x", -.05, 1.55, (.075, 1.84), .085, "step log", 545, seg=14)
 with S.part(name="step log", longest=.8):
-    bd(1.54, .03, .19, (.75, .125, 1.84), "porch", name="step board", bevel=.006)
+    bd(1.54, .03, .19, (.75, .145, 1.84), "porch", name="step board", bevel=.006)
 PF = .205                                 # porch floor
 
 # ── frames ──

@@ -1,38 +1,39 @@
 {
  "id": "jeweller_shop",
  "stage": "final",
- "module_sha": "e94010e480a6c20e",
+ "module_sha": "0ab199299fe1b0f5",
  "film_sha": "63e0e90d51fe54ce",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "e94010e480a6c20e+63e0e90d51fe54ce+final",
-  "sight": "3096",
+  "film_sha": "0ab199299fe1b0f5+63e0e90d51fe54ce+final",
+  "sight": "9600",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The front door (about 3.5-4.5 s) swings out on its right-hand hinge and keeps its shape. The safe door (15-16 s) swings open about its hinge. The showcase doors (17-22 s) swing from their side edges. The drawers (19-22 s) and counter trays (23-27 s) draw straight out, which is right for sliding parts. Nothing shrinks, slides sideways or vanishes.",
-   "2": "Safe: three shelves holding stacked red jewel boxes, a pile of gold bars with a banded cash bundle, and two red ledgers. Showcase: glass shelves with necklace busts, a maroon back panel, and a drawer with gold bangles on a velvet tray. Counter: velvet trays with rings and pearl rows. The shop interior is also visible through the open door: terrazzo floor, red stools, a safe, a rate board and a clock. All of it sits at different depths and has its own shape.",
-   "3": "No holes, torn faces or clipping. The only see-through parts are glass: the door pane, the showcase doors and the counter top. They have clean frame edges and the background shows through as it would on the real thing. The trays come out below the glass without touching it.",
-   "4": "Yes. The inside of the safe, showcase and counter is lit and in focus, and nothing covers it. The 4.08 s frame reads clearly through the open door.",
-   "5": "None is wrong. The front, safe and showcase doors turn about their hinges. The drawers and trays slide out. The safe wheel turns, the stool seats turn, the fan blades rotate and the balance beam tips. The wheel and stool changes are hard to see because the parts are round, which is expected.",
-   "6": "No holes, see-through solid walls, flat pictures standing in for parts, floating parts or parts passing through each other. The rings on the counter top are coil rings resting on the display surface, not floating.",
-   "7": "side_by_side.jpg was not among the files supplied, so I cannot compare against PACK. Judging ours alone, it looks well made: wood grain, terrazzo floor, bevelled safe edges, a lettered rate board and a stool base with a footrest ring. I found nothing clearly poor."
+   "1": "Yes. The front door (4.0-4.5 s) swings out about its right-hand hinge with its frame and handle intact. The safe door (15.0 s) swings on its left hinge. The showcase door (18-22 s) swings on its hinge, and the drawers and counter trays (19-27 s) slide out. Nothing slides sideways, shrinks or vanishes. The safe wheel, stool seats, balance beam and ceiling fan also turn in the motion_pairs sheet.",
+   "2": "Yes. Inside the safe (t15.75) are three shelves holding red jewellery boxes, gold bars, a green cash bundle and two red ledgers, at different depths. Inside the showcase are glass shelves and busts with necklaces on a maroon back wall, with ring-lined drawers below. The drawers hold bangles on velvet. The counter trays hold rings, pearls and chains.",
+   "3": "No faults found. The only see-through parts are the glass shop window, the door pane, the showcase panes, the counter's glass case and the shelves. All are glass on the real type, with clean wood frames and the background showing through. At t25.08 the glass pane crosses the drawn-out tray and the part still in the case, as the maker says. Nothing passes through anything, and I saw no missing face or tear.",
+   "4": "Yes. The door is lit from the warm interior and reads clearly. The safe interior, showcase interior and trays are lit and in focus. The glass takes a lavender tint, but the contents stay readable at phone size.",
+   "5": "All nine motions look right for a 1980s Bombay jeweller. The door and showcase doors are hinged and swing, and the drawers and trays slide out. The safe wheel turns on its hub. The stool seats and ceiling fan rotate. The balance beam tips a few degrees. Stool seat, fan and wheel look almost identical because they are round, but the marks and blades show the turn.",
+   "6": "No. Every glass gap is a real open part of the design: the window, the door and showcase panes, the glass-top counter and the open seller's side with drawn-out trays. The wood, safe and shutter faces are solid, and no flat picture stands in for a part. Nothing floats. The balance rests on a wooden base on the counter.",
+   "7": "Ours is at least as well made as the PACK models. It has bevelled frames, wood grain, terrazzo floor, a readable sign and rate board, glass with reflections, and a full interior. I see nothing clearly worse. The look is more realistic than the cartoon PACK stones, but the packet says not to compare type or style.",
+   "8": "The pictures match the maker's word. The gold-leaf JEWELLERS and Ornaments made to order words hang on the window glass (t00.58). The counter case has glass on top and at the customers' side and ends, and it is open on the seller's side. The trays are drawn out through that opening, and the part still inside is seen through the glass top, as the maker says (t25.08, t23.5-27.5). I saw nothing the maker's word does not explain."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "12-13 s",
-    "what": "The wall frame and safe in the corner are close to the camera, so they look large. This is only framing.",
-    "fix": "None needed."
+    "time": "18.0-22.0 s",
+    "what": "One necklace on the middle bust in the showcase sits slightly off-centre on the bust's shoulder.",
+    "fix": "Optional: centre the necklace on the bust."
    },
    {
     "severity": "note",
-    "time": "0-4 s",
-    "what": "The 1980s Bombay jeweller reads correctly: shutter above the sign, terrazzo floor, ceiling fan, chalkboard rate board. The facts mark the room, sign and colours [A], so these are assumed, not sourced.",
-    "fix": "None needed."
+    "time": "0-3 s",
+    "what": "The sign's gold-leaf wording is [A] and invented, as the facts say.",
+    "fix": "None."
    }
   ],
   "fixes": []
@@ -64,6 +65,7 @@
   "t23.92.jpg",
   "t25.08.jpg",
   "t26.25.jpg",
-  "t27.42.jpg"
+  "t27.42.jpg",
+  "side_by_side.jpg"
  ]
 }

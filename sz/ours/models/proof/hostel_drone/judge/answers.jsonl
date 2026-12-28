@@ -6,3 +6,5 @@
 {"key": "b463e2a56cd72fcb08ce", "verdict": "pass", "fixes": []}
 {"key": "5554f977803b1b477564", "verdict": "pass", "fixes": []}
 {"key": "e0f965b91df7b6536b14", "verdict": "pass", "fixes": []}
+{"key": "06b4c833703031dbc9a9", "verdict": "pass", "fixes": []}
+{"key": "4cd37da449927211180c", "verdict": "fix", "fixes": [{"kind": "judge", "what": "The ladle handle clips into the bowl", "where": "the ladle repair arm, handle end at the bowl (t0.00, t2.00)", "fix": "Attach the handle to the outside of the bowl's rim. The strap must not enter the bowl."}, {"kind": "judge:blocking", "what": "The ladle handle ends inside the bowl and overlaps its interior and rim, so it reads as clipping through the bowl.", "where": "t0.00, t2.00", "fix": "Join the handle to the outside of the bowl's rim, or end it at the rim with a rivet plate. It must not cross the rim or enter the bowl cavity."}]}

@@ -17,5 +17,4 @@ declared exceptions:
   free: /^office door \(in bank\)$/ 35–35.9 · the full-model test works 'office door' by itself
   free: /^bank$/ 42.2–43.1 · the full-model test works 'rear door' by itself
   free: /^rear door \(in bank\)$/ 42.2–43.1 · the full-model test works 'rear door' by itself
-FAIL floating      18.3 s  cash drawer (in bank): rests 0.62 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (18.30–18.90 s)
-STAGECHECK: FAIL (floating 1)
+STAGECHECK: pass (no findings)

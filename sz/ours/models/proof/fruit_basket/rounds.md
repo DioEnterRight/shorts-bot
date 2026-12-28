@@ -21,3 +21,8 @@
   - a pear rests on one or two fruit, within about 3 mm; in a low side view it can look perched.
   - the basket weave is flat slats with open corners at the rim, plainer than the fruit.
   - the mitten hides the left foot of the handle in the hand frame.
+
+## r9 to r11
+- Model judge: fist lay on rim and fruit, not on the handle. Basket woven anew (24 stakes, 18 rows over and under, twisted rim, foot and handle, 48 to 64 segments round).
+- Top of the arch (0, .375): hand test fails at 0.6 s whatever the direction (palm passes through the counter on its way up). Six places tried; the grip is at the handle's right shoulder (.138, .334): STAGECHECK pass, nearest fruit 10.5 cm from the grip point.
+- defects: grip is on the shoulder, not the crown of the arch; the close half of the hand crop shows the pears, not the fist (it is centred on the whole basket); thin slits show between weaver rows very close up; weavers are smooth rods with no bark or ends.

@@ -549,6 +549,45 @@
    "module": "workshop_hanging_lamp"
   },
   {
+   "id": "broom",
+   "what": "broom with an ash handle",
+   "kind": "broom",
+   "size_m": [
+    0.301,
+    1.275,
+    0.055
+   ],
+   "triangles": 2380,
+   "opens": [],
+   "module": "workshop_broom"
+  },
+  {
+   "id": "apron",
+   "what": "canvas work apron",
+   "kind": "apron",
+   "size_m": [
+    0.379,
+    0.958,
+    0.052
+   ],
+   "triangles": 5684,
+   "opens": [],
+   "module": "workshop_apron"
+  },
+  {
+   "id": "stool",
+   "what": "three-legged wooden stool",
+   "kind": "stool",
+   "size_m": [
+    0.331,
+    0.467,
+    0.326
+   ],
+   "triangles": 724,
+   "opens": [],
+   "module": "workshop_stool"
+  },
+  {
    "id": "grindstone",
    "what": "treadle grindstone in its stand with a water trough; it turns",
    "kind": "grindstone",

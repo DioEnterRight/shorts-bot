@@ -28,3 +28,10 @@ Pictures of r1 seen: t0, t1, t2, t3, t4, t5, t6, t8.
 Pictures of r2 seen: t0, t1, t2, t3, t4, t5, t6, t7.
 - defects: 2 of 441 rays still pass the board joints of the chest lid; a pale soft glare patch on the blue chest front in the film stills. Triangles 148,412 of 150,000, sun rim in the corner gone, door casing in place, corners readable.
 - fixed: the lid is built another way, one whole board under the three planks, so no joint goes through; chest paint without gloss.
+
+## r3
+Pictures of r3 seen: t0, t1, t2, t3, t4, t5, t6, t7, t8, and three pictures of the table of loose things (props/cabin_part).
+- defects: none that a film picture shows; the shaded back wall (t8) is pale against the low sun.
+- checks: opencheck pass (10 openings), walkcheck pass (10 of 10 parts), 148,488 triangles of 150,000.
+- film stills after r3 (24, 26, 28, 31 s) seen: stove, chest, bunk clean; the soft pale patch on the chest is the low sun through the side window (rays from chest lid and front toward the sun leave through that window), not gloss.
+- place check: the ground of the film yard rolled up 4 cm under the far corner of the cabin; the yard is now level to 7.2 m; the step log lies 2 cm higher, on the snow.

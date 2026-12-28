@@ -1,0 +1,76 @@
+{
+ "id": "bank",
+ "stage": "mid",
+ "module_sha": "a513f3a51eac1f9b",
+ "film_sha": "1b7b38d57aa744cc",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "a513f3a51eac1f9b+1b7b38d57aa744cc+mid",
+  "sight": "6436",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, all 8 parts open about a hinge and none slides, shrinks or vanishes. The front door's two leaves swing inward together (about 3-5 s). The counter gate swings on its post (13-16 s). The cash drawer slides straight out (17-19 s), which is right for a drawer. The vault door swings out on its hinges (21-23.5 s). The inner barred door swings into the vault (24-26.5 s). The safe door swings (28-30 s). The office door swings (35-36 s). The rear door swings into the room, with its hinge edge fixed (42-43.5 s).",
+   "2": "The open parts show real depth. Behind the front door: the checkered floor, the teller cage with spiked top rail, a pendant lamp, the pressed-tin ceiling and the back-office door. Cash drawer: a tray with coin stacks. Vault: a wall of small box drawers behind bars, shelves with grain sacks and black cash boxes, and a freestanding safe. Safe: three gold coin stacks and two bundles of notes on a shelf. Office: a table with paper and a green lamp, a chair, a rug, a brick fireplace and a sash window. Rear door: a lawn, trees and sky. None of these is an empty shell, a flat picture or a black hole.",
+   "3": "No hole or tear in a solid part. The see-through areas are all real design: the glazed front-door panes, the teller-cage glass and bars, the barred inner vault door, and the glazed office and rear door panels. Each has clean edges and shows a plausible background. I saw no part passing through another, shut or in motion.",
+   "4": "Mostly yes. The front door, counter, drawer, office and rear door are well lit and in focus. The vault door and the safe interior are very dark (21.5-26 s and 28-31 s): the vault door's outer face and the leaf swinging past are near black, and the safe door is dark. The sacks, bars, coins and notes can still be made out. This is a taste or exposure note, not a fault.",
+   "5": "No pair is wrong. The front door, counter gate, vault door, inner door, safe door, office door and rear door all rotate about a side hinge, and the cash drawer slides out about 0.2 m. The vault door swings out and the inner door swings in, as the facts say. The rear door opens into the back office as the motions list says.",
+   "6": "No hole, back-of-face, flat stand-in, floating part or part passing through another. The leaves are solid with visible thickness. The drawer, doors and cage are attached. The glazed and barred gaps are real open design.",
+   "7": "I can't answer this: side_by_side.jpg was not among the listed images, so I could not compare. Nothing in the door-test stills looks badly made. The brick, the checkered tile, the panelled doors, the counter bevels and the stool are all well made."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "21.5-26 s, 28-31 s",
+    "what": "The vault door's outer face and the safe interior are very dark on a phone. The mechanism still reads.",
+    "fix": "Optional: add a fill light inside the vault and safe so the door thickness and handles show."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "Not every listed image was opened (the t*.jpg frames, the 4 fps strips and motion_pairs were). The three strips contain the same frames and show the same content.",
+    "fix": "None."
+   },
+   {
+    "severity": "note",
+    "time": "n/a",
+    "what": "side_by_side.jpg was not provided, so Q7 was not judged.",
+    "fix": "Include it in the next packet."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "t00.92.jpg",
+  "t02.75.jpg",
+  "t04.58.jpg",
+  "t06.42.jpg",
+  "t08.25.jpg",
+  "t10.08.jpg",
+  "t11.92.jpg",
+  "t13.75.jpg",
+  "t15.58.jpg",
+  "t17.42.jpg",
+  "t19.25.jpg",
+  "t21.08.jpg",
+  "t22.92.jpg",
+  "t24.75.jpg",
+  "t26.58.jpg",
+  "t28.42.jpg",
+  "t30.25.jpg",
+  "t32.08.jpg",
+  "t33.92.jpg",
+  "t35.75.jpg",
+  "t37.58.jpg",
+  "t39.42.jpg",
+  "t41.25.jpg",
+  "t43.08.jpg"
+ ]
+}

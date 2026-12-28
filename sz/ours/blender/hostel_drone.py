@@ -213,7 +213,7 @@ for i, y, turn, way in ((1, .1360 + .0320, math.radians(80), 1), (3, YR, math.ra
 # ── the repair, 1: the ladle. Its flat handle is the arm, it is bent down behind the motor, the bowl stands on the ground ──
 LA = S.node("ladle arm", at(1, .110, .1332))
 BR, BC = .0370, .3260
-w0 = P.path([V((r, y, 0)) for r, y in ((.108, .1339), (.334, .1339), (.3640, .1180), (.3672, .0700), (BC + BR - .0006, .0350))], .026, 10)
+w0 = P.path([V((r, y, 0)) for r, y in ((.108, .1339), (.334, .1339), (.3640, .1180), (.3680, .0700), (BC + .0404, .0440), (BC + .0403, .0360), (BC + .0375, .0248))], .026, 10)   # outside the bowl all the way: over the rim it never goes
 way = [0]
 for a, b in zip(w0, w0[1:]):
     way.append(way[-1] + (b - a).length)
@@ -229,7 +229,8 @@ def along(u):
 
 def hw(u):
     d = u * way[-1]
-    return max(.0012, min(.0088, math.sqrt(max(0, .0088 ** 2 - max(0, .0088 - d) ** 2)))) * (1 - .30 * max(0, min(1, (d - .24) / .09)))
+    e = way[-1] - d   # both ends are round
+    return max(.0012, min(.0088, math.sqrt(max(0, .0088 ** 2 - max(0, .0088 - d) ** 2)))) * (1 - .30 * max(0, min(1, (d - .24) / .09))) * max(.2, math.sqrt(max(0, 1 - max(0, 1 - e / .0062) ** 2)))
 
 
 with S.part(name="ladle handle", longest=.02):
@@ -239,6 +240,11 @@ with S.part(name="ladle bowl", longest=.014):
     c = at(1, BC, .0370)
     ringed = lambda r, y: [(c[0] + r * math.cos(TAU * j / 64), y, c[2] + r * math.sin(TAU * j / 64)) for j in range(64)]
     P.shell([ringed(BR * math.sin(a), .0370 - .0370 * math.cos(a)) for a in B] + [ringed(BR + .0008, .0380), ringed(BR - .0006, .0386)] + [ringed((BR - .0014) * math.sin(a), .0370 - .0356 * math.cos(a)) for a in reversed(B)], LA, "ladle")
+for side in (-.0030, .0030):   # two rivets hold the handle on the outside of the bowl
+    o, n_ = V(at(1, BC + .0393, .0318, side)), V(at(1, .970, -.243))
+    t1 = V(at(1, 0, 0, 1)); t2 = n_.cross(t1)
+    with S.part(name=f"ladle rivet {1 if side < 0 else 2}"):
+        P.shell([[tuple(o + n_ * h + (t1 * math.cos(TAU * j / 24) + t2 * math.sin(TAU * j / 24)) * q) for j in range(24)] for q, h in ((.0004, -.0012), (.0017, -.0012), (.0017, .0002), (.0014, .0007), (.0008, .0010), (.0002, .0011))], LA, "steel")
 
 
 # ── 2: the blades of a table fan, three broad ones ──

@@ -1,0 +1,76 @@
+{
+ "id": "bank",
+ "stage": "final",
+ "module_sha": "a513f3a51eac1f9b",
+ "film_sha": "1b7b38d57aa744cc",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "a513f3a51eac1f9b+1b7b38d57aa744cc+final",
+  "sight": "2327",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. Every part opens about a hinge and none slides, shrinks or vanishes. The front door's two leaves swing inward (3-4.5 s). The counter gate swings into the tellers' room (13-14 s). The vault door swings out on its side hinge (22-24 s). The thin barred inner door swings in behind it (24-26 s). The safe door swings on its left hinge (28-29.5 s). The office door swings into the back office (33-35.5 s). The rear door swings inward on its hinge edge (42-43.5 s). The cash drawer pulls out of the teller's shelf along its rail (17-18.5 s). The rest and end frames in motion_pairs agree.",
+   "2": "Yes, each opening has a real inside. Front door: a checkered-tile banking hall, caged teller windows, a pendant lamp and a stool. Cash drawer: a tray with brass coin cups. Vault: rows of small safe-deposit boxes on the side wall, two shelves holding sacks and black cash cases, and a small safe on the floor. Safe: a shelf with three coins and two banknote bundles. Office door: a wood floor, a red rug and the rear door beyond. Rear door: lawn, trees and sky.",
+   "3": "No hole, torn face or clipping seen. The see-through gaps are all real design: the glazed front door and teller windows, the vault's barred inner door with the shelves behind it, the four-light rear door and the sash windows. Their edges are clean. The office door has a pale frosted or reflective pane that reads as glass reflecting a window. The wide dark lower band on the rear door's glass at 41.5 s is a reflection, not a gap. The door leaves stay clear of the jambs while they move.",
+   "4": "Mostly yes. The front door, gate, cash drawer, office door and rear door are lit and in focus. The vault door (22-23.5 s) and the safe door (28-29.5 s) are dark but readable: the brass handle and dial, the deposit boxes, the safe's coins and bundles and the bright shelves all show. Note, not blocking: the vault floor and safe body fall almost to black, so a brighter fill would help.",
+   "5": "All eight pairs are right for this type. The front door has two leaves swung in, which suits a double entry door. The counter gate is a low barred gate swung on its post. The cash drawer comes out straight. The vault door swings out on a side hinge and the thin barred inner door swings in behind it, which matches the HABS fact of a heavy door with a thin inner one. The safe door, office door and rear door each turn on their hinge edge. None slides or cannot move where it is.",
+   "6": "No hole, see-through wall, floating part, flat stand-in or part passing through another. The shelves, sacks, cases and small safe sit on their supports. The door leaves clear their frames. The moved pairs match the rest frames, apart from the open part.",
+   "7": "Not judged: side_by_side.jpg was not in the files I was given, so I cannot name anything as clearly worse. Everything else I saw is well made: bevelled counter marble, panelled doors, the door furniture, and the tin ceiling and ironwork in the corridor strip. The one weak material is the sacks, which are plain low-poly cream bags."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "22-23.5 s, 28-29.5 s",
+    "what": "The vault door and the safe interior are very dark. The shapes read, but the opening is not clearly lit.",
+    "fix": "Add a soft fill or warm point light inside the vault and the safe so the deposit boxes and coins show clearly."
+   },
+   {
+    "severity": "note",
+    "time": "33.5-35.5 s",
+    "what": "The office door's pane is pale and milky and reads close to a flat white panel. Reflections of the window show through, so it is not a hole.",
+    "fix": "Optional: make the pane slightly more transparent, or add a faint mullion, so it reads as glass."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The sacks and cases are plain and low-poly. They are not in the sourced facts, so this is not a requirement.",
+    "fix": "Optional polish only."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "t00.92.jpg",
+  "t02.75.jpg",
+  "t04.58.jpg",
+  "t06.42.jpg",
+  "t08.25.jpg",
+  "t10.08.jpg",
+  "t11.92.jpg",
+  "t13.75.jpg",
+  "t15.58.jpg",
+  "t17.42.jpg",
+  "t19.25.jpg",
+  "t21.08.jpg",
+  "t22.92.jpg",
+  "t24.75.jpg",
+  "t26.58.jpg",
+  "t28.42.jpg",
+  "t30.25.jpg",
+  "t32.08.jpg",
+  "t33.92.jpg",
+  "t35.75.jpg",
+  "t37.58.jpg",
+  "t39.42.jpg",
+  "t41.25.jpg",
+  "t43.08.jpg"
+ ]
+}

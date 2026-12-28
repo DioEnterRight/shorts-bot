@@ -1,4 +1,4 @@
-9999999999997 · the full-model test works 'counter tray 4' by itself
+el test works 'counter tray 4' by itself
   free: /^jeweller shop$/ 22.1–23 · the full-model test works 'showcase door 1' by itself
   free: /^showcase door 1 \(in jeweller shop\)$/ 22.1–23 · the full-model test works 'showcase door 1' by itself
   free: /^jeweller shop$/ 22.35–23.25 · the full-model test works 'drawer 1' by itself
@@ -19,8 +19,8 @@
   free: /^showcase door 5 \(in jeweller shop\)$/ 18–18.9 · the full-model test works 'showcase door 5' by itself
   free: /^jeweller shop$/ 18.75–19.65 · the full-model test works 'drawer 5' by itself
   free: /^drawer 5 \(in jeweller shop\)$/ 18.75–19.65 · the full-model test works 'drawer 5' by itself
-  free: /^jeweller shop$/ 17.5–18.4 · the full-model test works 'showcase door 6' by itself
-  free: /^showcase door 6 \(in jeweller shop\)$/ 17.5–18.4 · the full-model test works 'showcase door 6' by itself
+  free: /^jeweller shop$/ 16.7–17.599999999999998 · the full-model test works 'showcase door 6' by itself
+  free: /^showcase door 6 \(in jeweller shop\)$/ 16.7–17.599999999999998 · the full-model test works 'showcase door 6' by itself
   free: /^jeweller shop$/ 16.95–17.849999999999998 · the full-model test works 'drawer 6' by itself
   free: /^drawer 6 \(in jeweller shop\)$/ 16.95–17.849999999999998 · the full-model test works 'drawer 6' by itself
   free: /^jeweller shop$/ 14.8–15.700000000000001 · the full-model test works 'safe door' by itself

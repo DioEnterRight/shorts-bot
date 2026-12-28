@@ -1,79 +1,48 @@
 {
  "id": "jeweller_shop",
  "stage": "rough",
- "module_sha": "f59f0c235fa2d57a",
+ "module_sha": "0ab199299fe1b0f5",
  "film_sha": "63e0e90d51fe54ce",
- "verdict": "fix",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Torn-looking shutter band",
-   "where": "shop front, under the sign, visible at t04.08",
-   "fix": "Rebuild the shutter housing and slats as clean solid geometry with no coplanar or overlapping faces."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The roll-shutter housing under the sign shows jagged horizontal streaks, like torn or z-fighting slats. It is clean at t00.58.",
-   "where": "t04.08 (door open)",
-   "fix": "Fix the shutter and lintel geometry. Remove the overlapping or coplanar faces behind the sign band and make the shutter box solid and clean from the open-door camera angle."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "f59f0c235fa2d57a+63e0e90d51fe54ce+rough",
-  "sight": "8212",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "0ab199299fe1b0f5+63e0e90d51fe54ce+rough",
+  "sight": "4407",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes. The front door swings about its right-hand hinge: at t04.08 it stands open at roughly 80 deg, with the frame and handle intact and the door neither sliding nor shrinking. The safe door (t05.25 and the pairs sheet) swings on its left hinge as a thick slab. The showcase glass doors swing open on their hinges (t13.42).",
-   "2": "Yes. The safe holds three shelves at different depths: stacked red jewellery boxes with clasps, a pile of gold bars beside a banded green cash bundle, and two red ledgers on the floor, all in front of a dark back wall. The showcase holds glass shelves with white busts wearing gold and ruby necklaces. The drawer, once drawn out, shows a box with gold rings in it. The counter trays are drawn out and show ring and chain layouts.",
-   "3": "I see no holes or tears in solid faces. The glass counter top and the showcase glass are real open or transparent parts with clean edges. The one fault is at t04.08, where the roll-shutter band under the sign shows jagged horizontal streaks (about y 180-235). It is smooth at t00.58, so a viewer will read the streaks as a tear or glitch while the door is open.",
-   "4": "Yes. The safe interior, the showcase and the tray drawers are lit, in focus and unobstructed. The front door is readable at t04.08 and shows the interior through its glass.",
-   "5": "None is wrong. The door, showcase door and safe door all turn about hinges. Tray and drawer are drawn straight out. The safe wheel and the stool seat turn about their axes (symmetric, so the stool barely shows it). The fan rotates 30 deg. The balance beam tips with the heavier pan down. The stool and the wheel look nearly identical in the pairs, which is expected for a pure rotation.",
-   "6": "No floating or intersecting parts and no flat pictures standing in for parts. The busts, safe contents and trays are real volumes. The only tear-like artefact is the shutter band streaking at t04.08 (see 3).",
-   "7": "Ours is on par with or better than PACK in bevels, wood grain, glass and interior content (safe contents, busts). It is photoreal rather than the pack's stylised flat look. Nothing is clearly worse. The terrazzo and wall textures are slightly noisy and the glass is grainy at t13.42, which is minor.",
-   "8": "The maker's explanation covers the gold JEWELLERS / Ornaments made to order words appearing to hang in the window in front of the room (t00.58), so that is not a fault. It does not explain two things. First, the round wall clock sits on top of the 'Ornaments made to order' line in side_by_side, so the text is partly hidden. Second, the shutter streaking at t04.08. The skyline at t00.58 (red-brick roofs with chimneys) and the autumn leaves on the road in side_by_side look European or temperate, not Bombay."
+   "1": "Yes. The front door (4.05 s) swings out on its right-hand hinge to about 86 deg, and its frame, glass and handle stay whole. Showcase doors (13.4-21.6 s) swing on side hinges with the glass pane intact, and the safe door (15.25 s) swings fully clear. Drawers and counter trays slide out straight, which is right for them. Nothing slides, shrinks or vanishes.",
+   "2": "The safe has three shelves: red jewellery boxes on top, gold bars and a banded cash bundle in the middle, and two red ledgers at the bottom. The showcase shows necklace busts with beaded and ruby-pendant necklaces on glass shelves, a maroon back panel and a wooden base. The drawers hold gold rings in a maroon lined tray. The counter trays hold a ring grid, chain loops and earrings. Each has its own shape at a different depth, so none is an empty shell.",
+   "3": "I found no faulty hole and no clipping. The see-through areas are glass: the counter top and sides, the showcase doors, the glass shelves, the shop window and the door glass. All have clean frames and edges. The open front is the real open window, and the open door, drawers and safe are real openings. The gold-leaf words floating in the window are what the maker says they are.",
+   "4": "Yes. The open safe (15.75 s), the open showcase and drawers (18-21 s) and the pulled-out trays (20-25 s) are lit, in focus and unobstructed. The shop reads well through the open door at 4-5 s. At 3 s the door frame covers part of the view, which is fine.",
+   "5": "None is wrong. The door pivots on its hinge, the showcase door turns on its edge, and the drawer and tray slide out straight. The safe door swings clear and the safe wheel is a 3-spoke wheel that rotates about its centre. The stool seat is round, so a 30 deg turn looks almost the same, which is right. The ceiling fan blades are in a different place, and the balance beam is nearly the same at rest and moved (small travel of 9 deg, assumed).",
+   "6": "No hole, flat stand-in or floating part is visible. Every see-through gap is glass or a real opening. The only overlap I saw is a view-angle effect in side_by_side.jpg, where the gold-leaf subtitle sits in front of the wall clock. That is the explained gold-leaf-on-glass effect and not a fault.",
+   "7": "Ours is not worse. It has bevelled wood frames with grain, terrazzo floor, glass with reflections, a worn marble plinth, a quilted safe texture and detailed props inside. It looks more photoreal than the PACK pieces, which are stylised. The only thing worse is that the cash bundle and gold bars in the safe are simple boxes (minor).",
+   "8": "The maker's word covers the floating JEWELLERS and Ornaments words. At 0.58 s and 1.75 s they hang in front of the back wall, and from some angles they overlap the wall clock and the portrait. A gold-leaf layer on the glass explains that. Nothing else is left unexplained. The only odd thing is the street background, covered in the findings."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "t04.08 (door open)",
-    "what": "The roll-shutter housing under the sign shows jagged horizontal streaks, like torn or z-fighting slats. It is clean at t00.58.",
-    "fix": "Fix the shutter and lintel geometry. Remove the overlapping or coplanar faces behind the sign band and make the shutter box solid and clean from the open-door camera angle."
+    "severity": "note",
+    "time": "0.58 s, 2.92 s",
+    "what": "The street backdrop shows tiled pitched roofs and brick chimney stacks, which read as European or British and not as a 1980s Bombay street. This is the demo stage, not the shop module.",
+    "fix": "Use flat concrete roofs or water tanks in the demo stage backdrop if the film shows this angle."
    },
    {
     "severity": "note",
-    "time": "side_by_side, t00.58",
-    "what": "The wall clock overlaps the gold 'Ornaments made to order' text on the window or wall.",
-    "fix": "Move the clock or the text so they do not overlap."
+    "time": "side_by_side",
+    "what": "The gold-leaf 'Ornaments made to order' line overlaps the wall clock from some angles. The maker's gold-leaf-on-glass explanation covers this.",
+    "fix": "Optional: shift the clock a little to the side."
    },
    {
     "severity": "note",
-    "time": "t00.58, side_by_side",
-    "what": "The background skyline (brick roofs with chimneys) and the autumn leaves on the road read as a temperate European street. This is outside the shop model itself.",
-    "fix": "Use Indian-city skyline and street dressing when the shop is staged in the film."
-   },
-   {
-    "severity": "note",
-    "time": "all",
-    "what": "The shop's photoreal shading is a different look from the stylised look_pack frames.",
-    "fix": "Taste only. Grade or soften it in the film's look step if it clashes."
+    "time": "15.75 s",
+    "what": "The cash bundle and gold bars in the safe are plain boxes. The facts do not source them in detail.",
+    "fix": "Optional polish only."
    }
   ],
-  "fixes": [
-   {
-    "what": "Torn-looking shutter band",
-    "where": "shop front, under the sign, visible at t04.08",
-    "fix": "Rebuild the shutter housing and slats as clean solid geometry with no coplanar or overlapping faces."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The roll-shutter housing under the sign shows jagged horizontal streaks, like torn or z-fighting slats. It is clean at t00.58.",
-    "where": "t04.08 (door open)",
-    "fix": "Fix the shutter and lintel geometry. Remove the overlapping or coplanar faces behind the sign band and make the shutter box solid and clean from the open-door camera angle."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "motion_pairs.jpg",

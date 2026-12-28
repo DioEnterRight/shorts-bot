@@ -36,3 +36,6 @@ Pictures of r6 seen: whole, nothing hides or cuts, the arms read as matt alumini
 - defects: (changed for it) duller metal was not the cure: on film pictures the left arm, which is the steel ladle, still glowed white at 14.9 s. The shine of arms and ladle now stays under a cap, and the blue tape, the wires and the battery wrap lost their clear coat and keep a soft shine.
 
 Pictures of r7 seen: whole, nothing hides or cuts; arms and ladle read as matt metal, tape and wires as plastic. Film pictures at 0.9, 14.7, 14.9 and 15.2 s seen too: nothing glares any more.
+
+## r8
+- defects: the model judge was right about the ladle: its flat handle came over the rim and ended inside the bowl. It now goes down outside the bowl and two rivets hold it there. In the final film the circuit board turned pale for a second and the fan blades nearly white: board, deck and fan carry the same cap on their shine now. Pictures of r8 seen: whole drone from the front, teal fan with the broom leg, ladle leg close; the handle goes down outside the bowl and two rivets hold it, fan keeps its teal, bell and tape sit well.
