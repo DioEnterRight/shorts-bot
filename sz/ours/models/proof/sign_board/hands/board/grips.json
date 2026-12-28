@@ -1,0 +1,15 @@
+{
+ "mode": "board",
+ "stagecheck_pass": true,
+ "module_sha": "52d1b423d7c28f83",
+ "fixture": "ok   board (expects pass) \u00b7 findings: none",
+ "grips": [
+  {
+   "file": "sz/ours/models/proof/sign_board/hands/board/g00_t0.00.jpg",
+   "t": 0.0,
+   "prop": "sign board",
+   "moment": "touch",
+   "hands": "hero L, hero R"
+  }
+ ]
+}

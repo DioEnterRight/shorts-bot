@@ -1,0 +1,59 @@
+{
+ "size": [
+  0.501,
+  0.511,
+  0.3814
+ ],
+ "min": [
+  -0.2505,
+  0,
+  -0.1907
+ ],
+ "max": [
+  0.2505,
+  0.511,
+  0.1907
+ ],
+ "triangles": 16260,
+ "meshes": 18,
+ "names": [
+  "bristles",
+  "crate boards",
+  "crate boards b",
+  "crate nails",
+  "ferrule",
+  "handle",
+  "paint",
+  "paint pot"
+ ],
+ "handles": [
+  {
+   "name": "handle",
+   "min": [
+    -0.19,
+    0.4892,
+    0.0246
+   ],
+   "max": [
+    -0.006,
+    0.5092,
+    0.0354
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "kind": "handle",
+   "name": "handle",
+   "part": "handle",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "opens": [],
+ "sections": [],
+ "spec": null
+}

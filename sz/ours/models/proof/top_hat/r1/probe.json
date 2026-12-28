@@ -1,0 +1,60 @@
+{
+ "size": [
+  0.5456,
+  0.26,
+  0.5455
+ ],
+ "min": [
+  0,
+  0,
+  -0.2728
+ ],
+ "max": [
+  0.5456,
+  0.26,
+  0.2728
+ ],
+ "triangles": 38168,
+ "meshes": 13,
+ "names": [
+  "handle",
+  "hat band",
+  "hat band bow",
+  "hat brim",
+  "hat brim binding",
+  "hat crown",
+  "hat lining",
+  "hat lining bow",
+  "hat sweatband"
+ ],
+ "handles": [
+  {
+   "name": "handle",
+   "min": [
+    0,
+    0,
+    -0.0354
+   ],
+   "max": [
+    0.0275,
+    0.0152,
+    0.0354
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "kind": "handle",
+   "name": "handle",
+   "part": "handle",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "opens": [],
+ "sections": [],
+ "spec": null
+}
