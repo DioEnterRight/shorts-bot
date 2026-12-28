@@ -1657,6 +1657,12 @@
       "video_id": "s9yM5tnOmWQ",
       "local_id": "20261228-145453-en-why-prices-end-in-9",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-28T16:19:15+00:00",
+      "video_id": "Vbzj0FEA0mw",
+      "local_id": "20261228-173300-en-lloyd-s-lutine-bell",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2763,6 +2769,10 @@
     {
       "ts": "2026-12-28T14:06:44+00:00",
       "local_id": "20261228-145453-en-why-prices-end-in-9"
+    },
+    {
+      "ts": "2026-12-28T16:19:15+00:00",
+      "local_id": "20261228-173300-en-lloyd-s-lutine-bell"
     }
   ],
   "attempts": [
@@ -4145,6 +4155,11 @@
       "ts": "2026-12-28T14:06:44+00:00",
       "local_id": "20261228-145453-en-why-prices-end-in-9",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-28T16:19:15+00:00",
+      "local_id": "20261228-173300-en-lloyd-s-lutine-bell",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4313,5 +4328,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-28T16:08:35+00:00"
+  "last_reconcile": "2026-12-28T16:19:15+00:00"
 }
