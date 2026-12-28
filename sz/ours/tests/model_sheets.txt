@@ -1,9 +1,2 @@
 hands hand_stamp stamp
 hands card_ticket ticket
-round hand_stamp 4
-round card_ticket 4
-round ticket_tray 4
-round ink_pad 4
-round wall_calendar 4
-door ink_pad rough
-door wall_calendar rough
