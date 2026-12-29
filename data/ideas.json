@@ -5961,6 +5961,24 @@
       "video_id": "20261229-045949-en-the-first-scanned-barcode",
       "status": "produced",
       "created": "2026-12-29T06:27+05:30"
+    },
+    {
+      "canonical_en": "Why shops pile up unsold stock after New Year and mark it down: how a retailer's cash-flow and storage costs force discounts",
+      "question": "Why do shops cut prices right after the holiday rush?",
+      "hook": "A shop wants to sell its stock cheaper next week because holding it costs more than selling it.",
+      "angle": "Seasonal. It follows one store owner counting the cost of every unsold box in the back room. The video shows that the discount can be the sensible price rather than a trick.",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "before_after",
+        "hook": "how_question",
+        "tone": "cozy_clever",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261229-075605-en-why-shops-slash-prices-after",
+      "status": "produced",
+      "created": "2026-12-29T09:59+05:30"
     }
   ],
   "backlog": [
@@ -7550,43 +7568,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-28T21:25+05:30"
-    },
-    {
-      "canonical_en": "Why shops pile up unsold stock after New Year and mark it down: how a retailer's cash-flow and storage costs force discounts",
-      "title": "Why Shops Slash Prices the Week After",
-      "question": "Why do shops cut prices right after the holiday rush?",
-      "hook": "A shop wants to sell its stock cheaper next week because holding it costs more than selling it.",
-      "angle": "Seasonal. It follows one store owner counting the cost of every unsold box in the back room. The video shows that the discount can be the sensible price rather than a trick.",
-      "why_care": "It tells shoppers what the seller is really thinking this week.",
-      "payoff": "By spring the stock is gone, and the owner has the space and the cash back.",
-      "visual_moments": [
-        "A back room stacked high with unsold boxes",
-        "A hand sliding price tags down one by one",
-        "A shelf cleared and a cash drawer filling"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "What The Seller Is Thinking",
-      "hook_type": "how",
-      "variants": {
-        "perspective": "follow_the_money",
-        "structure": "before_after",
-        "hook": "how_question",
-        "tone": "cozy_clever",
-        "ending": "still_today"
-      },
-      "research_basis": "evergreen. Inventory carrying cost is a standard retail concept. The video must avoid exact claimed percentages.",
-      "scores": {
-        "curiosity": 6,
-        "originality": 5,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 5
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-29T06:27+05:30"
     }
   ]
 }

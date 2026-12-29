@@ -11578,6 +11578,32 @@
       "ig_media_id": "18042764153852206",
       "ig_link": "https://www.instagram.com/reel/DhhLteHPcjf/",
       "ig_state": "posted"
+    },
+    {
+      "id": "20261229-075605-en-why-shops-slash-prices-after",
+      "title": "Why Shops Slash Prices the Week After",
+      "topic": "Why shops slash prices after the holidays",
+      "canonical_en": "Why shops pile up unsold stock after New Year and mark it down: how a retailer's cash-flow and storage costs force discounts",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "how",
+      "hook_line": "How does a shop make money by selling the same coat for less?",
+      "duration": 60.93,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "before_after",
+        "hook": "how_question",
+        "tone": "cozy_clever",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261229-075605-en-why-shops-slash-prices-after",
+      "status": "queued",
+      "created": "2026-12-29T09:59+05:30"
     }
   ],
   "version": 2,
