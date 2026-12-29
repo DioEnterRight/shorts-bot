@@ -7238,7 +7238,8 @@
       "ig_state": "posted",
       "yt_video_id": "2fbNzaHWCWE",
       "yt_state": "posted",
-      "published_at": "2026-12-16T00:14+05:30"
+      "published_at": "2026-12-16T00:14+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261215-225613-en-why-ford-doubled-his-workers",
@@ -11810,7 +11811,11 @@
       },
       "tag": "vid-20261229-232239-en-the-tontine-where-the-last-s",
       "status": "queued",
-      "created": "2026-12-30T00:33+05:30"
+      "created": "2026-12-30T00:33+05:30",
+      "slot": "2026-12-30 02:24",
+      "ig_media_id": "18122890409038093",
+      "ig_link": "https://www.instagram.com/reel/Dhi_JPpN25K/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
