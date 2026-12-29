@@ -562,3 +562,29 @@ def test_every_provider_is_asked_itself(server, monkeypatch, capsys):
         with pytest.raises(F.End) as e:
             F.endpoints()
         assert e.value.code == 2 and "SECRET" not in f"{e.value} {vars(e.value)}"
+
+
+def test_a_machine_that_cannot_draw_is_no_fault_of_the_film(monkeypatch, tmp_path):
+    """29 Dec: a rented machine's screen was taken for a graphics card; the model repaired its thing eight times for "Error creating WebGL context"."""
+    monkeypatch.setattr(F, "HOME", tmp_path)
+    (tmp_path / "config.yaml").write_text("lang: en\n", encoding="utf-8")
+    (tmp_path / "card.txt").write_text("card", encoding="utf-8")
+    (tmp_path / "studio.py").write_text("import sys\nif open('card.txt').read() == 'card':\n    print('Error creating WebGL context.'); sys.exit(1)\nprint('drawn')", encoding="utf-8")
+    run = F.Run({}, F.options([]), time.time() + 60)
+    assert run.studio("thing", "x", "shoot") == (0, "drawn\n")
+    (tmp_path / "studio.py").write_text("print('Error creating WebGL context.'); raise SystemExit(1)", encoding="utf-8")
+    with pytest.raises(F.End) as e:
+        run.studio("thing", "x", "shoot")
+    assert e.value.code == 1
+
+
+@pytest.mark.parametrize(("nodes", "real"), [([], False), (["renderD128"], True)])
+def test_the_screen_of_a_rented_machine_is_no_graphics_card(monkeypatch, nodes, real):
+    S = module(SRC / "setup.py", "setup_src_card")
+    monkeypatch.setattr(S, "WIN", False)
+    monkeypatch.setattr(S, "MAC", False)
+    monkeypatch.setattr(S, "RENDER_NODES", lambda: nodes)
+    said = "00:01.3 Non-VGA unclassified device: Intel Corporation 82371AB/EB/MB PIIX4 ACPI (rev 08)\n00:03.0 VGA compatible controller: Amazon.com, Inc. Device 1111\n"
+    monkeypatch.setattr(S.subprocess, "run", lambda *a, **k: type("R", (), {"stdout": said})())
+    name, card = S.drawing_device()
+    assert card is real and "PIIX4" not in name and "Amazon" in name

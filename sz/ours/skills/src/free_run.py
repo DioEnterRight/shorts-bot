@@ -433,6 +433,13 @@ class Run:
             f.seek(0)
             out = f.read()
         print(f"[{self.step}] studio.py {' '.join(map(str, a))[:90]} -> {p.returncode}", flush=True)
+        card = HOME / "card.txt"      # no picture because of this machine is no fault of the film: on 29 Dec a free model rewrote its thing eight times for it, and the day's quota was gone
+        if p.returncode and "WebGL context" in out and not (card.is_file() and card.read_text(encoding="utf-8").strip() == "none"):
+            print("the graphics card of this machine cannot draw: from now on the processor draws, slowly but surely", flush=True)
+            card.write_text("none", encoding="utf-8")
+            return self.studio(*a)
+        if p.returncode and "Error creating WebGL context" in out:
+            raise End(1, "this machine cannot draw at all, not even with its processor. The video is kept: go on with it on another computer (--pack, --unpack), or on GitHub (guide/github.md)")
         return p.returncode, out[-60000:]
 
     # ── asking ──

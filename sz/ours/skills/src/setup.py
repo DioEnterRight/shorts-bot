@@ -48,6 +48,9 @@ def chrome():
     return next((s for s in spots if s and Path(s).exists()), None) or shutil.which("google-chrome") or shutil.which("chromium")
 
 
+RENDER_NODES = lambda: list(Path("/dev/dri").glob("renderD*"))
+
+
 def drawing_device():
     """(what draws, is it a real graphics card: True, False, or None = this computer does not say). Without one everything works, only much slower."""
     ask = ["powershell", "-NoProfile", "-Command", "(Get-CimInstance Win32_VideoController).Name"] if WIN else ["system_profiler", "SPDisplaysDataType"] if MAC else ["lspci"]
@@ -55,8 +58,10 @@ def drawing_device():
         t = subprocess.run(ask, capture_output=True, text=True, check=True, timeout=60).stdout
     except (OSError, subprocess.SubprocessError):
         return "this computer does not say", None
-    if not WIN and not MAC:
-        t = "\n".join(x for x in t.splitlines() if any(w in x.lower() for w in ("vga", "3d controller", "display controller")))
+    if not WIN and not MAC:      # "Non-VGA unclassified device" is no card; a real one has a render node, the screen of a rented machine (Amazon, 29 Dec: taken for a card, no picture could be drawn) has none
+        t = "\n".join(x for x in t.splitlines() if any(w in x.lower() for w in ("vga compatible", "3d controller", "display controller")))
+        if not RENDER_NODES():
+            return ", ".join(x.split(":")[-1].strip() for x in t.splitlines()) or "none found", False
     names = [x.split(":")[-1].strip() for x in t.splitlines() if x.strip() and (not MAC or "Chipset Model" in x)]
     real = [n for n in names if not any(w in n.lower() for w in ("basic", "virtual", "hyper-v", "vmware", "parsec", "remote", "cirrus", "qxl", "llvmpipe"))]
     return ", ".join(real or names) or "none found", bool(real)

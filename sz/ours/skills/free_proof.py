@@ -27,7 +27,9 @@ def counted(st: dict) -> tuple[dict, dict]:
 def main(skill: str, folder: str, home: str, buyer: str) -> int:
     home = Path(home).resolve()
     py = next((p for p in (home / ".venv/bin/python", home / ".venv/Scripts/python.exe") if p.exists()), sys.executable)
-    p = subprocess.Popen([str(py), "-u", "free_run.py", "--yes", "--until", "look", *answers(buyer)], cwd=home, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+    old = json.loads((home / "free_state.json").read_text(encoding="utf-8")) if (home / "free_state.json").is_file() else None      # unpacked before: that video goes on
+    how = answers(buyer) if old is None else ["--again"] if old.get("end") == "stuck" else []
+    p = subprocess.Popen([str(py), "-u", "free_run.py", "--yes", "--until", "look", *how], cwd=home, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
     end = ""
     for line in p.stdout:
         print(line, end="", flush=True)
