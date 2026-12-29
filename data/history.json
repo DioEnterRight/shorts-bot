@@ -11649,6 +11649,32 @@
       "tag": "vid-20261229-125432-en-the-1933-double-eagle",
       "status": "queued",
       "created": "2026-12-29T14:08+05:30"
+    },
+    {
+      "id": "20261229-145519-en-why-americans-once-banned-ti",
+      "title": "The Tip Americans Once Called Shameful",
+      "topic": "Why Americans once banned tipping",
+      "canonical_en": "Why did Americans once resist tipping as un-American, and how did it become standard?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "myth_busting",
+      "hook_line": "Once, in America, leaving a tip could get you arrested.",
+      "duration": 72.27,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "laughed_at_then_right",
+        "hook": "myth_flip",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261229-145519-en-why-americans-once-banned-ti",
+      "status": "queued",
+      "created": "2026-12-29T16:00+05:30"
     }
   ],
   "version": 2,
