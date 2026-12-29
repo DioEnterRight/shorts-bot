@@ -65,3 +65,7 @@ Open check pass, walk check pass (26 of 26 parts, 73 s), spec ok (13.3 x 77.2 x 
 ## r5 (after the mid film's judge)
 - defects: the inner sides of the four opened adapter leaves were pale yellow green, the colour of the fields behind them, so a solid leaf looked like glass (mid film, 56 to 58 s). The inside is grey metal now. Colour assumed, not measured; the shape is unchanged.
 Pictures of r5 seen: t0.00 and t2.00 (whole rocket, engines); the adapter is not in these four views, the film shows it.
+
+## r6 (after the model judge)
+- defects: the clear lacquer on the red paint threw the low sun back as a white spot with a halo on the edge of a fin (r5, 2.00 s). The red outside is matt paint without lacquer now. Shape unchanged.
+Pictures of r6 seen: t0.00 and t2.00, the fin enlarged. The spot is gone, the colour is the same red.
