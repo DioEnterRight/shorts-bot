@@ -11776,12 +11776,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261229-202012-en-gas-pump-card-holds",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-29T22:58+05:30",
       "slot": "2026-12-30 00:00",
       "ig_media_id": "17927320317524752",
       "ig_link": "https://www.instagram.com/reel/DhiulPwhWra/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "5gAyGsPJUOc",
+      "yt_state": "posted",
+      "published_at": "2026-12-30T00:13+05:30"
     }
   ],
   "version": 2,
