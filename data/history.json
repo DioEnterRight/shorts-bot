@@ -11449,12 +11449,15 @@
         "ending": "moral_banner"
       },
       "tag": "vid-20261228-212751-hi-buying-coolers-in-winter-and",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-28T22:34+05:30",
       "slot": "2026-12-29 14:24",
       "ig_media_id": "17963717889319050",
       "ig_link": "https://www.instagram.com/reel/Dhhslydhvr7/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "0eTYrleuvls",
+      "yt_state": "posted",
+      "published_at": "2026-12-29T14:37+05:30"
     },
     {
       "id": "20261228-223637-en-timothy-dexter-and-the-legen",
