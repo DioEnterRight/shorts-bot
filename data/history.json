@@ -11539,6 +11539,32 @@
       "tag": "vid-20261229-034622-en-the-what-the-hell-effect-and",
       "status": "queued",
       "created": "2026-12-29T04:44+05:30"
+    },
+    {
+      "id": "20261229-045949-en-the-first-scanned-barcode",
+      "title": "The Pack of Gum That Changed Checkout",
+      "topic": "The first scanned barcode",
+      "canonical_en": "How the first scanned barcode (a pack of Wrigley's gum, 1974) pushed supermarkets to adopt barcodes",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "One morning, a cashier rang up a pack of gum, and checkout changed forever.",
+      "duration": 75.51,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_insider",
+        "structure": "before_after",
+        "hook": "strange_action",
+        "tone": "cozy_clever",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261229-045949-en-the-first-scanned-barcode",
+      "status": "queued",
+      "created": "2026-12-29T06:27+05:30"
     }
   ],
   "version": 2,
