@@ -11573,7 +11573,11 @@
       },
       "tag": "vid-20261229-045949-en-the-first-scanned-barcode",
       "status": "queued",
-      "created": "2026-12-29T06:27+05:30"
+      "created": "2026-12-29T06:27+05:30",
+      "slot": "2026-12-29 09:36",
+      "ig_media_id": "18042764153852206",
+      "ig_link": "https://www.instagram.com/reel/DhhLteHPcjf/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
