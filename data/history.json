@@ -7001,7 +7001,8 @@
       "ig_state": "posted",
       "yt_video_id": "LlriI3ZgB38",
       "yt_state": "posted",
-      "published_at": "2026-12-15T10:01+05:30"
+      "published_at": "2026-12-15T10:01+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261215-072922-en-airline-overbooking-and-gate",
@@ -11572,12 +11573,15 @@
         "ending": "still_today"
       },
       "tag": "vid-20261229-045949-en-the-first-scanned-barcode",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-29T06:27+05:30",
       "slot": "2026-12-29 09:36",
       "ig_media_id": "18042764153852206",
       "ig_link": "https://www.instagram.com/reel/DhhLteHPcjf/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "XARlnR5N-pY",
+      "yt_state": "posted",
+      "published_at": "2026-12-29T10:12+05:30"
     },
     {
       "id": "20261229-075605-en-why-shops-slash-prices-after",
