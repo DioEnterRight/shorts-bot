@@ -7069,7 +7069,8 @@
       "ig_state": "posted",
       "yt_video_id": "CHPnYPdyz3g",
       "yt_state": "posted",
-      "published_at": "2026-12-15T14:49+05:30"
+      "published_at": "2026-12-15T14:49+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261215-125455-en-the-great-moon-hoax-of-1835",
@@ -11648,7 +11649,11 @@
       },
       "tag": "vid-20261229-125432-en-the-1933-double-eagle",
       "status": "queued",
-      "created": "2026-12-29T14:08+05:30"
+      "created": "2026-12-29T14:08+05:30",
+      "slot": "2026-12-29 16:48",
+      "ig_media_id": "18126041287983823",
+      "ig_link": "https://www.instagram.com/reel/Dhh9KUdBary/",
+      "ig_state": "posted"
     },
     {
       "id": "20261229-145519-en-why-americans-once-banned-ti",
