@@ -1057,8 +1057,16 @@ def pack(to: Path) -> int:
 
 
 def unpack(f: Path) -> int:
+    """Lays the unfinished video into this studio. The library's tables stay this studio's (it can be newer), the video's own things are written into them."""
+    tables = {n: load(HOME / n) for n in ("org/ours/lib/INDEX.json", "org/ours/models/INDEX.json")}
     with tarfile.open(f) as t:
         t.extractall(HOME, filter="data")
+    for n, now in tables.items():
+        was = load(HOME / n)
+        if now and was and was != now:
+            have = {e["id"] for e in now["entries"]}
+            now["entries"] += [e for e in was["entries"] if e["id"] not in have and (e["id"].startswith("own:") or str(e.get("source", "")).startswith("own work, made for "))]
+            (HOME / n).write_text(json.dumps(now, ensure_ascii=False, indent=1), encoding="utf-8")
     print("the unfinished video is here: python free_run.py goes on")
     return 0
 

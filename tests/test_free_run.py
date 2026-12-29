@@ -190,6 +190,12 @@ def test_from_a_topic_to_the_camera_plan_and_nothing_is_asked_twice(home, server
     R.pack(home / "s.tgz")
     shutil.rmtree(home / "org/ws")
     assert R.unpack(home / "s.tgz") == 0 and (ep / "camera.json").exists()
+    lib, put = home / "org/ours/lib/INDEX.json", lambda p, *ids: p.write_text(json.dumps({"entries": [{"id": i, "path": "none"} for i in ids]}), encoding="utf-8")
+    lib.parent.mkdir(parents=True, exist_ok=True)
+    put(lib, "lock", "gone", "own:kite")
+    R.pack(home / "s.tgz")
+    put(lib, "lock", "drone")      # a newer studio: its table stays, the video's own thing comes into it
+    assert R.unpack(home / "s.tgz") == 0 and [e["id"] for e in json.loads(lib.read_text(encoding="utf-8"))["entries"]] == ["lock", "drone", "own:kite"]
 
 
 def test_an_empty_quota_keeps_everything_and_says_so_in_one_line(home, server, capsys, monkeypatch):

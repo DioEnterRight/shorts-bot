@@ -1,6 +1,7 @@
 """One rough, one mid, one final (owner, 26 December 2026). The director reads each once; a named fault goes on until somebody calls it gone; nothing posts before that."""
 import json
 import re
+from pathlib import Path
 
 import pytest
 
@@ -300,3 +301,52 @@ def test_a_repair_that_was_seen_is_asked_again_only_when_its_picture_changes(fil
     colour[3.0] = "black"
     run(says(False))
     assert asked == [2, 1, 1]
+
+
+def test_a_fault_of_the_captions_is_looked_at_on_pictures_with_captions(film):
+    from PIL import Image
+
+    # 28 December 2026: the reader got pictures without captions, answered "unsure", and no repair could ever close the place
+    words = dict(FAULT, file="t7.00.jpg", where="7.0 s, the card on the door", what="the caption 'ladder' lies across the card")
+    step(film, "rough", judge([], {"findings": [dict(FAULT), words]}))
+    drawn, got = [], []
+
+    def shoot(ep, ts, out, words=False):
+        d = director.qc_dir(film) / out
+        d.mkdir(exist_ok=True)
+        drawn.append((out, ts, words))
+        for t in ts:
+            Image.new("RGB", (108, 192), "grey").save(d / f"t{t:.2f}.jpg")
+        return sorted(d.glob("*.jpg"))
+
+    def claude(prompt, files):
+        ids = re.findall(r"(?m)^(e\d\d)\. ", prompt)
+        got.append([Path(f).parent.name for f in files[1:]])
+        return json.dumps({"film_sha": None, "sight": re.search(r"sight_(\d{4})\.png", files[0]).group(1), "verdict": "pass", "findings": [], "earlier": dict.fromkeys(ids, "gone")})
+    run = lambda: director.repairs(film, claude=claude, free=None, runner=ok, primary="claude", shoot=shoot, hook=lambda *a: [])
+    r = run()
+    assert r["verdict"] == "pass", (r, got)
+    assert drawn == [("repair", [3.0], False), ("repair_words", [7.0], True)] and sorted(got) == [["repair"], ["repair_words"]]
+    assert not director.of_words(FAULT) and director.of_words({"kind": "judge:film-caption", "where": "2 s"})
+
+
+def test_no_reader_of_repairs_gets_more_pictures_than_it_can_open(film):
+    from PIL import Image
+
+    n, got = director.REPAIR_ROOM + 5, []
+    many = [dict(FAULT, file=f"t{i * .3:.2f}.jpg", where=f"{i * .3:.2f} s, the tray", what=f"tray {i} hangs in the air") for i in range(1, n + 1)]
+    step(film, "rough", judge([], {"findings": many}))
+    assert len(director.open_faults(film)) == n
+
+    def shoot(ep, ts, out):
+        d = director.qc_dir(film) / out
+        d.mkdir(exist_ok=True)
+        for t in ts:
+            Image.new("RGB", (108, 192), "grey").save(d / f"t{t:.2f}.jpg")
+        return sorted(d.glob("*.jpg"))
+
+    def claude(prompt, files):
+        got.append(len(files) - 1)      # the first is the sight image
+        return json.dumps({"film_sha": None, "sight": re.search(r"sight_(\d{4})\.png", files[0]).group(1), "verdict": "pass", "findings": [], "earlier": dict.fromkeys(re.findall(r"(?m)^(e\d\d)\. ", prompt), "gone")})
+    assert director.repairs(film, claude=claude, free=None, runner=ok, primary="claude", shoot=shoot, hook=lambda *a: [])["verdict"] == "pass"
+    assert sorted(got) == [5, director.REPAIR_ROOM]

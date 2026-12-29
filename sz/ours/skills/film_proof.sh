@@ -6,7 +6,15 @@
 #   film_proof.sh <skill folder> <studio folder> <result folder>
 set -euo pipefail
 SKILL=$1; HOME_=$2; OUT=$3; T_END=$((SECONDS + ${MINUTES:-300} * 60)); mkdir -p "$OUT"; cd "$HOME_"
-if [ -f "${STATE_DIR:-/nowhere}/state.tgz" ]; then tar xzf "$STATE_DIR/state.tgz"; echo "goes on from the saved state"; fi
+if [ -f "${STATE_DIR:-/nowhere}/state.tgz" ]; then tar xzf "$STATE_DIR/state.tgz"
+  python3 - "$SKILL" <<'PY'      # the tables of the library: this build's, with the film's own things in them
+import sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+import setup
+setup.bring({Path(n): Path(sys.argv[1]) / "studio" / n for n in setup.LISTS}, Path.cwd())
+PY
+  echo "goes on from the saved state"; fi
 python3 - <<'PY'
 from pathlib import Path
 p = Path("studio.py"); s = p.read_text(encoding="utf-8")
@@ -52,7 +60,8 @@ PY
   if [ "$wait" -gt $((T_END - SECONDS - 3600)) ]; then end=75; break; fi
   [ "$wait" = 0 ] || { echo "the usage limit ends in $((wait / 60)) minutes: waiting"; sleep "$wait"; }
 done
-tar czf "$OUT/state.tgz" --exclude=node_modules --exclude='*.part.mp4' $(ls -d org/ws/episodes org/ws/qc work OUTPUT PROOF_NOTES.md org/ours/variety_history.json last_videos.json 2>/dev/null)
+OWN=$(python3 -c 'import json; print(*[e["path"] for e in json.load(open("org/ours/lib/INDEX.json"))["entries"] if e["id"].startswith("own:")])' 2>/dev/null || true)
+tar czf "$OUT/state.tgz" --exclude=node_modules --exclude='*.part.mp4' $(ls -d org/ws/episodes org/ws/qc work OUTPUT PROOF_NOTES.md org/ours/variety_history.json last_videos.json org/ours/lib/INDEX.json org/ours/models/INDEX.json $OWN 2>/dev/null)
 cp -r PROOF_NOTES.md OUTPUT "$OUT/" 2>/dev/null || true
 # the log tells it too: who cannot open the artifact reads here what was unclear, what was refused and what every judge said
 python3 - "$OUT" <<'PY' || true

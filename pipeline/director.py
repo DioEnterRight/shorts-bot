@@ -1279,15 +1279,15 @@ def drawn_already(ep: Path, d: Path, ts: list[float] | None = None) -> list[Path
     return got
 
 
-def stills(ep: Path, ts: list[float], out: str) -> list[Path]:
-    """Stills of the film as it is now in qc/<slug>/<out>/, no captions."""
+def stills(ep: Path, ts: list[float], out: str, words: bool = False) -> list[Path]:
+    """Stills of the film as it is now in qc/<slug>/<out>/; words: with the captions."""
     rules, d = _rules_mod(), qc_dir(ep) / out
     import shutil
 
     if got := drawn_already(ep, d, ts):
         return got
     shutil.rmtree(d, ignore_errors=True)
-    rc, log = rules.node(Path(ep), "tools/render.mjs", f"episodes/{Path(ep).name}/index.html", "--q", "s=1&nocap=1", "--stills", ",".join(f"{t:.2f}" for t in ts), "--dir", f"qc/{Path(ep).name}/{out}")
+    rc, log = rules.node(Path(ep), "tools/render.mjs", f"episodes/{Path(ep).name}/index.html", "--q", "s=1" if words else "s=1&nocap=1", "--stills", ",".join(f"{t:.2f}" for t in ts), "--dir", f"qc/{Path(ep).name}/{out}")
     got = sorted(d.glob("t*.jpg")) if d.exists() else []
     if rc or len(got) < len(set(ts)):
         raise RuntimeError(f"{len(got)} of {len(set(ts))} stills: {log[-300:]}")
@@ -1305,6 +1305,14 @@ def hook_stills(ep: Path, out: str) -> list[Path]:
     if d.is_dir():
         (d / "of.json").write_text(json.dumps({"film": film_sha(ep), "at": [t1]}), encoding="utf-8")
     return sorted(d.glob("t*.jpg"))
+
+
+def of_words(f: dict) -> bool:
+    """The fault is about the captions: it can only be seen, or seen gone, on a picture that has them."""
+    return bool(re.search(r"\bcaptions?\b", f"{f.get('kind', '')} {f.get('where', '')} {f.get('what', '')}", re.IGNORECASE))
+
+
+REPAIR_ROOM = 20      # pictures one reader of repairs opens: with 50 and more the reader reached its own limit and the answer was thrown away (28 December 2026)
 
 
 def _rel(ep: Path, p) -> str:
@@ -1340,28 +1348,28 @@ def repairs(ep: Path, claude=ask_claude, free=ask_free, runner=None, primary: st
         faults = [*faults, moved]
         seen[one_draw.key(moved)] = sorted({float(b.stem[1:].split("_")[0]) for _, b in pairs})
     result = {"verdict": "pass", "judge": "machine", "fixes": []}
-    by_time: dict = {}
     if faults:
-        ts = sorted({t for v in seen.values() for t in v})
-        by_time = {t: qc / "repair" / f"t{t:.2f}.jpg" for t in ts}
-        files = [str(p) for p in shoot(ep, ts, "repair")]
+        kinds = {w: sorted({t for f in faults if of_words(f) is w for t in seen[one_draw.key(f)]}) for w in (False, True)}
+        by_time = {(w, t): qc / ("repair_words" if w else "repair") / f"t{t:.2f}.jpg" for w, ts in kinds.items() for t in ts}
+        files = {w: [str(p) for p in shoot(ep, ts, "repair_words" if w else "repair", **({"words": True} if w else {}))] if ts else [] for w, ts in kinds.items()}
+        shots = lambda f: [by_time[of_words(f), t] for t in seen[one_draw.key(f)]]
         lines = (load_json(ep / "lines.json") or {}).get("lines") or []
         # a fault that a judge saw gone on these very pictures is not asked again: a repair elsewhere costs only its own questions
-        look_of = lambda f: hashlib.sha256(b"".join(by_time[t].read_bytes() for t in seen[one_draw.key(f)] if by_time[t].exists())).hexdigest()[:16]
+        look_of = lambda f: hashlib.sha256(b"".join(p.read_bytes() for p in shots(f) if p.exists())).hexdigest()[:16]
         gone_at = load_json(qc / "repair_gone.json") or {}
         ask = [f for f in faults if gone_at.get(one_draw.key(f)) != look_of(f)]
-        room = judge_rules.FREE_IMAGES - 1 if (primary or first("judge")) == "free" else 60      # a free reader opens eight pictures, the sight check is one of them
+        room = judge_rules.FREE_IMAGES - 1 if (primary or first("judge")) == "free" else REPAIR_ROOM      # a free reader opens eight pictures, the sight check is one of them
         groups: list[list] = []
-        for f in ask:      # no fault is asked about without its pictures, none beyond MAX_EARLIER is left out
+        for f in sorted(ask, key=of_words):      # those about the captions apart: their pictures are others of the same seconds. No fault is asked about without its pictures, none beyond MAX_EARLIER is left out
             both = {t for g in [*(groups[-1] if groups else []), f] for t in seen[one_draw.key(g)]}
-            if groups and len(both) <= room and len(groups[-1]) < judge_rules.MAX_EARLIER:
+            if groups and of_words(groups[-1][0]) is of_words(f) and len(both) <= room and len(groups[-1]) < judge_rules.MAX_EARLIER:
                 groups[-1].append(f)
             else:
                 groups.append([f])
 
         def look_at_group(g):
             ts_ = {t for f in g for t in seen[one_draw.key(f)]}
-            mine = [p for p in files if any(abs(float(Path(p).stem[1:]) - t) < .006 for t in ts_)]
+            mine = [p for p in files[of_words(g[0])] if any(abs(float(Path(p).stem[1:]) - t) < .006 for t in ts_)]
             packet = dress({"episode": ep.name, "step": "rough", "stage": "repair", "film_sha": film, "files": mine, "grips": [], "style_refs": [], "lines": lines, "needs": None, "questions": [],
                             "machine": {"verdict": "pass", "fixes": []}, "repair": True, "gaps": False, **({"work": "free"} if work == "free" else {}),
                             "earlier": judge_rules.earlier_rows([dict(f, kind="judge:blocking") for f in g])}, qc / "judge_repair")
@@ -1386,7 +1394,7 @@ def repairs(ep: Path, claude=ask_claude, free=ask_free, runner=None, primary: st
     rec = {"judged_film": (record(ep, "mid") or {}).get("film_sha"), "film": film, "checks": {k: f"qc/{ep.name}/{k}.log" for k in ("stagecheck", "framecheck")},
            "hook": {"same": [[rel(p), rel(qc / "hook_now" / p.name)] for p in sorted((qc / "hook_judged").glob("t*.jpg"))],
                     "repaired": sorted({str(f.get("where", "")).strip() for f in faults if any(t <= t1 for t in seen[one_draw.key(f)])})},
-           "faults": [{"where": str(f.get("where", "")).strip(), "fix": f.get("fix") or f.get("what"), "stills": [rel(by_time[t]) for t in seen[one_draw.key(f)]]} for f in faults]}
+           "faults": [{"where": str(f.get("where", "")).strip(), "fix": f.get("fix") or f.get("what"), "stills": [rel(p) for p in shots(f)]} for f in faults]}
     (qc / "mid_repaired.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
     return result
 
