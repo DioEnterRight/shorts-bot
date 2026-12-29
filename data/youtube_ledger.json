@@ -1651,6 +1651,12 @@
       "video_id": "EEw6HK40lAI",
       "local_id": "20261229-125432-en-the-1933-double-eagle",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-29T14:07:41+00:00",
+      "video_id": "wTO9OcJqVng",
+      "local_id": "20261229-145519-en-why-americans-once-banned-ti",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2753,6 +2759,10 @@
     {
       "ts": "2026-12-29T11:31:37+00:00",
       "local_id": "20261229-125432-en-the-1933-double-eagle"
+    },
+    {
+      "ts": "2026-12-29T14:07:41+00:00",
+      "local_id": "20261229-145519-en-why-americans-once-banned-ti"
     }
   ],
   "attempts": [
@@ -4130,6 +4140,11 @@
       "ts": "2026-12-29T11:31:37+00:00",
       "local_id": "20261229-125432-en-the-1933-double-eagle",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-29T14:07:41+00:00",
+      "local_id": "20261229-145519-en-why-americans-once-banned-ti",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4242,5 +4257,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-29T13:54:59+00:00"
+  "last_reconcile": "2026-12-29T14:07:41+00:00"
 }

@@ -7137,7 +7137,8 @@
       "ig_state": "posted",
       "yt_video_id": "gLewIX46-_c",
       "yt_state": "posted",
-      "published_at": "2026-12-15T19:37+05:30"
+      "published_at": "2026-12-15T19:37+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261215-164249-hi-tailor-scrap-sold-as-cushion",
@@ -11682,12 +11683,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261229-145519-en-why-americans-once-banned-ti",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-29T16:00+05:30",
       "slot": "2026-12-29 19:12",
       "ig_media_id": "18115768136312418",
       "ig_link": "https://www.instagram.com/reel/DhiNnf6yJip/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "wTO9OcJqVng",
+      "yt_state": "posted",
+      "published_at": "2026-12-29T19:37+05:30"
     },
     {
       "id": "20261229-160228-hi-newspaper-raddi-turned-into",
