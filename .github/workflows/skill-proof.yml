@@ -4,7 +4,7 @@ name: Skill proof
 #   setup  a fresh Windows machine for each language: check, install, full setup, offline voice, then every step after the camera plan once without a model (smoke.py)
 #   buyer  the four zip files on machines that never see this repository (Windows, macOS, Linux): setup, then every step after the camera plan (sz/ours/skills/BUYER_TEST.md)
 #   listen which free listener hears a right voice as right (listen_proof.py)
-#   free   a free model works through a free skill: up to the look picture (sz/ours/skills/free_proof.py)
+#   free   a free model works through a free skill: up to the look picture (sz/ours/skills/free_proof.py); free-hindi or free-english = one language alone
 #   craft  the same topics written with and without the story craft, read blind (craft_proof.py)
 #   odd    pictures that look impossible: does the judge know when they are meant (odd_proof.py)
 #   film   Claude makes one whole short with the Claude English skill; the processor draws, so the drawings are small (stated in the result)
@@ -282,7 +282,7 @@ jobs:
 
   free:
     needs: plan
-    if: contains(fromJSON(needs.plan.outputs.run), 'free')
+    if: contains(fromJSON(needs.plan.outputs.run), 'free') || contains(fromJSON(needs.plan.outputs.run), 'free-hindi') || contains(fromJSON(needs.plan.outputs.run), 'free-english')
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -292,11 +292,8 @@ jobs:
       fail-fast: false
       max-parallel: 2      # both live on the same free quota: most of the time is waiting for it
       matrix:
-        include:
-          - skill: org-free-hindi
-            buyer: "Topic: my own made-up story: a chai seller finds a lost watch and the watch brings him customers. Language Hindi. Style: object_road. Mood: playful, warm-hearted (pick from the list)."
-          - skill: org-free-english
-            buyer: "Topic: my own made-up story: a clock maker stops his own big clock every day at noon, and nobody in the small town knows why. Language English. Style: surprise me. Mood: curious, playful."
+        # free = both; free-hindi, free-english = that one alone (the free quota of one day is for one)
+        skill: ${{ fromJSON(contains(fromJSON(needs.plan.outputs.run), 'free') && '["org-free-hindi", "org-free-english"]' || contains(fromJSON(needs.plan.outputs.run), 'free-hindi') && '["org-free-hindi"]' || '["org-free-english"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -329,7 +326,9 @@ jobs:
       - name: The free model at work
         env:
           SKILL: ${{ matrix.skill }}
-          BUYER: ${{ matrix.buyer }}
+          BUYER: >-
+            ${{ matrix.skill == 'org-free-hindi' && 'Topic: my own made-up story: a chai seller finds a lost watch and the watch brings him customers. Language Hindi. Style: object_road. Mood: playful, warm-hearted (pick from the list).' ||
+            'Topic: my own made-up story: a clock maker stops his own big clock every day at noon, and nobody in the small town knows why. Language English. Style: surprise me. Mood: curious, playful.' }}
         run: python sz/ours/skills/free_proof.py "$SKILL" "$RUNNER_TEMP/dist/$SKILL" "$RUNNER_TEMP/studio" "$BUYER"
       - if: always()
         run: cd "$RUNNER_TEMP/studio" && python free_run.py --pack "$RUNNER_TEMP/state.tgz"
