@@ -51,3 +51,8 @@ Pictures of r5 seen: t0.00 to t3.00.
 - defects: rough and mid film (29 December, 01:20) stopped at the stage check: drawn-out drawers, vice jaw and hoist trolley were taken for loose things in the air. They hang in runners, on the bench and on the beam, so they now carry the mark szFixed, as in workshop, pier and cabin. Nothing visible changed.
 Pictures of r6 seen: t0.00 to t3.00 are pixel for pixel those of r5 (measured difference 0), which were looked at.
 Checks on this module: hand proof pass, open pass, walk pass.
+
+## r7 (4 angles, after the mid film's judge, final module)
+Pictures of r7 seen: t0.00 to t3.00.
+- defects: the battery box on the bench shelf was one plain black block and read as a hole under the bench (mid film, 22.6 to 26 s). It is now green painted wood with two iron bands, a hasp, a printed label and its carrying rope. It is too far in to be seen in these four views; the film's bench part shows it.
+Checks on this module: hand proof pass, open pass, walk pass, place ok.

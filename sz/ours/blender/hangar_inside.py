@@ -244,7 +244,18 @@ for i, (x, r_, h_, m_) in enumerate(((-4.22, .055, .13, "tinred"), (-4.05, .042,
 put("parts box", lambda n: (box(.24, .13, .16, (0, .065, 0), n, "pine", .003, ax=0), box(.12, .06, .001, (0, .07, .0805), n, "paper", 0)), (-3.33, 2.322, -10.77))
 # under the bench
 put("parts crate", lambda n: [box(.50, .070, .012, (0, y, z), n, "pine", .002, ax=0) for y in (.05, .13, .21) for z in (-.16, .16)] + [box(.012, .070, .308, (x, y, 0), n, "pine", .002, ax=2) for y in (.05, .13, .21) for x in (-.244, .244)] + [box(.49, .012, .32, (0, .008, 0), n, "pine", 0, ax=0)] + [S.lathe([(.02, 0), (.05, 0), (.05, .05), (.02, .05)], (-.15 + .1 * k, .015 + .05 * (k % 2), .03 * (-1) ** k), n, "blacksteel", "Y", 10) for k in range(4)], (-3.80, FL + .222, -10.42))
-put("battery box", lambda n: (box(.30, .20, .18, (0, .10, 0), n, "blackpaint", .004, ax=0), box(.31, .02, .19, (0, .21, 0), n, "blackpaint", .003, ax=0), P.sweep(P.path([(-.10, .218, 0), (-.10, .25, 0), (.10, .25, 0), (.10, .218, 0)], .015, 3), .008, n, "rope", 6)), (-3.10, FL + .222, -10.42), [("Y", 6)])
+def battery_box(n):   # the case of the starter battery: painted wood, two iron bands, a hasp, a printed label, a rope to carry it by (black paint read as a hole under the bench)
+    box(.30, .20, .18, (0, .10, 0), n, "tingreen", .006, ax=0)
+    box(.314, .022, .194, (0, .211, 0), n, "tingreen", .005, ax=0)
+    for x in (-.115, .115):
+        S.box(.020, .196, .188, (x, .100, 0), n, "steel", .0015, None, 1)
+        S.box(.020, .026, .202, (x, .212, 0), n, "steel", .0015, None, 1)
+    S.box(.034, .050, .008, (0, .186, .097), n, "steel", .002, None, 1)
+    S.box(.110, .060, .002, (0, .092, .0915), n, "paper", 0, None, 1)
+    P.sweep(P.path([(-.10, .218, 0), (-.10, .25, 0), (.10, .25, 0), (.10, .218, 0)], .015, 3), .008, n, "rope", 6)
+
+
+put("battery box", battery_box, (-3.10, FL + .222, -10.42), [("Y", 6)])
 
 
 # ══ the drums ══
