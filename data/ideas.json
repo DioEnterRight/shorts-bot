@@ -5907,6 +5907,78 @@
       "video_id": "20261228-223637-en-timothy-dexter-and-the-legen",
       "status": "produced",
       "created": "2026-12-28T23:44+05:30"
+    },
+    {
+      "canonical_en": "How the Pet Rock, an ordinary rock in a cardboard box with a manual, sold well over a million units at $3.95 in 1975",
+      "question": "How did a man sell plain rocks as pets and make a fortune in one holiday season?",
+      "hook": "A rock sold for $3.95, and customers called it a bargain.",
+      "angle": "Frames it as a joke that was really a packaging and story lesson. The manual and the box were the product.",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "ticking_clock",
+        "hook": "impossible_object",
+        "tone": "triumphant_underdog",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261229-010638-en-the-pet-rock",
+      "status": "produced",
+      "created": "2026-12-29T03:44+05:30"
+    },
+    {
+      "canonical_en": "Why do New Year's resolutions about money fail by mid-January, and what does the 'what-the-hell effect' do to a budget?",
+      "question": "Why does one small slip make you give up your whole plan?",
+      "hook": "If you blow one day of your budget, you will probably blow the rest.",
+      "angle": "The 'what-the-hell effect' is shown with one piggy bank and one cake. A real study framed it, and the fix is a small rule instead of a big promise.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_experiment",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261229-034622-en-the-what-the-hell-effect-and",
+      "status": "produced",
+      "created": "2026-12-29T04:44+05:30"
+    },
+    {
+      "canonical_en": "How the first scanned barcode (a pack of Wrigley's gum, 1974) pushed supermarkets to adopt barcodes",
+      "question": "What was the first item ever scanned with a barcode, and why does it matter?",
+      "hook": "A pack of gum made checkout history in a small Ohio store.",
+      "angle": "Told from the cashier's side, with one pack, one beep and a store that needed a code to be worth the trouble. The explainer answers why a code had to be on every product before any scanner paid off.",
+      "variants": {
+        "perspective": "the_insider",
+        "structure": "before_after",
+        "hook": "strange_action",
+        "tone": "cozy_clever",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261229-045949-en-the-first-scanned-barcode",
+      "status": "produced",
+      "created": "2026-12-29T06:27+05:30"
+    },
+    {
+      "canonical_en": "Why shops pile up unsold stock after New Year and mark it down: how a retailer's cash-flow and storage costs force discounts",
+      "question": "Why do shops cut prices right after the holiday rush?",
+      "hook": "A shop wants to sell its stock cheaper next week because holding it costs more than selling it.",
+      "angle": "Seasonal. It follows one store owner counting the cost of every unsold box in the back room. The video shows that the discount can be the sensible price rather than a trick.",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "before_after",
+        "hook": "how_question",
+        "tone": "cozy_clever",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261229-075605-en-why-shops-slash-prices-after",
+      "status": "produced",
+      "created": "2026-12-29T09:59+05:30"
     }
   ],
   "backlog": [
@@ -7422,43 +7494,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-28T11:39+05:30"
-    },
-    {
-      "canonical_en": "How the Pet Rock, an ordinary rock in a cardboard box with a manual, sold well over a million units at $3.95 in 1975",
-      "title": "The Man Who Sold Rocks for Christmas",
-      "question": "How did a man sell plain rocks as pets and make a fortune in one holiday season?",
-      "hook": "A rock sold for $3.95, and customers called it a bargain.",
-      "angle": "Frames it as a joke that was really a packaging and story lesson. The manual and the box were the product.",
-      "why_care": "Teaches that people pay for a story and an experience, not only for the object.",
-      "payoff": "He sold over a million rocks, and the ground outside was free.",
-      "visual_moments": [
-        "Friends laughing at a man in a bar who describes his rock pets",
-        "A cardboard box with air holes and a tiny manual stacked to the ceiling",
-        "Trucks loading crates of rocks while the laughing friends watch"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Laughed At, Then Paid",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "the_founder",
-        "structure": "ticking_clock",
-        "hook": "impossible_object",
-        "tone": "triumphant_underdog",
-        "ending": "number_punch"
-      },
-      "research_basis": "evergreen; the 1975 launch and the roughly 1.5 million units sold are widely reported. Keep the unit count approximate in the script.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-28T21:25+05:30"
     },
     {
       "canonical_en": "After the 1911 theft of the Mona Lisa from the Louvre, crowds queued to look at the empty spot on the wall",
