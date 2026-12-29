@@ -6069,6 +6069,24 @@
       "video_id": "20261229-202012-en-gas-pump-card-holds",
       "status": "produced",
       "created": "2026-12-29T22:58+05:30"
+    },
+    {
+      "canonical_en": "How did the tontine, a bet where the last survivor takes everything, work and why was it banned in places?",
+      "question": "What happens when the last one alive takes the whole pot?",
+      "hook": "In this investment, you win only by outliving everyone else.",
+      "angle": "A group of neighbours each put in money, and as members die their share goes to the rest. It starts friendly and gets darker with each death.",
+      "variants": {
+        "perspective": "the_rule_maker",
+        "structure": "chain_reaction",
+        "hook": "why_question",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261229-232239-en-the-tontine-where-the-last-s",
+      "status": "produced",
+      "created": "2026-12-30T00:33+05:30"
     }
   ],
   "backlog": [
@@ -7581,6 +7599,80 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-28T21:25+05:30"
+    },
+    {
+      "canonical_en": "Why is a calendar named after an Ancient Roman debt book?",
+      "title": "Why Your Calendar Is Really a Debt Book",
+      "question": "Why does the word 'calendar' come from a book of loans?",
+      "hook": "Your calendar is named after a book of debts.",
+      "angle": "Romans owed interest on the first day of each month, called the Kalends, so lenders kept a 'kalendarium', an account book. The word for a date list began as a list of who owes money.",
+      "why_care": "A new-year explainer with a 'oh, THAT's why' about a word on every wall.",
+      "payoff": "So every New Year's wall calendar is a debt book that forgot its job.",
+      "visual_moments": [
+        "Roman lender at a table opening a ledger on the first of the month",
+        "Line of debtors with coins at the door",
+        "Ledger slowly turning into a wall calendar"
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "explainer",
+      "series": "Words With Money Hidden Inside",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "chain_reaction",
+        "hook": "why_question",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "Evergreen etymology: Latin kalendarium meant account book, since interest was due on the Kalends. Timely for New Year.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 8,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-30T00:33+05:30"
+    },
+    {
+      "canonical_en": "Why did the 1919 Boston molasses tank burst, and how did the disaster change how buildings get approved?",
+      "title": "The Sweet Disaster That Changed Blueprints",
+      "question": "What did a burst molasses tank have to do with engineers having to sign their plans?",
+      "hook": "Two million gallons of molasses hit a Boston street in seconds.",
+      "angle": "Focus on the company that rushed the tank, never tested it, and painted it brown to hide the leaks, and on the rules that followed. It's a cause-and-effect story about cutting corners.",
+      "why_care": "It explains why safety rules exist: someone, somewhere, cheaped out and a city paid.",
+      "payoff": "After that day, an engineer's signature on a plan had to mean something, which is why yours is on a form today.",
+      "visual_moments": [
+        "Giant brown wave sweeping down a 1919 street",
+        "Workers painting the leaking tank brown instead of fixing it",
+        "Courtroom with a stamp reading 'approved' and a signature"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "One Shortcut That Cost a Fortune",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "chain_reaction",
+        "hook": "giant_number",
+        "tone": "bittersweet",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "NPR, Wikipedia, History.com: Jan 15, 1919, about 2.3 million gallons, 21 dead, about 150 injured, settlement around $1M. The 106th anniversary is Jan 15. Figures vary slightly. The fact that engineers had to seal plans afterward is cited via Puleo.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 6,
+        "visual": 9,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-30T00:33+05:30"
     }
   ]
 }
