@@ -44,6 +44,8 @@ On GitHub: your repository, "Settings", "Secrets and variables", "Actions", "New
 
 `[{"platform":"google","key":"..."},{"platform":"cloudflare","key":"accountid:token"},{"platform":"openrouter","key":"..."},{"platform":"zhipu","key":"..."}]`
 
+The program asks each provider itself which free models it has today, so a new model is used at once and an old one is no harm. It knows these names: google, cloudflare, openrouter, zhipu (= Z.ai), groq, cerebras, mistral, nvidia, ovh. With OpenRouter it uses only names that end in `:free`. OVHcloud is asked too, without a key.
+
 Leave out what you do not have. Nobody can read a secret again after you saved it, you can only write a new one.
 
 ## The quota ended in the middle of a video

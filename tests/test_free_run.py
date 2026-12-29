@@ -117,6 +117,7 @@ def server(monkeypatch):
     monkeypatch.setenv("FREELLM_BASE_URL", s.url)
     monkeypatch.setenv("FREELLM_API_KEY", "no-key")
     monkeypatch.delenv("FREE_ENDPOINTS", raising=False)
+    monkeypatch.delenv("FREE_KEYS", raising=False)
     monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
     yield s
     s.http.shutdown()
@@ -505,7 +506,7 @@ def test_the_workflow_a_buyer_gets():
     for s in steps:
         if "run" in s:
             assert subprocess.run(["bash", "-n"], input=s["run"], text=True, check=False).returncode == 0
-    assert subprocess.run(["bash", "-n", str(SRC / "github/start_free_models.sh")], check=False).returncode == 0
+    assert next(s for s in steps if s.get("id") == "make")["env"]["FREE_KEYS"] == "${{ secrets.FREE_KEYS }}"
 
 
 @pytest.mark.parametrize(("state", "ended", "env", "wanted"), [
@@ -528,9 +529,36 @@ def test_the_workflow_finds_the_unfinished_video(tmp_path, state, ended, env, wa
 
 def test_the_runner_is_in_the_free_skills_only(skill, tmp_path):
     B = module(ROOT / "sz/ours/skills/build.py", "skills_build_who")
-    assert (skill.studio / "free_run.py").exists() and (skill.dir / "github/free-video.yml").exists() and "@sha256:" in (skill.dir / "github/start_free_models.sh").read_text(encoding="utf-8") and (skill.dir / "guide/github.md").exists()
+    assert (skill.studio / "free_run.py").exists() and (skill.dir / "github/free-video.yml").exists() and (skill.dir / "guide/github.md").exists()
     assert B.leaks(skill) == []
     c = B.Skill("org-claude-english", tmp_path)
     B.words(c)
     B.alone(c)
     assert not (c.studio / "free_run.py").exists() and not (c.dir / "github").exists() and not (c.dir / "guide/github.md").exists()
+
+
+def test_every_provider_is_asked_itself(server, monkeypatch, capsys):
+    """29 Dec: the gateway's list was old (6 of about 40 models answered) and it cut every answer after 60 seconds."""
+    monkeypatch.delenv("FREELLM_BASE_URL")
+    server.models = ("models/gemini-3.8-flash", "google/gemma-4-31b-it:free", "openai/paid-model")
+    here = {w: dict(e, base_url=server.url) | ({"list": server.url + "/x"} if "list" in e else {}) for w, e in F.PROVIDERS.items()}
+    monkeypatch.setattr(F, "PROVIDERS", here)
+    monkeypatch.setenv("FREE_KEYS", json.dumps([{"platform": "Google", "key": "SECRET-1"}, {"platform": "openrouter", "key": "SECRET-2"}, {"platform": "cloudflare", "key": "SECRET-3"}, {"platform": "other", "key": "SECRET-4"}]))
+    p, _ = pool(monkeypatch)
+    assert "gemini-3.8-flash" in p.there and "google/gemma-4-31b-it:free@openrouter" in p.there and "openai/paid-model@openrouter" not in p.there
+    assert [e["who"] for e in p.ends] == ["google", "openrouter", "ovh"] and "Authorization" not in F.headed(p.ends[2])      # OVH needs no key
+    said = capsys.readouterr().out
+    assert "SECRET" not in said and "accountid:token" in said and "'other'" in said
+    # the day of OpenRouter is one for all its models and begins at 00:00 UTC; Google counts each model alone; "limit: 0" = never free; a wrong key ends all of its provider
+    p.there["b:free@openrouter"] = (1, "b:free")
+    p.refused("b:free@openrouter", "HTTP 429 Rate limit exceeded: free-models-per-day", 10, False, False)
+    assert {"b:free@openrouter", "google/gemma-4-31b-it:free@openrouter"} <= set(p.rest) and "gemini-3.8-flash" not in p.rest and p.rest["b:free@openrouter"] <= F.time.time() + 86400 + 60
+    p.refused("gemini-3.8-flash", "HTTP 429 Quota exceeded for metric x, limit: 0, model: y", 10, False, False)
+    assert "gemini-3.8-flash" in p.gone
+    p.refused("b:free@openrouter", "HTTP 401 no", 10, False, False)
+    assert "google/gemma-4-31b-it:free@openrouter" in p.gone
+    for bad in ("SECRET", '["SECRET"]', '{"platform": "SECRET"}'):
+        monkeypatch.setenv("FREE_KEYS", bad)
+        with pytest.raises(F.End) as e:
+            F.endpoints()
+        assert e.value.code == 2 and "SECRET" not in f"{e.value} {vars(e.value)}"

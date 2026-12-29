@@ -346,7 +346,7 @@ def leaks(s: Skill) -> list[str]:
     for f in s.dir.rglob("*"):
         if f.is_file() and f.suffix in TEXT and f.name != "package-lock.json" and not re.fullmatch(r"(?i)(?:LICENSE|CREDITS|.*\.license)\.txt", f.name):      # the licence texts name their owner and go in as they are
             t = f.read_text(encoding="utf-8", errors="replace")
-            if s.who == "free" and f.name in ("free_run.py", "start_free_models.sh"):      # the two names under which any free gateway is found; no other file may know them
+            if s.who == "free" and f.name == "free_run.py":      # the two names under which any free gateway is found; no other file may know them
                 t = re.sub(r"\bFREELLM_(?:BASE_URL|API_KEY)\b", "gateway", t)
             if f.suffix == ".js":
                 t = PACKED.sub("packed", t)      # letters of a packed shape are no words (clean() leaves them alone); every other file is read whole
@@ -427,9 +427,8 @@ def alone(s: Skill) -> None:
     if s.who != "free":
         return
     s.text("studio/free_run.py", (SRC / "free_run.py").read_text(encoding="utf-8"))
-    image = re.search(r"(?m)^[^#\s]\S*@sha256:[0-9a-f]{64}$", (ROOT / "freellmapi.lock").read_text(encoding="utf-8"))[0]
-    for f in ("free-video.yml", "start_free_models.sh", "start_local_model.sh"):
-        s.text(f"github/{f}", (SRC / "github" / f).read_text(encoding="utf-8").replace("{{IMAGE}}", image))
+    for f in ("free-video.yml", "start_local_model.sh"):
+        s.text(f"github/{f}", (SRC / "github" / f).read_text(encoding="utf-8"))
 
 
 def build(sid: str, out: Path) -> Skill:

@@ -11,7 +11,8 @@ alone: it carries the brief and the files it is about, never a growing chat (one
   python free_run.py --until script|voice|camera|look|rough|mid|final      stops after that step
   python free_run.py --pack state.tgz | --unpack state.tgz                 the unfinished video as one file, for another computer
 
-The models: FREELLM_BASE_URL and FREELLM_API_KEY (a gateway in front of all free keys, github/start_free_models.sh), or FREE_ENDPOINTS = [{"base_url": "...", "key": "...", "models": ["..."]}].
+The models: FREE_KEYS = [{"platform": "google", "key": "..."}, ...] (guide/free_keys.md): every provider is asked itself, for what it has today. Or any other address: FREE_ENDPOINTS =
+[{"base_url": "...", "key": "...", "models": ["..."]}], or a gateway of your own, FREELLM_BASE_URL and FREELLM_API_KEY.
 "small": true in an endpoint = its models answer the small questions only, when no other small model is ready (github/start_local_model.sh).
 FREE_MINUTES = how long this machine stays on (330 when nothing is said).
 Ends with 0 done, 1 stuck (it says where), 2 used wrongly, 3 the buyer is asked, 75 the free quota is used up, 76 the time of this machine is over. After 75 and 76 the same command goes on.
@@ -136,10 +137,35 @@ def head(p: Path, most: int = 4500) -> str:
 
 
 # ───────────────────────── the free models ─────────────────────────
-def endpoints() -> list[dict]:
+# Asked directly since 29 Dec 2026: a gateway in front of them listed about 40 models of which 6 answered, and cut every answer after 60 seconds, so only the weakest model could write a script.
+# free = the names that cost nothing; day = the hour (UTC) at which a used-up day begins anew; one = the day's quota is for all its models together
+PROVIDERS = {"google": {"base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "day": 8}, "openrouter": {"base_url": "https://openrouter.ai/api/v1", "free": r":free$", "day": 0, "one": True},
+             "cloudflare": {"base_url": "https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1", "list": "https://api.cloudflare.com/client/v4/accounts/{account}/ai/models/search?per_page=100&task=Text%20Generation", "day": 0, "one": True},
+             "zhipu": {"base_url": "https://api.z.ai/api/paas/v4", "models": ["glm-4.7-flash", "glm-4.6v-flash"]}, "groq": {"base_url": "https://api.groq.com/openai/v1"}, "nvidia": {"base_url": "https://integrate.api.nvidia.com/v1"},
+             "cerebras": {"base_url": "https://api.cerebras.ai/v1"}, "mistral": {"base_url": "https://api.mistral.ai/v1"}, "ovh": {"base_url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1"}}
+
+
+def providers(text: str) -> list[dict]:
+    try:
+        keys = [(str(k["platform"]).strip().lower(), str(k["key"]).strip()) for k in json.loads(text)]
+    except (ValueError, KeyError, TypeError):      # never the text itself: a key stands in it
+        raise End(2, 'FREE_KEYS has a wrong form. It is one line: [{"platform":"google","key":"your key"}]') from None
     out = []
+    for who, key in keys:
+        if who not in PROVIDERS or (who == "cloudflare" and ":" not in key):
+            print(f"the key of {who[:20]!r} is left out: " + ('a Cloudflare key is "accountid:token"' if who in PROVIDERS else "this program knows " + ", ".join(PROVIDERS)), flush=True)
+            continue
+        account, key = key.split(":", 1) if who == "cloudflare" else ("", key)
+        out.append({k: v.replace("{account}", account) if isinstance(v, str) else v for k, v in PROVIDERS[who].items()} | {"who": who, "key": key})
+    if out and "ovh" not in dict(keys):
+        out.append(PROVIDERS["ovh"] | {"who": "ovh", "key": ""})      # needs no key
+    return out
+
+
+def endpoints() -> list[dict]:
+    out = providers(os.environ["FREE_KEYS"]) if os.environ.get("FREE_KEYS", "").strip() else []
     if os.environ.get("FREELLM_BASE_URL"):
-        out.append({"base_url": os.environ["FREELLM_BASE_URL"], "key": os.environ.get("FREELLM_API_KEY", "")})
+        out.append({"base_url": os.environ["FREELLM_BASE_URL"], "key": os.environ.get("FREELLM_API_KEY", ""), "list": os.environ["FREELLM_BASE_URL"].rstrip("/") + "/models?available=true"})
     try:
         out += json.loads(os.environ.get("FREE_ENDPOINTS") or "[]")
         return [dict(e, base_url=str(e["base_url"]).rstrip("/")) for e in out]
@@ -147,14 +173,21 @@ def endpoints() -> list[dict]:
         raise End(2, 'FREE_ENDPOINTS has a wrong form: [{"base_url": "https://.../v1", "key": "...", "models": ["..."]}]') from None
 
 
-def told_rest(why: str) -> float | None:
-    """Seconds a refusal names, else None. Google's day of free answers begins at 08:00 UTC."""
+def headed(e: dict) -> dict:
+    return {"Content-Type": "application/json", "User-Agent": "free-run/1.0"} | ({"Authorization": "Bearer " + str(e["key"])} if e.get("key") else {})
+
+
+PER_DAY = re.compile(r"(?i)per.?day|daily")
+
+
+def told_rest(why: str, day: int | None = 8) -> float | None:
+    """Seconds a refusal names, else None. day = the hour (UTC) at which this provider's free day begins: Google's at 08:00."""
     unit = {"ms": .001, "s": 1, "m": 60, "h": 3600, "d": 86400}
     if m := re.search(r"reset ~\s*(\d+)\s*([smhd])", why):
         return max(20, int(m[1]) * unit[m[2]]) + 5
-    if re.search(r"(?i)PerDay|per day|daily", why):
+    if day is not None and PER_DAY.search(why):
         now = dt.datetime.now(dt.UTC)
-        return ((now.replace(hour=8, minute=0, second=0, microsecond=0) - now).total_seconds() % 86400) + 60
+        return ((now.replace(hour=day, minute=0, second=0, microsecond=0) - now).total_seconds() % 86400) + 60
     if m := re.search(r"(?i)(?:retry|try again)[^\d\n]{0,20}(\d+(?:\.\d+)?)\s*(ms|s|m|h)", why):
         return max(5, float(m[1]) * unit[m[2]]) + 2
     return None
@@ -192,7 +225,7 @@ class Models:
 
     def look(self) -> None:
         """The models that are ready now. The gateway leaves a used-up one out until its day begins; who was there once stays in our list and only rests."""
-        said = []
+        said, wrong = [], 0
         for n, e in enumerate(self.ends):
             ids = e.get("models")
             if ids and e.get("small"):
@@ -201,20 +234,25 @@ class Models:
                 self.extra += [self.name(n, m) for m in ids if self.name(n, m) not in self.extra]
             else:
                 try:
-                    with urllib.request.urlopen(urllib.request.Request(e["base_url"] + "/models?available=true", headers={"Authorization": "Bearer " + str(e.get("key", ""))}), timeout=60) as r:
-                        ids = [str(m["id"]) for m in json.loads(r.read())["data"]]
-                except (OSError, ValueError, KeyError) as x:
-                    said.append(f"list {n + 1} of the free models does not answer ({str(x)[:80]})")
+                    with urllib.request.urlopen(urllib.request.Request(e.get("list") or e["base_url"] + "/models", headers=headed(e)), timeout=60) as r:
+                        d = json.loads(r.read())
+                    ids = [str(m["name"] if "result" in d else m["id"]).removeprefix("models/") for m in (d["result"] if "result" in d else d["data"])]
+                    ids = [m for m in ids if re.search(e.get("free", ""), m)]
+                except (OSError, ValueError, KeyError, TypeError) as x:
+                    bad = getattr(x, "code", 0) in (400, 401, 403)
+                    wrong += bad
+                    said.append(f"{e.get('who') or f'list {n + 1} of the free models'} does not answer ({str(x)[:80]})" + (": its key is wrong or switched off" if bad else ""))
                     continue
             self.there |= {self.name(n, m): (n, m) for m in ids if not NEVER.search(m)}
         if said:
             print("; ".join(said), flush=True)
         if not set(self.there) - self.aide:
+            if wrong and wrong == sum(not e.get("small") and e.get("who") != "ovh" for e in self.ends):
+                raise End(2, "no key is accepted: they are wrong or switched off. guide/free_keys.md tells how they are made.")
             raise End(75, "the free quota is used up: no free model is ready", time.time() + 3600)
 
-    @staticmethod
-    def name(n: int, m: str) -> str:
-        return m if n == 0 else f"{m}@{n + 1}"
+    def name(self, n: int, m: str) -> str:
+        return m if n == 0 else f"{m}@{self.ends[n].get('who') or n + 1}"
 
     def order(self, role: str, pics: bool, size: int) -> tuple[list[str], list[str]]:
         """(who is asked, who is asked only when none of those is back soon). Small questions go to the small models first, so the best quota is kept; Flash-Lite writes and judges only as the last one
@@ -266,14 +304,14 @@ class Models:
         body = {"model": mid, "messages": [{"role": "user", "content": [{"type": "text", "text": text}, *see] if see else text}], "temperature": .5, "max_tokens": min(ROOM[role], k.get("room", 10**6))} | ({"response_format": {"type": "json_object"}} if mode else {}) | ({"reasoning_effort": "none"} if m in self.aide else {})
         c = self.st.setdefault("count", {}).setdefault(step, {"calls": 0, "in": 0, "out": 0, "seconds": 0, "refused": {}})
         try:
-            req = urllib.request.Request(e["base_url"] + "/chat/completions", data=json.dumps(body).encode(), method="POST", headers={"Content-Type": "application/json", "Authorization": "Bearer " + str(e.get("key", ""))})
+            req = urllib.request.Request(e["base_url"] + "/chat/completions", data=json.dumps(body).encode(), method="POST", headers=headed(e))
             with urllib.request.urlopen(req, timeout=max(30, min(600, self.last - time.time()))) as r:
                 d = json.loads(r.read())
             said, use = str(d["choices"][0]["message"].get("content") or ""), d.get("usage") or {}
             if not re.sub(r"<think>.*?</think>", "", said, flags=re.DOTALL).strip():
                 raise ValueError("an empty answer")
         except urllib.error.HTTPError as x:
-            why = f"HTTP {x.code} " + x.read()[:1500].decode("utf-8", "replace") + (f" retry after {x.headers['Retry-After']} s" if str(x.headers.get("Retry-After") or "").isdigit() else "")
+            why = f"HTTP {x.code} " + x.read()[:6000].decode("utf-8", "replace") + (f" retry after {x.headers['Retry-After']} s" if str(x.headers.get("Retry-After") or "").isdigit() else "")
         except (OSError, ValueError, KeyError, IndexError, TypeError) as x:
             why = f"{type(x).__name__}: {x}"
         else:
@@ -292,7 +330,15 @@ class Models:
     def refused(self, m: str, why: str, size: int, pics: bool, mode: bool) -> None:
         k, code = self.knows(m), int((re.match(r"HTTP (\d+)", why) or (0, 0))[1])
         low = why.lower()
-        if m in self.aide:      # it still loads, or the drawing needs the machine: later again
+        e = self.ends[self.there[m][0]]
+        mates = [x for x, (n, _) in self.there.items() if n == self.there[m][0]]
+        if code == 401 and e.get("who"):      # one key, one answer for all its models
+            self.gone |= set(mates)
+        elif code == 429 and re.search(r"\blimit: 0\b", why):      # Google's word for: this model is not free
+            self.gone.add(m)
+        elif code in (402, 429) and e.get("one") and PER_DAY.search(why):
+            self.rest |= dict.fromkeys(mates, time.time() + told_rest(why, e["day"]))
+        elif m in self.aide:      # it still loads, or the drawing needs the machine: later again
             self.rest[m] = time.time() + 300
         elif mode and "response_format" in why:      # the gateway says it with 429 too
             k["no_json_mode"] = True
@@ -306,7 +352,7 @@ class Models:
             self.gone.add(m)
         else:
             self.misses[m] = self.misses.get(m, 0) + 1
-            self.rest[m] = time.time() + (told_rest(why) or (60, 120, 300, 600)[min(self.misses[m], 4) - 1])
+            self.rest[m] = time.time() + (told_rest(why, e.get("day", None if e.get("who") else 8)) or (60, 120, 300, 600)[min(self.misses[m], 4) - 1])
         print(f"  {m} refused: {why[:110]}", flush=True)
 
     def distrust(self, m: str, pics: bool = False) -> None:

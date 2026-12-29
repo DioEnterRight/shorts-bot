@@ -85,17 +85,14 @@ jobs:
         run: |
           gh run download "$OPEN" -R "$GITHUB_REPOSITORY" -n free-video-state -D "$RUNNER_TEMP/state"
           cd "$RUNNER_TEMP/studio" && python free_run.py --unpack "$RUNNER_TEMP/state/state.tgz"
-      - name: Start the free models
+      - name: A small model on this machine, for the small questions
         if: steps.find.outputs.go == 'yes'
-        env:
-          FREE_KEYS: ${{ secrets.FREE_KEYS }}
-        run: |
-          bash "$SKILL/github/start_free_models.sh"
-          bash "$SKILL/github/start_local_model.sh" || true      # a helper only: without it the video goes on all the same
+        run: bash "$SKILL/github/start_local_model.sh" || true      # a helper only: without it the video goes on all the same
       - name: Make the video
         id: make
         if: steps.find.outputs.go == 'yes'
         env:
+          FREE_KEYS: ${{ secrets.FREE_KEYS }}      # guide/free_keys.md
           FREE_MINUTES: "300"      # the job may live 355: setting up, packing and sending need the rest
           NEW: ${{ steps.find.outputs.new }}
           TOPIC: ${{ inputs.topic }}
