@@ -1663,6 +1663,12 @@
       "video_id": "GBRdcQVX9HI",
       "local_id": "20261229-010638-en-the-pet-rock",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-29T01:55:30+00:00",
+      "video_id": "kecbq4GIsPI",
+      "local_id": "20261229-034622-en-the-what-the-hell-effect-and",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2773,6 +2779,10 @@
     {
       "ts": "2026-12-28T23:32:47+00:00",
       "local_id": "20261229-010638-en-the-pet-rock"
+    },
+    {
+      "ts": "2026-12-29T01:55:30+00:00",
+      "local_id": "20261229-034622-en-the-what-the-hell-effect-and"
     }
   ],
   "attempts": [
@@ -4160,6 +4170,11 @@
       "ts": "2026-12-28T23:32:47+00:00",
       "local_id": "20261229-010638-en-the-pet-rock",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-29T01:55:30+00:00",
+      "local_id": "20261229-034622-en-the-what-the-hell-effect-and",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4293,5 +4308,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-29T01:46:37+00:00"
+  "last_reconcile": "2026-12-29T01:55:30+00:00"
 }

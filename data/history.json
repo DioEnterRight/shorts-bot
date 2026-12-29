@@ -6967,7 +6967,8 @@
       "ig_state": "posted",
       "yt_video_id": "7RSZOXjRHio",
       "yt_state": "posted",
-      "published_at": "2026-12-15T07:24+05:30"
+      "published_at": "2026-12-15T07:24+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261215-062036-en-the-nickel-that-costs-more-t",
@@ -11538,12 +11539,15 @@
         "ending": "you_lesson"
       },
       "tag": "vid-20261229-034622-en-the-what-the-hell-effect-and",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-29T04:44+05:30",
       "slot": "2026-12-29 07:12",
       "ig_media_id": "17925643494239822",
       "ig_link": "https://www.instagram.com/reel/Dhg7cAryXv8/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "kecbq4GIsPI",
+      "yt_state": "posted",
+      "published_at": "2026-12-29T07:25+05:30"
     },
     {
       "id": "20261229-045949-en-the-first-scanned-barcode",
