@@ -107,3 +107,17 @@ def test_a_line_without_a_camera_opens_the_camera_step_again(tmp_path):
     assert space["passed"](tmp_path, "camera")
     put("lines.json", {"lines": [{"id": "l1"}, {"id": "l2"}]})
     assert not space["passed"](tmp_path, "camera")
+
+
+def test_a_wrong_count_of_roman_words_shows_each_word_beside_its_partner(tmp_path):
+    """29 Dec, free Hindi run: told only "l3 (14 for 13)", the model counted wrong ten times and the video ended at the script."""
+    from itertools import zip_longest
+    code = (SRC / "studio.py").read_text(encoding="utf-8")
+    box = {"Path": Path, "zip_longest": zip_longest, "LANG": "hi", "load": lambda p: json.loads(p.read_text(encoding="utf-8")) if p.exists() else None}
+    exec(code[code.index("def script_form("):code.index("def ep_of(")], box)  # noqa: S102 - our own function
+    write = lambda roman: (tmp_path / "lines.json").write_text(json.dumps({"lang": "hi", "lines": [{"id": "l1", "text": "एक दिन", "roman": "ek din"}, {"id": "l3", "text": "घड़ी चायवाले को मिली", "roman": roman}]}, ensure_ascii=False), encoding="utf-8")
+    write("ghadi chai wale ko mili")
+    said = box["script_form"](tmp_path)
+    assert "2 चायवाले = chai, 3 को = wale" in said and "5 (nothing) = mili" in said and "l1" not in said
+    write("ghadi chaiwale ko mili")
+    assert box["script_form"](tmp_path) == ""

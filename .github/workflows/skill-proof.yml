@@ -5,6 +5,7 @@ name: Skill proof
 #   buyer  the four zip files on machines that never see this repository (Windows, macOS, Linux): setup, then every step after the camera plan (sz/ours/skills/BUYER_TEST.md)
 #   listen which free listener hears a right voice as right (listen_proof.py)
 #   free   a free model works through a free skill: up to the look picture (sz/ours/skills/free_proof.py); free-hindi or free-english = one language alone
+#   gate   which models the free gateway really has today, and its time limit (gate_proof.sh)
 #   craft  the same topics written with and without the story craft, read blind (craft_proof.py)
 #   odd    pictures that look impossible: does the judge know when they are meant (odd_proof.py)
 #   film   Claude makes one whole short with the Claude English skill; the processor draws, so the drawings are small (stated in the result)
@@ -353,6 +354,23 @@ jobs:
             ${{ runner.temp }}/studio/org/ws/qc/**/*.json*
           if-no-files-found: ignore
           retention-days: 14
+
+  gate:    # what the free gateway gives today: the pinned image beside the newest one (sz/ours/skills/gate_proof.sh)
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'gate')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt && python sz/ours/skills/build.py --out "$RUNNER_TEMP/dist" --only org-free-hindi
+      - env:
+          FREE_KEYS: ${{ secrets.FREELLMAPI_KEYS }}
+        run: bash sz/ours/skills/gate_proof.sh "$RUNNER_TEMP/dist/org-free-hindi/github/start_free_models.sh"
 
   small:   # can a small model that runs on the machine itself answer the small questions of the free runner? (planted faults, sz/ours/skills/small_proof.py)
     needs: plan

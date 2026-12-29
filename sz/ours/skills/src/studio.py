@@ -34,6 +34,7 @@ import shutil
 import subprocess
 import sys
 import time
+from itertools import zip_longest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -118,8 +119,11 @@ def script_form(ep: Path) -> str:
     p = j.get("pauses") or {}
     if not isinstance(p, dict) or not all(isinstance(v, (int, float)) for v in p.values()):
         return '"pauses" is {"<line id>": <seconds, a number>}'
-    if LANG == "hi" and (odd := [f"{x['id']} ({len(str(x.get('roman') or '').split())} for {len(x['text'].split())})" for x in rows if len(str(x.get("roman") or "").split()) != len(x["text"].split())]):
-        return '"roman" has exactly one word for each Devanagari word; not so in ' + ", ".join(odd)
+    if LANG == "hi" and (odd := [x for x in rows if len(str(x.get("roman") or "").split()) != len(x["text"].split())]):
+        # word beside word: on 29 Dec a free model was told only "14 for 13", counted wrong ten times and never found the one word
+        beside = lambda x: f"{x['id']}: " + ", ".join(f"{n} {a or '(nothing)'} = {b or '(nothing)'}" for n, (a, b) in enumerate(zip_longest(x["text"].split(), str(x.get("roman") or "").split()), 1))
+        return ('"roman" has exactly one word for each Devanagari word (split at the spaces). Below each word stands beside its partner: find the first pair that does not say the same, and there join or part the '
+                "Roman word as the Devanagari is written. " + "; ".join(map(beside, odd[:4])) + (f"; and {len(odd) - 4} more lines" if len(odd) > 4 else ""))
     return ""
 
 
