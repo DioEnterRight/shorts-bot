@@ -11718,6 +11718,32 @@
       "tag": "vid-20261229-160228-hi-newspaper-raddi-turned-into",
       "status": "queued",
       "created": "2026-12-29T17:54+05:30"
+    },
+    {
+      "id": "20261229-175626-en-why-cinema-popcorn-is-so-exp",
+      "title": "Why the Cinema Makes Money on Popcorn",
+      "topic": "Why cinema popcorn is so expensive",
+      "canonical_en": "Why does movie theater popcorn cost so much, and how does the theater earn more on snacks than on tickets?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "The cinema earns more from your popcorn than from your ticket.",
+      "duration": 67.05,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_numbers",
+        "structure": "versus",
+        "hook": "result_first",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "tag": "vid-20261229-175626-en-why-cinema-popcorn-is-so-exp",
+      "status": "queued",
+      "created": "2026-12-29T20:18+05:30"
     }
   ],
   "version": 2,

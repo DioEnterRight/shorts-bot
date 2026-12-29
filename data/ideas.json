@@ -6033,6 +6033,24 @@
       "video_id": "20261229-160228-hi-newspaper-raddi-turned-into",
       "status": "produced",
       "created": "2026-12-29T17:54+05:30"
+    },
+    {
+      "canonical_en": "Why does movie theater popcorn cost so much, and how does the theater earn more on snacks than on tickets?",
+      "question": "Why is cinema popcorn so expensive?",
+      "hook": "The cinema earns more from your popcorn than from your ticket.",
+      "angle": "Follows one ticket sale split with the film studio, then one bucket of popcorn that costs pennies. It shows the split as coins moving between two hands.",
+      "variants": {
+        "perspective": "the_numbers",
+        "structure": "versus",
+        "hook": "result_first",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261229-175626-en-why-cinema-popcorn-is-so-exp",
+      "status": "produced",
+      "created": "2026-12-29T20:18+05:30"
     }
   ],
   "backlog": [
@@ -7545,6 +7563,43 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-28T21:25+05:30"
+    },
+    {
+      "canonical_en": "Why does a gas pump put a hold of $100 or more on your card when you only buy $30 of fuel?",
+      "title": "The Money That's Gone But Not Spent",
+      "question": "Why does your bank take $100 for a $30 tank of gas?",
+      "hook": "The pump took a hundred dollars and charged you thirty.",
+      "angle": "Tells the story of a pump that can't know the price in advance, so the bank 'holds' money like a coat-check ticket. It explains the 'pending' line in a bank app.",
+      "why_care": "You have seen the missing balance and wondered where your money went.",
+      "payoff": "Your money was never gone, only held until the pump said the final price.",
+      "visual_moments": [
+        "a pump showing a $100 hold beside the card",
+        "a bank vault sliding a $70 slice back out after the fill",
+        "a split screen of 'pending' and 'posted' receipts"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "Money Mechanics",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "why_mechanism",
+        "hook": "you_did_this",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "research_basis": "evergreen; card pre-authorizations at fuel pumps are widely documented, and amounts and release times vary by bank and region.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-29T20:18+05:30"
     }
   ]
 }
