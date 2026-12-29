@@ -1,0 +1,86 @@
+{
+ "id": "fishing_boat",
+ "stage": "final",
+ "module_sha": "d74d635c7a381141",
+ "film_sha": "16295a29b18846ba",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "d74d635c7a381141+16295a29b18846ba+final",
+  "sight": "3478",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The wheelhouse door (strips 19.5-22 s) swings about its hinges on the aft edge, with the glazed door staying a solid slab, and ends near 95 deg. The side windows go down into the wall (pairs: the sash drops, sky shows below it). The engine hatch (40.5-42.5 s) lifts and leans on the aft wall. The hold hatch lids tip over onto their coaming, the store hatch lays over, and the companion doors swing on hinges while the slide pushes forward. None of these slide, shrink or vanish.",
+   "2": "There is a real inside in each case. Wheelhouse: stool, wheel, side window, cup. Engine room: a ladder going down, hull frames, a fuel tank on a post, the green engine, a workbench with a vice, oil can and spanner rack, and the switchboard with gauges. Hold: slatted pound boards and fish boxes. Forecastle: bunks with mattresses, ladder, shelf with cup, clock and book, stove with embers, cupboard with bottle, mugs and a red tin. Nothing is empty or flat.",
+   "3": "No tear or missing face. The only see-through gap is the rectangular propeller aperture in the red hull (8-14 s). Its edges are clean, grass shows through it, the timber is cut straight and the blades are clear of it. That is a real open part of the design. The dark diagonal across the upper blade in the propeller pair is a hull shadow, as the maker says. At phone size it can read as a crack in the blade. Nothing passes through anything else, and the doors and lids clear their frames as they move.",
+   "4": "Yes for the doors, hatches, hold, engine room and forecastle: lit, in focus and unobstructed. The two small switches (cabin light, lantern, last two cells of pairs2) are dark and soft, but they are tiny parts and the turn can still be seen.",
+   "5": "No pair is wrong for the type. Hinged parts turn about a hinge: the wheelhouse door, the skylight lids, the hold lids, the store hatch, the companion doors, the stove door, the cupboard door, and the engine hatch which leans at 91 deg. The companion slide, bunk drawer and pound board slide, as they should. The wheel, rudder, boom, levers, valves, vice handle and knife switch all move plausibly. Two pairs hardly show their motion: the propeller and flywheel (0-340 deg ends almost where it started). The machine check covers those.",
+   "6": "None found. There is no floating part and no flat picture standing in for a part. The lifted hatch lids lean on their frames, and the shores and rudder sit against the hull. The only gap is the propeller aperture, which is judged OK in answer 3. The dark channel at the bottom of the forecastle floor (68-71.5 s) reads as the keel/bilge gap between frames, not a hole in a face.",
+   "7": "side_by_side.jpg was not among the files, so I cannot compare it and will not invent a verdict. By itself the model looks well made. It has bevelled timber, planked hull and deck, bolts on the engine, a carved wheel, and a full set of frames and fittings inside. The soft spots are the lumpy low-poly white mattresses in the forecastle (64-66 s) and the very dark switch knobs.",
+   "8": "The pictures support the maker's word. The bow is on the right at 0-1 s. The stern is pointed with the rudder hung outside it (9-13 s). The propeller has two blades, with the timber cut straight and clear of them. The hull frames show in the engine room and forecastle. The winch has no chain and its drum and gears stack on a shaft. The hold lids lean on their frames. The wheelhouse side windows go down into the wall. The shores lean on the hull. The net lies as a heap (18-19 s). The one thing I cannot confirm is the rusty bulb on top of the single tall cylinder: no frame shows the engine top, only a dark cap at the edge (49.5-59 s). Nothing else is left unexplained."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "8.0-8.5 s, propeller pair",
+    "what": "The straight dark shadow across the upper propeller blade can read as a cut at phone size. The maker explains it as the hull's shadow.",
+    "fix": "Optional: soften or move the shadow if the propeller is shown close up."
+   },
+   {
+    "severity": "note",
+    "time": "49.5-59 s",
+    "what": "The engine top and rusty iron bulb are never fully in frame, so the maker's claim cannot be checked. The bulb is marked [A], not sourced.",
+    "fix": "Optional: add one full-height view of the engine."
+   },
+   {
+    "severity": "note",
+    "time": "64-66 s",
+    "what": "The forecastle mattresses look lumpy and low-poly next to the rest of the detail.",
+    "fix": "Optional polish: a smoother bedding surface."
+   },
+   {
+    "severity": "note",
+    "time": "pairs2, last row",
+    "what": "The cabin light and lantern switch cells are dark and blurry.",
+    "fix": "Optional: more light on those close-ups."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs1.jpg",
+  "motion_pairs2.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "strip4.jpg",
+  "strip5.jpg",
+  "t01.62.jpg",
+  "t04.88.jpg",
+  "t08.12.jpg",
+  "t11.38.jpg",
+  "t14.62.jpg",
+  "t17.88.jpg",
+  "t21.12.jpg",
+  "t24.38.jpg",
+  "t27.62.jpg",
+  "t30.88.jpg",
+  "t34.12.jpg",
+  "t37.38.jpg",
+  "t40.62.jpg",
+  "t43.88.jpg",
+  "t47.12.jpg",
+  "t50.38.jpg",
+  "t53.62.jpg",
+  "t56.88.jpg",
+  "t60.12.jpg",
+  "t63.38.jpg",
+  "t66.62.jpg",
+  "t69.88.jpg",
+  "t73.12.jpg",
+  "t76.38.jpg"
+ ]
+}

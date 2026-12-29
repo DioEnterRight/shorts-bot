@@ -1,0 +1,38 @@
+free: /^fuel lever \(in fishing boat\)$/ 34.15–35.05 · the full-model test works 'fuel lever' by itself
+  free: /^fishing boat$/ 56.8–57.699999999999996 · the full-model test works 'flywheel' by itself
+  free: /^flywheel \(in fishing boat\)$/ 56.8–57.699999999999996 · the full-model test works 'flywheel' by itself
+  free: /^fishing boat$/ 8.05–8.950000000000001 · the full-model test works 'propeller' by itself
+  free: /^propeller \(in fishing boat\)$/ 8.05–8.950000000000001 · the full-model test works 'propeller' by itself
+  free: /^fishing boat$/ 27.55–28.45 · the full-model test works 'winch shaft' by itself
+  free: /^winch shaft \(in fishing boat\)$/ 27.55–28.45 · the full-model test works 'winch shaft' by itself
+  free: /^fishing boat$/ 24.3–25.2 · the full-model test works 'winch clutch lever' by itself
+  free: /^winch clutch lever \(in fishing boat\)$/ 24.3–25.2 · the full-model test works 'winch clutch lever' by itself
+  free: /^fishing boat$/ 28.05–28.95 · the full-model test works 'winch brake lever' by itself
+  free: /^winch brake lever \(in fishing boat\)$/ 28.05–28.95 · the full-model test works 'winch brake lever' by itself
+  free: /^fishing boat$/ 4.05–4.95 · the full-model test works 'boom' by itself
+  free: /^boom \(in fishing boat\)$/ 4.05–4.95 · the full-model test works 'boom' by itself
+  free: /^fishing boat$/ 14.8–15.700000000000001 · the full-model test works 'deck pump handle' by itself
+  free: /^deck pump handle \(in fishing boat\)$/ 14.8–15.700000000000001 · the full-model test works 'deck pump handle' by itself
+  free: /^fishing boat$/ 60.05–60.949999999999996 · the full-model test works 'knife switch' by itself
+  free: /^knife switch \(in fishing boat\)$/ 60.05–60.949999999999996 · the full-model test works 'knife switch' by itself
+  free: /^fishing boat$/ 45.05–45.949999999999996 · the full-model test works 'fuel valve' by itself
+  free: /^fuel valve \(in fishing boat\)$/ 45.05–45.949999999999996 · the full-model test works 'fuel valve' by itself
+  free: /^fishing boat$/ 47.8–48.699999999999996 · the full-model test works 'cooling water valve' by itself
+  free: /^cooling water valve \(in fishing boat\)$/ 47.8–48.699999999999996 · the full-model test works 'cooling water valve' by itself
+  free: /^fishing boat$/ 44.8–45.699999999999996 · the full-model test works 'fuel pump lever' by itself
+  free: /^fuel pump lever \(in fishing boat\)$/ 44.8–45.699999999999996 · the full-model test works 'fuel pump lever' by itself
+  free: /^fishing boat$/ 52.3–53.199999999999996 · the full-model test works 'vice handle' by itself
+  free: /^vice handle \(in fishing boat\)$/ 52.3–53.199999999999996 · the full-model test works 'vice handle' by itself
+  free: /^fishing boat$/ 62.15–63.05 · the full-model test works 'pound board' by itself
+  free: /^pound board \(in fishing boat\)$/ 62.15–63.05 · the full-model test works 'pound board' by itself
+  free: /^fishing boat$/ 74.75–75.65 · the full-model test works 'bunk drawer' by itself
+  free: /^bunk drawer \(in fishing boat\)$/ 74.75–75.65 · the full-model test works 'bunk drawer' by itself
+  free: /^fishing boat$/ 75.5–76.4 · the full-model test works 'stove door' by itself
+  free: /^stove door \(in fishing boat\)$/ 75.5–76.4 · the full-model test works 'stove door' by itself
+  free: /^fishing boat$/ 72.55–73.45 · the full-model test works 'cupboard door' by itself
+  free: /^cupboard door \(in fishing boat\)$/ 72.55–73.45 · the full-model test works 'cupboard door' by itself
+  free: /^fishing boat$/ 39.05–39.949999999999996 · the full-model test works 'cabin light switch' by itself
+  free: /^cabin light switch \(in fishing boat\)$/ 39.05–39.949999999999996 · the full-model test works 'cabin light switch' by itself
+  free: /^fishing boat$/ 39.3–40.199999999999996 · the full-model test works 'lantern switch' by itself
+  free: /^lantern switch \(in fishing boat\)$/ 39.3–40.199999999999996 · the full-model test works 'lantern switch' by itself
+STAGECHECK: pass (no findings)

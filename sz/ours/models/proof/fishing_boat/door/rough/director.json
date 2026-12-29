@@ -1,45 +1,45 @@
 {
  "id": "fishing_boat",
  "stage": "rough",
- "module_sha": "68a7e7c034edf021",
+ "module_sha": "d74d635c7a381141",
  "film_sha": "16295a29b18846ba",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "68a7e7c034edf021+16295a29b18846ba+rough",
-  "sight": "8146",
+  "film_sha": "d74d635c7a381141+16295a29b18846ba+rough",
+  "sight": "9575",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The wheelhouse door (20.25 s) swings out about its side hinges and keeps its shape. The skylight lids lift on hinges. The hold hatch lids tip over the coaming and lean on it. The engine hatch lifts and leans on the aft wall. The store hatch lays over. The companion doors swing on hinges and the slide moves forward. The stove, cupboard and bunk drawer all work. Nothing slides, shrinks or vanishes.",
-   "2": "Real, differently shaped things at different depths. Wheelhouse: steering wheel, levers on their box, and the chart table through the glazed door. Engine hatch: a ladder and the deck below. Hold: frames, a floor board and sacks or ballast. Engine room: the green single cylinder, flywheel, red valve wheels, pipes, a toolbox with hammer, and the ribs and planking of the hull. Forecastle: ladder, shelf with mug, clock and book, cupboard with mugs, bottle and red box, stove with kettle, boots, a sack and striped bunks.",
-   "3": "No hole or tear in a solid part. The gap under the bulwark is the scupper gap the maker names. The propeller aperture in the stern (8.1 s, 11.4 s) shows grass through clean edges, as on the real type. The skylight, hold and store hatch openings are real open parts with a visible inside. I saw no clipping while parts move.",
-   "4": "Yes. The openings are lit and in focus: the door at 20 s, the hold at 30.9 s, the engine room at 43.9 s and the forecastle at 56.9 s. The knife switch cell in motion_pairs1 is dark and small, and the forecastle ladder shot is dim, but both are readable.",
-   "5": "None wrong. Hinged parts rotate: the doors, lids, rudder, boom and pump handle. Levers pivot. Valve wheels, flywheel, winch shaft and propeller turn about their axes. The propeller blades turn on the hub, as the maker says. The drawer and the pound board slide, as they should. The two side-window cells barely differ at rest and moved, so the lowering into the wall is hard to see (see note).",
-   "6": "No flat picture stands in for a part. Nothing floats or passes through another part. The stern aperture, the bulwark foot gap and the open hatches are real design. The hull planks, frames and deck read as solid.",
-   "7": "Not checked: no side_by_side.jpg was supplied among the images. From the stills alone, the hull has smooth planked curves, the hardware is bevelled, and the inside has a believable level of detail. Nothing is clearly worse.",
-   "8": "The pictures match the maker's word, and I found nothing it leaves unexplained. The bow is on the right with a pointed hull, and the rudder hangs outside the stern (11.4 s). There are two propeller blades (8.1 s, 11.4 s). The shores lean on the hull (1.6 s, 4.9 s). The bulwark has a gap at its foot (4.9 s). The hatch lids lean on the coaming (pairs sheet). The winch shaft is upright, and the frames show below deck (43.9 s, 56.9 s). The net heap and the wheelhouse side windows set into the wall are visible and consistent."
+   "1": "Yes. In the motion pairs the wheelhouse door swings about its side hinges, with the hinge hardware visible. The companion doors swing on their black strap hinges. The cupboard door swings about its left edge (t73.12). The stove door and the skylight lids turn about their edges. The hold hatch lids tip over onto the coaming. The engine hatch lifts and leans back. The side windows lower into the wall, as the maker says. Nothing slides, shrinks or vanishes. I opened only 9 of the 27 timeline stills, so the rest of this rests on the two motion_pairs sheets.",
+   "2": "Wheelhouse (t60/t08): wheel on a timber pedestal, compass box, binnacle shelf with binoculars and a book, pitch and fuel levers on a stand, stool. Engine room (t34, t47, t60): green engine with flywheel, pipes, a brass valve with a red wheel, a battery box with three cells, oak hull frames and ribs. Hatch below the engine hatch: a ladder. Cabin (t73): cupboard with a teal bottle, a red tin, a loaf and mugs; a bunk with striped bedding; a ladder; a stove with glowing coals; a bunk drawer with bedding. Every room has its own shapes at different depths.",
+   "3": "I found no hole, torn face or part passing through another in the stills I opened. The propeller opening in the red stern shows grass through it with clean straight timber edges, and the blades clear it (t08.12). This is a real open part of the design. The gap under the bulwark is the maker's freeing port and shows deck behind it with clean edges. The hull frames and the open hatch interiors are lit and look solid.",
+   "4": "Yes. The door opening shows the wheel and the cabin through the glass. The engine room, the cabin cupboard, the stove fire, the drawer and the hatches are all lit and readable. The tiny switch close-ups are dark and murky, but they are small details, so I made that a note.",
+   "5": "I found none wrong. The hinged parts rotate and don't slide. The levers pivot about their bases. The wheels spin. The boom swings out. The pump handle pivots. The rudder swings about its post. The propeller turns on its hub. The slide and pound board translate, which is right for a sliding part. The 30-degree steering wheel and winch shaft pairs show only a small turn, which is fine for a round part. The flywheel turns, though its pair is hard to tell apart; that is a note.",
+   "6": "None found. There is no flat picture standing in for a part and nothing floats. The lantern on its bracket, the shores leaning on the hull and the fender hanging on its line all sit on their supports. The see-through gaps (propeller aperture, freeing ports, open hatches, door glass) are real design openings with clean edges.",
+   "7": "There is no side_by_side.jpg in my list, so I could not compare it. I cannot judge this question. As a note, the shapes, bevels, planking and wood grain, the cast metal and the interior detail all look well made against the look pack. The hull is rendered, not flat cartoon, but that is the library model style.",
+   "8": "The pictures match the maker's word. The bow is on the right with a pointed end and the rudder hangs outside the stern. The propeller has two blades and clears its opening. The frames show in the rooms below. One window sits low in the wheelhouse wall. The shores lean against the hull and the bulwark has a gap at its foot. Nothing is left unexplained. I did not see the single tall cylinder engine, the winch's upright shaft, the net heap or the forecastle floor in the stills I opened. I did not dispute them, but I did not confirm them either."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "pairs 2-3",
-    "what": "The side window right and left pairs show almost no difference between rest and moved, so the pane lowering into the wall is hard to read.",
-    "fix": "Optional: use a tighter crop or a darker backdrop so the pane's travel shows."
+    "time": "cabin light and lantern switch pairs",
+    "what": "The close-ups are dark and low contrast, so the knob turn is hard to read.",
+    "fix": "Optional: light these two details more."
    },
    {
     "severity": "note",
-    "time": "pairs 1, last cell",
-    "what": "The knife switch cell is very dark and small.",
-    "fix": "Optional: light it better."
+    "time": "flywheel pair",
+    "what": "The rest and moved cells look almost identical, so a viewer cannot read the turn.",
+    "fix": "Optional: pick a moved angle with a visible mark."
    },
    {
     "severity": "note",
-    "time": "8.1 s",
-    "what": "The propeller aperture is a plain rectangular cut in the stern, which looks a little flat.",
-    "fix": "Optional: round the edges of the cut."
+    "time": "all",
+    "what": "side_by_side.jpg was not in the files, so question 7 is unanswered.",
+    "fix": "None needed from the builder."
    }
   ],
   "fixes": []

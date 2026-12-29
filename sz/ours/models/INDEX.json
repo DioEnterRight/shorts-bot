@@ -19505,7 +19505,88 @@
     "blend/boat_fishing_blue"
    ],
    "budget": "A vehicle seen close, with its inside: 150,000 triangles, 30,000 more for each of two sections past the second = under 210,000.",
-   "grips": [],
+   "grips": [
+    {
+     "name": "wheelhouse door handle",
+     "part": "wheelhouse door",
+     "kind": "pull",
+     "at": {
+      "x": -2.455,
+      "y": 3.55,
+      "z": 0.841
+     }
+    },
+    {
+     "name": "steering wheel rim",
+     "part": "steering wheel",
+     "kind": "bar",
+     "along": [
+      0,
+      1,
+      0
+     ],
+     "palm": [
+      1,
+      0,
+      -0.3
+     ],
+     "at": {
+      "x": -1.9,
+      "y": 3.45,
+      "z": 0.34
+     }
+    },
+    {
+     "name": "pitch lever knob",
+     "part": "pitch lever",
+     "kind": "knob",
+     "at": {
+      "x": -1.937,
+      "y": 3.315,
+      "z": 0.36
+     }
+    },
+    {
+     "name": "hold hatch ring",
+     "part": "hold hatch lid right",
+     "kind": "pull",
+     "at": {
+      "x": 0.946,
+      "y": 3.07,
+      "z": 0.34
+     }
+    },
+    {
+     "name": "winch clutch lever grip",
+     "part": "winch clutch lever",
+     "kind": "bar",
+     "along": [
+      0,
+      1,
+      0
+     ],
+     "palm": [
+      1,
+      0,
+      0
+     ],
+     "at": {
+      "x": -0.166,
+      "y": 3.285,
+      "z": 0.275
+     }
+    },
+    {
+     "name": "deck pump grip",
+     "part": "deck pump handle",
+     "kind": "bar",
+     "at": {
+      "x": -4.015,
+      "y": 3.26,
+      "z": -1.24
+     }
+    }
+   ],
    "film": {
     "set": "meadow",
     "at": [
@@ -19558,7 +19639,463 @@
     ]
    },
    "glb": "sz/ours/models/glb/fishing_boat.glb",
-   "triangles": null
+   "triangles": null,
+   "poly": 209760,
+   "size_m": [
+    12.5139,
+    8.106,
+    5.0084
+   ],
+   "sections": [
+    "wheelhouse",
+    "engine room",
+    "fish hold",
+    "forecastle"
+   ],
+   "opens": [
+    {
+     "name": "wheelhouse door",
+     "part": "wheelhouse door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       95
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "side window right",
+     "part": "side window right",
+     "kind": "push",
+     "motion": "let down",
+     "limits": {
+      "m": [
+       0,
+       0.6
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "side window left",
+     "part": "side window left",
+     "kind": "push",
+     "motion": "let down",
+     "limits": {
+      "m": [
+       0,
+       0.6
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "engine hatch",
+     "part": "engine hatch",
+     "kind": "hinge",
+     "motion": "lifted, leans on the aft wall",
+     "limits": {
+      "deg": [
+       0,
+       91
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "skylight lid right",
+     "part": "skylight lid right",
+     "kind": "hinge",
+     "motion": "lifted",
+     "limits": {
+      "deg": [
+       0,
+       62
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "skylight lid left",
+     "part": "skylight lid left",
+     "kind": "hinge",
+     "motion": "lifted",
+     "limits": {
+      "deg": [
+       0,
+       62
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "hold hatch lid right",
+     "part": "hold hatch lid right",
+     "kind": "turn",
+     "motion": "tipped over the coaming, leans on it",
+     "limits": {
+      "deg": [
+       0,
+       207
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "hold hatch lid left",
+     "part": "hold hatch lid left",
+     "kind": "turn",
+     "motion": "tipped over the coaming, leans on it",
+     "limits": {
+      "deg": [
+       0,
+       207
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "store hatch",
+     "part": "store hatch",
+     "kind": "hinge",
+     "motion": "laid over",
+     "limits": {
+      "deg": [
+       0,
+       178
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "companion slide",
+     "part": "companion slide",
+     "kind": "push",
+     "motion": "pushed forward",
+     "limits": {
+      "m": [
+       0,
+       0.36
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "companion door right",
+     "part": "companion door right",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "companion door left",
+     "part": "companion door left",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "steering wheel",
+     "part": "steering wheel",
+     "kind": "turn",
+     "motion": "turns the rudder",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rudder",
+     "part": "rudder",
+     "kind": "turn",
+     "motion": "steers",
+     "limits": {
+      "deg": [
+       0,
+       35
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "pitch lever",
+     "part": "pitch lever",
+     "kind": "turn",
+     "motion": "ahead to astern",
+     "limits": {
+      "deg": [
+       0,
+       55
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "fuel lever",
+     "part": "fuel lever",
+     "kind": "turn",
+     "motion": "slow to full",
+     "limits": {
+      "deg": [
+       0,
+       50
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "flywheel",
+     "part": "flywheel",
+     "kind": "turn",
+     "motion": "runs",
+     "limits": {
+      "deg": [
+       0,
+       340
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "propeller",
+     "part": "propeller",
+     "kind": "turn",
+     "motion": "runs",
+     "limits": {
+      "deg": [
+       0,
+       340
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "winch shaft",
+     "part": "winch shaft",
+     "kind": "turn",
+     "motion": "winds in",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "winch clutch lever",
+     "part": "winch clutch lever",
+     "kind": "turn",
+     "motion": "thrown out",
+     "limits": {
+      "deg": [
+       0,
+       22
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "winch brake lever",
+     "part": "winch brake lever",
+     "kind": "turn",
+     "motion": "pulled on",
+     "limits": {
+      "deg": [
+       0,
+       30
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "boom",
+     "part": "boom",
+     "kind": "turn",
+     "motion": "swings over the side",
+     "limits": {
+      "deg": [
+       0,
+       70
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "deck pump handle",
+     "part": "deck pump handle",
+     "kind": "turn",
+     "motion": "pumps",
+     "limits": {
+      "deg": [
+       0,
+       40
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "knife switch",
+     "part": "knife switch",
+     "kind": "turn",
+     "motion": "pulled out",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "fuel valve",
+     "part": "fuel valve",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "cooling water valve",
+     "part": "cooling water valve",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "fuel pump lever",
+     "part": "fuel pump lever",
+     "kind": "turn",
+     "motion": "pumped by hand",
+     "limits": {
+      "deg": [
+       0,
+       26
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "vice handle",
+     "part": "vice handle",
+     "kind": "turn",
+     "motion": "turns",
+     "limits": {
+      "deg": [
+       0,
+       180
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "pound board",
+     "part": "pound board",
+     "kind": "push",
+     "motion": "lifted out of its grooves",
+     "limits": {
+      "m": [
+       0,
+       0.35
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bunk drawer",
+     "part": "bunk drawer",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.1
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "stove door",
+     "part": "stove door",
+     "kind": "turn",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "cupboard door",
+     "part": "cupboard door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "cabin light switch",
+     "part": "cabin light switch",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       60
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "lantern switch",
+     "part": "lantern switch",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       60
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "hangar",

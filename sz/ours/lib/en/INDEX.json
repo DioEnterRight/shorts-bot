@@ -1504,18 +1504,6 @@
    "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
   },
   {
-   "id": "kit-blender:blend/boat_fishing_blue",
-   "name": "blend/boat_fishing_blue",
-   "kind": "models",
-   "source": "kit-blender",
-   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/sea/boat_fishing_blue.glb",
-   "thing": "boat",
-   "uses": 2,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
-  },
-  {
    "id": "kit-blender:blend/buoy_red",
    "name": "blend/buoy_red",
    "kind": "models",
@@ -6644,7 +6632,7 @@
    "replaces": [
     "blend/boat_fishing_blue"
    ],
-   "status": "to rebuild"
+   "status": "ready"
   },
   {
    "id": "ours:hangar",

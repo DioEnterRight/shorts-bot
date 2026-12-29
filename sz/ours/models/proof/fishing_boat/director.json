@@ -1,0 +1,54 @@
+{
+ "id": "fishing_boat",
+ "module_sha": "d74d635c7a381141",
+ "hands_sha": "72146b312d40d190",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "d74d635c7a381141+72146b312d40d190",
+  "sight": "5052",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. t0.00 shows a Danish oak cutter. Both ends are pointed, with the bow on the right and the rudder hung outside the stern. The wheelhouse is aft, the blue topsides have a white line, and the bottom is red. It has a pine deck, a mast and a boom, a vertical-shaft winch, hold hatch lids leaning on their frame, shores on timber blocks and QX 47 painted on the hull. The two-bladed brass propeller in an opening cut straight (t1.00) matches the facts. I see nothing steam, sail-only, or from another era or region. The single-cylinder hot-bulb engine is not in any frame, so I could not check it.",
+   "2": "Nothing floats, clips or has a torn face. The see-through gaps are all real open parts of the design: the propeller aperture (t1.00, background and clean timber edges), the open wheelhouse door with its interior visible (t2.00), the open hold with beams inside (t3.00) and the gap along the foot of the bulwark. The black curved line at top left of t1.00 reads as a rope or boom, not a fault.",
+   "3": "The size reads right. At 12.5 m the boat is about 3 times the length of the wheelhouse door. The wheelhouse door and fenders look human-scale, and the figure's hand reaches the knob at a believable height. A hero prop at 1.3-1.5x does not apply here.",
+   "4": "Yes. The look is clean PBR: wood grain, bevelled cap rail and door frames, planking lines, brass and green-painted iron, soft shadows, and sky and trees in the house style. The plain flat ground is the only bare area.",
+   "5": "Ours is as well made as the PACK models. It has real depth, with rooms, a visible interior, a winch with gears and a lantern on a bracket. The only thing clearly worse is the ground, which is a flat brown plane with a few grass tufts, but that is set dressing, not the model."
+  },
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "r6 t0-t3",
+    "what": "The hot-bulb engine and the engine room are not shown in any proof frame, so they were not judged.",
+    "fix": "Add a frame with the engine hatch or engine room door open next round."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The ground around the boat is a flat plane with sparse grass. The boat looks good on it, but the ground is plain.",
+    "fix": "Optional: add more ground detail. This is set dressing, not a model fault."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The red and green boxes on the wheelhouse roof are sidelight screens. The sources do not name them, so they are assumed.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}

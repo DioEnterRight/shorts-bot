@@ -1,91 +1,54 @@
 {
  "id": "fishing_boat",
  "stage": "mid",
- "module_sha": "68a7e7c034edf021",
+ "module_sha": "d74d635c7a381141",
  "film_sha": "16295a29b18846ba",
- "verdict": "fix",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Flat orange stove fire",
-   "where": "stove, firebox seen with the door open (76.25 s)",
-   "fix": "Replace the flat emissive quad with a grate and coals that have depth."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "With the stove door open, the firebox is a flat orange rectangle with no grate, coals or depth. It is a flat picture standing in for a part.",
-   "where": "76.25 s, stove door pair",
-   "fix": "Model a firebox with a grate and coals (a few small glowing lumps at different depths) behind the door, with a dark inner wall around them."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "68a7e7c034edf021+16295a29b18846ba+mid",
-  "sight": "7663",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "d74d635c7a381141+16295a29b18846ba+mid",
+  "sight": "1264",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes for nearly every part. The wheelhouse door (20-22 s) swings on its hinge from shut to about 95°. Both companion doors swing (33-33.5 s). The engine hatch lifts and leans on the aft wall (40.5-43 s). The skylight lids and the hold hatch lids tip over on their hinge edge (24-30 s). The store hatch lays over, the cupboard door swings, and the bunk drawer slides out. None of them slides, shrinks or vanishes. The two side windows lower, but at rest and at end of travel the pair cells look almost the same, so the travel is hard to read. The knife switch pair is unclear: at the end of travel the brown frame is gone and only a cylinder is left.",
-   "2": "The inside is real. The hold hatch shows a boxed hold with frames and slats. The engine hatch shows a ladder and a floor below. The wheelhouse shows a stool, shelf and cups. The engine room shows the green single-cylinder engine, flywheel, belt, pipes, a bench with vice and oil cans, a wrench rack and a gauge panel. Below deck I see the bunks, ladder, shelf, cupboard with bottle, box and mugs, and the stove. One exception is the stove: with its door open it shows only a flat orange rectangle with no grate, coals or depth, so it reads as a picture of fire.",
-   "3": "No part passes through another and no solid face is missing. The see-through propeller aperture in the hull is a real open part of a cutter's design. The background shows through it and its edges are clean at 8.5-12 s. At about 14-15 s its outline looks ragged and notched from the oblique angle, so check that edge. The gap at the foot of the bulwark and the open hatches are as the maker says. The bunk partition boards at 62-67 s cross at odd angles, but I see no hole.",
-   "4": "Mostly yes. The openings and the insides are lit, in focus and not hidden. Weak spots are the knife switch cells, the cabin and lantern switch cells (very dark and small), and the side window pairs.",
-   "5": "All hinged parts turn about their hinge: doors, lids, hatches, boom, rudder, pump handle and levers. The wheel, flywheel, valves and winch shaft turn in place. The companion slide and the drawer slide, which is right for them. The propeller pair is odd: the upper blade has a hard dark band across it, but it reads as pitch twist. The knife switch cell is unclear because the frame disappears.",
-   "6": "No floating part, back of a face or tear is visible in the stills. The one flat stand-in is the orange rectangle in the stove firebox. The white bunk bedding is faceted and flat-shaded, which is crude but not a hole.",
-   "7": "No side_by_side.jpg was in my files, so I cannot compare. On its own the model looks well made: the planking, frames, engine bolts and gauges all have detail. Clearly weaker are the flat-shaded white mattresses and the flat orange stove fire.",
-   "8": "The pictures back most of the maker's word. The bow is on the right at 0 s. The rudder hangs outside the stern at 10-13 s. Both ends are pointed. The propeller has two blades. The hold lids lean on their frame at 29-31 s. The shores lean against the hull. The hull frames show in every room below deck. The net as a heap, the winch with no chain and the blowlamp bulb on the engine top are not clearly visible: at 49.5-51.5 s the engine top shows only a black pipe, with no rusty bulb. Nothing else is unexplained except the flat orange stove glow."
+   "1": "Yes. The wheelhouse door (20-22 s) swings about its hinges to about 95 deg and shows the wheel and the cabin through its glass. The companion doors (33-34 s) and the cupboard door (73 s) turn on their hinges. The stove door opens on its hinge and the knob stays clear of the post. The engine hatch (40.5-43 s) lifts and leans on the aft wall, and the skylight lids tilt up. The hold hatch lids (29-30 s) tip over the coaming and lie on the deck. The side windows drop into the wall. The bunk drawer is drawn out on its slide and does not tip. Nothing slides, shrinks or vanishes. The soft-mouth case does not apply.",
+   "2": "Yes, real insides at different depths. Wheelhouse: steering wheel on a binnacle with compass, shelf with a book and a mug, binoculars, a stool, and the pitch and fuel levers on a stand. Engine hatch: a ladder going down. Engine room: green engine with pipes, tool board, work bench with a vice and an oil can, silencers, a battery box, the switchboard with gauges, and bare hull frames. Forecastle: bunks with striped bedding, a ladder, a cupboard holding a bottle, a tin, a loaf and mugs, a shelf with a clock and a mug, and a stove with a kettle and a glowing fire. The store hatch (18.6 s) shows a square pit with a pale floor and walls. That is shallow but not an empty hole.",
+   "3": "No hole or tear in a solid part. The see-through gaps are open parts of the design: the straight-cut propeller opening with grass behind it (8-13 s), the gap along the foot of the bulwark (t08.12, t14.62), the open hatches and the open doors. Their edges are clean, and the gaps match the maker's description of the real type. No part passes through another that I could see. The stove door knob and the open cupboard door stay clear.",
+   "4": "Yes. The openings and the insides are lit and in focus. The cabin light switch and lantern switch cells in motion_pairs2 are very dark and hard to read. That is a lighting note, not a fault.",
+   "5": "Every kind of part moves the way the real type does. Doors, lids and hatches turn about their hinges. The side windows drop into the wall. The boom swings out. The pump handle, levers and the stove, cupboard and drawer parts move as expected. The wheels, flywheel and winch shaft look almost the same at rest and moved because they are round parts turning on their axis. The propeller blades turn about the hub, as the maker says. Nothing hinged slides and nothing is stuck.",
+   "6": "I found no hole, torn face, flat picture, floating part or part passing through another. The gaps I saw (the propeller opening, the bulwark foot gap, open hatches and doors) are open parts of the design with the background showing through and clean edges. The bulwark blue plank band at t08.12 rides above the foot gap on stanchions, as the maker describes. At t66.62 and t76.38 a short board lies slanted near the bunk and the stove, and I could not tell whether it is a step or a cleat. That is a note.",
+   "7": "Not supplied, not judged. I tried side_by_side.jpg in door/mid and it does not exist. It is not in the file list, so I did not compare ours with the pack's model. In the images I did see, the bedding in the bunk (t66.62) is a faceted low-poly sheet, clearly coarser than the rest of the interior.",
+   "8": "The pictures match the maker's word. The propeller opening is cut straight and the blades turn clear of the timber (t11.38, t14.62). The rudder hangs outside the stern. The bow is on the right-hand side of the 1.6-4 s frames. Both hull ends are pointed. The propeller has two blades. The engine is one tall cylinder with a bulb on top. The winch has no chain and an upright shaft. The hatch lids lean on their frames. There is a gap along the foot of the bulwark, and the shores lean on the hull. The hull frames show in every room below. Nothing else needs explaining. The only extra is the coarse bedding noted in 7."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "76.25 s, stove door pair",
-    "what": "With the stove door open, the firebox is a flat orange rectangle with no grate, coals or depth. It is a flat picture standing in for a part.",
-    "fix": "Model a firebox with a grate and coals (a few small glowing lumps at different depths) behind the door, with a dark inner wall around them."
+    "severity": "note",
+    "time": "62-68 s",
+    "what": "The bunk bedding is a faceted low-poly sheet with visible triangles, next to otherwise smooth wood.",
+    "fix": "Optional: add more subdivisions or smooth the normals on the bedding."
    },
    {
     "severity": "note",
-    "time": "60.5 s, knife switch pair",
-    "what": "At the end of travel the brown frame is not visible and only a cylinder shows, so the motion is hard to read.",
-    "fix": "Frame the end-of-travel cell like the rest cell so the blade and frame both show."
+    "time": "66.62 s, 76.38 s",
+    "what": "A short slanted board sits at the foot of the bunk end boards (t66.62) and on the floor beside the stove (t76.38). I could not tell whether it is an attached step or a cleat.",
+    "fix": "Optional: check that it sits on the floor and is fixed to a frame."
    },
    {
     "severity": "note",
-    "time": "14-15 s",
-    "what": "The edge of the propeller aperture looks ragged and notched from the oblique angle.",
-    "fix": "Check that the aperture edge is a clean cut seen from that angle."
+    "time": "39.5-39.75 s",
+    "what": "The cabin light switch and lantern switch pair cells are too dark to read.",
+    "fix": "Optional: light the switches for the proof view."
    },
    {
     "severity": "note",
-    "time": "49.5-51.5 s",
-    "what": "The rusty bulb on top of the engine is not seen in the stills.",
-    "fix": "Show the bulb in one still."
-   },
-   {
-    "severity": "note",
-    "time": "64-67 s",
-    "what": "The white bedding is faceted and flat-shaded.",
-    "fix": "Smooth the normals."
-   },
-   {
-    "severity": "note",
-    "time": "16.5 s and 16.75 s pairs",
-    "what": "The side window pairs barely differ, so the travel is hard to read.",
-    "fix": "Show the let-down sash from a clearer angle."
+    "time": "18.6 s",
+    "what": "The store hatch opening shows a shallow pale pit. It is not an empty hole.",
+    "fix": "Optional: add something to the pit, such as stored gear."
    }
   ],
-  "fixes": [
-   {
-    "what": "Flat orange stove fire",
-    "where": "stove, firebox seen with the door open (76.25 s)",
-    "fix": "Replace the flat emissive quad with a grate and coals that have depth."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "With the stove door open, the firebox is a flat orange rectangle with no grate, coals or depth. It is a flat picture standing in for a part.",
-    "where": "76.25 s, stove door pair",
-    "fix": "Model a firebox with a grate and coals (a few small glowing lumps at different depths) behind the door, with a dark inner wall around them."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "motion_pairs1.jpg",
