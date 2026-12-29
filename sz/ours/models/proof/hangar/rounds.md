@@ -56,3 +56,7 @@ Checks on this module: hand proof pass, open pass, walk pass.
 Pictures of r7 seen: t0.00 to t3.00.
 - defects: the battery box on the bench shelf was one plain black block and read as a hole under the bench (mid film, 22.6 to 26 s). It is now green painted wood with two iron bands, a hasp, a printed label and its carrying rope. It is too far in to be seen in these four views; the film's bench part shows it.
 Checks on this module: hand proof pass, open pass, walk pass, place ok.
+
+## r8 (4 angles, after the model judge, final module)
+Pictures of r8 seen: t0.00 and t3.00, and the roof of t3.00 enlarged.
+- defects: the zinc flowers on the roof iron read as asphalt shingles from a distance (model judge, t0, t2, t3). The sheets were corrugated iron already; they are plain smooth grey metal now, and the corrugations and the laps of the three rows of sheets show. A first try with worn paint was still spotty. Faint curved lines far up the roof come from the fine corrugations at that picture size. Shape unchanged.
