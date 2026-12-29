@@ -3,12 +3,6 @@
   "channel_id": "UCJ8akMKwf-Zfh1HolLgk6qA",
   "uploads": [
     {
-      "ts": "2026-11-29T11:30:02+00:00",
-      "video_id": "rhLcF0Cx8o4",
-      "local_id": "20261129-152835-en-the-pac-man-defense",
-      "source": "this-repo"
-    },
-    {
       "ts": "2026-11-29T22:53:03+00:00",
       "video_id": "My8c2jGVNw0",
       "local_id": "20261130-022659-en-george-c-parker-s-brooklyn-b",
@@ -1651,13 +1645,15 @@
       "video_id": "0eTYrleuvls",
       "local_id": "20261228-212751-hi-buying-coolers-in-winter-and",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-29T11:31:37+00:00",
+      "video_id": "EEw6HK40lAI",
+      "local_id": "20261229-125432-en-the-1933-double-eagle",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
-    {
-      "ts": "2026-11-29T11:30:02+00:00",
-      "local_id": "20261129-152835-en-the-pac-man-defense"
-    },
     {
       "ts": "2026-11-29T22:53:03+00:00",
       "local_id": "20261130-022659-en-george-c-parker-s-brooklyn-b"
@@ -2753,14 +2749,13 @@
     {
       "ts": "2026-12-29T09:06:59+00:00",
       "local_id": "20261228-212751-hi-buying-coolers-in-winter-and"
+    },
+    {
+      "ts": "2026-12-29T11:31:37+00:00",
+      "local_id": "20261229-125432-en-the-1933-double-eagle"
     }
   ],
   "attempts": [
-    {
-      "ts": "2026-11-29T11:30:02+00:00",
-      "local_id": "20261129-152835-en-the-pac-man-defense",
-      "result": "ok"
-    },
     {
       "ts": "2026-11-29T22:53:03+00:00",
       "local_id": "20261130-022659-en-george-c-parker-s-brooklyn-b",
@@ -4130,6 +4125,11 @@
       "ts": "2026-12-29T09:06:59+00:00",
       "local_id": "20261228-212751-hi-buying-coolers-in-winter-and",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-29T11:31:37+00:00",
+      "local_id": "20261229-125432-en-the-1933-double-eagle",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4256,5 +4256,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-29T11:20:56+00:00"
+  "last_reconcile": "2026-12-29T11:31:37+00:00"
 }

@@ -11648,12 +11648,15 @@
         "ending": "what_happened_next"
       },
       "tag": "vid-20261229-125432-en-the-1933-double-eagle",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-29T14:08+05:30",
       "slot": "2026-12-29 16:48",
       "ig_media_id": "18126041287983823",
       "ig_link": "https://www.instagram.com/reel/Dhh9KUdBary/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "EEw6HK40lAI",
+      "yt_state": "posted",
+      "published_at": "2026-12-29T17:01+05:30"
     },
     {
       "id": "20261229-145519-en-why-americans-once-banned-ti",
