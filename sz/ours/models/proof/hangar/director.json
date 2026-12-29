@@ -1,0 +1,48 @@
+{
+ "id": "hangar",
+ "module_sha": "18c0a004efb33305",
+ "hands_sha": "1e1377dffca40ec5",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "18c0a004efb33305+1e1377dffca40ec5",
+  "sight": "7064",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It is a small wooden hangar of about 1930 in the US. It has corrugated sheet-metal walls and roof, a gable with painted letters, four-leaf sliding doors on barn-door hangers and an overhead track, and a personnel door in a leaf. The windows are double-hung with muntins. Inside, the framing is exposed with bare iron between the studs, and there are X-braces, a workbench, a ladder, drums, a tyre, a fire sign, a green office box and a windsock on a mast. I see nothing from another type, era or region. There is no engine and the lamps are electric gooseneck types, so power none holds.",
+   "2": "I see no floating parts, holes or seams. The open doorway in t1 and the open front in t2 are real design openings: the interior shows through them and the edges are clean. The open personnel door in t1 is a real open part. The side wall in t3 is nearly black, but that is shadow and the corrugation is still faintly visible, so it is not a hole.",
+   "3": "Yes. The 15.3 m width suits a 40 x 36 ft hangar, and the 9.75 m opening and the door and handle heights agree with the stick figure at the door. Nothing is out of proportion.",
+   "4": "Yes. The materials are clean and PBR, with soft light, readable shapes, framed doors with bevelled trim and corrugated metal with believable highlights. It matches the look_pack's clean, stylised world and is not a stack of raw boxes.",
+   "5": "Ours is as well made as the PACK models. The shapes, trim, materials and interior detail are at least as rich. Nothing is clearly worse."
+  },
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t3.00",
+    "what": "The shaded side wall is almost black and shows little corrugation, so on a phone it reads as a flat dark mass.",
+    "fix": "Optional: lift the fill light on the shadowed side."
+   },
+   {
+    "severity": "note",
+    "time": "t2.00",
+    "what": "The open door leaves are not in frame. The sources say they stand on the rails past the building.",
+    "fix": "Optional: show the parked leaves on the extended rails in a wider shot."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}

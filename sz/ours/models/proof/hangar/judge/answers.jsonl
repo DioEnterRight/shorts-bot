@@ -1,0 +1,10 @@
+{"key": "c08efa25303490506b43", "verdict": "pass", "fixes": []}
+{"key": "9dca6fe2f34b6b1bdf8d", "verdict": "fix", "fixes": [{"kind": "judge", "what": "Black rectangle under the bench reads as a hole", "where": "bench front, below the drawer row", "fix": "Make it a toolbox with proper material, edges and handle, or remove it"}, {"kind": "judge:blocking", "what": "A flat, featureless black rectangle sits under the bench next to the drawers. It reads as a hole or missing face.", "where": "22.6–26 s; bench drawer pair", "fix": "Give it a real shape. Either make it the toolbox with handle, lid edge and a lit material, or remove it. The material must not render as pure black."}]}
+{"key": "67efe2e787f4f517c5f5", "verdict": "pass", "fixes": []}
+{"key": "879fc740a97948ded76d", "verdict": "pass", "fixes": []}
+{"key": "3b0e8d6316d3a5071794", "verdict": "pass", "fixes": []}
+{"key": "ea0378ce6309263d5b41", "verdict": "fix", "fixes": [{"kind": "judge", "what": "The roof reads as asphalt shingles, which are the wrong material for this type", "where": "hangar_mesh.js, roof material (t0, t2, t3)", "fix": "Use a corrugated galvanized sheet-metal roof with ridge cap and lap seams, matching the wall panels."}, {"kind": "judge:blocking", "what": "The roof is drawn as grey asphalt shingles. The facts say sheet metal outside and a galvanized iron roof (Bryce Canyon) or a plank roof (the 1929 hangar). Shingles are another material and era.", "where": "t0.00, t2.00, t3.00 (roof)", "fix": "Re-skin the roof with corrugated galvanized iron (3 in corrugation, ridge cap, a few lap seams), matching the wall panels. Keep the slope."}]}
+{"key": "45ef585ce6b216dee1bf", "verdict": "pass", "fixes": []}
+{"key": "803772ee9de3bfca591e", "verdict": "pass", "fixes": []}
+{"key": "14774b54f14bb8f971bb", "verdict": "pass", "fixes": []}
+{"key": "57e7fe3da1d4d46bd787", "verdict": "pass", "fixes": []}

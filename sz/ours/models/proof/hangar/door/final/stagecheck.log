@@ -1,0 +1,40 @@
+stagecheck: 0 figures, 13 objects, 472 frames at 10 fps ...................
+places: P0@0.00s · shots: 5 · cuts listed: 4 (0 jump in time)
+declared exceptions:
+  free: /^hangar$/ 0.8–1.7000000000000002 · the full-model test works 'windsock' by itself
+  free: /^windsock \(in hangar\)$/ 0.8–1.7000000000000002 · the full-model test works 'windsock' by itself
+  free: /^hangar$/ 6.8–7.7 · the full-model test works 'hangar door R2' by itself
+  free: /^hangar door R2 \(in hangar\)$/ 6.8–7.7 · the full-model test works 'hangar door R2' by itself
+  free: /^hangar$/ 11.3–12.200000000000001 · the full-model test works 'hangar door L2' by itself
+  free: /^hangar door L2 \(in hangar\)$/ 11.3–12.200000000000001 · the full-model test works 'hangar door L2' by itself
+  free: /^hangar$/ 8.4–9.3 · the full-model test works 'hangar door R1' by itself
+  free: /^hangar door R1 \(in hangar\)$/ 8.4–9.3 · the full-model test works 'hangar door R1' by itself
+  free: /^hangar$/ 12.9–13.8 · the full-model test works 'hangar door L1' by itself
+  free: /^hangar door L1 \(in hangar\)$/ 12.9–13.8 · the full-model test works 'hangar door L1' by itself
+  free: /^hangar$/ 4.7–5.6000000000000005 · the full-model test works 'wicket door' by itself
+  free: /^wicket door \(in hangar\)$/ 4.7–5.6000000000000005 · the full-model test works 'wicket door' by itself
+  free: /^hangar$/ 22.5–23.4 · the full-model test works 'bench drawer 1' by itself
+  free: /^bench drawer 1 \(in hangar\)$/ 22.5–23.4 · the full-model test works 'bench drawer 1' by itself
+  free: /^hangar$/ 23.6–24.5 · the full-model test works 'bench drawer 2' by itself
+  free: /^bench drawer 2 \(in hangar\)$/ 23.6–24.5 · the full-model test works 'bench drawer 2' by itself
+  free: /^hangar$/ 24.7–25.599999999999998 · the full-model test works 'bench drawer 3' by itself
+  free: /^bench drawer 3 \(in hangar\)$/ 24.7–25.599999999999998 · the full-model test works 'bench drawer 3' by itself
+  free: /^hangar$/ 26.4–27.299999999999997 · the full-model test works 'vice jaw' by itself
+  free: /^vice jaw \(in hangar\)$/ 26.4–27.299999999999997 · the full-model test works 'vice jaw' by itself
+  free: /^hangar$/ 29.2–30.099999999999998 · the full-model test works 'grinder crank' by itself
+  free: /^grinder crank \(in hangar\)$/ 29.2–30.099999999999998 · the full-model test works 'grinder crank' by itself
+  free: /^hangar$/ 32.1–33 · the full-model test works 'drum tap' by itself
+  free: /^drum tap \(in hangar\)$/ 32.1–33 · the full-model test works 'drum tap' by itself
+  free: /^hangar$/ 17.2–18.099999999999998 · the full-model test works 'hoist trolley' by itself
+  free: /^hoist trolley \(in hangar\)$/ 17.2–18.099999999999998 · the full-model test works 'hoist trolley' by itself
+  free: /^hangar$/ 19.8–20.7 · the full-model test works 'hoist hook' by itself
+  free: /^hoist hook \(in hangar\)$/ 19.8–20.7 · the full-model test works 'hoist hook' by itself
+  free: /^hangar$/ 33.8–34.699999999999996 · the full-model test works 'hall window sash' by itself
+  free: /^hall window sash \(in hangar\)$/ 33.8–34.699999999999996 · the full-model test works 'hall window sash' by itself
+  free: /^hangar$/ 37–37.9 · the full-model test works 'office door' by itself
+  free: /^office door \(in hangar\)$/ 37–37.9 · the full-model test works 'office door' by itself
+  free: /^hangar$/ 41.2–42.1 · the full-model test works 'desk drawer' by itself
+  free: /^desk drawer \(in hangar\)$/ 41.2–42.1 · the full-model test works 'desk drawer' by itself
+  free: /^hangar$/ 44.4–45.3 · the full-model test works 'office window sash' by itself
+  free: /^office window sash \(in hangar\)$/ 44.4–45.3 · the full-model test works 'office window sash' by itself
+STAGECHECK: pass (no findings)

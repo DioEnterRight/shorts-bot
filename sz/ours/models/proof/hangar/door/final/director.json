@@ -1,0 +1,72 @@
+{
+ "id": "hangar",
+ "stage": "final",
+ "module_sha": "18c0a004efb33305",
+ "film_sha": "c64df8021d05833f",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "18c0a004efb33305+c64df8021d05833f+final",
+  "sight": "6233",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The wicket door swings out on its strap hinges (4.5-6.0 s) and its leaf turns about the hinge edge, with a cast shadow. Leaves R2, L2, R1 and L1 slide sideways along the top rail on their hangers (6-13.5 s). They keep their size, stay solid and stop beside the opening. Nothing shrinks or vanishes. The office door swings inward on its hinges (37-38.5 s), the desk drawer is drawn straight out, and the lower sashes slide up behind the upper ones.",
+   "2": "Hangar: plank roof with trusses and X-braces, a steel hoist beam with a red hoist and hanging chain, pendant lamps, and bare corrugated iron between the studs. Along the walls are a workbench with drawers, a vice, a hand grinder, a tool board and a shelf of spools. There are also a ladder, barrels, a red drum on a trestle with a tap and bucket, a wheel, a propeller, a No Smoking sign and a green office box. Office: board walls and ceiling, a pine floor, a desk with papers and a candlestick phone, a chair, a cabinet, an air-chart map and a window. The drawers hold named things (wrenches, a ball, a ruler, a pad), and the insides are lit, all at different depths.",
+   "3": "No fault found. The gaps between the leaves and the porch show lawn, sky and the interior, and their edges are clean. The leaves are a few centimetres proud of the wall and run on posts. The window panes are the real design. The wicket door leaf looks dark blue only because its inner face is in shadow. I saw no missing face, no back-face view and no clipping while moving. The L2 and R2 leaves stand outside the building on their own posts, as the maker says.",
+   "4": "Yes. The opening is lit by sun and lamps, the interior is in focus with warm light, and the drawer, vice, crank, tap and sash close-ups are lit and readable. The crank and tap crops are tight but clear.",
+   "5": "All 16 pairs fit the real type. Windsock: swings on its mast. Four leaves (R2, L2, R1, L1): slide sideways, not hinged. Wicket: hinged outward. Bench and desk drawers: pulled out. Vice: jaw screwed out. Crank: turns round. Tap: quarter turn. Hoist trolley: moves along the beam. Hoist hook: lowers, with the chain longer. Sashes: the lower one is raised. Office door: hinged inward. No part slides where it should hinge, and none is stuck.",
+   "6": "No. I saw no hole, no flat picture standing in for a part, nothing floating and nothing passing through anything else. The sign, map and window are painted or framed properly. The window glass shows a painted backdrop, which is fine.",
+   "7": "Ours is more realistic than the stylised, bevelled PACK models, which have chunky, soft shapes. Ours matches them in craft: the leaves have frames and bracing, the corrugation is real, and the inside is furnished and lit. Nothing is clearly worse. The grass and ground are plainer than the PACK stone and a little flat. This is a taste note only.",
+   "8": "The pictures show what the maker says: the posts and rail beyond the building at 11 s, bare iron and studs inside, and a ceiling on the office with crates on top at 16-19 s. I found nothing else the maker's word fails to explain."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "side_by_side",
+    "what": "Ours is more realistic than the PACK models' chunky, stylised look. The lawn and dirt are plain.",
+    "fix": "Optional: stylise the textures a little more toward the house look."
+   },
+   {
+    "severity": "note",
+    "time": "29-35 s",
+    "what": "The grinder and drum close-ups are very tight, and the tap crop is almost out of focus on its background.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "t00.98.jpg",
+  "t02.95.jpg",
+  "t04.92.jpg",
+  "t06.88.jpg",
+  "t08.85.jpg",
+  "t10.82.jpg",
+  "t12.78.jpg",
+  "t14.75.jpg",
+  "t16.72.jpg",
+  "t18.68.jpg",
+  "t20.65.jpg",
+  "t22.62.jpg",
+  "t24.58.jpg",
+  "t26.55.jpg",
+  "t28.52.jpg",
+  "t30.48.jpg",
+  "t32.45.jpg",
+  "t34.42.jpg",
+  "t36.38.jpg",
+  "t38.35.jpg",
+  "t40.32.jpg",
+  "t42.28.jpg",
+  "t44.25.jpg",
+  "t46.22.jpg",
+  "side_by_side.jpg"
+ ]
+}

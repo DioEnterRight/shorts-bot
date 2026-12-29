@@ -1,7 +1,7 @@
 {
  "id": "hangar",
  "stage": "rough",
- "module_sha": "8b43460cf3d3bfbd",
+ "module_sha": "18c0a004efb33305",
  "film_sha": "c64df8021d05833f",
  "opencheck": true,
  "walkcheck": true,
@@ -33,5 +33,5 @@
   "t46.22.jpg"
  ],
  "holds": [],
- "stagecheck": false
+ "stagecheck": true
 }

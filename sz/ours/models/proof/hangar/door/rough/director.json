@@ -1,0 +1,75 @@
+{
+ "id": "hangar",
+ "stage": "rough",
+ "module_sha": "18c0a004efb33305",
+ "film_sha": "c64df8021d05833f",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "18c0a004efb33305+c64df8021d05833f+rough",
+  "sight": "6711",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The wicket door (t04.92, pairs sheet) swings out about 90 deg on its strap hinges, and the leaf edge turns about the hinge side. The four big leaves slide sideways along the rail and stand beside the opening (t08.85 and the R1, L1, R2, L2 pairs), with no shrinking or vanishing. The office door swings into the office (t38.35). Drawers slide out, the vice jaw screws out, the sashes slide up, and the grinder crank and drum tap turn.",
+   "2": "Yes. Open, the hall has a real inside at several depths (t08.85, t14.75). It holds a workbench with a pegboard of tools, a stool, a grinder, a vice, grey and green drums, a red fuel tank, a spare tyre, a propeller on the wall, a red toolbox, a ladder and a plank leaning on the wall. A green office stands in the hall with a chain hoist and hook hanging in front of it, and crates are stored on its roof. Above are wood trusses, X-braces and purlins, and under them hanging lamps. Inside the office are a desk with paper, a drawer chest, an air chart on the wall, a window and plank flooring. The bench drawers hold a cloth, a tin and a block. The desk drawer holds a ball and pencils.",
+   "3": "I saw no hole, tear, missing face or clipping. The see-through gaps are open parts of the design: the wicket opening shows the hall behind it, the opened door bay shows the hall, and the roof overhang is clean. The bare iron between the studs is the real open wall the maker described. The dark blue panel at the right of the R1 end-of-travel cell is the open leaf in shadow, not a hole. I opened only the key frames of the 24-frame strip, not every one.",
+   "4": "Yes. The opening and the inside are lit by the warm lamps and the sun patch. The drawers, vice, crank, tap, hook and sashes are in focus and clear in the pairs sheet. The office interior is lit and readable. The camera is a little dark under the roof beams, but nothing is hidden.",
+   "5": "None is wrong for the real type. The windsock swings round its mast. The four big leaves slide on their rail and the wicket hinges on its strap hinges. The drawers slide out of their cases and the hoist hook drops on its chain. The sashes slide up behind the upper one. The vice jaw, crank and tap turn on their own axes. The motions match the real hangar, so there is nothing to fix.",
+   "6": "I found none. Every part is solid and connected. The roof overhang and the corrugated gable are closed. The hoist trolley hangs under its beam. The office has a ceiling of its own with crates on top, as the maker says. Nothing floats or passes through another part.",
+   "7": "Ours looks as well made as the PACK models. It has real corrugation, a lettered gable, X-braced planked leaves with iron pulls and hinges, a worn timber interior and good light. It is more realistic than the stylised PACK (stone, blue vault door), which is a different look rather than a worse one. Nothing is clearly worse.",
+   "8": "The maker's word is shown by the pictures: the walls inside are bare corrugated iron between the studs, the office has its own ceiling with crates on top, and the leaves stand beside the opening. I could not check the rails running far past the building at both sides, because no frame shows the full building width. The maker's word explains nothing beyond that and I found no extra fault. One taste note is that the windows in the leaves show the same interior from the front, which is fine."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "06.88",
+    "what": "The open leaf at the left edge is in deep shadow and reads dark blue-grey, a little heavy next to the light grey leaves.",
+    "fix": "Optional: lift the shadow fill."
+   },
+   {
+    "severity": "note",
+    "time": "17-20 s",
+    "what": "The hoist chain and hook hang beside the office wall, and the hook is close to the office roof corner. It does not clip.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "I did not open the two look_pack frames or every strip frame, only the key ones, the pairs sheet and side_by_side. The finding is based on those.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.98.jpg",
+  "t02.95.jpg",
+  "t04.92.jpg",
+  "t06.88.jpg",
+  "t08.85.jpg",
+  "t10.82.jpg",
+  "t12.78.jpg",
+  "t14.75.jpg",
+  "t16.72.jpg",
+  "t18.68.jpg",
+  "t20.65.jpg",
+  "t22.62.jpg",
+  "t24.58.jpg",
+  "t26.55.jpg",
+  "t28.52.jpg",
+  "t30.48.jpg",
+  "t32.45.jpg",
+  "t34.42.jpg",
+  "t36.38.jpg",
+  "t38.35.jpg",
+  "t40.32.jpg",
+  "t42.28.jpg",
+  "t44.25.jpg",
+  "t46.22.jpg",
+  "side_by_side.jpg"
+ ]
+}

@@ -1456,18 +1456,6 @@
    "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
   },
   {
-   "id": "kit-blender:blend/hangar_grey",
-   "name": "blend/hangar_grey",
-   "kind": "models",
-   "source": "kit-blender",
-   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/buildings/hangar_grey.glb",
-   "thing": "hangar",
-   "uses": 2,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
-  },
-  {
    "id": "kit-blender:blend/coach_wood_red",
    "name": "blend/coach_wood_red",
    "kind": "models",
@@ -6677,7 +6665,7 @@
    "replaces": [
     "blend/hangar_grey"
    ],
-   "status": "to rebuild"
+   "status": "ready"
   },
   {
    "id": "ours:rocket",

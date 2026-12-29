@@ -1,0 +1,72 @@
+{
+ "id": "hangar",
+ "stage": "mid",
+ "module_sha": "18c0a004efb33305",
+ "film_sha": "c64df8021d05833f",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "18c0a004efb33305+c64df8021d05833f+mid",
+  "sight": "7630",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The wicket door swings out about its strap hinges at 4-5.5 s, with a clear shadow and a real doorway behind it. The four big leaves roll sideways along the rail with a visible bottom edge and top hangers at 6-14 s. They neither shrink nor vanish, and they stand beside the opening. The office door swings inward about its hinge at 37-38.5 s. The drawers, vice, crank, tap and both window sashes all move as parts that pivot, slide or turn. I looked at the strips and the motion_pairs sheet. I did not open the individual t*.jpg stills.",
+   "2": "There is a real inside at several depths. In the hall there are wooden roof trusses with a plank roof, a hoist beam with a red trolley and a hook on a chain, and a green office box. Along the walls there are corrugated iron between studs, a window, a No Smoking sign, a wheel, barrels, a ladder and a propeller. The workshop has a bench with drawers that hold tools and tins, a stool, a vice, a hand grinder, tool boards, and a red drum on a stand with a brass tap and a bucket. The office has plank walls, a ceiling, a floor, a desk with a drawer and contents, a candlestick phone, a chair, a map, a shelf with books, a calendar, and a window.",
+   "3": "I found no hole, torn face or part passing through another. The leaf rails and posts at both sides, the bare studs and iron on the inside walls, and the see-through glazed panes in the leaves and wicket are real open design, with clean edges. The gaps in the roof trusses and in the stud frame are real structure. The doorway seen through the open wicket and the opened leaves is a real opening, with a floor behind it. At 35.5 s a frame-like table sits in the stud bay and looks odd but intact. Nothing clips.",
+   "4": "Yes. The opening and the inside are lit by warm lamps and sun patches, and they are in focus. Nothing hides the opened part. The leaf, wicket, drawer, sash and office door each show up clearly against what is behind them. The red tap and the vice are a little dark but readable.",
+   "5": "No pair looks wrong for the real type. The leaves roll along a rail and do not swing. The wicket swings on hinges. The office door swings into the room. The drawers slide out. The sashes slide up behind the upper one. The hoist hook drops on its chain. The crank turns, the tap turns a quarter, and the vice jaw screws out. The windsock turns round its mast. One note on the windsock: in the pair at 1.25 s and in the strip at 2.0-2.5 s the sock points steeply up, where a real sock hangs or stands out sideways. It reads as a camera angle, so it is a note and not a fault.",
+   "6": "There is no hole, back-face, flat stand-in or floating part. The doors, drawers, hoist chain and bench items all sit on or in their parts. The glazed panes show a real room or sky behind them.",
+   "7": "Ours holds up. The doors have braced frames, the iron is corrugated, the roof has trim and a lamp, the interior is timber, and the lettering is clean. The PACK models have a more stylised, softer, hand-painted look with brighter saturated colour. Ours is more realistic and a bit duller, but not worse made. Nothing is clearly worse.",
+   "8": "The pictures show what the maker says. The rails run past the building on posts at 11-12 s. The walls are bare iron between studs at 33-35 s. The office has its own plank ceiling under the open roof at 39-40 s, and crates are stacked on top of the office box at 18-22 s. Nothing else is left unexplained."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.25-2.5 s",
+    "what": "The windsock tips steeply upward at the end of its swing, which reads as odd for a real sock.",
+    "fix": "Optional: keep the end angle near horizontal or a droop. Rotate about the mast only."
+   },
+   {
+    "severity": "note",
+    "time": "pairs, L2 and R1",
+    "what": "The rest and end frames come from different camera framings, so the leaf travel is hard to compare in the sheet.",
+    "fix": "Optional: use the same camera for both cells."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "t00.98.jpg",
+  "t02.95.jpg",
+  "t04.92.jpg",
+  "t06.88.jpg",
+  "t08.85.jpg",
+  "t10.82.jpg",
+  "t12.78.jpg",
+  "t14.75.jpg",
+  "t16.72.jpg",
+  "t18.68.jpg",
+  "t20.65.jpg",
+  "t22.62.jpg",
+  "t24.58.jpg",
+  "t26.55.jpg",
+  "t28.52.jpg",
+  "t30.48.jpg",
+  "t32.45.jpg",
+  "t34.42.jpg",
+  "t36.38.jpg",
+  "t38.35.jpg",
+  "t40.32.jpg",
+  "t42.28.jpg",
+  "t44.25.jpg",
+  "t46.22.jpg",
+  "side_by_side.jpg"
+ ]
+}
