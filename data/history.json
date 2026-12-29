@@ -11683,6 +11683,32 @@
       "tag": "vid-20261229-145519-en-why-americans-once-banned-ti",
       "status": "queued",
       "created": "2026-12-29T16:00+05:30"
+    },
+    {
+      "id": "20261229-160228-hi-newspaper-raddi-turned-into",
+      "title": "Thonga Wala 📰",
+      "topic": "Newspaper raddi turned into paper cones and bags before Lohri and Sankranti",
+      "canonical_en": "A 20-year-old turns old newspaper into paper cones and bags for sweet and snack stalls before Lohri and Sankranti, netting ₹28,000 in 35 days (R1)",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "पागल है ये! रद्दी अख़बार का ढेर खरीदकर क्या करेगा?",
+      "duration": 56.05,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "dukaandaar",
+        "structure": "pehle_aur_baad",
+        "hook": "taana_open",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "tag": "vid-20261229-160228-hi-newspaper-raddi-turned-into",
+      "status": "queued",
+      "created": "2026-12-29T17:54+05:30"
     }
   ],
   "version": 2,

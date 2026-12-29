@@ -6015,6 +6015,24 @@
       "video_id": "20261229-145519-en-why-americans-once-banned-ti",
       "status": "produced",
       "created": "2026-12-29T16:00+05:30"
+    },
+    {
+      "canonical_en": "A 20-year-old turns old newspaper into paper cones and bags for sweet and snack stalls before Lohri and Sankranti, netting ₹28,000 in 35 days (R1)",
+      "question": "रद्दी अख़बार से एक लड़का महीने में ₹28,000 कैसे कमाता है?",
+      "hook": "इस लड़के ने रद्दी अख़बार से 35 दिन में ₹28,000 कमा लिए!",
+      "angle": "Turns raddi into paper packaging for til-gur and namkeen stalls. Two women are paid to fold it and glue it.",
+      "variants": {
+        "perspective": "dukaandaar",
+        "structure": "pehle_aur_baad",
+        "hook": "taana_open",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261229-160228-hi-newspaper-raddi-turned-into",
+      "status": "produced",
+      "created": "2026-12-29T17:54+05:30"
     }
   ],
   "backlog": [
@@ -7309,83 +7327,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-26T17:47+05:30"
-    },
-    {
-      "canonical_en": "A 20-year-old turns old newspaper into paper cones and bags for sweet and snack stalls before Lohri and Sankranti, netting ₹28,000 in 35 days (R1)",
-      "title": "Thonga Wala 📰",
-      "question": "रद्दी अख़बार से एक लड़का महीने में ₹28,000 कैसे कमाता है?",
-      "hook": "इस लड़के ने रद्दी अख़बार से 35 दिन में ₹28,000 कमा लिए!",
-      "angle": "Turns raddi into paper packaging for til-gur and namkeen stalls. Two women are paid to fold it and glue it.",
-      "why_care": "Everyone sells raddi to the kabadi by the kilo, but nobody sells it as a finished bag.",
-      "payoff": "रद्दी नहीं, पैकिंग — कचरे से सामान!",
-      "visual_moments": [
-        "Stack of 200 kg of newspaper being weighed",
-        "Hands folding and gluing cones at speed",
-        "A stall owner counting bundles of paper bags"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "Waste to Product",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "dukaandaar",
-        "structure": "pehle_aur_baad",
-        "hook": "taana_open",
-        "tone": "mazedaar_desi",
-        "ending": "moral_banner"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 12000,
-            "unit": "bag",
-            "unit_price": 4,
-            "amount": 48000,
-            "seller": "hero",
-            "buyer": "sweet and snack stalls"
-          },
-          {
-            "kind": "cost",
-            "amount": 3000,
-            "why": "200 kg raddi at ₹15 a kg"
-          },
-          {
-            "kind": "cost",
-            "amount": 2000,
-            "why": "glue and string"
-          },
-          {
-            "kind": "cost",
-            "amount": 15000,
-            "why": "wages of two helpers"
-          }
-        ],
-        "net": 28000,
-        "context": [
-          {
-            "amount": 6,
-            "why": "price of a ready-made paper bag in the market"
-          }
-        ],
-        "stock": {
-          "unit": "bag",
-          "total": 12000,
-          "lost": 0
-        }
-      },
-      "research_basis": "evergreen (Lohri and Sankranti fall in mid-January)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-28T11:39+05:30"
     },
     {
       "canonical_en": "A 21-year-old buys empty fertiliser and cement sacks from hardware and agri shops, washes them, and sells them to mandi traders, netting ₹22,000 in 40 days (R1)",
