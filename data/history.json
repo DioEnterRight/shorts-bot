@@ -7035,7 +7035,8 @@
       "ig_state": "posted",
       "yt_video_id": "8p94MRpodXI",
       "yt_state": "posted",
-      "published_at": "2026-12-15T12:12+05:30"
+      "published_at": "2026-12-15T12:12+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261215-091943-hi-parking-plot-business-near-w",
@@ -11606,12 +11607,15 @@
         "ending": "still_today"
       },
       "tag": "vid-20261229-075605-en-why-shops-slash-prices-after",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-29T09:59+05:30",
       "slot": "2026-12-29 12:00",
       "ig_media_id": "18087015503369647",
       "ig_link": "https://www.instagram.com/reel/DhhcSUPgjwJ/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "yKAEp-YUN6Y",
+      "yt_state": "posted",
+      "published_at": "2026-12-29T12:14+05:30"
     }
   ],
   "version": 2,

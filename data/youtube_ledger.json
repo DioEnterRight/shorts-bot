@@ -1657,6 +1657,12 @@
       "video_id": "XARlnR5N-pY",
       "local_id": "20261229-045949-en-the-first-scanned-barcode",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-29T06:44:08+00:00",
+      "video_id": "yKAEp-YUN6Y",
+      "local_id": "20261229-075605-en-why-shops-slash-prices-after",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2763,6 +2769,10 @@
     {
       "ts": "2026-12-29T04:42:52+00:00",
       "local_id": "20261229-045949-en-the-first-scanned-barcode"
+    },
+    {
+      "ts": "2026-12-29T06:44:08+00:00",
+      "local_id": "20261229-075605-en-why-shops-slash-prices-after"
     }
   ],
   "attempts": [
@@ -4145,6 +4155,11 @@
       "ts": "2026-12-29T04:42:52+00:00",
       "local_id": "20261229-045949-en-the-first-scanned-barcode",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-29T06:44:08+00:00",
+      "local_id": "20261229-075605-en-why-shops-slash-prices-after",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4271,5 +4286,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-29T06:33:27+00:00"
+  "last_reconcile": "2026-12-29T06:44:08+00:00"
 }
