@@ -1657,6 +1657,12 @@
       "video_id": "wTO9OcJqVng",
       "local_id": "20261229-145519-en-why-americans-once-banned-ti",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-29T16:31:10+00:00",
+      "video_id": "4eNStukRYjg",
+      "local_id": "20261229-175626-en-why-cinema-popcorn-is-so-exp",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2763,6 +2769,10 @@
     {
       "ts": "2026-12-29T14:07:41+00:00",
       "local_id": "20261229-145519-en-why-americans-once-banned-ti"
+    },
+    {
+      "ts": "2026-12-29T16:31:10+00:00",
+      "local_id": "20261229-175626-en-why-cinema-popcorn-is-so-exp"
     }
   ],
   "attempts": [
@@ -4145,6 +4155,11 @@
       "ts": "2026-12-29T14:07:41+00:00",
       "local_id": "20261229-145519-en-why-americans-once-banned-ti",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-29T16:31:10+00:00",
+      "local_id": "20261229-175626-en-why-cinema-popcorn-is-so-exp",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4243,5 +4258,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-29T16:18:41+00:00"
+  "last_reconcile": "2026-12-29T16:31:10+00:00"
 }
