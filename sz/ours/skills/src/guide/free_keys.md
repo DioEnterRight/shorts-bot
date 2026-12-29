@@ -3,7 +3,7 @@
 
 A whole video asks the free models many times. One key's free quota can end in the middle. That is no harm: **nothing is lost, the video goes on from the last finished step.** More keys from different providers = fewer days.
 
-Read on 28 December 2026. Free limits change often: your own limits page counts, not this table. "Not official" = told by users. We have seen Google and OVH answer; how much a day, we have not measured yet.
+Read on 28 December 2026. Free limits change often: your own limits page counts, not this table. "Not official" = told by users. Seen on 29 December 2026 with real keys: Google (Flash-Lite at once; the big Flash models were overloaded at 2 PM India time and said "try later"), OpenRouter (a long text in 93 seconds), Groq, NVIDIA (slow) and OVH answer. How much a day, we have not measured yet.
 
 | order | provider | free per day | a minute | reads pictures | new quota (India) | days for one video (counted, not measured) |
 |---|---|---|---|---|---|---|

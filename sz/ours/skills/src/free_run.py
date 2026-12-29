@@ -352,8 +352,8 @@ class Models:
             self.gone.add(m)
         else:
             self.misses[m] = self.misses.get(m, 0) + 1
-            self.rest[m] = time.time() + (told_rest(why, e.get("day", None if e.get("who") else 8)) or (60, 120, 300, 600)[min(self.misses[m], 4) - 1])
-        print(f"  {m} refused: {why[:110]}", flush=True)
+            self.rest[m] = time.time() + (told_rest(why, e.get("day", None if e.get("who") else 8)) or (60, 120, 300, 600)[min(self.misses[m], 4) - 1] * (10 if code == 504 else 1))      # 504 = it let us wait five minutes for nothing
+        print(f"  {m} refused: {' '.join(why.split())[:140]}", flush=True)
 
     def distrust(self, m: str, pics: bool = False) -> None:
         """Its answer could not be used: somebody else is asked now. Twice wrong about a picture = it does not see."""
