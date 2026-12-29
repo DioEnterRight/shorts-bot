@@ -5979,6 +5979,24 @@
       "video_id": "20261229-075605-en-why-shops-slash-prices-after",
       "status": "produced",
       "created": "2026-12-29T09:59+05:30"
+    },
+    {
+      "canonical_en": "Why was the 1933 Double Eagle gold coin minted but declared never to have existed, and how did one sell for $18.9 million?",
+      "question": "How can a coin be real and illegal?",
+      "hook": "Four hundred thousand gold coins were made, then declared nonexistent.",
+      "angle": "A gold-recall order, a jeweler's theft and a court fight that ends in an auction record.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "the_loophole",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "what_happened_next"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261229-125432-en-the-1933-double-eagle",
+      "status": "produced",
+      "created": "2026-12-29T14:08+05:30"
     }
   ],
   "backlog": [
@@ -7568,6 +7586,43 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-28T21:25+05:30"
+    },
+    {
+      "canonical_en": "Why did Americans once resist tipping as un-American, and how did it become standard?",
+      "title": "The Tip Americans Once Called Shameful",
+      "question": "Why do we tip?",
+      "hook": "Americans once tried to ban tipping as an insult.",
+      "angle": "A customer, a waiter and a nickel in a post-Civil War restaurant, and the laws that tried to stop it.",
+      "why_care": "Every bill you pay has this strange history inside it.",
+      "payoff": "They banned the tip, and the tip outlasted the law.",
+      "visual_moments": [
+        "a diner counter with a coin slid under a saucer",
+        "an angry crowd waving a sign that reads No Tipping",
+        "a shift from a ban poster to a modern receipt line"
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "story",
+      "series": "Weird Money History",
+      "hook_type": "myth_busting",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "laughed_at_then_right",
+        "hook": "myth_flip",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "evergreen (history of tipping in America, several states passed anti-tipping laws in the early 1900s; I did not re-verify details today)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 7,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-29T14:08+05:30"
     }
   ]
 }

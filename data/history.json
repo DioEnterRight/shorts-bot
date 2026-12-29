@@ -11616,6 +11616,32 @@
       "yt_video_id": "yKAEp-YUN6Y",
       "yt_state": "posted",
       "published_at": "2026-12-29T12:14+05:30"
+    },
+    {
+      "id": "20261229-125432-en-the-1933-double-eagle",
+      "title": "The Gold Coin That Never Existed, Until It Sold for $18.9M",
+      "topic": "The 1933 Double Eagle",
+      "canonical_en": "Why was the 1933 Double Eagle gold coin minted but declared never to have existed, and how did one sell for $18.9 million?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "paradox",
+      "hook_line": "Hundreds of thousands of gold coins were made, then declared nonexistent.",
+      "duration": 80.33,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "the_loophole",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "what_happened_next"
+      },
+      "tag": "vid-20261229-125432-en-the-1933-double-eagle",
+      "status": "queued",
+      "created": "2026-12-29T14:08+05:30"
     }
   ],
   "version": 2,
