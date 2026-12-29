@@ -1669,6 +1669,12 @@
       "video_id": "5gAyGsPJUOc",
       "local_id": "20261229-202012-en-gas-pump-card-holds",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-29T21:19:48+00:00",
+      "video_id": "PZxHbJZFAOw",
+      "local_id": "20261229-232239-en-the-tontine-where-the-last-s",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2783,6 +2789,10 @@
     {
       "ts": "2026-12-29T18:43:07+00:00",
       "local_id": "20261229-202012-en-gas-pump-card-holds"
+    },
+    {
+      "ts": "2026-12-29T21:19:48+00:00",
+      "local_id": "20261229-232239-en-the-tontine-where-the-last-s"
     }
   ],
   "attempts": [
@@ -4175,6 +4185,11 @@
       "ts": "2026-12-29T18:43:07+00:00",
       "local_id": "20261229-202012-en-gas-pump-card-holds",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-29T21:19:48+00:00",
+      "local_id": "20261229-232239-en-the-tontine-where-the-last-s",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4238,5 +4253,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-29T21:07:36+00:00"
+  "last_reconcile": "2026-12-29T21:19:48+00:00"
 }

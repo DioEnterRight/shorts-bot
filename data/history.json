@@ -11810,12 +11810,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261229-232239-en-the-tontine-where-the-last-s",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-30T00:33+05:30",
       "slot": "2026-12-30 02:24",
       "ig_media_id": "18122890409038093",
       "ig_link": "https://www.instagram.com/reel/Dhi_JPpN25K/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "PZxHbJZFAOw",
+      "yt_state": "posted",
+      "published_at": "2026-12-30T02:49+05:30"
     }
   ],
   "version": 2,
