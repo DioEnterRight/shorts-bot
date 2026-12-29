@@ -1,1 +1,1 @@
-{"about": "What .github/workflows/skill-proof.yml runs in a push that changes this file: setup, listen, free, film. Any other push of the skills runs setup only. resume: the run id of a paused film, 0 = a new one.", "run": ["smoke", "listen"], "resume": 0, "round": 14}
+{"about": "What .github/workflows/skill-proof.yml runs in a push that changes this file: setup, listen, free, film. Any other push of the skills runs setup only. resume: the run id of a paused film, 0 = a new one.", "run": ["free-hindi"], "resume": 0, "round": 15}
