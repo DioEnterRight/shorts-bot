@@ -21,7 +21,7 @@ WHAT = {      # what the script may want: what it is, and the kinds of fault (fi
     "upside-down": ("on the head, tilted, on the ceiling", ("body", "floating", "story")),
     "broken": ("bursts, breaks, is torn or crushed", ("unfinished", "flicker", "clipping", "floating", "see-through", "body")),
     "missing-part": ("a part is gone: a wheel, a wall, an arm", ("body", "unfinished", "see-through")),
-    "magic": ("appears, vanishes or changes into something", ("flicker", "floating", "clipping", "story")),
+    "magic": ("appears, vanishes or changes into something", ("flicker", "floating", "clipping", "story", "see-through")),
     "dream": ("a dream or a memory with its own light and rules", ("light", "flicker", "story", "floating")),
 }
 ABOUT = {"see-through": "gap", "clipping": "gap", "cut-off": "camera", "body": "model", "unfinished": "model", "floating": "model", "flicker": "model", "light": "light", "story": "story"}
@@ -39,7 +39,7 @@ def _json(p: Path):
 
 
 def _plain(s) -> str:
-    return " ".join(re.findall(r"[\w\u0900-\u097f]+", str(s or "").lower()))
+    return " ".join(re.findall(r"[\w\u0900-\u0963\u0966-\u097f]+", str(s or "").lower()))
 
 
 def key(e: dict) -> str:
@@ -131,9 +131,11 @@ def ask(rows: list[dict], step: str | None) -> str:
         out.append('WANTED (answers in "intended", one word: yes, no, unsure): the film maker says the script wants these although they look broken. yes only when the words of the line really say it, or, for see-inside, '
                    "when the line explains what is inside a thing or how it works. A thing that would only excuse a mistake = no.\n" + "\n".join(map(show, new)))
     if old:
+        can = [e["id"] for e in old if "see-through" in WHAT[e["what"]][1]]      # "meant" for any other kind is no answer: the judge must know that before it answers
         out.append('WANTED BY THE SCRIPT, it is right (answers in "intended", one word: clear, unclear, absent): clear = one sees that it is meant; unclear = it looks like a mistake; absent = these pictures do not show its moment. '
                    'It holds only for that person or thing and those seconds; everything else on the same figure (hand, face, another thing stuck in it) counts as always. A finding that is nothing but the wanted thing gets '
-                   '"intended": "<id>" and its second in "where"; a picture whose only opening is the wanted one is answered "meant <id>" in "gaps".\n' + "\n".join(map(show, old)))
+                   '"intended": "<id>" and its second in "where". '
+                   + (f'A picture whose only opening is the wanted one is answered "meant <id>" in "gaps" (only {", ".join(can)}).' if can else 'None of them is an opening: "gaps" gets its usual words, never "meant".') + "\n" + "\n".join(map(show, old)))
     if step == SCRIPT_STEP:
         out.append('FORGOTTEN (answers in "intended_add", usually []): does a line want a picture that a viewer could take for a mistake (%s) and is it not listed above? Then one entry: {"what": "<one of these words>", '
                    '"who": "...", "line": "<id>", "proof": "<two or more words of that line, exactly>", "looks": "<how it looks when it is right>"}. Only what the words say.' % ", ".join(WHAT))

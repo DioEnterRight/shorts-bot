@@ -109,3 +109,13 @@ def test_what_is_wanted_and_not_clearly_seen_is_a_fault(ep, tmp_path, monkeypatc
     monkeypatch.setattr(film_judge, "sheet", lambda ser, n, p: p)
     got = film_judge.not_shown([], intended.approved(ep), tmp_path, lambda q, files: {"i1": {"says": says}})
     assert [f["status"] for f in got] == ([status] if status else [])
+
+
+def test_somebody_turned_into_glass_may_be_seen_through():
+    """The judge said "meant i1" to the glass man twice and was heard as "not answered": magic did not know see-through (28 December 2026)."""
+    row = lambda what: {"id": "i1", "what": what, "who": "the man", "line": "l1", "said": "He turned into glass.", "looks": "see-through"}
+    packet = lambda what: {"step": "look", "gaps": True, "files": ["t1.00.jpg"], "intended": [row(what)]}
+    answer = {"intended": {"i1": "clear"}, "gaps": {"v01": "meant i1"}}
+    assert judge_rules.closed_fixes(answer, packet("magic")) == ([], [])
+    assert judge_rules.closed_fixes(answer, packet("size"))[1]
+    assert "(only i1)" in intended.ask([row("magic")], "look") and 'never "meant"' in intended.ask([row("size")], "look")

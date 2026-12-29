@@ -1,0 +1,45 @@
+{"lang": "en", "niche": "trick", "mood": ["funny", "sly"], "key_word": 6,
+ "lines": [
+  {"id": "l1", "text": "A man is waving from a moving car, in the middle of the Olympic marathon.", "shows": ["car", "cheat", "runner"], "place": "amb_birds"},
+  {"id": "l2", "text": "Nine miles in, cramps caught him. So he quit, and climbed aboard.", "shows": ["cheat", "car"], "place": "amb_birds"},
+  {"id": "l3", "text": "The others slog along on foot. He gets a seat, a breeze and a view.", "shows": ["runner", "cheat", "car"], "place": "amb_birds"},
+  {"id": "l4", "text": "Honestly, it is the finest race plan anyone has ever had.", "shows": ["cheat", "car"], "place": "amb_birds"},
+  {"id": "l5", "text": "Then, somewhere around mile nineteen, the car breaks down.", "shows": ["car", "driver"], "place": "amb_birds"},
+  {"id": "l6", "text": "So he hops out, feeling suspiciously fresh, and jogs the rest of the way.", "shows": ["cheat", "car"], "place": "amb_birds"},
+  {"id": "l7", "text": "He trots into the stadium ahead of everybody, and the crowd goes wild.", "shows": ["cheat", "crowd", "finish_line"], "place": "amb_market"},
+  {"id": "l8", "text": "The president's daughter poses beside him. The gold medal is practically in his pocket.", "shows": ["daughter", "cheat", "medal"], "place": "amb_market"},
+  {"id": "l9", "text": "Then somebody mentions the car.", "shows": ["official", "cheat", "medal"], "place": "amb_market"},
+  {"id": "l10", "text": "He calls it a joke. The officials are not laughing, and ban him for life.", "shows": ["cheat", "official"], "place": "amb_market"},
+  {"id": "l11", "text": "So the gold goes to a man who stayed out of cars, running on rat poison, egg whites and brandy.", "shows": ["winner", "trainer", "bottle", "egg"], "place": "amb_market"},
+  {"id": "l12", "text": "He has to be carried off on a stretcher.", "shows": ["winner", "stretcher"], "place": "amb_market"},
+  {"id": "l13", "text": "As for our passenger, the ban is soon lifted, and next spring he wins the Boston marathon.", "shows": ["cheat", "boston_sign"], "place": "amb_street"},
+  {"id": "l14", "text": "This time, as far as anyone knows, without the car.", "shows": ["cheat", "car"], "place": "amb_street"}
+ ],
+ "plant": {"line": "l1", "object": "car"}, "twist": "l9", "payoff": {"line": "l14", "object": "car"},
+ "pauses": {"l8": 0.35, "l9": 0.35},
+ "cast": ["cheat", "driver", "runner", "daughter", "official", "winner", "trainer", "crowd"],
+ "facts": [
+  "St. Louis, 1904 Olympic marathon. Fred Lorz dropped out with cramps at about nine miles and rode in a car (Smithsonian, Wikipedia).",
+  "He waved at spectators and runners from the car (Wikipedia). The car broke down around mile 19 or 20; he then ran on and reached the finish first, time 3:13 (Wikipedia, Olympics.com).",
+  "He was cheered in and photographed with Alice Roosevelt, the president's daughter (Olympedia). He nearly accepted the gold medal; he later said it was a joke (History.com).",
+  "He was disqualified and banned for life; the ban was lifted and he won the 1905 Boston Marathon (History.com, Olympedia).",
+  "Thomas Hicks was awarded the win in 3:28:53 after doses of strychnine with egg whites, and brandy (Smithsonian, Wikipedia). Strychnine is used as rat poison (Popular Science).",
+  "Hicks had to be carried off on a stretcher (Wikipedia)."
+ ],
+ "sources": [
+  "Smithsonian Magazine, https://www.smithsonianmag.com/history/how-the-1904-marathon-became-one-of-the-weirdest-olympic-events-of-all-time-14910747/",
+  "Wikipedia, https://en.wikipedia.org/wiki/Athletics_at_the_1904_Summer_Olympics_%E2%80%93_Men%27s_marathon",
+  "Olympics.com, https://www.olympics.com/en/news/the-strange-case-of-the-st-louis-1904-marathon",
+  "History.com, https://www.history.com/articles/the-olympic-marathons-outlandish-early-history",
+  "Olympedia, https://www.olympedia.org/athletes/78716",
+  "Popular Science, https://www.popsci.com/health/olympic-runner-rat-poison-thomas-hicks/"
+ ],
+ "models": [],
+ "models_needed": [
+  {"what": "open touring car of about 1904", "kind": "car", "traction": "petrol", "year": 1904, "region": "US", "module": "build"},
+  {"what": "stadium finish with a small wooden grandstand", "kind": "stadium", "traction": "none", "year": 1904, "region": "US", "module": "build"},
+  {"what": "dirt country road outside St. Louis", "kind": "road", "traction": "none", "year": 1904, "region": "US", "module": "build"},
+  {"what": "canvas stretcher", "kind": "stretcher", "traction": "none", "year": 1904, "region": "US", "module": "build"},
+  {"what": "gold medal", "kind": "medal", "traction": "none", "year": 1904, "region": "US", "module": "build"},
+  {"what": "Boston finish banner over a street", "kind": "sign", "traction": "none", "year": 1905, "region": "US", "module": "build"}
+ ]}

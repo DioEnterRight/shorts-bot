@@ -44,3 +44,11 @@ def test_the_counted_findings_stay_and_the_reader_can_only_add():
 
 def test_plant_and_twist_move_only_to_lines_that_exist():
     assert fs.patched(S, {"twist": "l3", "plant": {"line": "l8", "object": "x"}}) == {**S, "twist": "l3"}
+
+
+def test_a_made_up_story_may_have_new_details():
+    from pipeline import director
+
+    own, true = (director.questions_of({"step": "script", "story": s}) for s in ({"own": "made up"}, {}))
+    assert len(own) == len(true) and director.OWN_STORY in own and director.OWN_STORY not in true and sum(a != b for a, b in zip(own, true, strict=True)) == 1
+    assert fs.READ.count("\ninvents: ") == 1      # studio.second_reader changes this line for a made-up story

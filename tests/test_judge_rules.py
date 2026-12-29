@@ -152,6 +152,14 @@ def test_gap_words(word, ok):   # HAND-WRITTEN
     assert free["verdict"] == ("pass" if ok else "fix" if word in jr.GAP_SAYS else "reject")           # doubt = reject for free work
 
 
+def test_the_same_gap_in_many_pictures_is_one_fault():
+    pk = dict(PK, gaps=True, files=["q/strip_4fps.jpg", *FILES, "q/key_01_grid.jpg"])
+    assert [v["file"] for v in jr.views(pk)] == ["key_01.jpg", "key_02.jpg"]
+    got = [f for f in jr.closed_fixes({"gaps": {"v01": "clip: pillow in the seat", "v02": "Clip: pillow in the seat"}}, pk)[0] if f["kind"] == "gaps:clip"]
+    assert len(got) == 1 and got[0]["where"] == "key_01.jpg, key_02.jpg" and got[0]["what"].endswith(": pillow in the seat")
+    assert len(jr.closed_fixes({"gaps": {"v01": "clip: pillow in the seat", "v02": "clip: boot in the floor"}}, pk)[0]) == 2
+
+
 def cube(drop=(), double=False, at=(0, 0, 0), name="crate"):
     import numpy as np
 

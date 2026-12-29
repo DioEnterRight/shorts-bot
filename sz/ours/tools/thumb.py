@@ -314,7 +314,7 @@ def _arrow(im: Image.Image, prop, avoid: list, accent) -> list[float]:
     return b
 
 
-def _mark(im: Image.Image, avoid: list) -> None:
+def _mark(im: Image.Image, avoid: list, MARK: str = MARK) -> None:
     """The channel's name, small, at the side of the safe zone where it covers least: not the words, the hero's head or the prop, and the calmest ground (no face)."""
     f = _font(MARK_FONT, 30)
     w, h = f.getlength(MARK) + 36, 50
@@ -328,7 +328,7 @@ def _mark(im: Image.Image, avoid: list) -> None:
     ImageDraw.Draw(im).text((b[0] + 18, b[1] + h / 2 + 1), MARK, font=f, fill=WHITE, anchor="lm")
 
 
-def compose(still: Image.Image, hero, prop, p: dict, words: str = "", accent: str = ACCENT, font: Path | None = None) -> tuple[Image.Image, dict]:
+def compose(still: Image.Image, hero, prop, p: dict, words: str = "", accent: str = ACCENT, font: Path | None = None, mark: str = MARK) -> tuple[Image.Image, dict]:
     """The thumbnail of one option (p = its numbers) from a still and the boxes of the hero and the prop in it (fractions). -> (picture, what was measured)
     Raises Refused with everything that is wrong."""
     still = still.convert("RGB")
@@ -395,7 +395,8 @@ def compose(still: Image.Image, hero, prop, p: dict, words: str = "", accent: st
         busy.append(_arrow(im, p1, [_head(h1), *([tb] if ws else [])], rgb))
     elif p["marker"] == "ring" and kind != "round":
         busy.append(_ring(im, p1, rgb))
-    _mark(im, busy)
+    if mark:
+        _mark(im, busy, mark)
     if ws:
         bad += readable(im, draw_words(im, setting, key, rgb), setting["cap"])
     if bad:
@@ -417,6 +418,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--option", help="an option id of thumb.json (default: the episode's plan)")
     ap.add_argument("--accent", default=ACCENT)
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--mark", default=MARK, help="the channel's name in the picture; empty = none")
     a = ap.parse_args(argv)
     try:
         if a.option:
@@ -424,7 +426,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             p = json.loads((a.episode / "variety" / "plan.json").read_text(encoding="utf-8"))["thumb"]["p"]
         with Image.open(a.still) as im:
-            pic, info = compose(im, [float(v) for v in a.hero.split(",")], [float(v) for v in a.prop.split(",")], p, a.words, a.accent, font_file(a.episode))
+            pic, info = compose(im, [float(v) for v in a.hero.split(",")], [float(v) for v in a.prop.split(",")], p, a.words, a.accent, font_file(a.episode), a.mark)
     except Refused as e:
         print(f"thumbnail refused: {e}", file=sys.stderr)
         return 1

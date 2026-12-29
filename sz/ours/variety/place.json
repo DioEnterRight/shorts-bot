@@ -964,9 +964,7 @@
       "old fort wall"
      ]
     },
-    "lights": [
-     "gold_square"
-    ]
+    "lights": ["gold_square", "country_day", "sea_morning"]
    },
    "worked": {
     "en": [

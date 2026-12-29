@@ -50,6 +50,7 @@ import os
 import re
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 from pipeline import effects, intended, judge_rules, story_craft
@@ -95,7 +96,7 @@ NEED_TAGS = ("kind", "power", "year", "region")   # what every lines.json "model
 MODEL_REJECT = ("model:mismatch", "model:era", "model:missing", "model:no-facts")   # a wrong or missing model: the director rejects the step
 JUDGE_TIMEOUT = 1800                    # seconds for one Claude judge call (images read one by one)
 JUDGE_BRIEF_CAP = 24000                 # characters of fixed brief per judge call (free models' context; the evidence comes on top)
-YEAR = re.compile(r"\b(1[5-9]\d\d|20[0-4]\d)\b")
+YEAR = re.compile(r"(?<![\d$\u20b9x\u00d7])(?<!x )(1[5-9]\d\d|20[0-4]\d)\b(?:(?<=\b[Ii]n \d{4})|(?<=\b[Ss]ince \d{4})|(?!\s*(?:x\b|\u00d7|px\b|%|\u0930\u0941\u092a|rupees|dollars|pounds|euros|people|men\b|women|workers|soldiers|miles|metres|meters|feet|kilos|tons|litres|days|hours)))")      # 1500 rupees, 1080 x 1920: no year
 
 PACKET = re.compile(r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->", re.DOTALL)
 
@@ -140,10 +141,11 @@ def library_packet(lang: str = "en") -> str:
     """The big models that exist, for the writer of a story: a "models" row passes only with the library's own words (until 26 December 2026 the writer never saw them, so no film of the
     automatic maker could pass its script). Short, because a free model's brief has a cap: places, vehicles and machines of this language's stories; parts and small props are no models."""
     rows: dict[tuple, list[str]] = {}
+    many = Counter(e["id"].split("_")[0] for e in library())      # a place brings its things with it (workshop_chisel, cabin_bowl: over ten of one name): the place is the model, not each spoon
     for e in library():
         i, f = e["id"], facts().get(e["id"])
-        size = e.get("target_m") or []
-        if not f or "_" in i and i.split("_")[0] in ("grocery", "ward") or size and max(size) < .7 or (str(f.get("region")) == "India") != (lang == "hi") and str(f.get("region")) != "any":
+        size = e.get("target_m") or e.get("size_m") or []
+        if not f or "_" in i and (i.split("_")[0] in ("grocery", "ward") or many[i.split("_")[0]] > 10 and not e.get("target_m")) or size and max(size) < .7 or (str(f.get("region")) == "India") != (lang == "hi") and str(f.get("region")) != "any":
             continue
         rows.setdefault((str(f.get("kind")), str(_power(f)), "-".join(map(str, f.get("era") or ["any"])), str(f.get("region"))), []).append(i)
     text = "\n".join(f"{k}|{p}|{e}|{r}|{', '.join(v[:3])}" for (k, p, e, r), v in sorted(rows.items()))
@@ -183,7 +185,10 @@ def step_brief(step: str, lang: str = "en", claude: bool = True, needs: list | N
     if sound and step != "script":
         parts.append(sound)
     parts.append(sz_gate.rules_packet(lang))
-    parts.append("MISTAKES ALREADY MADE (read first, never repeat):\n" + mistakes_packet())
+    known = mistakes_packet()
+    if step == "script":      # the picture's look, the mix and the upload are not the writer's: the library's list needs that room in a free model's brief
+        known = re.sub(r"(?ms)^## (?:Look|Sound, final, publish) \(.*?(?=^## |\Z)", "", known).rstrip()
+    parts.append("MISTAKES ALREADY MADE (read first, never repeat):\n" + known)
     if needs:
         parts.append("MODELS THE SCRIPT NEEDS (type, traction, era, region; the picture must match):\n" + json.dumps(needs, ensure_ascii=False, indent=1))
     return "\n\n".join(x for x in parts if x)
@@ -540,7 +545,7 @@ def hand_fixes(grips: list, answers: dict | None, strict: bool) -> list[dict]:
     answers = answers or {}
     for g in grips or []:
         gid = g.get("id")
-        a = str(answers.get(gid, "unsure")).strip().lower()
+        a = judge_rules.closed(answers.get(gid, "unsure"), judge_rules.HAND_WORDS)
         a = a if a in judge_rules.HAND_WORDS else "unsure"
         if a == "ok":
             continue
@@ -581,7 +586,7 @@ def combine(machine: dict, model: dict | None, strict: bool, round_: int = 0, gr
         ans = model.get("answers") or {}
         qs = QUESTIONS_FREE if model.get("_questions") is None else model["_questions"]
         unsure = [q for i, q in enumerate(qs, 1) if said(ans.get(f"w{i}")) not in ("yes", "no")]
-        extra += [{"kind": "judge:no", "what": q, "where": "judge (free work)", "fix": "fix what the question names"}
+        extra += [{"kind": "judge:no", "what": q + reason(ans.get(f"w{i}")), "where": "judge (free work)", "fix": "fix what the question names"}
                   for i, q in enumerate(qs, 1) if said(ans.get(f"w{i}")) == "no"]
         if unsure or doubt:
             extra.append({"kind": "doubt", "what": f"free-model work: judge unsure or no answer on {len(unsure)} question(s) and {len(doubt)} grip crop(s)", "where": "judge",
@@ -591,7 +596,7 @@ def combine(machine: dict, model: dict | None, strict: bool, round_: int = 0, gr
         ans = model.get("answers") or {}
         qs = model.get("_questions") or []
         unsure = [q for i, q in enumerate(qs, 1) if said(ans.get(str(i))) not in ("yes", "no")]
-        noes = [q for i, q in enumerate(qs, 1) if said(ans.get(str(i))) == "no"]
+        noes = [q + reason(ans.get(str(i))) for i, q in enumerate(qs, 1) if said(ans.get(str(i))) == "no"]
         extra += [{"kind": "judge:no", "what": q, "where": "free judge", "fix": "fix what the question names"} for q in noes]
         if unsure or doubt or mv not in VERDICTS:
             extra.append({"kind": "doubt", "what": f"free judge unsure or no answer on {len(unsure)} question(s) and {len(doubt)} grip crop(s)" + (" and no verdict" if mv not in VERDICTS else ""),
@@ -620,6 +625,12 @@ def said(answer) -> str:
     The word must stand alone or before a punctuation mark: "no people sit here" is no closed answer."""
     m = re.match(r"\s*(yes|no|unsure)\s*(?:$|[:.,;(\u2013\u2014-])", str(answer or "").lower())
     return m.group(1) if m else ""
+
+
+def reason(answer) -> str:
+    """What a judge wrote behind its closed word. A bare question names no place: a free maker then wrote its whole script again (28 Dec)."""
+    why = str(answer or "").strip()[len(said(answer)):].strip(" :.,;-\u2013\u2014()")
+    return f" The judge: {why}" if why else ""
 
 
 def only_unanswered(result: dict) -> bool:
@@ -693,10 +704,16 @@ QUESTIONS_SCRIPT = [   # the script step has no pictures: the same yes / no / un
 ]
 
 
+OWN_STORY = "The story is made up (STORY.own), so a new detail is no fault: does no line go against another line or against STORY.facts?"
+
+
 def questions_of(packet: dict) -> list[str]:
     if packet.get("repair"):      # the film was read once already: only what was named is asked again
         return []
-    return QUESTIONS_SCRIPT if packet.get("step") == "script" else QUESTIONS_FREE
+    if packet.get("step") != "script":
+        return QUESTIONS_FREE
+    own = isinstance(packet.get("story"), dict) and packet["story"].get("own")
+    return [OWN_STORY if own and "STORY.facts" in q else q for q in QUESTIONS_SCRIPT]
 
 
 GRIP_FILE = re.compile(r"^(g\d{2,})_")
@@ -919,7 +936,7 @@ def judge(packet: dict, machine: dict, claude=ask_claude, free=ask_free, round_:
                 v["verdict"] = "pass" if v["pass"] else "fix"
             v = judge_rules.complete(v, shown, call)
             hard = strict or packet.get("work") == "free"
-            others = sum(f["kind"] != "doubt" for f in hand_fixes(grips, v.get("hands"), hard)) + sum(str(a).strip().lower() == "no" for a in (v.get("answers") or {}).values())
+            others = sum(f["kind"] != "doubt" for f in hand_fixes(grips, v.get("hands"), hard)) + sum(said(a) == "no" for a in (v.get("answers") or {}).values())
             got = judge_rules.settle(v, shown, strict, others)
             if not got.pop("readable"):
                 v, err = None, "the answer names no file, place or subject for what it found"
@@ -1214,6 +1231,8 @@ def dress(packet: dict, out_dir: Path) -> dict:
     pk = dict(packet, grips=grips_of(packet))
     crops = [g["file"] for g in pk["grips"]]
     files = [f for f in pk.get("files") or [] if f not in crops] + crops
+    if pk.get("work") == "free":      # the first eight are all a free reader gets: no picture twice (its grid copy goes last)
+        files.sort(key=lambda f: "_grid" in Path(str(f)).name)
     sheet = grip_sheet(pk["grips"], Path(out_dir) / f"grip_sheet_{pk.get('step')}.jpg") if pk["grips"] else None
     if sheet:
         files = [str(sheet), *files]
@@ -1251,24 +1270,53 @@ def repair_packet(packet: dict, ts: list[float]) -> dict:
     return dict(packet, repair=True, grips=grips, files=files, questions=[], gaps=False, variety=[], craft=[], talk=False, sound=None)
 
 
-def stills(ep: Path, ts: list[float], out: str) -> list[Path]:
-    """Stills of the film as it is now in qc/<slug>/<out>/, no captions."""
+def drawn_already(ep: Path, d: Path, ts: list[float] | None = None) -> list[Path]:
+    """The pictures of this very film that lie in d from an earlier call (a judge who answers by file makes the same command run twice or more: on 28 December 2026 each time cost 30 minutes of the same stills)."""
+    note, got = load_json(d / "of.json") or {}, sorted(d.glob("t*.jpg"))
+    files = [p for p in [Path(ep) / n for n in ("film.js", "index.html", "lines.json", "timeline.json")] + list(Path(ep).rglob("*.js")) if p.is_file()]
+    if not got or note.get("film") != film_sha(ep) or ts is not None and not set(ts) <= set(note.get("at") or []) or min(p.stat().st_mtime for p in got) < max(p.stat().st_mtime for p in files):
+        return []
+    return got
+
+
+def stills(ep: Path, ts: list[float], out: str, words: bool = False) -> list[Path]:
+    """Stills of the film as it is now in qc/<slug>/<out>/; words: with the captions."""
     rules, d = _rules_mod(), qc_dir(ep) / out
     import shutil
 
+    if got := drawn_already(ep, d, ts):
+        return got
     shutil.rmtree(d, ignore_errors=True)
-    rc, log = rules.node(Path(ep), "tools/render.mjs", f"episodes/{Path(ep).name}/index.html", "--q", "s=1&nocap=1", "--stills", ",".join(f"{t:.2f}" for t in ts), "--dir", f"qc/{Path(ep).name}/{out}")
+    rc, log = rules.node(Path(ep), "tools/render.mjs", f"episodes/{Path(ep).name}/index.html", "--q", "s=1" if words else "s=1&nocap=1", "--stills", ",".join(f"{t:.2f}" for t in ts), "--dir", f"qc/{Path(ep).name}/{out}")
     got = sorted(d.glob("t*.jpg")) if d.exists() else []
     if rc or len(got) < len(set(ts)):
         raise RuntimeError(f"{len(got)} of {len(set(ts))} stills: {log[-300:]}")
+    (d / "of.json").write_text(json.dumps({"film": film_sha(ep), "at": sorted(set(ts))}), encoding="utf-8")
     return got
 
 
 def hook_stills(ep: Path, out: str) -> list[Path]:
-    rules = _rules_mod()
+    rules, d = _rules_mod(), qc_dir(ep) / out
+    t1 = (load_json(Path(ep) / "out" / "hook.json") or {}).get("t1")
+    if got := drawn_already(ep, d, [t1]):
+        return got
     if not hasattr(rules, "lock_stills") or rules.lock_stills(Path(ep), f"qc/{Path(ep).name}/{out}"):
         return []
-    return sorted((qc_dir(ep) / out).glob("t*.jpg"))
+    if d.is_dir():
+        (d / "of.json").write_text(json.dumps({"film": film_sha(ep), "at": [t1]}), encoding="utf-8")
+    return sorted(d.glob("t*.jpg"))
+
+
+def of_words(f: dict) -> bool:
+    """The fault is about the captions: it can only be seen, or seen gone, on a picture that has them."""
+    return bool(re.search(r"\bcaptions?\b", f"{f.get('kind', '')} {f.get('where', '')} {f.get('what', '')}", re.IGNORECASE))
+
+
+REPAIR_ROOM = 20      # pictures one reader of repairs opens: with 50 and more the reader reached its own limit and the answer was thrown away (28 December 2026)
+
+
+def _rel(ep: Path, p) -> str:
+    return Path(p).resolve().relative_to(Path(ep).resolve().parents[1]).as_posix()
 
 
 def repairs(ep: Path, claude=ask_claude, free=ask_free, runner=None, primary: str | None = None, look_at: bool = True, shoot=stills, hook=hook_stills) -> dict:
@@ -1290,30 +1338,63 @@ def repairs(ep: Path, claude=ask_claude, free=ask_free, runner=None, primary: st
         return {"verdict": "pass", "judge": "machine", "fixes": []}
     qc, film, faults = qc_dir(ep), film_sha(ep), open_faults(ep)
     seen = {one_draw.key(f): fault_times(ep, f) for f in faults}
+    # the repair of a later place often moves the opening too. Gate B wants it the same as in the judged mid, or named and repaired: so the opening is shown to the judge as well
+    t1 = float((load_json(ep / "out" / "hook.json") or {}).get("t1", 0))
+    hook(ep, "hook_now")
+    pairs = [(p, qc / "hook_now" / p.name) for p in sorted((qc / "hook_judged").glob("t*.jpg"))]
+    if pairs and not any(t <= t1 for v in seen.values() for t in v) and not all("SAME" in _rules_mod().node(ep, "tools/diff.mjs", _rel(ep, a), _rel(ep, b))[1] for a, b in pairs):
+        moved = {"kind": "judge:hook", "about": "other", "where": f"0.0-{t1:.1f} s, the opening", "what": "the opening was changed after it was judged (gone = it is good as it is now; still = something in it is plainly wrong)",
+                 "fix": "the opening holds as it is now"}
+        faults = [*faults, moved]
+        seen[one_draw.key(moved)] = sorted({float(b.stem[1:].split("_")[0]) for _, b in pairs})
     result = {"verdict": "pass", "judge": "machine", "fixes": []}
-    by_time: dict = {}
     if faults:
-        ts = sorted({t for v in seen.values() for t in v})
-        by_time = {t: qc / "repair" / f"t{t:.2f}.jpg" for t in ts}
-        files = [str(p) for p in shoot(ep, ts, "repair")]
+        kinds = {w: sorted({t for f in faults if of_words(f) is w for t in seen[one_draw.key(f)]}) for w in (False, True)}
+        by_time = {(w, t): qc / ("repair_words" if w else "repair") / f"t{t:.2f}.jpg" for w, ts in kinds.items() for t in ts}
+        files = {w: [str(p) for p in shoot(ep, ts, "repair_words" if w else "repair", **({"words": True} if w else {}))] if ts else [] for w, ts in kinds.items()}
+        shots = lambda f: [by_time[of_words(f), t] for t in seen[one_draw.key(f)]]
         lines = (load_json(ep / "lines.json") or {}).get("lines") or []
-        packet = dress({"episode": ep.name, "step": "rough", "stage": "repair", "film_sha": film, "files": files, "grips": [], "style_refs": [], "lines": lines, "needs": None, "questions": [],
-                        "machine": {"verdict": "pass", "fixes": []}, "repair": True, "gaps": False, **({"work": "free"} if work == "free" else {}),
-                        "earlier": judge_rules.earlier_rows([dict(f, kind="judge:blocking") for f in faults])}, qc / "judge_repair")
-        for _ in range(2):
-            result = judge(packet, {"verdict": "pass", "fixes": [], "problems": 0}, claude, free, primary=primary)
-            if not only_unanswered(result):
-                break
+        # a fault that a judge saw gone on these very pictures is not asked again: a repair elsewhere costs only its own questions
+        look_of = lambda f: hashlib.sha256(b"".join(p.read_bytes() for p in shots(f) if p.exists())).hexdigest()[:16]
+        gone_at = load_json(qc / "repair_gone.json") or {}
+        ask = [f for f in faults if gone_at.get(one_draw.key(f)) != look_of(f)]
+        room = judge_rules.FREE_IMAGES - 1 if (primary or first("judge")) == "free" else REPAIR_ROOM      # a free reader opens eight pictures, the sight check is one of them
+        groups: list[list] = []
+        for f in sorted(ask, key=of_words):      # those about the captions apart: their pictures are others of the same seconds. No fault is asked about without its pictures, none beyond MAX_EARLIER is left out
+            both = {t for g in [*(groups[-1] if groups else []), f] for t in seen[one_draw.key(g)]}
+            if groups and of_words(groups[-1][0]) is of_words(f) and len(both) <= room and len(groups[-1]) < judge_rules.MAX_EARLIER:
+                groups[-1].append(f)
+            else:
+                groups.append([f])
+
+        def look_at_group(g):
+            ts_ = {t for f in g for t in seen[one_draw.key(f)]}
+            mine = [p for p in files[of_words(g[0])] if any(abs(float(Path(p).stem[1:]) - t) < .006 for t in ts_)]
+            packet = dress({"episode": ep.name, "step": "rough", "stage": "repair", "film_sha": film, "files": mine, "grips": [], "style_refs": [], "lines": lines, "needs": None, "questions": [],
+                            "machine": {"verdict": "pass", "fixes": []}, "repair": True, "gaps": False, **({"work": "free"} if work == "free" else {}),
+                            "earlier": judge_rules.earlier_rows([dict(f, kind="judge:blocking") for f in g])}, qc / "judge_repair")
+            for _ in range(2):
+                r = judge(packet, {"verdict": "pass", "fixes": [], "problems": 0}, claude, free, primary=primary)
+                if not only_unanswered(r):
+                    break
+            return r
+        from pipeline import film_judge
+
+        said_ = film_judge.every(look_at_group, groups) if groups else [result]
+        for g, r in zip(groups, said_, strict=False):
+            if all(str(x.get("kind", "")).startswith("earlier:") for x in r["fixes"]) and (r["fixes"] or r["verdict"] == "pass"):      # a real answer, not a missing judge
+                open_ = {str(x.get("where")) for x in r["fixes"]}
+                gone_at.update({one_draw.key(f): look_of(f) for f in g if str(f.get("where")) not in open_})
+        (qc / "repair_gone.json").write_text(json.dumps(gone_at, ensure_ascii=False, indent=1), encoding="utf-8")
+        result = dict(next((r for r in said_ if r["verdict"] != "pass"), said_[0]), verdict=worst(*[r["verdict"] for r in said_]), fixes=[f for r in said_ for f in r["fixes"]])
         (qc / "director_repair.json").write_text(json.dumps(dict(result, film_sha=film), ensure_ascii=False, indent=1), encoding="utf-8")
         if result["verdict"] != "pass":
             return result
-    hook(ep, "hook_now")
-    rel = lambda p: Path(p).resolve().relative_to(ep.resolve().parents[1]).as_posix()
-    t1 = float((load_json(ep / "out" / "hook.json") or {}).get("t1", 0))
+    rel = lambda p: _rel(ep, p)
     rec = {"judged_film": (record(ep, "mid") or {}).get("film_sha"), "film": film, "checks": {k: f"qc/{ep.name}/{k}.log" for k in ("stagecheck", "framecheck")},
            "hook": {"same": [[rel(p), rel(qc / "hook_now" / p.name)] for p in sorted((qc / "hook_judged").glob("t*.jpg"))],
                     "repaired": sorted({str(f.get("where", "")).strip() for f in faults if any(t <= t1 for t in seen[one_draw.key(f)])})},
-           "faults": [{"where": str(f.get("where", "")).strip(), "fix": f.get("fix") or f.get("what"), "stills": [rel(by_time[t]) for t in seen[one_draw.key(f)]]} for f in faults]}
+           "faults": [{"where": str(f.get("where", "")).strip(), "fix": f.get("fix") or f.get("what"), "stills": [rel(p) for p in shots(f)]} for f in faults]}
     (qc / "mid_repaired.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
     return result
 
@@ -1418,7 +1499,10 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
         return dict(old, already_read=True)
     again_final = shelve_final(ep) if step == "final" else []
     # a drawn step: what the stages before it showed is asked here by name
-    earlier = judge_rules.earlier_rows([dict(f, kind="judge:blocking") for f in open_faults(ep, step)]) if step in DRAWN else []
+    open_now = open_faults(ep, step) if step in DRAWN else []
+    # a free reader opens eight pictures: what `repairs` has shown him as gone, on this very film, is not asked again without a picture
+    shut = [one_draw.key(f) for f in open_now if f.get("about") != "film"] if step == "final" and worker == "free" and (load_json(qc_dir(ep) / "mid_repaired.json") or {}).get("film") == film_sha(ep) else []
+    earlier = judge_rules.earlier_rows([dict(f, kind="judge:blocking") for f in open_now if one_draw.key(f) not in shut])
     while True:
         work = "free" if work == "free" else work_of(ep, step, worker)   # sticky: once free work is in the step, a Claude fix round keeps the free rules
         if step == "look" and work == "free" and look.load_plan(ep) is None:
@@ -1468,7 +1552,7 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
                                                                                                  "fix": "ask the film judge again"}]), False
         if read:
             words = (result.get("answer") or {}).get("earlier")
-            result["gone"] = [one_draw.key(e) for e in earlier if isinstance(words, dict) and judge_rules._word(words.get(e["id"])) == "gone"] + [one_draw.key(f) for f in (seen or {}).get("gone", [])]
+            result["gone"] = shut + [one_draw.key(e) for e in earlier if isinstance(words, dict) and judge_rules.closed(words.get(e["id"]), judge_rules.EARLIER_WORDS) == "gone"] + [one_draw.key(f) for f in (seen or {}).get("gone", [])]
         result.update(round=rnd, worker=worker, work=work, workers=sorted(set(writers)))
         write_record(ep, kept, result, film_sha(ep))
         if step in CHECKER_STAGE and result.get("judge") in ("claude", "free-strict", "none"):

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -109,6 +110,8 @@ def test_taste_is_a_hint_and_a_fault_stays_a_fault():
     assert z.camera_faults(rest, 1)[0] and "standing camera" in z.camera_faults(rest, 1)[1] and z.camera_faults("standing camera: none\nrender ok", 0) == (True, "")
     assert not z.camera_faults(rest.replace("ISSUES (1)", "ISSUES (2)"), 1)[0]
     assert not z.camera_faults('ISSUES (1): [{"camera":"hard cut not in the plan","at":[3]}]', 1)[0] and not z.camera_faults("Page errors:\nx", 1)[0]
+    ok, why = z.camera_faults('ISSUES (1): [{"camera":"hard cut not in the plan","at":[3.0,3.03,3.07,9.5]}]', 1)      # pictures in a row are one jump, and the limit is told
+    assert not ok and "at 3 s, 9.5 s: more than .6 m (18 m/s)" in why
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="needs node")
@@ -129,8 +132,8 @@ def test_every_brain_hears_the_rule():
     kit = ROOT / ".claude" / "skills"
     for who in ("claude-en", "claude-hi", "free-en", "free-hi"):
         t = (kit / "animated-shorts-kit" / "brains" / who / "SKILL.md").read_text(encoding="utf-8")
-        film, reel = (t.split(f"<!-- packet:{k} -->")[1].split("<!-- /packet -->")[0] for k in ("sz_film", "reel_director"))
-        assert "camera_ride.js" in film and "camera.json" in film and "goes with the action" in reel.lower() and "not a quota" in reel, who
+        film = t.split("<!-- packet:sz_film -->")[1].split("<!-- /packet -->")[0]
+        assert "camera_ride.js" in film and "camera.json" in film and "goes with the action" in film.lower() and re.search(r"not a\s+quota|no duty", film), who
         assert "one camera per place" not in t.lower(), who           # what made the films stand still
     for s in ("sz-rules", "sz-rules-hi"):
         assert "camera_ride.js" in (kit / s / "SKILL.md").read_text(encoding="utf-8"), s
@@ -146,3 +149,11 @@ def test_two_pictures_without_anything_in_common_are_no_move():
     rng = np.random.default_rng(4)
     for b in (np.full_like(a, 255), rng.integers(0, 255, a.shape).astype(np.float32), np.roll(a, 53, 1)):
         assert np.isfinite(look._global(a, b)).all()
+
+
+def test_the_camera_check_draws_no_picture():
+    """Its report reads the camera and the focus only; without a graphics card the drawing took 126 of 157 s for a film of 12 s."""
+    import sz_rules as z
+    cmd = z.camcheck("episodes/x/index.html")
+    pre = (ROOT / "sz/ws" / cmd[cmd.index("--import") + 1]).resolve()
+    assert pre.is_file() and "--camcheck" in cmd and f'"{pre.name}"' in (ROOT / "sz/ours/skills/build.py").read_text(encoding="utf-8")

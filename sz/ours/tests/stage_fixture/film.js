@@ -2,7 +2,7 @@
 // sits down on a stool. Done with sz/ours/lib/staging.js, it passes tools/stagecheck.mjs. ?bad=<mode> plants exactly one staging mistake, which the check must find:
 //   pop (a cup appears in view) · cutpop (a cup appears across a same-place cut) · reveal (C stands out of frame, first seen after a cut) · sit (B sits on nothing)
 //   float (A rises off the floor) · selfmove (the parcel slides on its own) · floating (the parcel is put down 0.4 m above the crate) · through (B walks through the window wall)
-//   teleport (A jumps 1 m between two frames)
+//   teleport (A jumps 1 m between two frames) · lean (B stands bent back like a falling board; leanwall: the same with the wall behind, leanbow: a deep bow, both right) · cardup (A's drawn card is lifted after the draw)
 // Run: sz/ours/tests/stage_fixture.sh (copies this film into episodes/stage-fixture and runs every mode).
 import * as THREE from 'three';
 import * as L from './core/layout.js';
@@ -164,11 +164,12 @@ export async function build(ctx) {
       if (t >= (bad === 'sit' ? 5.0 : 5.3) && !lib) SB = bad === 'sit' ? R6.mixS(SB, R6.sit(b.G, pB.toArray(), yB, .46), ss(seg(t, 5.0, 5.6))) : ST.sitDown(b.G, SB, sitAt, yB, seg(t, 5.3, 5.95), { groundY: pB.y });
       if (bad === 'snap' && t >= 5.5) SB = { ...SB, hands: { L: { a: [.5, .06, -.5] }, R: { a: [.5, .06, -.5] } } };   // the lap hands at once, no blend
       if (!one) { const H = trk.pose(t, [[a, SA], [b, SB]]); SA = H.apply(a, SA); SB = H.apply(b, SB); }
+      if (/^lean/.test(bad) && t >= 5) { const P = bad === 'leanwall' ? pB.clone().add(V(0, 0, .27)) : pB.clone(), S = R6.stand(b.G, P.toArray(), yawTo(pB, pA), t, { seed: 2 }); SB = bad === 'leanbow' ? { ...S, lean: .9 } : { ...S, hipOff: [-.42, 0], hipY: Math.sqrt(R6.standY(b.G) ** 2 - .42 ** 2) * .985, lean: -.5 }; }
       if (bad === 'takejump' && t >= .95 && t < 1.1 && SA.hands) SA = { ...SA, hands: { ...SA.hands, L: SA.hands.R, R: SA.hands.L } };   // the hands swap faces at the take
       if (bad === 'nearmiss' && t >= 5.4 && t < 6.0) SB = { ...SB, hands: { ...(SB.hands || {}), [sB]: { mix: [(SB.hands && SB.hands[sB]) || A.REST, { grip: at(.94, .9, .5) }, Math.sin(Math.PI * seg(t, 5.4, 6.0))] } } };   // hovers over it
       if (bad === 'brush' && t >= 5.5 && t < 5.6) SB = { ...SB, hands: { ...(SB.hands || {}), [sB]: { grip: at(.94, .87, .5) } } };   // a flick onto the parcel's top
       if (bad === 'jump' && t >= 1.9 && t < 2.3 && SA.hands) SA = { ...SA, hands: { ...SA.hands, L: SA.hands.R, R: SA.hands.L } };   // the fists swap faces   // the parcel moves, both hands of its holder grip its sides
-      a.draw(SA, { t }); b.draw(SB, { t });
+      a.draw(SA, { t }); b.draw(SB, { t }); if (bad === 'cardup') a.mesh.position.y += .5;
       if (c) c.draw(R6.stand(c.G, pC.toArray(), yawTo(pC, pB), t, { seed: 3 }), { t });
       trk.update(t);
       if (TKM) { const card = parcel.children[0], k = ss(seg(t, 1.0, 1.1)) * (1 - ss(seg(t, 4.6, 4.9))), up = V(0, 1, 0), face = ctx.camera.position.clone().sub(parcel.position).setY(0).normalize();   // a ticket in the fingers stands on its held end, its face to the lens (flat, it drew as a line across the fist and hid behind B's)

@@ -306,3 +306,22 @@ def test_the_writer_sees_the_models_that_exist():
     need = {"what": "a green engine", "kind": "locomotive", "traction": "steam", "year": 1896, "region": "US", "module": "loco"}
     assert director.model_check([need], [], years=[1896]) == []                                     # the library's own words pass before a film exists
     assert "model:in-library" not in director.MODEL_REJECT                                          # a name that is only missing goes back to the writer
+
+
+def test_the_writers_list_names_places_and_machines_not_their_spoons(monkeypatch):
+    """28 Dec 2026, trial join: the parts of the cabin and the workshop filled the writer's list, and the brief went over a free model's cap."""
+    from pipeline import director
+
+    row = lambda i, **more: {"id": i, **more}
+    lib = [row("shed", target_m=[5, 4, 4]), *(row(f"shed_tool_{n}", size_m=[1.2, .1, .1]) for n in range(12)), row("spoon", size_m=[.2, .02, .02]), row("cart", size_m=[2, 1, 1])]
+    monkeypatch.setattr(director, "library", lambda: lib)
+    monkeypatch.setattr(director, "facts", lambda: {e["id"]: {"kind": e["id"], "era": [1900, 1950], "region": "any"} for e in lib})
+    assert [r.split("|")[-1] for r in director.library_packet("en").splitlines()[1:]] == ["cart", "shed"]
+
+
+def test_the_writer_reads_no_mistakes_of_the_mix_and_the_upload():
+    from pipeline import director
+
+    script, final = director.step_brief("script", "hi", False), director.step_brief("final", "hi", False)
+    assert "## Staging and continuity" in script and "## Story and voice" in script and "## Sound, final, publish" not in script and "## Look (" not in script
+    assert "## Sound, final, publish" in final and "## Look (" in final

@@ -179,6 +179,8 @@ def test_the_track_is_cut_to_the_story(film):
 
 def test_short_word_stems_do_not_match_other_words():
     assert sz_sound.starts("cars.", "car truck") and not sz_sound.starts("carpet", "car truck") and sz_sound.starts("दरवाज़े", "door दरवाज़")
+    assert not any(sz_sound.starts(w, s) for w, s in (("card", "car"), ("seat", "sea"), ("कारण", "कार"), ("trained", "train"), ("portrait", "port")))
+    assert all(sz_sound.starts(w, s) for w, s in (("कारों", "कार"), ("seas", "sea"), ("trains", "train"), ("ports", "port"), ("नावें", "नाव")))
 
 
 @pytest.mark.parametrize("text,tags", [

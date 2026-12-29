@@ -1,6 +1,7 @@
 """One rough, one mid, one final (owner, 26 December 2026). The director reads each once; a named fault goes on until somebody calls it gone; nothing posts before that."""
 import json
 import re
+from pathlib import Path
 
 import pytest
 
@@ -246,3 +247,106 @@ def test_the_words_pass_alone_before_the_voice(film):
     reads = lambda prompt, files: json.dumps({"film_sha": None, "verdict": "pass", "findings": [], "answers": {str(i): "yes" for i in range(1, 9)}, "variety": {f"o{i}": "yes" for i in range(1, 9)}})
     res = director.run_step(film, "script", claude=reads, free=None, runner=lambda e, st: seen.append(st) or ok(e, st), primary="claude", worker="claude", words=True)
     assert res["verdict"] == "pass" and seen == ["story"] and "script" not in director.done_steps(film)      # no voice yet: the script step is still open
+
+
+def test_the_same_film_is_not_drawn_again_for_a_judge_who_answers_by_file(film, monkeypatch):
+    """28 Dec 2026: every answer file made the repairs' stills once more, 30 minutes each on a machine without a graphics card."""
+    drawn, d, real = [], director.qc_dir(film) / "repair", director._rules_mod()
+
+    class Rules:
+        film_sha = staticmethod(real.film_sha)
+
+        @staticmethod
+        def node(ep, *a):
+            drawn.append(a[5])
+            d.mkdir(parents=True)
+            for t in a[5].split(","):
+                (d / f"t{t}.jpg").write_bytes(b"x")
+            return 0, ""
+    monkeypatch.setattr(director, "_rules_mod", lambda: Rules)
+    assert director.stills(film, [1.0, 2.0], "repair") == director.stills(film, [1.0, 2.0], "repair") and drawn == ["1.00,2.00"]
+    director.stills(film, [1.0, 3.0], "repair")                        # another moment
+    (film / "film.js").write_text("2", encoding="utf-8")
+    director.stills(film, [1.0, 3.0], "repair")                        # another film
+    assert drawn == ["1.00,2.00", "1.00,3.00", "1.00,3.00"]
+
+
+def test_a_repair_that_was_seen_is_asked_again_only_when_its_picture_changes(film):
+    from PIL import Image
+
+    two = [dict(FAULT), dict(FAULT, file="t7.00.jpg", where="7.0 s, the tray", what="the tray hangs in the air")]
+    step(film, "rough", judge([], {"findings": two}))
+    colour, asked = {3.0: "grey", 7.0: "grey"}, []
+
+    def shoot(ep, ts, out):
+        d = director.qc_dir(film) / out
+        d.mkdir(exist_ok=True)
+        for t in ts:
+            Image.new("RGB", (108, 192), colour.get(t, "grey")).save(d / f"t{t:.2f}.jpg")
+        return sorted(d.glob("*.jpg"))
+    n = len(director.open_faults(film))
+    assert n == 2
+
+    def says(first):      # the first fault is gone, the second still there, then both gone
+        def claude(prompt, files):
+            ids = re.findall(r"(?m)^(e\d\d)\. ", prompt)
+            asked.append(len(ids))
+            return json.dumps({"film_sha": None, "sight": re.search(r"sight_(\d{4})\.png", files[0]).group(1), "verdict": "pass", "findings": [], "earlier": {i: ("still" if first and k else "gone") for k, i in enumerate(ids)}})
+        return claude
+    run = lambda c: director.repairs(film, claude=c, free=None, runner=ok, primary="claude", shoot=shoot, hook=lambda *a: [])
+    assert run(says(True))["verdict"] == "fix"
+    colour[7.0] = "white"
+    assert run(says(False))["verdict"] == "pass" and asked == [2, 1]
+    assert run(says(False))["verdict"] == "pass" and asked == [2, 1]      # nothing new to see
+    colour[3.0] = "black"
+    run(says(False))
+    assert asked == [2, 1, 1]
+
+
+def test_a_fault_of_the_captions_is_looked_at_on_pictures_with_captions(film):
+    from PIL import Image
+
+    # 28 December 2026: the reader got pictures without captions, answered "unsure", and no repair could ever close the place
+    words = dict(FAULT, file="t7.00.jpg", where="7.0 s, the card on the door", what="the caption 'ladder' lies across the card")
+    step(film, "rough", judge([], {"findings": [dict(FAULT), words]}))
+    drawn, got = [], []
+
+    def shoot(ep, ts, out, words=False):
+        d = director.qc_dir(film) / out
+        d.mkdir(exist_ok=True)
+        drawn.append((out, ts, words))
+        for t in ts:
+            Image.new("RGB", (108, 192), "grey").save(d / f"t{t:.2f}.jpg")
+        return sorted(d.glob("*.jpg"))
+
+    def claude(prompt, files):
+        ids = re.findall(r"(?m)^(e\d\d)\. ", prompt)
+        got.append([Path(f).parent.name for f in files[1:]])
+        return json.dumps({"film_sha": None, "sight": re.search(r"sight_(\d{4})\.png", files[0]).group(1), "verdict": "pass", "findings": [], "earlier": dict.fromkeys(ids, "gone")})
+    run = lambda: director.repairs(film, claude=claude, free=None, runner=ok, primary="claude", shoot=shoot, hook=lambda *a: [])
+    r = run()
+    assert r["verdict"] == "pass", (r, got)
+    assert drawn == [("repair", [3.0], False), ("repair_words", [7.0], True)] and sorted(got) == [["repair"], ["repair_words"]]
+    assert not director.of_words(FAULT) and director.of_words({"kind": "judge:film-caption", "where": "2 s"})
+
+
+def test_no_reader_of_repairs_gets_more_pictures_than_it_can_open(film):
+    from PIL import Image
+
+    n, got = director.REPAIR_ROOM + 5, []
+    many = [dict(FAULT, file=f"t{i * .3:.2f}.jpg", where=f"{i * .3:.2f} s, the tray", what=f"tray {i} hangs in the air") for i in range(1, n + 1)]
+    step(film, "rough", judge([], {"findings": many}))
+    assert len(director.open_faults(film)) == n
+
+    def shoot(ep, ts, out):
+        d = director.qc_dir(film) / out
+        d.mkdir(exist_ok=True)
+        for t in ts:
+            Image.new("RGB", (108, 192), "grey").save(d / f"t{t:.2f}.jpg")
+        return sorted(d.glob("*.jpg"))
+
+    def claude(prompt, files):
+        got.append(len(files) - 1)      # the first is the sight image
+        return json.dumps({"film_sha": None, "sight": re.search(r"sight_(\d{4})\.png", files[0]).group(1), "verdict": "pass", "findings": [], "earlier": dict.fromkeys(re.findall(r"(?m)^(e\d\d)\. ", prompt), "gone")})
+    assert director.repairs(film, claude=claude, free=None, runner=ok, primary="claude", shoot=shoot, hook=lambda *a: [])["verdict"] == "pass"
+    assert sorted(got) == [5, director.REPAIR_ROOM]

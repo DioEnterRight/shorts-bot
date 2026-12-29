@@ -113,7 +113,7 @@ def chat(cfg, messages, budget, attempts=3):
                 return text
             except urllib.error.HTTPError as e:
                 detail = e.read()[:300].decode("utf-8", "replace")
-                if e.code == 400 and json_mode and "response_format" in detail:
+                if e.code in (400, 429) and json_mode and "response_format" in detail:      # the gateway says it with 429 too: two free models were never asked (28 Dec)
                     json_mode = False  # this route has no JSON mode; the prompt still demands JSON
                     continue
                 errors.append(f"{model}: HTTP {e.code} {detail[:120]}")

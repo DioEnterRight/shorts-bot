@@ -1,0 +1,533 @@
+name: Skill proof
+
+# The four skills on clean machines, from the skill's own files only (sz/ours/skills/proofs.json names what to run):
+#   setup  a fresh Windows machine for each language: check, install, full setup, offline voice, then every step after the camera plan once without a model (smoke.py)
+#   buyer  the four zip files on machines that never see this repository (Windows, macOS, Linux): setup, then every step after the camera plan (sz/ours/skills/BUYER_TEST.md)
+#   listen which free listener hears a right voice as right (listen_proof.py)
+#   free   a free model works through a free skill: up to the look picture (sz/ours/skills/free_proof.py); free-hindi or free-english = one language alone
+#   gate   which models the free keys really give today, and whether a long answer comes through (gate_proof.py)
+#   craft  the same topics written with and without the story craft, read blind (craft_proof.py)
+#   odd    pictures that look impossible: does the judge know when they are meant (odd_proof.py)
+#   film   Claude makes one whole short with the Claude English skill; the processor draws, so the drawings are small (stated in the result)
+# Posts nothing, saves nothing. A change of the skills on their branch starts only the cheap proof (setup). The two that need a model cost hours and quota: they start only in a push that
+# changes proofs.json itself, which names them.
+on:
+  workflow_dispatch:
+  push:
+    branches: [wip/four-skills, 'wip/four-skills-proof-*']      # the second kind runs only what proofs.json names: no test suite, no pull request checks
+    paths: ['sz/ours/skills/**', .github/workflows/skill-proof.yml]
+
+concurrency:
+  group: skill-proof-${{ github.sha }}      # a film of hours never holds up the quick proofs of the next push
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.p.outputs.run }}
+      resume: ${{ steps.p.outputs.resume }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: p
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, subprocess
+          book, before = json.load(open("sz/ours/skills/proofs.json")), os.environ.get("BEFORE") or ""
+          want = book["run"]
+          diff = subprocess.run(["git", "diff", "--name-only", before, "HEAD"], capture_output=True, text=True) if before.strip("0") else None
+          asked = os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch" or "-proof-" in os.environ["GITHUB_REF_NAME"] or diff is None or diff.returncode or "sz/ours/skills/proofs.json" in diff.stdout.split()
+          print("run=" + json.dumps(want if asked else ["setup"]))
+          print("resume=" + str(int(book.get("resume") or 0)))
+          PY
+
+  tests:   # the whole offline suite in three parts, the slow skill tests as the fourth: the PC stays free
+    if: github.ref_name == 'wip/four-skills'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 2      # the machines are shared with the other work of this account
+      matrix:
+        n: [0, 1, 2, skills]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1
+      - run: pip install -q -r requirements.txt pytest==9.2.0
+      - if: matrix.n != 'skills'
+        env:
+          N: ${{ matrix.n }}
+        run: python -m pytest -q -m "not slow" $(ls tests/test_*.py | awk -v n="$N" 'NR%3==n')
+      - if: matrix.n == 'skills'
+        run: |
+          python -m pytest -q -m slow tests/test_skills.py
+          python sz/ours/skills/build.py --strict --out "$RUNNER_TEMP/dist"
+
+  setup:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'setup')
+    runs-on: windows-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        skill: [org-free-hindi, org-free-english]
+    env:
+      PYTHONIOENCODING: utf-8
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Build the skill, then forget the repository
+        run: |
+          pip install -q pyyaml
+          python sz/ours/skills/build.py --out "$env:RUNNER_TEMP/dist" --only ${{ matrix.skill }}
+      - name: Check, and install what is missing
+        working-directory: ${{ runner.temp }}
+        run: |
+          python "dist/${{ matrix.skill }}/setup.py" --check
+          python "dist/${{ matrix.skill }}/setup.py" --install-tools
+          $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User") + ";$env:LOCALAPPDATA\Microsoft\WinGet\Links"
+          "PATH=$env:Path" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+          python "dist/${{ matrix.skill }}/setup.py" --check
+      - name: Full setup and the offline voice
+        working-directory: ${{ runner.temp }}
+        run: |
+          python "dist/${{ matrix.skill }}/setup.py" "$env:RUNNER_TEMP/my videos"
+          if ($LASTEXITCODE) { exit 1 }
+          cd "$env:RUNNER_TEMP/my videos"
+          python setup.py --offline-voice
+          if ($LASTEXITCODE) { exit 1 }
+          python studio.py voices --samples
+          if ($LASTEXITCODE) { exit 1 }
+          python studio.py check
+          python studio.py new smoke --topic "a test"
+          python studio.py brief smoke script
+          exit $LASTEXITCODE
+      - name: Every step after the camera plan, without a model
+        run: |
+          & "$env:RUNNER_TEMP/my videos/.venv/Scripts/python.exe" sz/ours/skills/smoke.py "$env:RUNNER_TEMP/my videos"
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: setup-${{ matrix.skill }}
+          path: |
+            ${{ runner.temp }}/my videos/org/ws/qc/smoke/**
+            ${{ runner.temp }}/my videos/org/ws/episodes/smoke/out/*.mp4
+            ${{ runner.temp }}/my videos/OUTPUT/**
+          if-no-files-found: ignore
+          retention-days: 7
+
+  smoke:   # the same later steps on Linux, with the third skill: quicker than the Windows machines
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'setup') || contains(fromJSON(needs.plan.outputs.run), 'smoke')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg pciutils && pip install -q pyyaml
+      - name: Build, set up, every step after the camera plan
+        run: |
+          python sz/ours/skills/build.py --out "$RUNNER_TEMP/dist" --only org-claude-english
+          python "$RUNNER_TEMP/dist/org-claude-english/setup.py" "$RUNNER_TEMP/studio"
+          "$RUNNER_TEMP/studio/.venv/bin/python" sz/ours/skills/smoke.py "$RUNNER_TEMP/studio"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: smoke-linux
+          path: |
+            ${{ runner.temp }}/studio/org/ws/qc/smoke/**
+            ${{ runner.temp }}/studio/org/ws/episodes/smoke/out/*.mp4
+            ${{ runner.temp }}/studio/org/ws/episodes/smoke/audio/*.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+  zips:   # what a buyer gets, and nothing else, goes to the next machines
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'buyer')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          pip install -q pyyaml
+          python3 sz/ours/skills/build.py --out dist --strict --zip
+          mkdir gift && mv dist/*.zip sz/ours/skills/smoke.py gift/ && ls -l gift
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: buyer-zips
+          path: gift
+          compression-level: 0
+          retention-days: 3
+
+  buyer:   # no checkout here on purpose
+    needs: zips
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {skill: org-claude-english, os: windows-latest}
+          - {skill: org-claude-hindi, os: macos-latest}
+          - {skill: org-free-english, os: ubuntu-24.04}
+          - {skill: org-free-hindi, os: ubuntu-24.04}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 100
+    permissions:
+      actions: read      # only to fetch the zip files of this run
+    env:
+      PYTHONIOENCODING: utf-8
+      SKILL: ${{ matrix.skill }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP" && gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n buyer-zips -D gift
+          python -m zipfile -e "gift/$SKILL.zip" bought
+          test ! -e "$GITHUB_WORKSPACE/sz" && ls bought "bought/$SKILL"
+      - name: What is missing, as SKILL.md says
+        run: |
+          cd "$RUNNER_TEMP"
+          python "bought/$SKILL/setup.py" --check || true
+          python "bought/$SKILL/setup.py" --install-tools
+          if [ "$RUNNER_OS" = Linux ]; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg pciutils; fi
+          if [ "$RUNNER_OS" = Windows ]; then cygpath -w "$LOCALAPPDATA/Microsoft/WinGet/Links" >> "$GITHUB_PATH"; fi
+      - name: Setup, voices, the first brief
+        run: |
+          cd "$RUNNER_TEMP" && python "bought/$SKILL/setup.py" --check && python "bought/$SKILL/setup.py" "my videos"
+          rm -rf bought && cd "my videos"
+          python setup.py --offline-voice && python studio.py voices --samples && python studio.py styles && python studio.py check
+          python studio.py new first --topic "a test" && python studio.py next first && python studio.py brief first script
+      - name: Every step after the camera plan, without a model
+        run: |
+          cd "$RUNNER_TEMP/my videos" && PY=.venv/bin/python && if [ "$RUNNER_OS" = Windows ]; then PY=.venv/Scripts/python.exe; fi
+          "$PY" ../gift/smoke.py "$PWD"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: buyer-${{ matrix.skill }}
+          path: |
+            ${{ runner.temp }}/my videos/org/ws/qc/smoke/**
+            ${{ runner.temp }}/my videos/org/ws/episodes/smoke/out/*.mp4
+            ${{ runner.temp }}/my videos/OUTPUT/**
+          if-no-files-found: ignore
+          retention-days: 7
+
+  listen:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'listen')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {skill: org-free-hindi, script: tests/fixtures/skill_script_hi.json}
+          - {skill: org-free-english, script: tests/fixtures/skill_script.json}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q pyyaml
+      - run: |
+          python sz/ours/skills/build.py --out "$RUNNER_TEMP/dist" --only ${{ matrix.skill }}
+          python "$RUNNER_TEMP/dist/${{ matrix.skill }}/setup.py" "$RUNNER_TEMP/studio" --words-only
+          "$RUNNER_TEMP/studio/.venv/bin/python" sz/ours/skills/listen_proof.py "$RUNNER_TEMP/studio" ${{ matrix.script }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: voices-${{ matrix.skill }}
+          path: ${{ runner.temp }}/studio/org/ws/episodes/listen*/audio/vo.wav
+          if-no-files-found: ignore
+          retention-days: 14
+
+  free:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'free') || contains(fromJSON(needs.plan.outputs.run), 'free-hindi') || contains(fromJSON(needs.plan.outputs.run), 'free-english')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 2      # both live on the same free quota: most of the time is waiting for it
+      matrix:
+        # free = both; free-hindi, free-english = that one alone (the free quota of one day is for one)
+        skill: ${{ fromJSON(contains(fromJSON(needs.plan.outputs.run), 'free') && '["org-free-hindi", "org-free-english"]' || contains(fromJSON(needs.plan.outputs.run), 'free-hindi') && '["org-free-hindi"]' || '["org-free-english"]') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg pciutils
+      - run: pip install -q -r requirements.txt
+      - name: Build the skill and set it up in an empty folder
+        run: |
+          python sz/ours/skills/build.py --out "$RUNNER_TEMP/dist" --only ${{ matrix.skill }}
+          python "$RUNNER_TEMP/dist/${{ matrix.skill }}/setup.py" "$RUNNER_TEMP/studio"
+      - name: The state of a paused run (one of the runner free_run.py; the states of the old chat driver, up to run 52262328281, are not read)
+        if: needs.plan.outputs.resume != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FROM: ${{ needs.plan.outputs.resume }}
+          SKILL: ${{ matrix.skill }}
+        run: gh run download "$FROM" -R "$GITHUB_REPOSITORY" -n "proof-state-$SKILL" -D "$RUNNER_TEMP/state" && cd "$RUNNER_TEMP/studio" && python free_run.py --unpack "$RUNNER_TEMP/state/state.tgz"
+      - name: The free model at work
+        env:
+          FREE_KEYS: ${{ secrets.FREELLMAPI_KEYS }}
+          SKILL: ${{ matrix.skill }}
+          BUYER: >-
+            ${{ matrix.skill == 'org-free-hindi' && 'Topic: my own made-up story: a chai seller finds a lost watch and the watch brings him customers. Language Hindi. Style: object_road. Mood: playful, warm-hearted (pick from the list).' ||
+            'Topic: my own made-up story: a clock maker stops his own big clock every day at noon, and nobody in the small town knows why. Language English. Style: surprise me. Mood: curious, playful.' }}
+        run: python sz/ours/skills/free_proof.py "$SKILL" "$RUNNER_TEMP/dist/$SKILL" "$RUNNER_TEMP/studio" "$BUYER"
+      - if: always()
+        run: cd "$RUNNER_TEMP/studio" && python free_run.py --pack "$RUNNER_TEMP/state.tgz"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: proof-state-${{ matrix.skill }}
+          path: ${{ runner.temp }}/state.tgz
+          if-no-files-found: ignore
+          retention-days: 14
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: proof-${{ matrix.skill }}
+          path: |
+            ${{ runner.temp }}/studio/free_proof.json
+            ${{ runner.temp }}/studio/org/ws/episodes/**/*.json
+            ${{ runner.temp }}/studio/org/ws/episodes/**/*.md
+            ${{ runner.temp }}/studio/org/ws/episodes/**/vo.wav
+            ${{ runner.temp }}/studio/org/ws/episodes/**/film.js
+            ${{ runner.temp }}/studio/org/ws/episodes/**/frame.jpg
+            ${{ runner.temp }}/studio/org/ws/qc/**/*.json*
+          if-no-files-found: ignore
+          retention-days: 14
+
+  gate:    # what the free keys give today (sz/ours/skills/gate_proof.py)
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'gate')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - env:
+          FREE_KEYS: ${{ secrets.FREELLMAPI_KEYS }}
+        run: python sz/ours/skills/gate_proof.py
+
+  small:   # can a small model that runs on the machine itself answer the small questions of the free runner? (planted faults, sz/ours/skills/small_proof.py)
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'small')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Models without any key or account
+        run: |
+          docker run -d --name local -e OLLAMA_CONTEXT_LENGTH=12000 -p 127.0.0.1:11434:11434 ollama/ollama:latest >/dev/null
+          for _ in $(seq 60); do curl -fsS http://127.0.0.1:11434/api/version && break; sleep 2; done
+          # one after the other: the disk and the memory hold only one well
+          for m in gemma4:e4b qwen3.5:9b qwen3.5:4b qwen3:8b gemma3:12b; do
+            docker exec local ollama pull "$m" >/dev/null 2>&1 || { echo "SMALL $m: is not there"; continue; }
+            SMALL_MORE='{"reasoning_effort":"none"}' SMALL_OUT="small_${m//[:.]/_}.json" timeout 45m python sz/ours/skills/small_proof.py http://127.0.0.1:11434/v1 "$m" || echo "SMALL $m: too slow"
+            docker exec local ollama rm "$m" >/dev/null
+          done
+
+  craft:   # the same topics written with and without the story craft, read by somebody who does not know which is which
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'craft')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        skill: [org-claude-english, org-free-hindi]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg pciutils && pip install -q -r requirements.txt
+      - run: npm install -g @anthropic-ai/claude-code@2.1.346   # pinned; update deliberately
+      - run: |
+          python sz/ours/skills/build.py --out "$RUNNER_TEMP/dist" --only ${{ matrix.skill }}
+          python "$RUNNER_TEMP/dist/${{ matrix.skill }}/setup.py" "$RUNNER_TEMP/studio" --words-only
+      - if: contains(matrix.skill, 'free')
+        env:
+          FREELLMAPI_KEYS: ${{ secrets.FREELLMAPI_KEYS }}
+        run: bash tools/start_freellmapi.sh
+      - env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: python sz/ours/skills/craft_proof.py ${{ matrix.skill }} "$RUNNER_TEMP/studio" "$RUNNER_TEMP/result"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: craft-${{ matrix.skill }}
+          path: ${{ runner.temp }}/result
+          if-no-files-found: ignore
+          retention-days: 14
+
+  odd:     # pictures that look impossible, read by the skills' judge with their line, without it, and with a real fault beside it
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'odd') || contains(fromJSON(needs.plan.outputs.run), 'odd-draw')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg pciutils && pip install -q -r requirements.txt
+      - run: npm install -g @anthropic-ai/claude-code@2.1.346   # pinned; update deliberately
+      - run: |
+          python sz/ours/skills/build.py --out "$RUNNER_TEMP/dist" --only org-claude-hindi
+          python "$RUNNER_TEMP/dist/org-claude-hindi/setup.py" "$RUNNER_TEMP/studio"
+          "$RUNNER_TEMP/studio/.venv/bin/python" sz/ours/skills/odd_proof.py draw "$RUNNER_TEMP/studio"
+          mkdir -p "$RUNNER_TEMP/odd" && cp "$RUNNER_TEMP"/studio/org/ws/qc/odd/stills_odd/* "$RUNNER_TEMP/odd/"
+      - if: ${{ !contains(fromJSON(needs.plan.outputs.run), 'odd-draw') }}      # new scenes are looked at before the judge reads them
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: python sz/ours/skills/odd_proof.py read "$RUNNER_TEMP/odd" "$RUNNER_TEMP/odd/result.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: odd
+          path: ${{ runner.temp }}/odd
+          if-no-files-found: ignore
+          retention-days: 14
+
+  film:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'film')
+    concurrency: {group: skill-proof-film, cancel-in-progress: false}      # one whole film at a time: two at once ate the same quota
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    permissions:
+      contents: read
+      actions: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg pciutils && pip install -q pyyaml
+      - run: npm install -g @anthropic-ai/claude-code@2.1.346   # pinned; update deliberately
+      - name: Build the skill and set it up in an empty folder
+        run: |
+          python sz/ours/skills/build.py --out "$RUNNER_TEMP/dist" --only org-claude-english
+          python "$RUNNER_TEMP/dist/org-claude-english/setup.py" "$RUNNER_TEMP/studio"
+      - name: The state of a paused film
+        if: needs.plan.outputs.resume != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FROM: ${{ needs.plan.outputs.resume }}
+        run: gh run download "$FROM" -R "$GITHUB_REPOSITORY" -n proof-film-state -D "$RUNNER_TEMP/state"
+      - name: A sign of life every ten minutes (a status on this commit; a job's log can only be read at its end)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > "$RUNNER_TEMP/alive.sh" <<'SH'
+          while sleep 600; do
+            last=$(cd "$RUNNER_TEMP/studio" && find org/ws work OUTPUT PROOF_NOTES.md -type f -printf '%TF %TH:%TM %P\n' 2>/dev/null | sort | tail -1 | cut -c6-)
+            gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -f state=success -f context="film proof" -f description="$(echo "$(ls "$RUNNER_TEMP/result" | grep -c '^claude_.*json') sittings, last file: $last" | cut -c1-138)" > /dev/null || true
+          done
+          SH
+          nohup bash "$RUNNER_TEMP/alive.sh" > /dev/null 2>&1 &
+      - name: One short, from the questions to the package
+        env:
+          STATE_DIR: ${{ runner.temp }}/state
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: timeout 340m bash sz/ours/skills/film_proof.sh "$RUNNER_TEMP/dist/org-claude-english" "$RUNNER_TEMP/studio" "$RUNNER_TEMP/result"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: proof-film
+          path: |
+            ${{ runner.temp }}/result
+            !${{ runner.temp }}/result/state.tgz
+            ${{ runner.temp }}/studio/OUTPUT
+            ${{ runner.temp }}/studio/org/ws/episodes/**/film.js
+            ${{ runner.temp }}/studio/org/ws/qc/**/*.json*
+          if-no-files-found: ignore
+          retention-days: 14
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: proof-film-state
+          path: ${{ runner.temp }}/result/state.tgz
+          if-no-files-found: ignore
+          retention-days: 14

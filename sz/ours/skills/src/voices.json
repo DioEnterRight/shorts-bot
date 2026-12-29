@@ -1,0 +1,20 @@
+{
+ "about": "Free voices. edge = Microsoft's online voices (edge-tts, no key; needs internet). kokoro = offline, Apache-2.0 (python setup.py --offline-voice). own = your own recording.",
+ "en": {
+  "order": ["edge", "kokoro"], "gap": 0.25,
+  "edge": {"voice": "en-US-AndrewNeural", "rate": "+18%"},
+  "kokoro": {"voice": "am_puck", "speed": 1.15},
+  "choices": {
+   "edge": {"en-US-AndrewNeural": "warm man, American", "en-US-BrianNeural": "young man, American", "en-US-GuyNeural": "news man, American", "en-US-ChristopherNeural": "deep man, American",
+            "en-US-AvaNeural": "bright woman, American", "en-US-EmmaNeural": "friendly woman, American", "en-GB-RyanNeural": "man, British", "en-GB-SoniaNeural": "woman, British", "en-IN-PrabhatNeural": "man, Indian English"},
+   "kokoro": {"am_puck": "lively man", "am_michael": "calm man", "af_heart": "warm woman", "bm_george": "British man"}}
+ },
+ "hi": {
+  "order": ["edge", "kokoro"], "gap": 0.42,
+  "edge": {"voice": "hi-IN-MadhurNeural", "rate": "+8%"},
+  "kokoro": {"voice": "hm_omega", "speed": 1.1},
+  "choices": {
+   "edge": {"hi-IN-MadhurNeural": "man, warm storyteller", "hi-IN-SwaraNeural": "woman, clear and friendly"},
+   "kokoro": {"hm_omega": "man, deep", "hm_psi": "man, lighter", "hf_alpha": "woman", "hf_beta": "woman, softer"}}
+ }
+}

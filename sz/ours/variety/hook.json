@@ -408,7 +408,7 @@
   },
   "superlative_claim": {
    "what": "A bold claim with the most, the hardest or the weakest, attached to an everyday thing.",
-   "how": "Open with The and a most-word (Hindi: सबसे). Make a claim that sounds wrong about one plain object or person. The story must prove it true. Do not give the proof.",
+   "how": "Open with a most-word: 'The most ...', 'The hardest ...' (Hindi: सबसे). Make a claim that sounds wrong about one plain object or person. The story must prove it true. Do not give the proof.",
    "not": "An empty most amazing story ever, with no object in it.",
    "from": "pack org-story/script.md Openings: contrarian claim; kit hooks myth_flip / myth_ulta",
    "langs": [

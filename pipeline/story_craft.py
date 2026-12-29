@@ -12,7 +12,7 @@ SCRIPT = """STORY CRAFT (a menu, no template; choose what THIS true event needs 
 - First sentence: an act against the doer's own interest, or a fact that breaks its own rule, already going on. WHAT happens is clear, WHY is missing.
   The first words already hold the strange thing itself; the second line makes it stranger and explains nothing.
 - Easy at first hearing beats clever: one trick, one reason, things one can see. When the answer comes, call the clue by the same plain word as at the start. If a listener has to think back or work it out, it is too much: cut
-  a person, a thing or a turn. (Blind test of 27 December 2026: the surprise got better with this menu, but the stories got harder to follow.)
+  a person, a thing or a turn.
 - Somebody inside the story says the obvious, wrong opinion; the viewer agrees and is turned with him.
 - The clue lies open early and looks like something else: a joke, a decoration, a habit.
 - One hero object carries the question and is seen in several states.

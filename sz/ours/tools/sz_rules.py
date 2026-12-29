@@ -54,7 +54,13 @@ BOOKISH = {"तथा": "और", "एवं": "और", "हेतु": "के
            "भोजन": "खाना", "जल": "पानी", "गृह": "घर", "मार्ग": "रास्ता", "पुनः": "फिर", "शीघ्र": "जल्दी", "अनुसार": "हिसाब से", "कार्य": "काम", "स्थान": "जगह", "समस्या": "मुसीबत", "समाधान": "हल", "परिणामस्वरूप": "इसलिए"}
 
 
+COUNTED = "रुपये|रुपए|रुपयों|रूपये|पैसे|लोग|लोगों|आदमी|किलो|मीटर|किलोमीटर|फ़ुट|फुट|लीटर|साल|दिन|घंटे|बार|rupees|dollars|pounds|euros|people|men|women|workers|soldiers|miles|metres|meters|feet|kilos|tons|litres|gallons|days|hours|times|boxes|bags|bottles|copies|cars|houses"
+YEAR_SAID = rf"(?<![\d०-९])(?:1[5-9]\d\d|20\d\d|१[५-९][०-९]{{2}}|२०[०-९]{{2}})(?![\d०-९])(?:(?!\s+(?:{COUNTED})(?![\wऀ-ॿ]))|(?<=\b[Ii]n \d{{4}})|(?<=\b[Ss]ince \d{{4}})|(?<=\b[Bb]y \d{{4}})|(?<=सन् [\d०-९]{{4}}))"      # "1500 रुपये" and "2000 people" count something, they are no year
+BURNT = re.compile(r"(?<![ऀ-ॿ])जल(?=\s+(?:गय|गई|गए|रह|उठ|जा|कर|चुक|पड़))")      # जल गई, जल रहा: it burns, no word for water
+
+
 def bookish(text: str) -> list[str]:
+    text = BURNT.sub(" ", text)
     said = " " + " ".join(re.findall(r"[ऀ-ॣॱ-ॿ]+", text)) + " "
     return [w for w in BOOKISH if f" {w} " in said]
 
@@ -315,7 +321,7 @@ def stage_story(ep: Path, R: Report):
     fw = (first.split() or [""])[0].strip(",.।").lower()
     bad_open = re.match(r"^[\d०-९]{4}$", fw) or fw in P["openers"] or first.rstrip().rstrip("।").endswith("?")
     R.add(S, "first words", not bad_open, f'"{first[:60]}": not a year, {P["openers_text"]} or a question ({lang})')
-    years = re.findall(r"\b1[5-9]\d\d\b|\b20\d\d\b|[१][५-९][०-९]{2}|२०[०-९]{2}", text)
+    years = re.findall(YEAR_SAID, text)
     if lang == "hi":   # channels/hindi rule 2: the voice line is Devanagari only (no Latin letters, no ₹, no decimal numbers) or Hindi TTS spells it out
         latin = re.findall(r"[A-Za-z]+", text)
         R.add(S, "Devanagari voice", not latin and "₹" not in text and not re.search(r"\d[.,]\d", text),
@@ -357,7 +363,7 @@ def stage_voice(ep: Path, R: Report):
     label = f"{lang}, the structure's own pace, pauses included" if own else "en narrator" if directed else lang
     R.add(S, "pace", lo <= wpm <= hi, f"{wpm:.0f} wpm (target {lo}-{hi} for {label})")
     if lang == "hi":   # channels/hindi rule 1+3: screen text is Roman Hinglish, the caption is the voice line word by word
-        roman = [w for w in words if not re.fullmatch(r"[A-Za-z0-9'’.,!?\- ]+", str(w.get("roman", "")) or "")]
+        roman = [w for w in words if not re.fullmatch(r"[A-Za-z0-9'’“”‘\".,!?;:…\- ]+", str(w.get("roman", "")) or "")]
         R.add(S, "Roman captions", not roman, f"{len(roman)} timeline words without a Roman Hinglish 'roman' spelling (captions are Roman, the voice Devanagari)" if roman else "every word has its Roman caption")
     vo = ep / "audio" / "vo.wav"
     if tl.get("estimated") and not vo.exists():
@@ -439,12 +445,19 @@ def transcribe(ep: Path) -> int:
     return 0 if res["similarity"] >= SIMILARITY else 1
 
 
+STANDS = "sit-on-air,float,sunk,lean"      # the rules of stagecheck.mjs that one still already shows
+
+
 # ───────────────────────── stage: look (org-visual Step 1) ─────────────────────────
 def stage_look(ep: Path, R: Report):
     rc, out = node(ep, "tools/gate.mjs", ep.name)
     R.add("look", "look targets gate", rc == 0, out.strip().splitlines()[0] if out.strip() else f"exit {rc}", "STATUS.md, refs/REVIEW.md")
     tip = camera_plan.hints(ep, lines_of(ep)[0])   # hints, never a gate (owner: creativity, nothing compulsory)
     R.add("look", "camera plan", True, "hints: " + "; ".join(tip) if tip else "nothing to say", "camera.json")
+    if all((ep / f).exists() for f in ("film.js", "index.html", "timeline.json")):      # what a machine can see is never left to the judge's eye: it named only 2 of 7 such faults beside a wanted oddity (28 Dec)
+        rc, out = node(ep, str(HERE / "stagecheck.mjs"), f"episodes/{ep.name}/index.html", "--fps", "4", "--t1", "10", "--only", STANDS, "--listed", "--no-proofs")
+        bad = [x[5:] for x in out.splitlines() if x.startswith("FAIL ")]
+        R.add("look", "everybody stands on something", rc == 0, "; ".join(" ".join(x.split()) for x in bad)[:900] or (out.strip().splitlines() or [f"exit {rc}"])[-1], "film.js")
 
 
 OURS_FRAMES = Path(__file__).resolve().parents[1] / "look_frames"
@@ -518,6 +531,11 @@ def framing(out: str, rc: int) -> tuple[bool, str]:
     return True, f"hints: {taste} moments with a big face or a back to the camera"
 
 
+def camcheck(page: str) -> list[str]:
+    """The camera check's command. It reads the camera and the focus, never a pixel, so undrawn.mjs draws none: the same report, minutes sooner without a graphics card."""
+    return ["--import", "../ours/tools/undrawn.mjs", "tools/render.mjs", page, "--q", "s=.1", "--camcheck", "--strict"]
+
+
 def camera_faults(out: str, rc: int) -> tuple[bool, str]:
     """render.mjs --camcheck, taste taken out: a camera that rests is a choice, told as a hint. A cut nobody listed, a frame without focus and a page error are faults."""
     tip = "; ".join(x.split("\u2190")[0].strip()[:160] for x in out.splitlines() if x.startswith("frame barely changes") or (x.startswith("standing camera") and "none" not in x))
@@ -528,6 +546,11 @@ def camera_faults(out: str, rc: int) -> tuple[bool, str]:
         except ValueError:
             got = []
         if not got or int(m[1]) != len(got) or any(not isinstance(x, dict) or x.get("camera") != "standing" for x in got):
+            jumps = sorted({float(t) for x in got if isinstance(x, dict) and str(x.get("camera", "")).startswith("hard cut") for t in x.get("at") or []})
+            if jumps:      # pictures in a row are one jump
+                starts = [t for i, t in enumerate(jumps) if not i or t - jumps[i - 1] > .1]
+                return False, (f"the camera jumps at {', '.join(f'{t:g} s' for t in starts[:8])}: more than .6 m (18 m/s) or 18 degrees from one picture to the next. "
+                               "A fast move: make it slower or longer. A real cut: list it, cuts: [{ t, why }]")
             return False, (out.strip().splitlines() or ["?"])[-1][:160]
     return True, f"hints: {tip}" if tip else ""
 
@@ -570,7 +593,7 @@ def stage_animatic(ep: Path, R: Report):
     if ok and rc:
         (qc / "framecheck.log").write_text(out + f"\nFRAMECHECK: pass ({tip})\n", encoding="utf-8")
     R.add(S, "framecheck", ok, tip or "pass", f"qc/{slug}/framecheck.log")
-    rc, out = node(ep, "tools/render.mjs", page, "--q", "s=.5", "--camcheck", "--strict")
+    rc, out = node(ep, *camcheck(page))
     (qc / "camcheck.log").write_text(out, encoding="utf-8")
     ok, tip = camera_faults(out, rc)
     R.add(S, "camcheck", ok, tip or "pass", f"qc/{slug}/camcheck.log")
@@ -736,12 +759,12 @@ def build_packet(ep: Path, stage: str) -> tuple[dict | None, str]:
         return None, f"the key stills show film {shot}, the episode is now {film_sha(ep)}: run the animatic stage again before the checker"
     vid = {"hook": ep / "out" / "hook.mp4", "final": ep / "out" / "final.mp4"}.get(stage)
     if vid and vid.exists():
-        strip = pk / "strip_6fps.jpg"
-        ff("-y", "-i", str(vid), "-vf", "fps=6,scale=180:-1,tile=12x12", "-frames:v", "1", str(strip))
+        strip, secs = pk / "strip_6fps.jpg", float((probe(vid).get("format") or {}).get("duration") or 60)
+        ff("-y", "-i", str(vid), "-vf", f"fps=6,scale={180 if secs <= 30 else 120}:-1,tile=12x{max(1, -int(-secs * 6 // 12))}", "-frames:v", "1", str(strip))      # as many rows as the film has: 12x12 ended at 24 s
         files.append(str(strip))
         if stage == "final":
             mute = pk / "mute_2fps.jpg"
-            ff("-y", "-i", str(vid), "-vf", "fps=2,scale=270:-1,tile=8x8", "-frames:v", "1", str(mute))
+            ff("-y", "-i", str(vid), "-vf", f"fps=2,scale={270 if secs <= 32 else 180}:-1,tile=8x{max(1, -int(-secs * 2 // 8))}", "-frames:v", "1", str(mute))
             files.append(str(mute))
     qs = QUESTIONS_FINAL if stage == "final" else QUESTIONS
     lines, _ = lines_of(ep)
@@ -927,6 +950,7 @@ def stage_sound(ep: Path, R: Report):
     ev = load(ep / "audio" / "events.json", None) or load(ep / "events.json", None) or []
     ev = ev.get("events", ev) if isinstance(ev, dict) else ev
     n5 = sum(1 for e in ev if float(e.get("t", e.get("at", 99))) <= 5)
+    dur = max(words[-1]["t1"], dur - 1.35) if words else dur      # counted as the mixer counts it: up to the last word (35 cues in 45 s passed there and failed here, after everything was drawn)
     R.add(S, "cue density", dur > 0 and len(ev) / dur >= CUE_RATE and n5 >= 3, f"{len(ev)} cues in {dur:.1f} s ({len(ev) / dur if dur else 0:.2f}/s, target ≥ {CUE_RATE}); {n5} in the first 5 s")
 
 

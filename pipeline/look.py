@@ -595,6 +595,7 @@ def own_frames(ep: Path, film: str) -> tuple[list[Path], str | None]:
             return [], f"the look frame could not be shot: {(r.stdout + r.stderr)[-300:]}"
     except (OSError, subprocess.SubprocessError) as e:
         return [], f"the look frame could not be shot: {str(e)[:300]}"
+    jpg.parent.mkdir(exist_ok=True)      # a film without a look plan has no such folder yet
     jpg.write_bytes(got[0].read_bytes())
     txt.write_text(film, encoding="utf-8")
     return [jpg, *more()], None

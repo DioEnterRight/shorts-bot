@@ -77,7 +77,7 @@ person would hold this thing there. A grip crop is cut close on purpose: never r
 - hidden: no hand can be seen on it, so the thing looks as if it carries itself. One hand clearly holding it is enough: then it is not hidden.
 - unsure: you cannot tell. The figures have simple fists: a closed fist round a handle is ok, drawn fingers are not needed."""
 
-GAPS_ASK = """SEE-THROUGH: answer EVERY picture below with ONE word in "gaps". Look at each solid thing (box, wall, vehicle, furniture, roof) and ask: can I see
+GAPS_ASK = """SEE-THROUGH: answer EVERY picture below with ONE word in "gaps"; behind hole, missing and clip name the thing ("clip: pillow in the seat"). Look at each solid thing (box, wall, vehicle, furniture, roof) and ask: can I see
 through it or into it where I should not?
 - none: every solid thing is closed; nothing to report.
 - open: there is an opening and it belongs there (an open door, lid or window, a rack, a fence, spokes): its edges are straight and clean, the
@@ -126,7 +126,7 @@ def _base(f) -> str:
     return re.split(r"[\\/]", str(f or "").strip())[-1]
 
 
-NOT_VIEWS = re.compile(r"^(?:\d\d_)?(?:sight_\d{4}\.png|grip_sheet_\w+\.jpg|g\d{2,}_)")
+NOT_VIEWS = re.compile(r"^(?:\d\d_)?(?:sight_\d{4}\.png|grip_sheet_\w+\.jpg|g\d{2,}_|strip_|.*_grid\.)")      # a strip is too small to see a gap, a grid picture is its own picture once more
 
 
 def views(packet: dict, strict: bool = False) -> list[dict]:
@@ -196,6 +196,8 @@ def form(packet: dict, strict: bool = False) -> str:
     parts = ['"film_sha": "<packet film_sha>"', '"sight": "<the number>"', '"verdict": "pass|fix|reject"', '"answers": {"<n>": "..."}']
     if packet.get("work") == "free" and not strict and not packet.get("repair"):
         parts[-1] = '"answers": {"<n>": "...", "w1": "yes|no|unsure: why", ... one for every W question}'
+    elif strict:
+        parts[-1] = '"answers": {"<n>": "yes, or no|unsure: the line or place and what is wrong there"}'
     if packet.get("grips"):
         parts.append('"hands": {"<grip id>": "' + "|".join(HAND_WORDS) + '"}')
     if packet.get("gaps") and views(packet, strict):
@@ -218,6 +220,15 @@ def form(packet: dict, strict: bool = False) -> str:
 # ───────────────────────── reading the answer ─────────────────────────
 def _word(v) -> str:
     return str(v if v is not None else "").strip().lower()
+
+
+def closed(v, words: tuple) -> str:
+    """The word of a closed answer, also when the judge adds its reason ("gone: the hand is closed now"): the first word, when a stop or nothing follows it. Anything else stays as it is = no answer."""
+    w = _word(v)
+    m = re.match(r"\s*([a-z]+)\s*(?:$|[:.,;(\u2013\u2014-])", w)
+    if not m or m[1] not in words or (m[1] in ("ok", "yes", "gone", "none", "on-purpose") and re.search(r"\b(?:but|except|however|although|though|still|only|almost|mostly|partly|unless)\b", w)):
+        return w      # "ok, but the thumb is gone" is no ok: the question stays open
+    return m[1]
 
 
 def _known(name, packet: dict) -> bool:
@@ -351,27 +362,32 @@ def closed_fixes(answer: dict, packet: dict, strict: bool = False) -> tuple[list
 
     said = answer.get("gaps") if isinstance(answer.get("gaps"), dict) else {}
     for v in views(packet, strict) if packet.get("gaps") else []:
-        a = _word(said.get(v["id"], said.get(v["file"])))
+        a = closed(said.get(v["id"], said.get(v["file"])), GAP_WORDS)
         if a in GAP_SAYS:
-            fixes.append({"kind": f"gaps:{a}", "about": "gap", "what": f"{v['file']}: {GAP_SAYS[a][0]}", "where": v["file"], "fix": GAP_SAYS[a][1]})
+            thing = _word(said.get(v["id"], said.get(v["file"])))[len(a):].strip(" :.,;()-\u2013\u2014")
+            one = next((f for f in fixes if f["kind"] == f"gaps:{a}" and f["thing"] == thing), None)
+            if one:      # the same fault in five pictures is one fault: on 28 Dec a pillow counted 11 times and turned "fix" into "reject"
+                one["where"] += ", " + v["file"]
+            else:
+                fixes.append({"kind": f"gaps:{a}", "about": "gap", "what": GAP_SAYS[a][0] + (f": {thing}" if thing else ""), "thing": thing, "where": v["file"], "fix": GAP_SAYS[a][1]})
         elif a not in GAP_OK and not intended.opening(a, answer, packet.get("intended") or [], v["file"]):
             doubt("gaps:unanswered", f"{v['file']}: the judge did not say whether a solid thing can be seen through", v["file"])
     fixes += intended.fixes(answer, packet.get("intended") or [])
     said = answer.get("sound") if isinstance(answer.get("sound"), dict) else {}
     for i, q in enumerate(SOUND_QUESTIONS if packet.get("sound") else [], 1):
-        a = _word(said.get(f"s{i}"))
+        a = closed(said.get(f"s{i}"), YES_NO)
         if a == "no":
             fixes.append({"kind": "judge:no", "about": "sound", "what": q, "where": f"sound s{i}", "fix": "change the cue or the track the judge names (audio/)"})
         elif a != "yes":
             doubt("sound:unanswered", f"sound question {i} is not answered: {q}", f"sound s{i}")
     said = answer.get("variety") if isinstance(answer.get("variety"), dict) else {}
     for i, q in enumerate(variety_questions(packet.get("variety") or []), 1):
-        a = _word(said.get(f"o{i}"))
+        a = closed(said.get(f"o{i}"), YES_NO)
         if a == "no":
             story = i == 1 or not q.startswith("Would a viewer notice this")      # the good-film question and the ones asked word for word
             if not story:      # an option of the plan that did not come through: advice (the answer stays in the record), never a block
                 continue
-            fixes.append({"kind": "judge:no", "about": "story" if story else "variety", "what": q, "where": f"variety o{i}",
+            fixes.append({"kind": "judge:no", "about": "story" if story else "variety", "what": q + (f" The judge: {said[f'o{i}']}" if len(str(said[f"o{i}"])) > 3 else ""), "where": f"variety o{i}",
                           "fix": "make the film clear and worth watching first" if i == 1 else "write the lines the judge names again until the answer is yes" if story else "carry the option out so that a viewer notices it; every quality rule stays as it is"})
         elif a == "unsure" and packet.get("step") == "script" and q.split("? ", 1)[-1].startswith(SEEN_LATER):
             continue      # no picture exists yet: the look and the rough judge get the same question with pictures; a "no" still counts here
@@ -379,7 +395,7 @@ def closed_fixes(answer: dict, packet: dict, strict: bool = False) -> tuple[list
             doubt("variety:unanswered", f"variety question {i} is not answered: {q}", f"variety o{i}")
     said = answer.get("earlier") if isinstance(answer.get("earlier"), dict) else {}
     for e in packet.get("earlier") or []:
-        a = _word(said.get(e["id"]))
+        a = closed(said.get(e["id"]), EARLIER_WORDS)
         if a == "still":
             fixes.append({"kind": "earlier:still", "about": e["about"], "what": f"still there: {e['what']}", "where": e["where"], "fix": e["fix"]})
         elif a != "gone":

@@ -66,7 +66,7 @@ when it is cheap, makes it a machine check. `kind` is the key the director's fix
 - SZ3F | kind: judge:grip-flip | what: the same grip judged ok in one live run and odd in the next | where: green-test golden 1f2 | fix: stable() keeps the stricter answer; a lone such grip can flip pass/fix | check: director:stable
 
 ## Look (steps look, mid)
-- SZ40 | kind: rule:lookcheck | what: no style anchor and no look frame, the look was never compared | where: train-robbery | fix: look targets first (org-visual look-targets; pack-only route when no image tool) | check: rule:lookcheck
+- SZ40 | kind: rule:lookcheck | what: no style anchor and no look frame, the look was never compared | where: train-robbery | fix: the look picture first (look-auto sets the style anchor), the film only after it | check: rule:lookcheck
 - SZ41 | kind: rule:look targets gate | what: the look stage was skipped | where: train-robbery | fix: gate.mjs look targets before any build | check: rule:look targets gate
 - SZ42 | kind: look:below | what: stills below the look frame's light and contrast | where: (rule since 1f) | fix: match light, contrast, colour to the look frame | check: rule:lookcheck
 - SZ43 | kind: eye:glow blob, rule:glare blob | what: a white glare blob on the floor read as a render fault | where: green-test opening | fix: camera off the line to the sun (its glint on a glossy floor) | check: rule:glare blob
