@@ -7103,7 +7103,8 @@
       "ig_state": "posted",
       "yt_video_id": "x22DWMDpeec",
       "yt_state": "posted",
-      "published_at": "2026-12-15T17:25+05:30"
+      "published_at": "2026-12-15T17:25+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261215-145937-en-why-us-money-is-green",
@@ -11682,7 +11683,11 @@
       },
       "tag": "vid-20261229-145519-en-why-americans-once-banned-ti",
       "status": "queued",
-      "created": "2026-12-29T16:00+05:30"
+      "created": "2026-12-29T16:00+05:30",
+      "slot": "2026-12-29 19:12",
+      "ig_media_id": "18115768136312418",
+      "ig_link": "https://www.instagram.com/reel/DhiNnf6yJip/",
+      "ig_state": "posted"
     },
     {
       "id": "20261229-160228-hi-newspaper-raddi-turned-into",
