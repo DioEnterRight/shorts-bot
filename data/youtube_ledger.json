@@ -3,12 +3,6 @@
   "channel_id": "UCJ8akMKwf-Zfh1HolLgk6qA",
   "uploads": [
     {
-      "ts": "2026-11-29T04:43:08+00:00",
-      "video_id": "nNaSveph5vs",
-      "local_id": "20261129-093213-en-bystander-effect-in-a-diner",
-      "source": "this-repo"
-    },
-    {
       "ts": "2026-11-29T07:15:55+00:00",
       "video_id": "qbpk36HS7JM",
       "local_id": "20261129-113818-en-the-antwerp-diamond-heist",
@@ -1667,10 +1661,6 @@
   ],
   "insert_calls": [
     {
-      "ts": "2026-11-29T04:43:08+00:00",
-      "local_id": "20261129-093213-en-bystander-effect-in-a-diner"
-    },
-    {
       "ts": "2026-11-29T07:15:55+00:00",
       "local_id": "20261129-113818-en-the-antwerp-diamond-heist"
     },
@@ -2776,11 +2766,6 @@
     }
   ],
   "attempts": [
-    {
-      "ts": "2026-11-29T04:43:08+00:00",
-      "local_id": "20261129-093213-en-bystander-effect-in-a-diner",
-      "result": "ok"
-    },
     {
       "ts": "2026-11-29T07:15:55+00:00",
       "local_id": "20261129-113818-en-the-antwerp-diamond-heist",
@@ -4164,13 +4149,6 @@
   ],
   "rejected": [
     {
-      "ts": "2026-11-29T06:01:47+00:00",
-      "local_id": "20261129-104337-en-the-museum-of-nothing",
-      "reasons": [
-        "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
-      ]
-    },
-    {
       "ts": "2026-11-29T12:30:08+00:00",
       "local_id": "20261129-163012-en-the-free-bread-trap",
       "reasons": [
@@ -4293,5 +4271,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-29T04:42:52+00:00"
+  "last_reconcile": "2026-12-29T06:33:27+00:00"
 }
