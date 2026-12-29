@@ -61,3 +61,7 @@ Open check pass, walk check pass (26 of 26 parts, 73 s), spec ok (13.3 x 77.2 x 
 - `model_lib.py check rocket` still says FAIL for three rows that belong to the lead: the door-open film, the judge, the save.
 - Weak: the type flew 1966-1975, not about 1960. The fins do not turn (the real type has none that do). The stand is the type's own, 8.2 m high, so not low. The outside wall at the instrument hatch lies in shade. The pump picture at 24 s is dark in its middle. The picture of the cover from outside (t14) shows its hatch opening as a dark square.
 - Not done here: film, judge, save, replacing the old model.
+
+## r5 (after the mid film's judge)
+- defects: the inner sides of the four opened adapter leaves were pale yellow green, the colour of the fields behind them, so a solid leaf looked like glass (mid film, 56 to 58 s). The inside is grey metal now. Colour assumed, not measured; the shape is unchanged.
+Pictures of r5 seen: t0.00 and t2.00 (whole rocket, engines); the adapter is not in these four views, the film shows it.

@@ -78,3 +78,8 @@ Changed since r4:
 Checks on this module: spec ok; open pass; walk pass, 34 of 34 parts in 78 s; hand test (counter) stagecheck pass; place check ok; film registered. The film stills were drawn before the last two edits of the module (hand places, one line in `fixed`), which draw nothing.
 
 Film page under the stage check (780 frames, place=1) on this module: pass, no findings; no sliding part is called floating.
+
+## r6 (after the mid film's judge)
+- defects: the edge of the propeller opening looked torn at 13.5 to 15 s: the propeller's own shadow in grazing light, drawn coarse by the shadow map; the timber behind it is cut straight. The propeller throws no shadow now. The judge also read a dark line across the upper blade as a blade cut by the hull: it is the hull's shadow. Measured from the build: blade tips .420 m from the shaft at 1.00 m, so .58 to 1.42 m; opening .54 to 1.47 m: 4 and 5 cm clear at every angle. Shape unchanged.
+Pictures of r6 seen: t0.00 to t3.00. The opening's edge is straight, the propeller stands free in it.
+Hand proof on this module: pass; open pass.

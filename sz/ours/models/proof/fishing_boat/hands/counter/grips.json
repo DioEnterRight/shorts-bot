@@ -1,7 +1,7 @@
 {
  "mode": "counter",
  "stagecheck_pass": true,
- "module_sha": "1cd3a6d2b0e152ac",
+ "module_sha": "d74d635c7a381141",
  "fixture": "hand-test ready",
  "grips": [
   {
