@@ -3,12 +3,6 @@
   "channel_id": "UCJ8akMKwf-Zfh1HolLgk6qA",
   "uploads": [
     {
-      "ts": "2026-11-30T04:21:50+00:00",
-      "video_id": "uzYNDQ4cr4U",
-      "local_id": "20261130-083943-hi-how-the-diamond-engagement-r",
-      "source": "this-repo"
-    },
-    {
       "ts": "2026-11-30T05:52:46+00:00",
       "video_id": "Q4-9CRBCCPE",
       "local_id": "20261130-065351-en-the-invention-that-banned-sl",
@@ -1669,13 +1663,15 @@
       "video_id": "1OhiVBtpE5U",
       "local_id": "20261229-160228-hi-newspaper-raddi-turned-into",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-30T04:43:09+00:00",
+      "video_id": "k10txyCneg4",
+      "local_id": "20261230-044627-en-boston-molasses-flood-and-en",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
-    {
-      "ts": "2026-11-30T04:21:50+00:00",
-      "local_id": "20261130-083943-hi-how-the-diamond-engagement-r"
-    },
     {
       "ts": "2026-11-30T05:52:46+00:00",
       "local_id": "20261130-065351-en-the-invention-that-banned-sl"
@@ -2783,14 +2779,13 @@
     {
       "ts": "2026-12-30T01:55:35+00:00",
       "local_id": "20261229-160228-hi-newspaper-raddi-turned-into"
+    },
+    {
+      "ts": "2026-12-30T04:43:09+00:00",
+      "local_id": "20261230-044627-en-boston-molasses-flood-and-en"
     }
   ],
   "attempts": [
-    {
-      "ts": "2026-11-30T04:21:50+00:00",
-      "local_id": "20261130-083943-hi-how-the-diamond-engagement-r",
-      "result": "ok"
-    },
     {
       "ts": "2026-11-30T05:52:46+00:00",
       "local_id": "20261130-065351-en-the-invention-that-banned-sl",
@@ -4175,6 +4170,11 @@
       "ts": "2026-12-30T01:55:35+00:00",
       "local_id": "20261229-160228-hi-newspaper-raddi-turned-into",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-30T04:43:09+00:00",
+      "local_id": "20261230-044627-en-boston-molasses-flood-and-en",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4238,5 +4238,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-30T04:21:14+00:00"
+  "last_reconcile": "2026-12-30T04:43:09+00:00"
 }

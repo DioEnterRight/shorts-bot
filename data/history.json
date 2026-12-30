@@ -7341,7 +7341,8 @@
       "ig_state": "posted",
       "yt_video_id": "xRU_gLjueJ0",
       "yt_state": "posted",
-      "published_at": "2026-12-16T10:01+05:30"
+      "published_at": "2026-12-16T10:01+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261216-063605-hi-old-saree-dohar-quilts",
@@ -11886,12 +11887,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261230-044627-en-boston-molasses-flood-and-en",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-30T07:30+05:30",
       "slot": "2026-12-30 09:36",
       "ig_media_id": "18616278874069819",
       "ig_link": "https://www.instagram.com/reel/DhjwhGrhapa/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "k10txyCneg4",
+      "yt_state": "posted",
+      "published_at": "2026-12-30T10:13+05:30"
     },
     {
       "id": "20261230-073227-en-why-scam-emails-look-fake-on",
