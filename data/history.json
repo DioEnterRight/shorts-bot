@@ -11862,6 +11862,32 @@
       "yt_video_id": "hRvGvT6N7E4",
       "yt_state": "posted",
       "published_at": "2026-12-30T05:02+05:30"
+    },
+    {
+      "id": "20261230-044627-en-boston-molasses-flood-and-en",
+      "title": "The Sweet Disaster That Changed Blueprints",
+      "topic": "Boston molasses flood and engineer sign-off",
+      "canonical_en": "Why did the 1919 Boston molasses tank burst, and how did the disaster change how buildings get approved?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "Two million gallons of molasses hit a Boston street in seconds.",
+      "duration": 66.21,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "chain_reaction",
+        "hook": "giant_number",
+        "tone": "bittersweet",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261230-044627-en-boston-molasses-flood-and-en",
+      "status": "queued",
+      "created": "2026-12-30T07:30+05:30"
     }
   ],
   "version": 2,

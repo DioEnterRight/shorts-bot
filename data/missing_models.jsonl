@@ -215,3 +215,5 @@
 {"ts": "2026-12-29T19:24:15Z", "video": "20261230-003511-en-why-a-calendar-is-named-afte", "by": "claude", "asked": "wall_calendar", "then": "made/wall_calendar", "where": "beat 1 prop 1"}
 {"ts": "2026-12-29T19:24:15Z", "video": "20261230-003511-en-why-a-calendar-is-named-afte", "by": "claude", "asked": "kitten_calendar", "then": "made/kitten_calendar", "where": "beat 10 prop 1"}
 {"ts": "2026-12-29T19:26:56Z", "video": "20261230-003511-en-why-a-calendar-is-named-afte", "by": "claude", "asked": "kitten calendar", "then": "made/kitten_calendar", "where": "beat 10 prop 1"}
+{"ts": "2026-12-29T23:18:00Z", "video": "20261230-044627-en-boston-molasses-flood-and-en", "by": "claude", "asked": "molasses_wave", "then": "made/molasses_wave", "where": "beat 1 prop 1"}
+{"ts": "2026-12-29T23:18:11Z", "video": "20261230-044627-en-boston-molasses-flood-and-en", "by": "claude", "asked": "molasses wave", "then": "made/molasses_wave", "where": "beat 1 prop 1"}
