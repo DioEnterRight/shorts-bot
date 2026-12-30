@@ -12130,6 +12130,32 @@
       "yt_video_id": "vwPN7tqqErk",
       "yt_state": "posted",
       "published_at": "2026-12-31T00:25+05:30"
+    },
+    {
+      "id": "20261230-231741-en-how-tax-withholding-started",
+      "title": "The Tax You Never Saw Leave",
+      "topic": "How tax withholding started in 1943",
+      "canonical_en": "Why is your paycheck smaller than your salary, and how did tax withholding start in 1943?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "Before 1943, most Americans paid their income tax in one lump.",
+      "duration": 63.59,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "why_mechanism",
+        "hook": "paradox_fact",
+        "tone": "cautionary",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261230-231741-en-how-tax-withholding-started",
+      "status": "queued",
+      "created": "2026-12-31T02:56+05:30"
     }
   ],
   "version": 2,

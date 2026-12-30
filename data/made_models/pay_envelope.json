@@ -1,0 +1,107 @@
+{
+ "id": "pay_envelope",
+ "what": "pay envelope",
+ "words": [
+  "pay",
+  "envelope",
+  "pay",
+  "envelope",
+  "pay",
+  "envelope",
+  "pay",
+  "envelope",
+  "pay",
+  "envelope"
+ ],
+ "by": "claude",
+ "shapes": [
+  {
+   "s": "box",
+   "at": [
+    0.0,
+    0.05,
+    0.0
+   ],
+   "size": [
+    0.5,
+    0.04,
+    0.3
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#e8d9a8",
+   "rough": 0.8,
+   "metal": 0
+  },
+  {
+   "s": "wedge",
+   "at": [
+    0.0,
+    0.08,
+    -0.05
+   ],
+   "size": [
+    0.5,
+    0.03,
+    0.15
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#d6c48e",
+   "rough": 0.8,
+   "metal": 0
+  },
+  {
+   "s": "box",
+   "at": [
+    0.2,
+    0.06,
+    0.17
+   ],
+   "size": [
+    0.1,
+    0.03,
+    0.08
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#c9a64a",
+   "rough": 0.5,
+   "metal": 0.3,
+   "part": "slice"
+  }
+ ],
+ "parts": {
+  "slice": {
+   "kind": "slide",
+   "pivot": [
+    0.2,
+    0.06,
+    0.17
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lo": 0.0,
+   "hi": 0.3,
+   "group": "slice",
+   "radius": 0.3
+  }
+ },
+ "size": [
+  0.5,
+  0.065,
+  0.36
+ ]
+}

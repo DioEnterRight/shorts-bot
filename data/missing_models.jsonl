@@ -228,3 +228,7 @@
 {"ts": "2026-12-30T11:44:07Z", "video": "20261230-171203-en-the-stone-money-of-yap", "by": "claude", "asked": "canoe", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 7 prop 1"}
 {"ts": "2026-12-30T11:44:07Z", "video": "20261230-171203-en-the-stone-money-of-yap", "by": "claude", "asked": "stone", "then": "made/stone", "where": "beat 9 prop 1"}
 {"ts": "2026-12-30T11:44:07Z", "video": "20261230-171203-en-the-stone-money-of-yap", "by": "claude", "asked": "phone", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 13 prop 1"}
+{"ts": "2026-12-30T18:03:04Z", "video": "20261230-231741-en-how-tax-withholding-started", "by": "claude", "asked": "pay_envelope", "then": "made/pay_envelope", "where": "beat 7 prop 1"}
+{"ts": "2026-12-30T18:03:04Z", "video": "20261230-231741-en-how-tax-withholding-started", "by": "claude", "asked": "scissors_cut", "then": "made/scissors_cut", "where": "beat 7 prop 2"}
+{"ts": "2026-12-30T18:03:14Z", "video": "20261230-231741-en-how-tax-withholding-started", "by": "claude", "asked": "pay envelope", "then": "made/pay_envelope", "where": "beat 7 prop 1"}
+{"ts": "2026-12-30T18:03:14Z", "video": "20261230-231741-en-how-tax-withholding-started", "by": "claude", "asked": "scissors cut", "then": "made/scissors_cut", "where": "beat 7 prop 2"}
