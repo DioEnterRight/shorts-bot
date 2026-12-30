@@ -11954,12 +11954,15 @@
         "ending": "moral_banner"
       },
       "tag": "vid-20261230-095205-hi-used-jute-sacks-sold-as-fros",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-30T11:36+05:30",
       "slot": "2026-12-30 14:24",
       "ig_media_id": "17974300953238542",
       "ig_link": "https://www.instagram.com/reel/DhkRjCaBjgN/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "WSPGXj-CxJ0",
+      "yt_state": "posted",
+      "published_at": "2026-12-30T14:37+05:30"
     }
   ],
   "version": 2,
