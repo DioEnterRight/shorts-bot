@@ -6195,6 +6195,24 @@
       "video_id": "20261230-145143-en-inflation-and-fixed-debt",
       "status": "produced",
       "created": "2026-12-30T17:09+05:30"
+    },
+    {
+      "canonical_en": "How did the people of Yap trade giant stone coins that never moved, and how did ownership change?",
+      "question": "How do you pay with a coin you can't lift?",
+      "hook": "A family owned a coin that lay at the bottom of the sea.",
+      "angle": "Everyone just remembered who owned the stone, so the stone stayed put. This is a vivid picture of money as a shared record, which leads into how digital money works.",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "why_mechanism",
+        "hook": "paradox_fact",
+        "tone": "cautionary",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261230-171203-en-the-stone-money-of-yap",
+      "status": "produced",
+      "created": "2026-12-30T17:24+05:30"
     }
   ],
   "backlog": [
@@ -7640,6 +7658,43 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-28T21:25+05:30"
+    },
+    {
+      "canonical_en": "Why is your paycheck smaller than your salary, and how did tax withholding start in 1943?",
+      "title": "The Tax You Never Saw Leave",
+      "question": "Why do you never see your taxes leave your pay?",
+      "hook": "Before 1943, most Americans paid their income tax in one painful lump.",
+      "angle": "Imagine you open a pay envelope: before, the full pay arrived and a huge bill came later; after, the bill vanished into the paycheck. The change was made in wartime, and people could not afford the lump sum.",
+      "why_care": "Explains the one thing every worker's payslip does, and why it feels painless.",
+      "payoff": "You never feel the bill because it never reaches your hands.",
+      "visual_moments": [
+        "a big tax bill landing on a kitchen table",
+        "a pay envelope with a slice cut off before it reaches the worker",
+        "before and after split of two pay envelopes"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "Money Mysteries",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "why_mechanism",
+        "hook": "paradox_fact",
+        "tone": "cautionary",
+        "ending": "still_today"
+      },
+      "research_basis": "Evergreen from memory (Current Tax Payment Act of 1943). Not re-checked. Keep it explanatory, not advice.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 7,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-30T17:24+05:30"
     }
   ]
 }

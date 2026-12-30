@@ -12023,6 +12023,32 @@
       "tag": "vid-20261230-145143-en-inflation-and-fixed-debt",
       "status": "queued",
       "created": "2026-12-30T17:09+05:30"
+    },
+    {
+      "id": "20261230-171203-en-the-stone-money-of-yap",
+      "title": "Money Too Heavy to Carry",
+      "topic": "The stone money of Yap",
+      "canonical_en": "How did the people of Yap trade giant stone coins that never moved, and how did ownership change?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "A family on the island of Yap owned a coin that lay at the bottom of the sea.",
+      "duration": 69.6,
+      "storyboard": "auto",
+      "studio_error": "RuntimeError: studio: v1 still fails the checks: ['beat 14 prop 1: slot back at pier already holds prop sign', \"beat 14 camera 1: prop 'brand' does not exist\", 'beat 14 camera 1: needs \"on\": [what the camera frames]']",
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "why_mechanism",
+        "hook": "paradox_fact",
+        "tone": "cautionary",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261230-171203-en-the-stone-money-of-yap",
+      "status": "queued",
+      "created": "2026-12-30T17:24+05:30"
     }
   ],
   "version": 2,
