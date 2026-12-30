@@ -7544,7 +7544,8 @@
       "ig_state": "posted",
       "yt_video_id": "PGkvd3DGwkU",
       "yt_state": "posted",
-      "published_at": "2026-12-16T22:26+05:30"
+      "published_at": "2026-12-16T22:26+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261216-201758-en-the-1907-bank-panic",
@@ -12116,7 +12117,11 @@
       },
       "tag": "vid-20261230-195057-en-the-empty-wall-at-the-louvre",
       "status": "queued",
-      "created": "2026-12-30T23:15+05:30"
+      "created": "2026-12-30T23:15+05:30",
+      "slot": "2026-12-31 00:00",
+      "ig_media_id": "18113390117572226",
+      "ig_link": "https://www.instagram.com/reel/DhlTZxuPMBW/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
