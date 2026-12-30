@@ -6177,6 +6177,24 @@
       "video_id": "20261230-125539-en-slot-machine-near-misses",
       "status": "produced",
       "created": "2026-12-30T14:49+05:30"
+    },
+    {
+      "canonical_en": "Why does inflation help people who owe a fixed debt, and who loses?",
+      "question": "Why is owing money easier when prices rise?",
+      "hook": "A fixed debt gets lighter every year, and nobody lifts a finger.",
+      "angle": "One ordinary baker borrows 1,000 coins for an oven, wages and prices rise, and the same loan costs fewer hours of work every year, while the lender quietly loses.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "what_if_you",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261230-145143-en-inflation-and-fixed-debt",
+      "status": "produced",
+      "created": "2026-12-30T17:09+05:30"
     }
   ],
   "backlog": [
@@ -7622,43 +7640,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-28T21:25+05:30"
-    },
-    {
-      "canonical_en": "Why does inflation help people who owe a fixed debt, and who loses?",
-      "title": "The Debt That Shrinks While You Sleep",
-      "question": "Why is owing money easier when prices rise?",
-      "hook": "A fixed debt gets lighter every year, and nobody lifts a finger.",
-      "angle": "One ordinary baker borrows 1,000 coins for an oven, wages and prices rise, and the same loan costs fewer hours of work every year, while the lender quietly loses.",
-      "why_care": "It explains who wins and loses from inflation without any advice.",
-      "payoff": "The loan never changed. The coins did.",
-      "visual_moments": [
-        "A giant debt sack stays the same size while a bread loaf price tag climbs",
-        "A baker's pay envelope grows while the bank clerk's face falls",
-        "A split image: a stack of 1,000 coins buying a cart of goods then a single loaf"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "How Money Really Works",
-      "hook_type": "what_if",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "what_if",
-        "hook": "what_if_you",
-        "tone": "cozy_clever",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen: basic macroeconomics (real value of fixed nominal debt falls when prices rise; this is education, not advice)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 5,
-        "visual": 7,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-30T09:49+05:30"
     }
   ]
 }

@@ -11994,6 +11994,32 @@
       "ig_media_id": "18039344657917545",
       "ig_link": "https://www.instagram.com/reel/Dhkh8IMyAh6/",
       "ig_state": "posted"
+    },
+    {
+      "id": "20261230-145143-en-inflation-and-fixed-debt",
+      "title": "The Debt That Shrinks While You Sleep",
+      "topic": "Inflation and fixed debt",
+      "canonical_en": "Why does inflation help people who owe a fixed debt, and who loses?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "what_if",
+      "hook_line": "A fixed debt gets lighter every year, and nobody lifts a finger.",
+      "duration": 63.91,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "what_if_you",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "tag": "vid-20261230-145143-en-inflation-and-fixed-debt",
+      "status": "queued",
+      "created": "2026-12-30T17:09+05:30"
     }
   ],
   "version": 2,
