@@ -6213,6 +6213,24 @@
       "video_id": "20261230-171203-en-the-stone-money-of-yap",
       "status": "produced",
       "created": "2026-12-30T17:24+05:30"
+    },
+    {
+      "canonical_en": "A 21-year-old buys empty fertiliser and cement sacks from hardware and agri shops, washes them, and sells them to mandi traders, netting ₹22,000 in 40 days (R1)",
+      "question": "ख़ाली खाद की बोरी से कितनी कमाई हो सकती है?",
+      "hook": "इस लड़के ने ख़ाली बोरियों से 40 दिन में ₹22,000 कमा लिए!",
+      "angle": "Washes and grades empty bags for mandi grain sellers, who would otherwise buy new ones.",
+      "variants": {
+        "perspective": "dukaandaar",
+        "structure": "pehle_aur_baad",
+        "hook": "taana_open",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261230-172549-hi-selling-washed-second-hand-s",
+      "status": "produced",
+      "created": "2026-12-30T19:48+05:30"
     }
   ],
   "backlog": [
@@ -7440,78 +7458,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-26T17:47+05:30"
-    },
-    {
-      "canonical_en": "A 21-year-old buys empty fertiliser and cement sacks from hardware and agri shops, washes them, and sells them to mandi traders, netting ₹22,000 in 40 days (R1)",
-      "title": "Bori Wala 🧺",
-      "question": "ख़ाली खाद की बोरी से कितनी कमाई हो सकती है?",
-      "hook": "इस लड़के ने ख़ाली बोरियों से 40 दिन में ₹22,000 कमा लिए!",
-      "angle": "Washes and grades empty bags for mandi grain sellers, who would otherwise buy new ones.",
-      "why_care": "Bags pile up at every farm store, and traders pay much less for a washed second-hand one than a new one.",
-      "payoff": "बोरी नहीं, दोबारा इस्तेमाल का सौदा!",
-      "visual_moments": [
-        "Pile of empty sacks outside an agri shop",
-        "Washing and drying sacks on a line",
-        "Mandi trader filling them with grain"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "Waste to Product",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "dukaandaar",
-        "structure": "pehle_aur_baad",
-        "hook": "taana_open",
-        "tone": "mazedaar_desi",
-        "ending": "moral_banner"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 1800,
-            "unit": "sack",
-            "unit_price": 22,
-            "amount": 39600,
-            "seller": "hero",
-            "buyer": "mandi grain traders"
-          },
-          {
-            "kind": "cost",
-            "amount": 14400,
-            "why": "1,800 empty sacks at ₹8"
-          },
-          {
-            "kind": "cost",
-            "amount": 3200,
-            "why": "washing and transport"
-          }
-        ],
-        "net": 22000,
-        "context": [
-          {
-            "amount": 45,
-            "why": "price of a new sack"
-          }
-        ],
-        "stock": {
-          "unit": "sack",
-          "total": 1800,
-          "lost": 0
-        }
-      },
-      "research_basis": "evergreen",
-      "scores": {
-        "curiosity": 6,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 5
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-28T11:39+05:30"
     },
     {
       "canonical_en": "A 23-year-old collects TV and fridge packing thermocol from showrooms, cuts it, and sells it to wedding decorators for stage props, netting ₹16,000 in 30 days (R1)",

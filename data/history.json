@@ -12054,6 +12054,32 @@
       "tag": "vid-20261230-171203-en-the-stone-money-of-yap",
       "status": "queued",
       "created": "2026-12-30T17:24+05:30"
+    },
+    {
+      "id": "20261230-172549-hi-selling-washed-second-hand-s",
+      "title": "Bori Wala 🧺 khaali boriyon se ₹22,000",
+      "topic": "Selling washed second-hand sacks to mandi traders",
+      "canonical_en": "A 21-year-old buys empty fertiliser and cement sacks from hardware and agri shops, washes them, and sells them to mandi traders, netting ₹22,000 in 40 days (R1)",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "पागल है ये! ख़ाली बोरियां जमा करके क्या करेगा?",
+      "duration": 57.97,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "dukaandaar",
+        "structure": "pehle_aur_baad",
+        "hook": "taana_open",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "tag": "vid-20261230-172549-hi-selling-washed-second-hand-s",
+      "status": "queued",
+      "created": "2026-12-30T19:48+05:30"
     }
   ],
   "version": 2,
