@@ -217,3 +217,7 @@
 {"ts": "2026-12-29T19:26:56Z", "video": "20261230-003511-en-why-a-calendar-is-named-afte", "by": "claude", "asked": "kitten calendar", "then": "made/kitten_calendar", "where": "beat 10 prop 1"}
 {"ts": "2026-12-29T23:18:00Z", "video": "20261230-044627-en-boston-molasses-flood-and-en", "by": "claude", "asked": "molasses_wave", "then": "made/molasses_wave", "where": "beat 1 prop 1"}
 {"ts": "2026-12-29T23:18:11Z", "video": "20261230-044627-en-boston-molasses-flood-and-en", "by": "claude", "asked": "molasses wave", "then": "made/molasses_wave", "where": "beat 1 prop 1"}
+{"ts": "2026-12-30T02:05:53Z", "video": "20261230-073227-en-why-scam-emails-look-fake-on", "by": "claude", "asked": "sieve", "then": "made/sieve", "where": "beat 7 prop 1"}
+{"ts": "2026-12-30T02:05:53Z", "video": "20261230-073227-en-why-scam-emails-look-fake-on", "by": "claude", "asked": "hook", "then": "made/hook", "where": "beat 9 prop 1"}
+{"ts": "2026-12-30T02:22:01Z", "video": "20261230-073227-en-why-scam-emails-look-fake-on", "by": "claude", "asked": "letter sorting machine", "then": "made/sorter", "where": "beat 6 prop 1"}
+{"ts": "2026-12-30T02:22:01Z", "video": "20261230-073227-en-why-scam-emails-look-fake-on", "by": "claude", "asked": "sales funnel with stick figures", "then": "made/funnel", "where": "beat 11 prop 1"}

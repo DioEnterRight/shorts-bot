@@ -6123,6 +6123,24 @@
       "video_id": "20261230-044627-en-boston-molasses-flood-and-en",
       "status": "produced",
       "created": "2026-12-30T07:30+05:30"
+    },
+    {
+      "canonical_en": "Why do scam emails full of obvious spelling mistakes still work? (Herley's 'false positives' paper)",
+      "question": "Why do scam emails look so fake on purpose?",
+      "hook": "Scammers write bad emails on purpose, so smart people will delete them.",
+      "angle": "The typos are a filter, not a mistake: a Microsoft researcher showed that an obviously absurd pitch means the scammer only spends time on people who will never get suspicious.",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "cold_open_rewind",
+        "hook": "impossible_object",
+        "tone": "dark_funny",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261230-073227-en-why-scam-emails-look-fake-on",
+      "status": "produced",
+      "created": "2026-12-30T09:49+05:30"
     }
   ],
   "backlog": [
@@ -7635,6 +7653,80 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-28T21:25+05:30"
+    },
+    {
+      "canonical_en": "Why do slot machines show near-misses, and why does a near-miss keep you playing?",
+      "title": "Why Losing Almost Feels Like Winning",
+      "question": "Why does almost winning make you play longer?",
+      "hook": "A slot machine makes more money when you almost win.",
+      "angle": "The mechanism is the near-miss, shown through a single lever and one gambler: two cherries and a lemon feel like a win that's just out of reach.",
+      "why_care": "It explains why 'so close' hooks us in games and apps, and how to resist it.",
+      "payoff": "The machine never lies to you. It just lets you lose in a way that feels like winning.",
+      "visual_moments": [
+        "Three reels land cherry, cherry, lemon and a crowd of onlookers gasps",
+        "The gambler's stack of coins shrinks while his grin grows",
+        "A split screen of his brain lighting up on a near-miss and on a real win"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Why Casinos Win",
+      "hook_type": "what_if",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "what_if_you",
+        "tone": "dark_funny",
+        "ending": "you_lesson"
+      },
+      "research_basis": "evergreen: Clark et al. 2009, Neuron (near-misses activate win-related brain areas)",
+      "scores": {
+        "curiosity": 8,
+        "originality": 6,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-30T09:49+05:30"
+    },
+    {
+      "canonical_en": "Why does inflation help people who owe a fixed debt, and who loses?",
+      "title": "The Debt That Shrinks While You Sleep",
+      "question": "Why is owing money easier when prices rise?",
+      "hook": "A fixed debt gets lighter every year, and nobody lifts a finger.",
+      "angle": "One ordinary baker borrows 1,000 coins for an oven, wages and prices rise, and the same loan costs fewer hours of work every year, while the lender quietly loses.",
+      "why_care": "It explains who wins and loses from inflation without any advice.",
+      "payoff": "The loan never changed. The coins did.",
+      "visual_moments": [
+        "A giant debt sack stays the same size while a bread loaf price tag climbs",
+        "A baker's pay envelope grows while the bank clerk's face falls",
+        "A split image: a stack of 1,000 coins buying a cart of goods then a single loaf"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "How Money Really Works",
+      "hook_type": "what_if",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "what_if_you",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "research_basis": "evergreen: basic macroeconomics (real value of fixed nominal debt falls when prices rise; this is education, not advice)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 5,
+        "visual": 7,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-30T09:49+05:30"
     }
   ]
 }

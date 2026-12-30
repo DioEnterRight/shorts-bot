@@ -11892,6 +11892,32 @@
       "ig_media_id": "18616278874069819",
       "ig_link": "https://www.instagram.com/reel/DhjwhGrhapa/",
       "ig_state": "posted"
+    },
+    {
+      "id": "20261230-073227-en-why-scam-emails-look-fake-on",
+      "title": "Why Scammers Want You to Spot Them",
+      "topic": "Why scam emails look fake on purpose",
+      "canonical_en": "Why do scam emails full of obvious spelling mistakes still work? (Herley's 'false positives' paper)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_cons",
+      "hook_type": "paradox",
+      "hook_line": "Scammers write bad emails on purpose, so smart people will delete them.",
+      "duration": 55.57,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "cold_open_rewind",
+        "hook": "impossible_object",
+        "tone": "dark_funny",
+        "ending": "karma_payback"
+      },
+      "tag": "vid-20261230-073227-en-why-scam-emails-look-fake-on",
+      "status": "queued",
+      "created": "2026-12-30T09:49+05:30"
     }
   ],
   "version": 2,
