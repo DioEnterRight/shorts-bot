@@ -6141,6 +6141,24 @@
       "video_id": "20261230-073227-en-why-scam-emails-look-fake-on",
       "status": "produced",
       "created": "2026-12-30T09:49+05:30"
+    },
+    {
+      "canonical_en": "A 20-year-old buys used jute sacks from the mandi and sells them to farmers as frost cover for nurseries, netting ₹18,000 in 35 days (R1)",
+      "question": "पुरानी बोरी से कोई ₹18,000 कैसे कमा सकता है?",
+      "hook": "इस लड़के ने पुरानी बोरियों से 35 दिन में ₹18,000 कमा लिए!",
+      "angle": "Frost season kills nursery saplings every January, and the cheapest cover is sitting unseen behind every mandi shop. The hero sells protection from cold instead of sacks.",
+      "variants": {
+        "perspective": "kahanikar",
+        "structure": "do_raaste",
+        "hook": "ajeeb_kaam",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "story",
+      "video_id": "20261230-095205-hi-used-jute-sacks-sold-as-fros",
+      "status": "produced",
+      "created": "2026-12-30T11:36+05:30"
     }
   ],
   "backlog": [
@@ -7028,73 +7046,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-18T09:05+05:30"
-    },
-    {
-      "canonical_en": "A 20-year-old buys used jute sacks from the mandi and sells them to farmers as frost cover for nurseries, netting ₹18,000 in 35 days (R1)",
-      "title": "Gunny Bori Wala 🌾",
-      "question": "पुरानी बोरी से कोई ₹18,000 कैसे कमा सकता है?",
-      "hook": "इस लड़के ने पुरानी बोरियों से 35 दिन में ₹18,000 कमा लिए!",
-      "angle": "Frost season kills nursery saplings every January, and the cheapest cover is sitting unseen behind every mandi shop. The hero sells protection from cold instead of sacks.",
-      "why_care": "A near-zero-capital idea tied to this exact cold wave.",
-      "payoff": "कबाड़ की बोरी नहीं, सर्दी का बीमा बेचा।",
-      "visual_moments": [
-        "Frosty morning nursery with wilted saplings next to a covered row that stays green",
-        "Mandi shopkeeper laughing as the boy loads 1,500 sacks onto a tempo",
-        "The ledger board building row by row"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Kabaad Se Kamaai",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "kahanikar",
-        "structure": "do_raaste",
-        "hook": "ajeeb_kaam",
-        "tone": "mazedaar_desi",
-        "ending": "moral_banner"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 1500,
-            "unit": "sack",
-            "unit_price": 22,
-            "amount": 33000,
-            "seller": "hero",
-            "buyer": "nursery owners and farmers"
-          },
-          {
-            "kind": "cost",
-            "amount": 12000,
-            "why": "1,500 used sacks at ₹8"
-          },
-          {
-            "kind": "cost",
-            "amount": 3000,
-            "why": "tempo and washing"
-          }
-        ],
-        "net": 18000,
-        "context": [
-          {
-            "amount": 45,
-            "why": "price of a new sack"
-          }
-        ]
-      },
-      "research_basis": "evergreen; seasonal winter frost",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "hi",
-      "theme": "story",
-      "added": "2026-12-26T17:47+05:30"
     },
     {
       "canonical_en": "A 21-year-old buys sawmill offcuts by the kilo and sells 5 kg bonfire bundles to night guards, chai stalls and housing societies, netting ₹17,000 in 40 days (R2 evening)",
