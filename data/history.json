@@ -7443,7 +7443,8 @@
       "ig_state": "posted",
       "yt_video_id": "USFX6DB_l8A",
       "yt_state": "posted",
-      "published_at": "2026-12-16T17:37+05:30"
+      "published_at": "2026-12-16T17:37+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261216-143031-en-minimum-payments-on-store-cr",
@@ -12022,7 +12023,11 @@
       },
       "tag": "vid-20261230-145143-en-inflation-and-fixed-debt",
       "status": "queued",
-      "created": "2026-12-30T17:09+05:30"
+      "created": "2026-12-30T17:09+05:30",
+      "slot": "2026-12-30 19:12",
+      "ig_media_id": "18115324319211688",
+      "ig_link": "https://www.instagram.com/reel/DhkyXQrP8Ww/",
+      "ig_state": "posted"
     },
     {
       "id": "20261230-171203-en-the-stone-money-of-yap",
