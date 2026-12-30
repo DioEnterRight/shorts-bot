@@ -6159,6 +6159,24 @@
       "video_id": "20261230-095205-hi-used-jute-sacks-sold-as-fros",
       "status": "produced",
       "created": "2026-12-30T11:36+05:30"
+    },
+    {
+      "canonical_en": "Why do slot machines show near-misses, and why does a near-miss keep you playing?",
+      "question": "Why does almost winning make you play longer?",
+      "hook": "A slot machine makes more money when you almost win.",
+      "angle": "The mechanism is the near-miss, shown through a single lever and one gambler: two cherries and a lemon feel like a win that's just out of reach.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "what_if_you",
+        "tone": "dark_funny",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261230-125539-en-slot-machine-near-misses",
+      "status": "produced",
+      "created": "2026-12-30T14:49+05:30"
     }
   ],
   "backlog": [
@@ -7604,43 +7622,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-28T21:25+05:30"
-    },
-    {
-      "canonical_en": "Why do slot machines show near-misses, and why does a near-miss keep you playing?",
-      "title": "Why Losing Almost Feels Like Winning",
-      "question": "Why does almost winning make you play longer?",
-      "hook": "A slot machine makes more money when you almost win.",
-      "angle": "The mechanism is the near-miss, shown through a single lever and one gambler: two cherries and a lemon feel like a win that's just out of reach.",
-      "why_care": "It explains why 'so close' hooks us in games and apps, and how to resist it.",
-      "payoff": "The machine never lies to you. It just lets you lose in a way that feels like winning.",
-      "visual_moments": [
-        "Three reels land cherry, cherry, lemon and a crowd of onlookers gasps",
-        "The gambler's stack of coins shrinks while his grin grows",
-        "A split screen of his brain lighting up on a near-miss and on a real win"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Why Casinos Win",
-      "hook_type": "what_if",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "what_if",
-        "hook": "what_if_you",
-        "tone": "dark_funny",
-        "ending": "you_lesson"
-      },
-      "research_basis": "evergreen: Clark et al. 2009, Neuron (near-misses activate win-related brain areas)",
-      "scores": {
-        "curiosity": 8,
-        "originality": 6,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-30T09:49+05:30"
     },
     {
       "canonical_en": "Why does inflation help people who owe a fixed debt, and who loses?",

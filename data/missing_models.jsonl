@@ -221,3 +221,6 @@
 {"ts": "2026-12-30T02:05:53Z", "video": "20261230-073227-en-why-scam-emails-look-fake-on", "by": "claude", "asked": "hook", "then": "made/hook", "where": "beat 9 prop 1"}
 {"ts": "2026-12-30T02:22:01Z", "video": "20261230-073227-en-why-scam-emails-look-fake-on", "by": "claude", "asked": "letter sorting machine", "then": "made/sorter", "where": "beat 6 prop 1"}
 {"ts": "2026-12-30T02:22:01Z", "video": "20261230-073227-en-why-scam-emails-look-fake-on", "by": "claude", "asked": "sales funnel with stick figures", "then": "made/funnel", "where": "beat 11 prop 1"}
+{"ts": "2026-12-30T07:27:03Z", "video": "20261230-125539-en-slot-machine-near-misses", "by": "claude", "asked": "door_ajar", "then": "made/door_ajar", "where": "beat 10 prop 1"}
+{"ts": "2026-12-30T07:45:14Z", "video": "20261230-125539-en-slot-machine-near-misses", "by": "claude", "asked": "reels", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 3 prop 1"}
+{"ts": "2026-12-30T07:45:14Z", "video": "20261230-125539-en-slot-machine-near-misses", "by": "claude", "asked": "door_ajar", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 10 prop 1"}

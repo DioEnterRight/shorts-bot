@@ -11963,6 +11963,32 @@
       "yt_video_id": "WSPGXj-CxJ0",
       "yt_state": "posted",
       "published_at": "2026-12-30T14:37+05:30"
+    },
+    {
+      "id": "20261230-125539-en-slot-machine-near-misses",
+      "title": "Why Losing Almost Feels Like Winning",
+      "topic": "Slot machine near-misses",
+      "canonical_en": "Why do slot machines show near-misses, and why does a near-miss keep you playing?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "what_if",
+      "hook_line": "Losing on a slot machine can feel almost exactly like winning.",
+      "duration": 69.53,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "what_if_you",
+        "tone": "dark_funny",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261230-125539-en-slot-machine-near-misses",
+      "status": "queued",
+      "created": "2026-12-30T14:49+05:30"
     }
   ],
   "version": 2,
