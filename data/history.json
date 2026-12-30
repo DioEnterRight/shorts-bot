@@ -7578,7 +7578,8 @@
       "ig_state": "posted",
       "yt_video_id": "sn1aowD1sMs",
       "yt_state": "posted",
-      "published_at": "2026-12-17T00:24+05:30"
+      "published_at": "2026-12-17T00:24+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261216-231155-en-the-day-money-became-paper",
@@ -12116,12 +12117,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261230-195057-en-the-empty-wall-at-the-louvre",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-30T23:15+05:30",
       "slot": "2026-12-31 00:00",
       "ig_media_id": "18113390117572226",
       "ig_link": "https://www.instagram.com/reel/DhlTZxuPMBW/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "vwPN7tqqErk",
+      "yt_state": "posted",
+      "published_at": "2026-12-31T00:25+05:30"
     }
   ],
   "version": 2,

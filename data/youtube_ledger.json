@@ -1663,6 +1663,12 @@
       "video_id": "BssyJh-oFvs",
       "local_id": "20261230-171203-en-the-stone-money-of-yap",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-30T18:55:04+00:00",
+      "video_id": "vwPN7tqqErk",
+      "local_id": "20261230-195057-en-the-empty-wall-at-the-louvre",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2773,6 +2779,10 @@
     {
       "ts": "2026-12-30T16:42:40+00:00",
       "local_id": "20261230-171203-en-the-stone-money-of-yap"
+    },
+    {
+      "ts": "2026-12-30T18:55:04+00:00",
+      "local_id": "20261230-195057-en-the-empty-wall-at-the-louvre"
     }
   ],
   "attempts": [
@@ -4160,6 +4170,11 @@
       "ts": "2026-12-30T16:42:40+00:00",
       "local_id": "20261230-171203-en-the-stone-money-of-yap",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-30T18:55:04+00:00",
+      "local_id": "20261230-195057-en-the-empty-wall-at-the-louvre",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4202,5 +4217,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-30T18:43:03+00:00"
+  "last_reconcile": "2026-12-30T18:55:04+00:00"
 }
