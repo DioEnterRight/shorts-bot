@@ -6231,6 +6231,24 @@
       "video_id": "20261230-172549-hi-selling-washed-second-hand-s",
       "status": "produced",
       "created": "2026-12-30T19:48+05:30"
+    },
+    {
+      "canonical_en": "After the 1911 theft of the Mona Lisa from the Louvre, crowds queued to look at the empty spot on the wall",
+      "question": "How did a stolen painting get more visitors than it ever had on the wall?",
+      "hook": "A museum lost its most famous painting, and crowds lined up to see the empty wall.",
+      "angle": "Focuses on the odd reaction of the crowd and the two years the painting sat in a trunk. The theft is told lightly, with no how-to detail.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "ticking_clock",
+        "hook": "how_question",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261230-195057-en-the-empty-wall-at-the-louvre",
+      "status": "produced",
+      "created": "2026-12-30T23:15+05:30"
     }
   ],
   "backlog": [
@@ -7530,43 +7548,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-28T11:39+05:30"
-    },
-    {
-      "canonical_en": "After the 1911 theft of the Mona Lisa from the Louvre, crowds queued to look at the empty spot on the wall",
-      "title": "The Empty Wall Everyone Came to See",
-      "question": "How did a stolen painting get more visitors than it ever had on the wall?",
-      "hook": "A museum lost its most famous painting, and crowds lined up to see the empty wall.",
-      "angle": "Focuses on the odd reaction of the crowd and the two years the painting sat in a trunk. The theft is told lightly, with no how-to detail.",
-      "why_care": "Shows how loss and absence can make something more valuable than ever.",
-      "payoff": "For two years, the empty wall was the main attraction.",
-      "visual_moments": [
-        "Visitors in 1911 clustering around four bare hooks on a gallery wall",
-        "A workman in a smock carrying a wrapped panel out under his arm",
-        "A trunk opened in a small rented room to reveal the painting"
-      ],
-      "fact_status": "documented",
-      "category": "true_crime",
-      "format": "story",
-      "series": "Heists With a Twist",
-      "hook_type": "how",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "ticking_clock",
-        "hook": "how_question",
-        "tone": "dark_funny",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen; well documented. The theft was in August 1911 and the painting was recovered in 1913 in Florence. Keep it non-graphic and avoid method detail.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 6,
-        "visual": 9,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-28T21:25+05:30"
     },
     {
       "canonical_en": "The 1973 Dr. Fox lecture: an actor gave a meaningless but confident talk and educated audiences rated it highly",
