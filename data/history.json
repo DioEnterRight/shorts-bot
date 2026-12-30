@@ -7477,7 +7477,8 @@
       "ig_state": "posted",
       "yt_video_id": "9R7hdl3M11E",
       "yt_state": "posted",
-      "published_at": "2026-12-16T19:48+05:30"
+      "published_at": "2026-12-16T19:48+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261216-144153-hi-discarded-tyres-painted-into",
@@ -12022,12 +12023,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261230-145143-en-inflation-and-fixed-debt",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-30T17:09+05:30",
       "slot": "2026-12-30 19:12",
       "ig_media_id": "18115324319211688",
       "ig_link": "https://www.instagram.com/reel/DhkyXQrP8Ww/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "I4hwtWWP1X8",
+      "yt_state": "posted",
+      "published_at": "2026-12-30T19:49+05:30"
     },
     {
       "id": "20261230-171203-en-the-stone-money-of-yap",
