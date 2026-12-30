@@ -1669,6 +1669,12 @@
       "video_id": "vwPN7tqqErk",
       "local_id": "20261230-195057-en-the-empty-wall-at-the-louvre",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-30T21:27:28+00:00",
+      "video_id": "TwsnP8pD14g",
+      "local_id": "20261230-172549-hi-selling-washed-second-hand-s",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2783,6 +2789,10 @@
     {
       "ts": "2026-12-30T18:55:04+00:00",
       "local_id": "20261230-195057-en-the-empty-wall-at-the-louvre"
+    },
+    {
+      "ts": "2026-12-30T21:27:28+00:00",
+      "local_id": "20261230-172549-hi-selling-washed-second-hand-s"
     }
   ],
   "attempts": [
@@ -4175,6 +4185,11 @@
       "ts": "2026-12-30T18:55:04+00:00",
       "local_id": "20261230-195057-en-the-empty-wall-at-the-louvre",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-30T21:27:28+00:00",
+      "local_id": "20261230-172549-hi-selling-washed-second-hand-s",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4210,5 +4225,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-30T21:18:40+00:00"
+  "last_reconcile": "2026-12-30T21:27:28+00:00"
 }
