@@ -11921,12 +11921,15 @@
         "ending": "karma_payback"
       },
       "tag": "vid-20261230-073227-en-why-scam-emails-look-fake-on",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-30T09:49+05:30",
       "slot": "2026-12-30 12:00",
       "ig_media_id": "18102807383678790",
       "ig_link": "https://www.instagram.com/reel/DhkB0CvthZb/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "YHWv_s9fi-w",
+      "yt_state": "posted",
+      "published_at": "2026-12-30T12:25+05:30"
     },
     {
       "id": "20261230-095205-hi-used-jute-sacks-sold-as-fros",

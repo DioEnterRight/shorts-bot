@@ -1663,6 +1663,12 @@
       "video_id": "k10txyCneg4",
       "local_id": "20261230-044627-en-boston-molasses-flood-and-en",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-30T06:55:36+00:00",
+      "video_id": "YHWv_s9fi-w",
+      "local_id": "20261230-073227-en-why-scam-emails-look-fake-on",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2773,6 +2779,10 @@
     {
       "ts": "2026-12-30T04:43:09+00:00",
       "local_id": "20261230-044627-en-boston-molasses-flood-and-en"
+    },
+    {
+      "ts": "2026-12-30T06:55:36+00:00",
+      "local_id": "20261230-073227-en-why-scam-emails-look-fake-on"
     }
   ],
   "attempts": [
@@ -4160,6 +4170,11 @@
       "ts": "2026-12-30T04:43:09+00:00",
       "local_id": "20261230-044627-en-boston-molasses-flood-and-en",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-30T06:55:36+00:00",
+      "local_id": "20261230-073227-en-why-scam-emails-look-fake-on",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4223,5 +4238,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-30T06:44:03+00:00"
+  "last_reconcile": "2026-12-30T06:55:36+00:00"
 }
