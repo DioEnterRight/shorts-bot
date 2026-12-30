@@ -12158,12 +12158,15 @@
         "ending": "still_today"
       },
       "tag": "vid-20261230-231741-en-how-tax-withholding-started",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-31T02:56+05:30",
       "slot": "2026-12-31 04:48",
       "ig_media_id": "18132557144301663",
       "ig_link": "https://www.instagram.com/reel/Dhl1tMzKyGr/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "mV2GHJHtWiY",
+      "yt_state": "posted",
+      "published_at": "2026-12-31T05:03+05:30"
     },
     {
       "id": "20261231-025847-en-the-dr-fox-lecture",
