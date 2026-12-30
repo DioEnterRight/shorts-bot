@@ -1,0 +1,90 @@
+{
+ "id": "shiny_apple",
+ "what": "shiny apple",
+ "words": [
+  "shiny",
+  "apple",
+  "shiny",
+  "apple",
+  "shiny",
+  "apple",
+  "shiny",
+  "apple",
+  "shiny",
+  "apple",
+  "shiny",
+  "apple"
+ ],
+ "by": "claude",
+ "shapes": [
+  {
+   "s": "sphere",
+   "at": [
+    0.0,
+    0.9,
+    0.0
+   ],
+   "size": [
+    0.25,
+    0.22,
+    0.25
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#9a9a9a",
+   "rough": 0.3,
+   "metal": 0.1
+  },
+  {
+   "s": "cyl",
+   "at": [
+    0.0,
+    1.05,
+    0.0
+   ],
+   "size": [
+    0.02,
+    0.08,
+    0.02
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#9a9a9a",
+   "rough": 0.55,
+   "metal": 0
+  },
+  {
+   "s": "wedge",
+   "at": [
+    0.06,
+    1.08,
+    0.0
+   ],
+   "size": [
+    0.08,
+    0.02,
+    0.05
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#9a9a9a",
+   "rough": 0.55,
+   "metal": 0
+  }
+ ],
+ "parts": {},
+ "size": [
+  0.25,
+  0.3,
+  0.25
+ ]
+}

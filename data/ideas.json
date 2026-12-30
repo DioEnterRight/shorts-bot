@@ -6267,6 +6267,24 @@
       "video_id": "20261230-231741-en-how-tax-withholding-started",
       "status": "produced",
       "created": "2026-12-31T02:56+05:30"
+    },
+    {
+      "canonical_en": "The 1973 Dr. Fox lecture: an actor gave a meaningless but confident talk and educated audiences rated it highly",
+      "question": "Why did a room full of experts praise a lecture that said nothing?",
+      "hook": "You have nodded along to someone who sounded smart, and you did it today.",
+      "angle": "A short experiment story with a clear skeptic (the researchers) who staged it and a funny reveal.",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "the_experiment",
+        "hook": "you_did_this",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261231-025847-en-the-dr-fox-lecture",
+      "status": "produced",
+      "created": "2026-12-31T04:44+05:30"
     }
   ],
   "backlog": [
@@ -7566,43 +7584,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-28T11:39+05:30"
-    },
-    {
-      "canonical_en": "The 1973 Dr. Fox lecture: an actor gave a meaningless but confident talk and educated audiences rated it highly",
-      "title": "The Fake Professor Nobody Doubted",
-      "question": "Why did a room full of experts praise a lecture that said nothing?",
-      "hook": "You have nodded along to someone who sounded smart, and you did it today.",
-      "angle": "A short experiment story with a clear skeptic (the researchers) who staged it and a funny reveal.",
-      "why_care": "Teaches viewers to separate confidence from content, which matters for scams too.",
-      "payoff": "They were all nodding, and none of them knew what at.",
-      "visual_moments": [
-        "A lecture hall of serious people nodding at a smiling man with a pointer",
-        "Notebooks filling with ratings full of stars",
-        "The curtain pulled back to reveal an actor in a professor's coat"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "story",
-      "series": "Psychology Experiments, Cartoon Edition",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "the_skeptic",
-        "structure": "the_experiment",
-        "hook": "you_did_this",
-        "tone": "dark_funny",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen; the 1973 study (Naftulin, Ware and Donnelly) is real but methodologically criticised. The script should call it a small, famous study, not proof.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 7,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-28T21:25+05:30"
     }
   ]
 }

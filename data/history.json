@@ -12159,6 +12159,32 @@
       "tag": "vid-20261230-231741-en-how-tax-withholding-started",
       "status": "queued",
       "created": "2026-12-31T02:56+05:30"
+    },
+    {
+      "id": "20261231-025847-en-the-dr-fox-lecture",
+      "title": "The Fake Professor Nobody Doubted",
+      "topic": "The Dr. Fox lecture",
+      "canonical_en": "The 1973 Dr. Fox lecture: an actor gave a meaningless but confident talk and educated audiences rated it highly",
+      "language": "en",
+      "theme": "story",
+      "category": "psychology",
+      "hook_type": "paradox",
+      "hook_line": "A room full of experts praised a lecture that meant absolutely nothing.",
+      "duration": 62.79,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "the_experiment",
+        "hook": "you_did_this",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "tag": "vid-20261231-025847-en-the-dr-fox-lecture",
+      "status": "queued",
+      "created": "2026-12-31T04:44+05:30"
     }
   ],
   "version": 2,
