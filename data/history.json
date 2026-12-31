@@ -12530,6 +12530,32 @@
       "tag": "vid-20270101-015140-hi-fruit-crate-wall-shelves-bus",
       "status": "queued",
       "created": "2027-01-01T04:06+05:30"
+    },
+    {
+      "id": "20270101-041051-en-sunk-cost-at-the-diner",
+      "title": "Why You Finish the Bad Meal",
+      "topic": "Sunk cost at the diner",
+      "canonical_en": "Why do we finish a bad meal or movie we've already paid for (sunk cost, Arkes & Blumer 1985)?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "story",
+      "hook_line": "You hate your dinner, yet you'll eat every bite anyway.",
+      "duration": 71.37,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "what_if",
+        "hook": "strange_action",
+        "tone": "cautionary",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20270101-041051-en-sunk-cost-at-the-diner",
+      "status": "queued",
+      "created": "2027-01-01T05:08+05:30"
     }
   ],
   "version": 2,

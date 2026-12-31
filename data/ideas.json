@@ -6465,6 +6465,24 @@
       "video_id": "20270101-015140-hi-fruit-crate-wall-shelves-bus",
       "status": "produced",
       "created": "2027-01-01T04:06+05:30"
+    },
+    {
+      "canonical_en": "Why do we finish a bad meal or movie we've already paid for (sunk cost, Arkes & Blumer 1985)?",
+      "question": "Why do you finish food you hate just because you paid?",
+      "hook": "Imagine you hate your dinner, and you eat every bite anyway.",
+      "angle": "A diner scene shows the money is already gone whether you eat or not. The Arkes & Blumer theater-ticket study shows people who paid full price attended more.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "what_if",
+        "hook": "strange_action",
+        "tone": "cautionary",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20270101-041051-en-sunk-cost-at-the-diner",
+      "status": "produced",
+      "created": "2027-01-01T05:08+05:30"
     }
   ],
   "backlog": [
