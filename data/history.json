@@ -12405,6 +12405,32 @@
       "yt_video_id": "HOYsTfYBSBs",
       "yt_state": "posted",
       "published_at": "2026-12-31T22:13+05:30"
+    },
+    {
+      "id": "20261231-202518-en-saturday-night-stay-airfares",
+      "title": "Why a Saturday Night Cuts Your Fare",
+      "topic": "Saturday-night stay airfares",
+      "canonical_en": "Why do airlines charge more for tickets with no Saturday-night stay, and who are they aiming at?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "Staying an extra night used to make your plane ticket cheaper.",
+      "duration": 59.97,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "versus",
+        "hook": "secret_rule",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "tag": "vid-20261231-202518-en-saturday-night-stay-airfares",
+      "status": "queued",
+      "created": "2026-12-31T22:32+05:30"
     }
   ],
   "version": 2,

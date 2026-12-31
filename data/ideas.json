@@ -6393,6 +6393,24 @@
       "video_id": "20261231-174144-en-shrinkflation-in-candy-bars",
       "status": "produced",
       "created": "2026-12-31T20:23+05:30"
+    },
+    {
+      "canonical_en": "Why do airlines charge more for tickets with no Saturday-night stay, and who are they aiming at?",
+      "question": "Why was a flight cheaper if you stayed over Saturday?",
+      "hook": "Staying an extra night could make your plane ticket cheaper.",
+      "angle": "Put two travelers side by side: a vacationer with a flexible week, and a business traveler with a Friday meeting. Show the airline sorting them with one rule. It is price discrimination as a gate agent's trick.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "versus",
+        "hook": "secret_rule",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261231-202518-en-saturday-night-stay-airfares",
+      "status": "produced",
+      "created": "2026-12-31T22:32+05:30"
     }
   ],
   "backlog": [
@@ -7694,43 +7712,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-31T06:05+05:30"
-    },
-    {
-      "canonical_en": "Why do airlines charge more for tickets with no Saturday-night stay, and who are they aiming at?",
-      "title": "Why a Saturday Night Cuts Your Fare",
-      "question": "Why was a flight cheaper if you stayed over Saturday?",
-      "hook": "Staying an extra night could make your plane ticket cheaper.",
-      "angle": "Put two travelers side by side: a vacationer with a flexible week, and a business traveler with a Friday meeting. Show the airline sorting them with one rule. It is price discrimination as a gate agent's trick.",
-      "why_care": "It explains why the same seat has different prices, and how a rule can sort people by how much they'll pay.",
-      "payoff": "The airline never asked what you were worth. Your suitcase and your calendar answered for you.",
-      "visual_moments": [
-        "Two travelers at a ticket counter with two different price boards",
-        "A calendar with a Saturday circled, the fare dropping like a lift",
-        "A business suit and a beach hat side by side"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "versus",
-      "series": "Pricing Secrets",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "versus",
-        "hook": "secret_rule",
-        "tone": "cozy_clever",
-        "ending": "callback"
-      },
-      "research_basis": "No web search was run. Saturday-night-stay fare rules and the business/leisure segmentation are widely documented in airline-pricing literature. Frame the rule as historical, since many airlines have dropped it.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-31T17:39+05:30"
     }
   ]
 }
