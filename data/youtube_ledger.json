@@ -1681,6 +1681,12 @@
       "video_id": "tyy9IYUaXl4",
       "local_id": "20261231-223525-en-sacramental-wine-permit-loop",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-31T23:38:57+00:00",
+      "video_id": "A6nKTH4KWXQ",
+      "local_id": "20270101-005341-en-times-square-ball-drop-origi",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2803,6 +2809,10 @@
     {
       "ts": "2026-12-31T21:40:41+00:00",
       "local_id": "20261231-223525-en-sacramental-wine-permit-loop"
+    },
+    {
+      "ts": "2026-12-31T23:38:57+00:00",
+      "local_id": "20270101-005341-en-times-square-ball-drop-origi"
     }
   ],
   "attempts": [
@@ -4205,6 +4215,11 @@
       "ts": "2026-12-31T21:40:41+00:00",
       "local_id": "20261231-223525-en-sacramental-wine-permit-loop",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-31T23:38:57+00:00",
+      "local_id": "20270101-005341-en-times-square-ball-drop-origi",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4233,5 +4248,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-31T23:30:49+00:00"
+  "last_reconcile": "2026-12-31T23:38:57+00:00"
 }

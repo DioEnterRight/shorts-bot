@@ -12498,12 +12498,15 @@
         "ending": "still_today"
       },
       "tag": "vid-20270101-005341-en-times-square-ball-drop-origi",
-      "status": "queued",
+      "status": "published",
       "created": "2027-01-01T01:49+05:30",
       "slot": "2027-01-01 04:48",
       "ig_media_id": "18185051353444605",
       "ig_link": "https://www.instagram.com/reel/DhoZIO_BLqv/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "A6nKTH4KWXQ",
+      "yt_state": "posted",
+      "published_at": "2027-01-01T05:09+05:30"
     },
     {
       "id": "20270101-015140-hi-fruit-crate-wall-shelves-bus",
