@@ -7783,7 +7783,8 @@
       "ig_state": "posted",
       "yt_video_id": "VoDjHfDsFFY",
       "yt_state": "posted",
-      "published_at": "2026-12-17T17:37+05:30"
+      "published_at": "2026-12-17T17:37+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261217-145836-en-the-captain-of-k-penick-heis",
@@ -12362,7 +12363,11 @@
       },
       "tag": "vid-20261231-155939-en-hotel-towel-card-wording",
       "status": "queued",
-      "created": "2026-12-31T17:39+05:30"
+      "created": "2026-12-31T17:39+05:30",
+      "slot": "2026-12-31 19:12",
+      "ig_media_id": "18200014189391961",
+      "ig_link": "https://www.instagram.com/reel/DhnXLdkpqV7/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,

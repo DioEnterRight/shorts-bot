@@ -3,12 +3,6 @@
   "channel_id": "UCJ8akMKwf-Zfh1HolLgk6qA",
   "uploads": [
     {
-      "ts": "2026-12-01T11:50:24+00:00",
-      "video_id": "PV-Nerv2A0c",
-      "local_id": "20261201-115502-en-sears-mail-order-houses",
-      "source": "this-repo"
-    },
-    {
       "ts": "2026-12-01T14:10:09+00:00",
       "video_id": "y5-8fMj7xgg",
       "local_id": "20261201-151853-en-the-susan-b-anthony-dollar-c",
@@ -1691,10 +1685,6 @@
   ],
   "insert_calls": [
     {
-      "ts": "2026-12-01T11:50:24+00:00",
-      "local_id": "20261201-115502-en-sears-mail-order-houses"
-    },
-    {
       "ts": "2026-12-01T14:10:09+00:00",
       "local_id": "20261201-151853-en-the-susan-b-anthony-dollar-c"
     },
@@ -2816,11 +2806,6 @@
     }
   ],
   "attempts": [
-    {
-      "ts": "2026-12-01T11:50:24+00:00",
-      "local_id": "20261201-115502-en-sears-mail-order-houses",
-      "result": "ok"
-    },
     {
       "ts": "2026-12-01T14:10:09+00:00",
       "local_id": "20261201-151853-en-the-susan-b-anthony-dollar-c",
@@ -4248,5 +4233,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-31T11:43:26+00:00"
+  "last_reconcile": "2026-12-31T13:44:43+00:00"
 }
