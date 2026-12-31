@@ -12396,12 +12396,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261231-174144-en-shrinkflation-in-candy-bars",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-31T20:23+05:30",
       "slot": "2026-12-31 21:36",
       "ig_media_id": "18044786810891033",
       "ig_link": "https://www.instagram.com/reel/DhnnwtehbNj/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "HOYsTfYBSBs",
+      "yt_state": "posted",
+      "published_at": "2026-12-31T22:13+05:30"
     }
   ],
   "version": 2,
