@@ -3,12 +3,6 @@
   "channel_id": "UCJ8akMKwf-Zfh1HolLgk6qA",
   "uploads": [
     {
-      "ts": "2026-12-01T20:46:13+00:00",
-      "video_id": "LKl3s4mZi5Y",
-      "local_id": "20261201-233313-en-the-red-button-test",
-      "source": "this-repo"
-    },
-    {
       "ts": "2026-12-03T11:22:57+00:00",
       "video_id": "ng_hMLqd0W0",
       "local_id": "20261203-003903-en-term-deposits",
@@ -1685,10 +1679,6 @@
   ],
   "insert_calls": [
     {
-      "ts": "2026-12-01T20:46:13+00:00",
-      "local_id": "20261201-233313-en-the-red-button-test"
-    },
-    {
       "ts": "2026-12-03T11:22:57+00:00",
       "local_id": "20261203-003903-en-term-deposits"
     },
@@ -2806,11 +2796,6 @@
     }
   ],
   "attempts": [
-    {
-      "ts": "2026-12-01T20:46:13+00:00",
-      "local_id": "20261201-233313-en-the-red-button-test",
-      "result": "ok"
-    },
     {
       "ts": "2026-12-03T11:22:57+00:00",
       "local_id": "20261203-003903-en-term-deposits",
@@ -4233,5 +4218,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-31T19:06:49+00:00"
+  "last_reconcile": "2026-12-31T20:56:50+00:00"
 }
