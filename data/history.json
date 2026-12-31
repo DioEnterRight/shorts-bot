@@ -12261,12 +12261,15 @@
         "ending": "moral_banner"
       },
       "tag": "vid-20261231-060727-hi-thermocol-packing-waste-sold",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-31T08:09+05:30",
       "slot": "2026-12-31 14:24",
       "ig_media_id": "17878535826642324",
       "ig_link": "https://www.instagram.com/reel/Dhm2M-MKmdv/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "UoUl6KJGUdA",
+      "yt_state": "posted",
+      "published_at": "2026-12-31T14:49+05:30"
     },
     {
       "id": "20261231-081129-en-zimbabwe-s-100-trillion-doll",

@@ -3,12 +3,6 @@
   "channel_id": "UCJ8akMKwf-Zfh1HolLgk6qA",
   "uploads": [
     {
-      "ts": "2026-12-01T09:10:54+00:00",
-      "video_id": "3-f8giio5JU",
-      "local_id": "20261201-093716-en-why-stores-put-the-milk-at-t",
-      "source": "this-repo"
-    },
-    {
       "ts": "2026-12-01T11:50:24+00:00",
       "video_id": "PV-Nerv2A0c",
       "local_id": "20261201-115502-en-sears-mail-order-houses",
@@ -1681,13 +1675,15 @@
       "video_id": "3J3gg7YYzYA",
       "local_id": "20261231-081129-en-zimbabwe-s-100-trillion-doll",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-31T09:19:17+00:00",
+      "video_id": "UoUl6KJGUdA",
+      "local_id": "20261231-060727-hi-thermocol-packing-waste-sold",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
-    {
-      "ts": "2026-12-01T09:10:54+00:00",
-      "local_id": "20261201-093716-en-why-stores-put-the-milk-at-t"
-    },
     {
       "ts": "2026-12-01T11:50:24+00:00",
       "local_id": "20261201-115502-en-sears-mail-order-houses"
@@ -2803,14 +2799,13 @@
     {
       "ts": "2026-12-31T06:55:59+00:00",
       "local_id": "20261231-081129-en-zimbabwe-s-100-trillion-doll"
+    },
+    {
+      "ts": "2026-12-31T09:19:17+00:00",
+      "local_id": "20261231-060727-hi-thermocol-packing-waste-sold"
     }
   ],
   "attempts": [
-    {
-      "ts": "2026-12-01T09:10:54+00:00",
-      "local_id": "20261201-093716-en-why-stores-put-the-milk-at-t",
-      "result": "ok"
-    },
     {
       "ts": "2026-12-01T11:50:24+00:00",
       "local_id": "20261201-115502-en-sears-mail-order-houses",
@@ -4205,6 +4200,11 @@
       "ts": "2026-12-31T06:55:59+00:00",
       "local_id": "20261231-081129-en-zimbabwe-s-100-trillion-doll",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-31T09:19:17+00:00",
+      "local_id": "20261231-060727-hi-thermocol-packing-waste-sold",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4233,5 +4233,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-31T09:07:05+00:00"
+  "last_reconcile": "2026-12-31T09:19:17+00:00"
 }
