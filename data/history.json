@@ -12303,6 +12303,32 @@
       "yt_video_id": "3J3gg7YYzYA",
       "yt_state": "posted",
       "published_at": "2026-12-31T12:26+05:30"
+    },
+    {
+      "id": "20261231-125548-en-why-pins-have-four-digits",
+      "title": "Why Your PIN Has Four Digits",
+      "topic": "Why PINs have four digits",
+      "canonical_en": "Why does the cash machine PIN have four digits, and what is the legend about the inventor's wife?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "why",
+      "hook_line": "Legend says your PIN has four digits because of one man's wife.",
+      "duration": 67.31,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "absurd_deadpan",
+        "ending": "legend_says"
+      },
+      "tag": "vid-20261231-125548-en-why-pins-have-four-digits",
+      "status": "queued",
+      "created": "2026-12-31T15:57+05:30"
     }
   ],
   "version": 2,
