@@ -12192,12 +12192,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261231-025847-en-the-dr-fox-lecture",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-31T04:44+05:30",
       "slot": "2026-12-31 07:12",
       "ig_media_id": "18106541579402802",
       "ig_link": "https://www.instagram.com/reel/DhmE1yEOmLW/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "04JhpX7Ao8M",
+      "yt_state": "posted",
+      "published_at": "2026-12-31T07:25+05:30"
     },
     {
       "id": "20261231-044915-en-victor-lustig-and-al-capone",
