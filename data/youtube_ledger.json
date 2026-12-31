@@ -1675,6 +1675,12 @@
       "video_id": "j0zUlodyhg0",
       "local_id": "20261231-125548-en-why-pins-have-four-digits",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-31T14:31:15+00:00",
+      "video_id": "QYyiXk_8lPk",
+      "local_id": "20261231-155939-en-hotel-towel-card-wording",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2793,6 +2799,10 @@
     {
       "ts": "2026-12-31T11:43:26+00:00",
       "local_id": "20261231-125548-en-why-pins-have-four-digits"
+    },
+    {
+      "ts": "2026-12-31T14:31:15+00:00",
+      "local_id": "20261231-155939-en-hotel-towel-card-wording"
     }
   ],
   "attempts": [
@@ -4190,6 +4200,11 @@
       "ts": "2026-12-31T11:43:26+00:00",
       "local_id": "20261231-125548-en-why-pins-have-four-digits",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-31T14:31:15+00:00",
+      "local_id": "20261231-155939-en-hotel-towel-card-wording",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4218,5 +4233,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-31T14:18:54+00:00"
+  "last_reconcile": "2026-12-31T14:31:15+00:00"
 }

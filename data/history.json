@@ -12363,12 +12363,15 @@
         "ending": "you_lesson"
       },
       "tag": "vid-20261231-155939-en-hotel-towel-card-wording",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-31T17:39+05:30",
       "slot": "2026-12-31 19:12",
       "ig_media_id": "18200014189391961",
       "ig_link": "https://www.instagram.com/reel/DhnXLdkpqV7/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "QYyiXk_8lPk",
+      "yt_state": "posted",
+      "published_at": "2026-12-31T20:01+05:30"
     }
   ],
   "version": 2,
