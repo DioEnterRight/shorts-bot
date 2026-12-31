@@ -239,3 +239,4 @@
 {"ts": "2026-12-30T23:38:48Z", "video": "20261231-044915-en-victor-lustig-and-al-capone", "by": "claude", "asked": "newspaper clipping", "then": "made/newspaper_clipping", "where": "beat 12 prop 1"}
 {"ts": "2026-12-31T12:33:41Z", "video": "20261231-174144-en-shrinkflation-in-candy-bars", "by": "claude", "asked": "candybar", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 1 prop 2"}
 {"ts": "2026-12-31T12:33:48Z", "video": "20261231-174144-en-shrinkflation-in-candy-bars", "by": "claude", "asked": "cart", "then": "made/cart", "where": "beat 5 prop 1"}
+{"ts": "2026-12-31T17:26:23Z", "video": "20261231-223525-en-sacramental-wine-permit-loop", "by": "claude", "asked": "member_scroll", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 1 prop 1"}
