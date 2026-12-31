@@ -6429,6 +6429,24 @@
       "video_id": "20261231-223525-en-sacramental-wine-permit-loop",
       "status": "produced",
       "created": "2027-01-01T00:51+05:30"
+    },
+    {
+      "canonical_en": "How did a New York fireworks ban in 1907 lead to the Times Square ball drop, and why is it a leftover ship clock?",
+      "question": "Why does New York drop a ball at midnight on New Year's Eve?",
+      "hook": "A fireworks ban gave New York its most famous midnight.",
+      "angle": "The ball is a descendant of harbor time balls that let ship captains set their clocks, borrowed by a newspaper owner for a promotion.",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "the_loophole",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20270101-005341-en-times-square-ball-drop-origi",
+      "status": "produced",
+      "created": "2027-01-01T01:49+05:30"
     }
   ],
   "backlog": [
@@ -7730,43 +7748,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-31T06:05+05:30"
-    },
-    {
-      "canonical_en": "How did a New York fireworks ban in 1907 lead to the Times Square ball drop, and why is it a leftover ship clock?",
-      "title": "The Ship Clock Hiding in Times Square",
-      "question": "Why does New York drop a ball at midnight on New Year's Eve?",
-      "hook": "A fireworks ban gave New York its most famous midnight.",
-      "angle": "The ball is a descendant of harbor time balls that let ship captains set their clocks, borrowed by a newspaper owner for a promotion.",
-      "why_care": "It's tonight, and the party tradition turns out to be a navigation tool.",
-      "payoff": "Every year since 1907 except 1942 and 1943, a ship clock has told a million strangers when to kiss.",
-      "visual_moments": [
-        "Harbor captain squints at a ball sliding down a pole to set his pocket watch",
-        "Newspaper owner's rooftop with a 700-pound ball of 100 bulbs rising",
-        "Crowd packed into the square counting down"
-      ],
-      "fact_status": "documented",
-      "category": "weird_history",
-      "format": "explainer",
-      "series": "Where Traditions Come From",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "the_object",
-        "structure": "the_loophole",
-        "hook": "paradox_fact",
-        "tone": "dark_funny",
-        "ending": "still_today"
-      },
-      "research_basis": "smithsonianmag.com, cbsnews.com: first drop Dec 31, 1907, 700 lb ball, skipped 1942-43",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2027-01-01T00:51+05:30"
     }
   ]
 }

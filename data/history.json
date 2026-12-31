@@ -12466,6 +12466,32 @@
       "tag": "vid-20261231-223525-en-sacramental-wine-permit-loop",
       "status": "queued",
       "created": "2027-01-01T00:51+05:30"
+    },
+    {
+      "id": "20270101-005341-en-times-square-ball-drop-origi",
+      "title": "The Ship Clock Hiding in Times Square",
+      "topic": "Times Square ball drop origin",
+      "canonical_en": "How did a New York fireworks ban in 1907 lead to the Times Square ball drop, and why is it a leftover ship clock?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "paradox",
+      "hook_line": "A fireworks ban gave New York its most famous midnight.",
+      "duration": 71.45,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "the_loophole",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "still_today"
+      },
+      "tag": "vid-20270101-005341-en-times-square-ball-drop-origi",
+      "status": "queued",
+      "created": "2027-01-01T01:49+05:30"
     }
   ],
   "version": 2,
