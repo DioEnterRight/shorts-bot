@@ -12337,6 +12337,32 @@
       "yt_video_id": "j0zUlodyhg0",
       "yt_state": "posted",
       "published_at": "2026-12-31T17:13+05:30"
+    },
+    {
+      "id": "20261231-155939-en-hotel-towel-card-wording",
+      "title": "The Hotel Card That Changed Minds",
+      "topic": "Hotel towel card wording",
+      "canonical_en": "Why did a hotel's towel-reuse card work better when it said 'most guests in this room' reused their towels?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "what_if",
+      "hook_line": "If a hotel card says the right line, you'll hang up your towel.",
+      "duration": 53.29,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "versus",
+        "hook": "conditional_promise",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261231-155939-en-hotel-towel-card-wording",
+      "status": "queued",
+      "created": "2026-12-31T17:39+05:30"
     }
   ],
   "version": 2,

@@ -6357,6 +6357,24 @@
       "video_id": "20261231-125548-en-why-pins-have-four-digits",
       "status": "produced",
       "created": "2026-12-31T15:57+05:30"
+    },
+    {
+      "canonical_en": "Why did a hotel's towel-reuse card work better when it said 'most guests in this room' reused their towels?",
+      "question": "What wording made hotel guests reuse their towels?",
+      "hook": "One hotel sign got far more guests to hang up their towels, just by changing one line.",
+      "angle": "Compare two cards on the same bathroom hook, one about the planet and one about what other guests in the same room did. Show you at the sink making the choice.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "versus",
+        "hook": "conditional_promise",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261231-155939-en-hotel-towel-card-wording",
+      "status": "produced",
+      "created": "2026-12-31T17:39+05:30"
     }
   ],
   "backlog": [
@@ -7658,6 +7676,80 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-31T06:05+05:30"
+    },
+    {
+      "canonical_en": "Why do chocolate and snack makers shrink the pack instead of raising the price?",
+      "title": "Why Your Snack Bag Got Smaller",
+      "question": "Why did the candy bar stay the same price but shrink?",
+      "hook": "The price tag never changed, but the bar did.",
+      "angle": "Imagine you're a candy maker with a famous price point: at five cents you'd lose customers if it went to six. Swap the real bar for a thinner one and nobody notices the change. Show the bar shrinking in steps.",
+      "why_care": "It explains hidden inflation in the viewer's own grocery cart.",
+      "payoff": "The price never rose. The bar just went on a diet, and you paid to watch.",
+      "visual_moments": [
+        "A candy bar shrinking in three steps on the same shelf tag",
+        "A hand weighing two bars on a balance scale",
+        "A shopper squinting at the label in a corner grocery"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "Money Math That Doesn't Add Up",
+      "hook_type": "what_if",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "before_after",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "research_basis": "No web search was run. Shrinkflation is well documented, and the 1930s-era bar-size and fixed-price-point history is widely told. Avoid naming a brand and use a generic bar.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 5,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-31T17:39+05:30"
+    },
+    {
+      "canonical_en": "Why do airlines charge more for tickets with no Saturday-night stay, and who are they aiming at?",
+      "title": "Why a Saturday Night Cuts Your Fare",
+      "question": "Why was a flight cheaper if you stayed over Saturday?",
+      "hook": "Staying an extra night could make your plane ticket cheaper.",
+      "angle": "Put two travelers side by side: a vacationer with a flexible week, and a business traveler with a Friday meeting. Show the airline sorting them with one rule. It is price discrimination as a gate agent's trick.",
+      "why_care": "It explains why the same seat has different prices, and how a rule can sort people by how much they'll pay.",
+      "payoff": "The airline never asked what you were worth. Your suitcase and your calendar answered for you.",
+      "visual_moments": [
+        "Two travelers at a ticket counter with two different price boards",
+        "A calendar with a Saturday circled, the fare dropping like a lift",
+        "A business suit and a beach hat side by side"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "versus",
+      "series": "Pricing Secrets",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "versus",
+        "hook": "secret_rule",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "research_basis": "No web search was run. Saturday-night-stay fare rules and the business/leisure segmentation are widely documented in airline-pricing literature. Frame the rule as historical, since many airlines have dropped it.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-31T17:39+05:30"
     }
   ]
 }
