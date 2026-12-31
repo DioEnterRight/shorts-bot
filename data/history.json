@@ -7646,7 +7646,8 @@
       "ig_state": "posted",
       "yt_video_id": "ySH4yahDyqs",
       "yt_state": "posted",
-      "published_at": "2026-12-17T05:37+05:30"
+      "published_at": "2026-12-17T05:37+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261217-040036-en-the-2008-financial-crisis",
@@ -12192,7 +12193,11 @@
       },
       "tag": "vid-20261231-025847-en-the-dr-fox-lecture",
       "status": "queued",
-      "created": "2026-12-31T04:44+05:30"
+      "created": "2026-12-31T04:44+05:30",
+      "slot": "2026-12-31 07:12",
+      "ig_media_id": "18106541579402802",
+      "ig_link": "https://www.instagram.com/reel/DhmE1yEOmLW/",
+      "ig_state": "posted"
     },
     {
       "id": "20261231-044915-en-victor-lustig-and-al-capone",
