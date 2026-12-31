@@ -6303,6 +6303,24 @@
       "video_id": "20261231-044915-en-victor-lustig-and-al-capone",
       "status": "produced",
       "created": "2026-12-31T06:05+05:30"
+    },
+    {
+      "canonical_en": "A 23-year-old collects TV and fridge packing thermocol from showrooms, cuts it, and sells it to wedding decorators for stage props, netting ₹16,000 in 30 days (R1)",
+      "question": "टीवी के डिब्बे के थर्मोकोल से एक लड़का क्या कमाता है?",
+      "hook": "इस लड़के ने डिब्बों के थर्मोकोल से 30 दिन में ₹16,000 कमा लिए!",
+      "angle": "Wedding-season decorators need thermocol for stage letters and props, and showrooms throw it out after every delivery.",
+      "variants": {
+        "perspective": "dukaandaar",
+        "structure": "pehle_aur_baad",
+        "hook": "taana_open",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261231-060727-hi-thermocol-packing-waste-sold",
+      "status": "produced",
+      "created": "2026-12-31T08:09+05:30"
     }
   ],
   "backlog": [
@@ -7530,78 +7548,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-26T17:47+05:30"
-    },
-    {
-      "canonical_en": "A 23-year-old collects TV and fridge packing thermocol from showrooms, cuts it, and sells it to wedding decorators for stage props, netting ₹16,000 in 30 days (R1)",
-      "title": "Thermocol Wala 📦",
-      "question": "टीवी के डिब्बे के थर्मोकोल से एक लड़का क्या कमाता है?",
-      "hook": "इस लड़के ने डिब्बों के थर्मोकोल से 30 दिन में ₹16,000 कमा लिए!",
-      "angle": "Wedding-season decorators need thermocol for stage letters and props, and showrooms throw it out after every delivery.",
-      "why_care": "Every new appliance arrives in it, and it ends up thrown away.",
-      "payoff": "थर्मोकोल नहीं, मंडप का सामान — कचरे की सही मंज़िल!",
-      "visual_moments": [
-        "Showroom back lane stacked with thermocol",
-        "Cutting sheets with a hot wire",
-        "Decorators building a stage with white props"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "Waste to Product",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "dukaandaar",
-        "structure": "pehle_aur_baad",
-        "hook": "taana_open",
-        "tone": "mazedaar_desi",
-        "ending": "moral_banner"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 400,
-            "unit": "thermocol block",
-            "unit_price": 70,
-            "amount": 28000,
-            "seller": "hero",
-            "buyer": "wedding decorators"
-          },
-          {
-            "kind": "cost",
-            "amount": 8000,
-            "why": "400 blocks at ₹20"
-          },
-          {
-            "kind": "cost",
-            "amount": 4000,
-            "why": "cutting wire and transport"
-          }
-        ],
-        "net": 16000,
-        "context": [
-          {
-            "amount": 150,
-            "why": "price of a cut sheet at a hardware shop"
-          }
-        ],
-        "stock": {
-          "unit": "thermocol block",
-          "total": 400,
-          "lost": 0
-        }
-      },
-      "research_basis": "evergreen (wedding season)",
-      "scores": {
-        "curiosity": 6,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 5
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-28T11:39+05:30"
     },
     {
       "canonical_en": "How did Clarence Birdseye's frozen fish, which people laughed at, become a company sold in 1929 for about $22 million?",

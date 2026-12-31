@@ -12227,6 +12227,32 @@
       "tag": "vid-20261231-044915-en-victor-lustig-and-al-capone",
       "status": "queued",
       "created": "2026-12-31T06:05+05:30"
+    },
+    {
+      "id": "20261231-060727-hi-thermocol-packing-waste-sold",
+      "title": "Thermocol Wala 📦 Kachre se ₹16,000!",
+      "topic": "Thermocol packing waste sold to wedding decorators",
+      "canonical_en": "A 23-year-old collects TV and fridge packing thermocol from showrooms, cuts it, and sells it to wedding decorators for stage props, netting ₹16,000 in 30 days (R1)",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "इस लड़के ने डिब्बों के थर्मोकोल से 30 दिन में ₹16,000 कमा लिए!",
+      "duration": 62.01,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "dukaandaar",
+        "structure": "pehle_aur_baad",
+        "hook": "taana_open",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "tag": "vid-20261231-060727-hi-thermocol-packing-waste-sold",
+      "status": "queued",
+      "created": "2026-12-31T08:09+05:30"
     }
   ],
   "version": 2,
