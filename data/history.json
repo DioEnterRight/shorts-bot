@@ -12499,6 +12499,32 @@
       "tag": "vid-20270101-005341-en-times-square-ball-drop-origi",
       "status": "queued",
       "created": "2027-01-01T01:49+05:30"
+    },
+    {
+      "id": "20270101-015140-hi-fruit-crate-wall-shelves-bus",
+      "title": "Fal Ki Peti Wala 📦",
+      "topic": "Fruit crate wall shelves business",
+      "canonical_en": "A 22-year-old buys used wooden fruit crates from the mandi and turns them into wall shelves for cafés and homes, netting ₹22,000 in 40 days (R1)",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "इस लड़के ने फलों की पुरानी पेटियों से 40 दिन में ₹22,000 कमा लिए!",
+      "duration": 61.23,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "aage_kya_hua"
+      },
+      "tag": "vid-20270101-015140-hi-fruit-crate-wall-shelves-bus",
+      "status": "queued",
+      "created": "2027-01-01T04:06+05:30"
     }
   ],
   "version": 2,

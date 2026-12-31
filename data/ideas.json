@@ -6447,6 +6447,24 @@
       "video_id": "20270101-005341-en-times-square-ball-drop-origi",
       "status": "produced",
       "created": "2027-01-01T01:49+05:30"
+    },
+    {
+      "canonical_en": "A 22-year-old buys used wooden fruit crates from the mandi and turns them into wall shelves for cafés and homes, netting ₹22,000 in 40 days (R1)",
+      "question": "फलों की लकड़ी की पेटी से शेल्फ़ कैसे बनती है?",
+      "hook": "इस लड़के ने फलों की पुरानी पेटियों से 40 दिन में ₹22,000 कमा लिए!",
+      "angle": "Mandi crates are dumped or burned after one trip. A bit of sanding and paint makes the rustic shelves that small cafés and flat owners want.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "aage_kya_hua"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20270101-015140-hi-fruit-crate-wall-shelves-bus",
+      "status": "produced",
+      "created": "2027-01-01T04:06+05:30"
     }
   ],
   "backlog": [
@@ -7748,6 +7766,140 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-31T06:05+05:30"
+    },
+    {
+      "canonical_en": "A 20-year-old builds multi-port phone-charging boards and rents them to wedding caterers and decorators, netting ₹15,000 in 45 days (R3)",
+      "title": "Charging Board Wala 🔌",
+      "question": "शादी में मोबाइल चार्ज करने की जगह कौन देता है?",
+      "hook": "बिना एक भी दुकान के, इन चार्जिंग बोर्डों ने 45 दिन में ₹15,000 बना दिए!",
+      "angle": "At every wedding, 200 phones hunt for 3 sockets. An extension board with USB ports rented for a night fixes that.",
+      "why_care": "A tiny asset bought once earns at every wedding, and the fix is something everyone has been annoyed by.",
+      "payoff": "सॉकेट वही था, बस उसे बाँटने वाला कोई चाहिए था, ये है किराये पर सुविधा का मॉडल!",
+      "visual_moments": [
+        "Crowd of guests clustered around a single socket",
+        "Hero setting out boards on tables",
+        "Phones glowing in a row on the board"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Kiraye Ka Kamaal",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "aage_kya_hua"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 60,
+            "unit": "rental",
+            "unit_price": 400,
+            "amount": 24000,
+            "seller": "hero",
+            "buyer": "shaadi ke decorator aur caterer"
+          },
+          {
+            "kind": "cost",
+            "amount": 7500,
+            "why": "15 बोर्ड ₹500 के हिसाब से"
+          },
+          {
+            "kind": "cost",
+            "amount": 1500,
+            "why": "wiring aur repair"
+          }
+        ],
+        "net": 15000,
+        "context": [
+          {
+            "amount": 0,
+            "why": "guests get charging free, the host pays the rental"
+          }
+        ]
+      },
+      "research_basis": "evergreen; rental price and number of weddings are estimates. The boards stay with the hero.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2027-01-01T04:06+05:30"
+    },
+    {
+      "canonical_en": "A 20-year-old dyes cheap cotton in haldi yellow for dupattas and sells them before Basant Panchami, netting ₹16,000 in 30 days (R5 season)",
+      "title": "Peela Dupatta Wala 💛",
+      "question": "बसंत पंचमी से पहले पीला दुपट्टा क्यों बिकता है?",
+      "hook": "इस लड़की ने सफ़ेद कपड़े से 30 दिन में ₹16,000 कमा लिए!",
+      "angle": "On Basant Panchami every school and coaching girl wants yellow, and the shops run out in the last week. White cotton plus haldi dye is the gap.",
+      "why_care": "A festival with a fixed date and a rush buyer.",
+      "payoff": "सफ़ेद कपड़ा वही था, बस सही मौसम पर रंग चढ़ा, ये है त्योहार से पहले की तैयारी का मॉडल!",
+      "visual_moments": [
+        "Tub of haldi water with white cloth turning yellow",
+        "Yellow dupattas drying on a line",
+        "School gate full of girls in yellow"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Season Se Pehle",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "aage_kya_hua"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 480,
+            "unit": "dupatta",
+            "unit_price": 55,
+            "amount": 26400,
+            "seller": "hero",
+            "buyer": "school ki ladkiyan aur kapde ki dukaan"
+          },
+          {
+            "kind": "cost",
+            "amount": 9000,
+            "why": "500 सफ़ेद सूती टुकड़े ₹18 के हिसाब से"
+          },
+          {
+            "kind": "cost",
+            "amount": 1400,
+            "why": "haldi aur rang"
+          }
+        ],
+        "net": 16000,
+        "context": [
+          {
+            "amount": 120,
+            "why": "readymade yellow dupatta in the market"
+          }
+        ]
+      },
+      "research_basis": "evergreen; Basant Panchami falls in February 2027, date to be checked before scripting. 20 of the 500 dupattas were spoiled or unsold.",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 9,
+        "clarity": 8,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2027-01-01T04:06+05:30"
     }
   ]
 }
