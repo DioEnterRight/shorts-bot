@@ -1681,6 +1681,12 @@
       "video_id": "UoUl6KJGUdA",
       "local_id": "20261231-060727-hi-thermocol-packing-waste-sold",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-31T11:43:26+00:00",
+      "video_id": "j0zUlodyhg0",
+      "local_id": "20261231-125548-en-why-pins-have-four-digits",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2803,6 +2809,10 @@
     {
       "ts": "2026-12-31T09:19:17+00:00",
       "local_id": "20261231-060727-hi-thermocol-packing-waste-sold"
+    },
+    {
+      "ts": "2026-12-31T11:43:26+00:00",
+      "local_id": "20261231-125548-en-why-pins-have-four-digits"
     }
   ],
   "attempts": [
@@ -4205,6 +4215,11 @@
       "ts": "2026-12-31T09:19:17+00:00",
       "local_id": "20261231-060727-hi-thermocol-packing-waste-sold",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-31T11:43:26+00:00",
+      "local_id": "20261231-125548-en-why-pins-have-four-digits",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4233,5 +4248,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-31T11:31:28+00:00"
+  "last_reconcile": "2026-12-31T11:43:26+00:00"
 }

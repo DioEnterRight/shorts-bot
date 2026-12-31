@@ -12328,12 +12328,15 @@
         "ending": "legend_says"
       },
       "tag": "vid-20261231-125548-en-why-pins-have-four-digits",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-31T15:57+05:30",
       "slot": "2026-12-31 16:48",
       "ig_media_id": "18159760633496931",
       "ig_link": "https://www.instagram.com/reel/DhnGwdxBm65/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "j0zUlodyhg0",
+      "yt_state": "posted",
+      "published_at": "2026-12-31T17:13+05:30"
     }
   ],
   "version": 2,
