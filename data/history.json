@@ -7919,7 +7919,8 @@
       "ig_state": "posted",
       "yt_video_id": "Cahzepf6PSc",
       "yt_state": "posted",
-      "published_at": "2026-12-18T03:13+05:30"
+      "published_at": "2026-12-18T03:13+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261218-013525-en-the-money-illusion",
@@ -12498,7 +12499,11 @@
       },
       "tag": "vid-20270101-005341-en-times-square-ball-drop-origi",
       "status": "queued",
-      "created": "2027-01-01T01:49+05:30"
+      "created": "2027-01-01T01:49+05:30",
+      "slot": "2027-01-01 04:48",
+      "ig_media_id": "18185051353444605",
+      "ig_link": "https://www.instagram.com/reel/DhoZIO_BLqv/",
+      "ig_state": "posted"
     },
     {
       "id": "20270101-015140-hi-fruit-crate-wall-shelves-bus",
