@@ -7714,7 +7714,8 @@
       "ig_state": "posted",
       "yt_video_id": "hPANhtB7r8M",
       "yt_state": "posted",
-      "published_at": "2026-12-17T10:13+05:30"
+      "published_at": "2026-12-17T10:13+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261217-072009-en-why-your-favorite-snacks-are",
@@ -12226,12 +12227,15 @@
         "ending": "open_question"
       },
       "tag": "vid-20261231-044915-en-victor-lustig-and-al-capone",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-31T06:05+05:30",
       "slot": "2026-12-31 09:36",
       "ig_media_id": "17885690610543116",
       "ig_link": "https://www.instagram.com/reel/DhmWphdSFgX/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "zlWzzaivvnM",
+      "yt_state": "posted",
+      "published_at": "2026-12-31T10:13+05:30"
     },
     {
       "id": "20261231-060727-hi-thermocol-packing-waste-sold",
