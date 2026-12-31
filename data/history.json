@@ -12287,12 +12287,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261231-081129-en-zimbabwe-s-100-trillion-doll",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-31T09:32+05:30",
       "slot": "2026-12-31 12:00",
       "ig_media_id": "18122707534820367",
       "ig_link": "https://www.instagram.com/reel/Dhml2TmhDES/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "3J3gg7YYzYA",
+      "yt_state": "posted",
+      "published_at": "2026-12-31T12:26+05:30"
     }
   ],
   "version": 2,
