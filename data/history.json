@@ -12372,6 +12372,32 @@
       "yt_video_id": "QYyiXk_8lPk",
       "yt_state": "posted",
       "published_at": "2026-12-31T20:01+05:30"
+    },
+    {
+      "id": "20261231-174144-en-shrinkflation-in-candy-bars",
+      "title": "Why Your Snack Bag Got Smaller",
+      "topic": "Shrinkflation in candy bars",
+      "canonical_en": "Why do chocolate and snack makers shrink the pack instead of raising the price?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "what_if",
+      "hook_line": "The price tag never changed, but the bar did.",
+      "duration": 64.27,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "before_after",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "tag": "vid-20261231-174144-en-shrinkflation-in-candy-bars",
+      "status": "queued",
+      "created": "2026-12-31T20:23+05:30"
     }
   ],
   "version": 2,

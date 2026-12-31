@@ -6375,6 +6375,24 @@
       "video_id": "20261231-155939-en-hotel-towel-card-wording",
       "status": "produced",
       "created": "2026-12-31T17:39+05:30"
+    },
+    {
+      "canonical_en": "Why do chocolate and snack makers shrink the pack instead of raising the price?",
+      "question": "Why did the candy bar stay the same price but shrink?",
+      "hook": "The price tag never changed, but the bar did.",
+      "angle": "Imagine you're a candy maker with a famous price point: at five cents you'd lose customers if it went to six. Swap the real bar for a thinner one and nobody notices the change. Show the bar shrinking in steps.",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "before_after",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261231-174144-en-shrinkflation-in-candy-bars",
+      "status": "produced",
+      "created": "2026-12-31T20:23+05:30"
     }
   ],
   "backlog": [
@@ -7676,43 +7694,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-31T06:05+05:30"
-    },
-    {
-      "canonical_en": "Why do chocolate and snack makers shrink the pack instead of raising the price?",
-      "title": "Why Your Snack Bag Got Smaller",
-      "question": "Why did the candy bar stay the same price but shrink?",
-      "hook": "The price tag never changed, but the bar did.",
-      "angle": "Imagine you're a candy maker with a famous price point: at five cents you'd lose customers if it went to six. Swap the real bar for a thinner one and nobody notices the change. Show the bar shrinking in steps.",
-      "why_care": "It explains hidden inflation in the viewer's own grocery cart.",
-      "payoff": "The price never rose. The bar just went on a diet, and you paid to watch.",
-      "visual_moments": [
-        "A candy bar shrinking in three steps on the same shelf tag",
-        "A hand weighing two bars on a balance scale",
-        "A shopper squinting at the label in a corner grocery"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "Money Math That Doesn't Add Up",
-      "hook_type": "what_if",
-      "variants": {
-        "perspective": "the_founder",
-        "structure": "before_after",
-        "hook": "conditional_promise",
-        "tone": "dark_funny",
-        "ending": "callback"
-      },
-      "research_basis": "No web search was run. Shrinkflation is well documented, and the 1930s-era bar-size and fixed-price-point history is widely told. Avoid naming a brand and use a generic bar.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 5,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-31T17:39+05:30"
     },
     {
       "canonical_en": "Why do airlines charge more for tickets with no Saturday-night stay, and who are they aiming at?",
