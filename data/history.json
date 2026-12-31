@@ -12464,12 +12464,15 @@
         "ending": "number_punch"
       },
       "tag": "vid-20261231-223525-en-sacramental-wine-permit-loop",
-      "status": "queued",
+      "status": "published",
       "created": "2027-01-01T00:51+05:30",
       "slot": "2027-01-01 02:24",
       "ig_media_id": "18047761484892499",
       "ig_link": "https://www.instagram.com/reel/DhoIqNIgK25/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "tyy9IYUaXl4",
+      "yt_state": "posted",
+      "published_at": "2027-01-01T03:10+05:30"
     },
     {
       "id": "20270101-005341-en-times-square-ball-drop-origi",

@@ -1675,6 +1675,12 @@
       "video_id": "RvvPfC8imUI",
       "local_id": "20261231-202518-en-saturday-night-stay-airfares",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-31T21:40:41+00:00",
+      "video_id": "tyy9IYUaXl4",
+      "local_id": "20261231-223525-en-sacramental-wine-permit-loop",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2793,6 +2799,10 @@
     {
       "ts": "2026-12-31T19:06:49+00:00",
       "local_id": "20261231-202518-en-saturday-night-stay-airfares"
+    },
+    {
+      "ts": "2026-12-31T21:40:41+00:00",
+      "local_id": "20261231-223525-en-sacramental-wine-permit-loop"
     }
   ],
   "attempts": [
@@ -4190,6 +4200,11 @@
       "ts": "2026-12-31T19:06:49+00:00",
       "local_id": "20261231-202518-en-saturday-night-stay-airfares",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-31T21:40:41+00:00",
+      "local_id": "20261231-223525-en-sacramental-wine-permit-loop",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4218,5 +4233,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-31T21:19:18+00:00"
+  "last_reconcile": "2026-12-31T21:40:41+00:00"
 }
