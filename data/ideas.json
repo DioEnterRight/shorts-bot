@@ -6321,6 +6321,24 @@
       "video_id": "20261231-060727-hi-thermocol-packing-waste-sold",
       "status": "produced",
       "created": "2026-12-31T08:09+05:30"
+    },
+    {
+      "canonical_en": "Why did Zimbabwe print a 100 trillion dollar note, and what did it buy?",
+      "question": "How did Zimbabwe end up printing a 100 trillion dollar note?",
+      "hook": "A hundred trillion dollars once couldn't buy much more than a few days of food.",
+      "angle": "Follow one shopper over one week as the price of a loaf doubles faster than he can get to the shop. The note itself is the hero object, a 14-digit price tag.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "myth_bust",
+        "hook": "result_first",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261231-081129-en-zimbabwe-s-100-trillion-doll",
+      "status": "produced",
+      "created": "2026-12-31T09:32+05:30"
     }
   ],
   "backlog": [
@@ -7622,6 +7640,43 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-31T06:05+05:30"
+    },
+    {
+      "canonical_en": "Why does the cash machine PIN have four digits, and what is the legend about the inventor's wife?",
+      "title": "Why Your PIN Has Four Digits",
+      "question": "Why is your bank PIN four digits and not six?",
+      "hook": "Legend says your PIN is four digits because of one man's wife.",
+      "angle": "Told as a legend, framed as 'legend says'. The inventor John Shepherd-Barron wanted six digits, but his wife said she could remember only four. Compare it with the real tradeoff of memory against security.",
+      "why_care": "Everyone has a PIN. The story makes you think about why a simple number protects your whole account.",
+      "payoff": "Legend says one woman's memory decided the PIN for billions of cards.",
+      "visual_moments": [
+        "a cartoon couple at a kitchen table over a six-digit card",
+        "a cash machine in a 1960s street",
+        "a crowd of people tapping four digits"
+      ],
+      "fact_status": "legend",
+      "category": "weird_history",
+      "format": "explainer",
+      "series": "Legend Says",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "absurd_deadpan",
+        "ending": "legend_says"
+      },
+      "research_basis": "evergreen; Shepherd-Barron's 1967 Barclays cash machine and his later comments about his wife are reported in his own interviews but not independently documented. Must say 'legend says' throughout.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 7,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-31T09:32+05:30"
     }
   ]
 }
