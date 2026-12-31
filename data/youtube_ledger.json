@@ -1675,6 +1675,12 @@
       "video_id": "HOYsTfYBSBs",
       "local_id": "20261231-174144-en-shrinkflation-in-candy-bars",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-31T19:06:49+00:00",
+      "video_id": "RvvPfC8imUI",
+      "local_id": "20261231-202518-en-saturday-night-stay-airfares",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2793,6 +2799,10 @@
     {
       "ts": "2026-12-31T16:43:22+00:00",
       "local_id": "20261231-174144-en-shrinkflation-in-candy-bars"
+    },
+    {
+      "ts": "2026-12-31T19:06:49+00:00",
+      "local_id": "20261231-202518-en-saturday-night-stay-airfares"
     }
   ],
   "attempts": [
@@ -4190,6 +4200,11 @@
       "ts": "2026-12-31T16:43:22+00:00",
       "local_id": "20261231-174144-en-shrinkflation-in-candy-bars",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-31T19:06:49+00:00",
+      "local_id": "20261231-202518-en-saturday-night-stay-airfares",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4218,5 +4233,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-31T18:54:50+00:00"
+  "last_reconcile": "2026-12-31T19:06:49+00:00"
 }

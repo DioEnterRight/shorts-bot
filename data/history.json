@@ -7885,7 +7885,8 @@
       "ig_state": "posted",
       "yt_video_id": "f0Py_Frq59A",
       "yt_state": "posted",
-      "published_at": "2026-12-18T00:36+05:30"
+      "published_at": "2026-12-18T00:36+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261217-225128-en-the-heist-that-used-wax-keys",
@@ -12430,12 +12431,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261231-202518-en-saturday-night-stay-airfares",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-31T22:32+05:30",
       "slot": "2027-01-01 00:00",
       "ig_media_id": "18207616567376640",
       "ig_link": "https://www.instagram.com/reel/Dhn4IJgimbk/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "RvvPfC8imUI",
+      "yt_state": "posted",
+      "published_at": "2027-01-01T00:36+05:30"
     }
   ],
   "version": 2,
