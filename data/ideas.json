@@ -6285,6 +6285,24 @@
       "video_id": "20261231-025847-en-the-dr-fox-lecture",
       "status": "produced",
       "created": "2026-12-31T04:44+05:30"
+    },
+    {
+      "canonical_en": "Did con man Victor Lustig borrow $50,000 from Al Capone, do nothing with it, and return it for a reward?",
+      "question": "Why would anyone borrow a gangster's cash and not touch it?",
+      "hook": "He borrowed fifty thousand dollars from Al Capone, then locked it in a safe.",
+      "angle": "The con is small and the trick is patience. It is framed carefully as 'the story goes' so it is not stated as proven.",
+      "variants": {
+        "perspective": "the_con_artist",
+        "structure": "the_long_con",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "open_question"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261231-044915-en-victor-lustig-and-al-capone",
+      "status": "produced",
+      "created": "2026-12-31T06:05+05:30"
     }
   ],
   "backlog": [
@@ -7584,6 +7602,80 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-28T11:39+05:30"
+    },
+    {
+      "canonical_en": "How did Clarence Birdseye's frozen fish, which people laughed at, become a company sold in 1929 for about $22 million?",
+      "title": "He Froze Fish and Got Laughed At",
+      "question": "How did a fish-freezing hobby turn into a fortune?",
+      "hook": "He nailed fish to the ice and left them there.",
+      "angle": "It starts with the strange act on the Labrador ice. The business lesson, that slow freezing ruins food, is shown with a physical before and after.",
+      "why_care": "Dinner in your freezer started as a failed experiment people mocked.",
+      "payoff": "The shops that said no to frozen food ended up renting freezers for it.",
+      "visual_moments": [
+        "A man on the ice with fish freezing stiff",
+        "A grocer waving away a frozen box",
+        "A split plate: mushy slow-frozen fish and firm fast-frozen fish"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Mocked Then Proven Right",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "triumphant_underdog",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "Evergreen from memory: Labrador observations, the 1920s fast-freezing method and the 1929 sale to a food conglomerate for about $22 million. Verify the details.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-31T06:05+05:30"
+    },
+    {
+      "canonical_en": "How did Walter Hunt invent the safety pin to pay a $15 debt, sell the rights for $400, and miss the fortune?",
+      "title": "The $15 Debt That Made the Safety Pin",
+      "question": "Who invented the safety pin, and what did they earn from it?",
+      "hook": "A man twisted a piece of wire to pay a fifteen-dollar debt.",
+      "angle": "It is a rise-and-fall about the cost of selling too early. A second twist: he held back another invention to protect seamstresses.",
+      "why_care": "It shows how small money decisions can cost you a fortune.",
+      "payoff": "His pin earned others millions, and he got four hundred dollars.",
+      "visual_moments": [
+        "A man twisting wire at a workbench",
+        "A buyer counting out $400 onto a table",
+        "A giant safety pin next to a tiny coin stack"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "One Decision That Broke It",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "rise_and_fall",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "number_punch"
+      },
+      "research_basis": "Evergreen from memory: the 1849 patent, the $15 debt and the $400 sale are commonly cited. Verify them.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-31T06:05+05:30"
     }
   ]
 }

@@ -12193,6 +12193,32 @@
       "tag": "vid-20261231-025847-en-the-dr-fox-lecture",
       "status": "queued",
       "created": "2026-12-31T04:44+05:30"
+    },
+    {
+      "id": "20261231-044915-en-victor-lustig-and-al-capone",
+      "title": "The Con Man Who Conned Capone",
+      "topic": "Victor Lustig and Al Capone's fifty thousand dollars",
+      "canonical_en": "Did con man Victor Lustig borrow $50,000 from Al Capone, do nothing with it, and return it for a reward?",
+      "language": "en",
+      "theme": "story",
+      "category": "money_cons",
+      "hook_type": "story",
+      "hook_line": "Con man Victor Lustig borrowed fifty thousand dollars from Al Capone, then locked it in a safe.",
+      "duration": 75.57,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_con_artist",
+        "structure": "the_long_con",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "open_question"
+      },
+      "tag": "vid-20261231-044915-en-victor-lustig-and-al-capone",
+      "status": "queued",
+      "created": "2026-12-31T06:05+05:30"
     }
   ],
   "version": 2,
