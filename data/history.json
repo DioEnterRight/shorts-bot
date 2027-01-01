@@ -12838,12 +12838,15 @@
         "ending": "number_punch"
       },
       "tag": "vid-20270102-011729-en-walter-hunt-and-the-safety-p",
-      "status": "queued",
+      "status": "published",
       "created": "2027-01-02T02:38+05:30",
       "slot": "2027-01-02 04:48",
       "ig_media_id": "17904511533397431",
       "ig_link": "https://www.instagram.com/reel/Dhq978LByaM/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "vHYlNzc-5IY",
+      "yt_state": "posted",
+      "published_at": "2027-01-02T05:13+05:30"
     }
   ],
   "version": 2,
