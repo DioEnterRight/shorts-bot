@@ -8021,7 +8021,8 @@
       "ig_state": "posted",
       "yt_video_id": "9WgecOqcdj0",
       "yt_state": "posted",
-      "published_at": "2026-12-18T10:25+05:30"
+      "published_at": "2026-12-18T10:25+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261218-090743-en-the-man-who-cut-his-own-rope",
@@ -8054,7 +8055,8 @@
       "ig_state": "posted",
       "yt_video_id": "8hIPVI0lKwY",
       "yt_state": "posted",
-      "published_at": "2026-12-18T12:13+05:30"
+      "published_at": "2026-12-18T12:13+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261218-112255-hi-peanut-shell-bedding-busines",
@@ -12626,7 +12628,11 @@
       },
       "tag": "vid-20270101-081800-en-fake-reference-prices",
       "status": "queued",
-      "created": "2027-01-01T09:54+05:30"
+      "created": "2027-01-01T09:54+05:30",
+      "slot": "2027-01-01 12:00",
+      "ig_media_id": "17983618352932386",
+      "ig_link": "https://www.instagram.com/reel/DhpL1kMpAkj/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
