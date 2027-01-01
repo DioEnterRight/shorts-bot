@@ -7953,7 +7953,8 @@
       "ig_state": "posted",
       "yt_video_id": "TGc6K5wRDF4",
       "yt_state": "posted",
-      "published_at": "2026-12-18T05:47+05:30"
+      "published_at": "2026-12-18T05:47+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261218-041129-en-the-man-who-sold-rocks-for-c",
@@ -12558,7 +12559,11 @@
       },
       "tag": "vid-20270101-041051-en-sunk-cost-at-the-diner",
       "status": "queued",
-      "created": "2027-01-01T05:08+05:30"
+      "created": "2027-01-01T05:08+05:30",
+      "slot": "2027-01-01 07:12",
+      "ig_media_id": "18042901826681787",
+      "ig_link": "https://www.instagram.com/reel/DhopkJFBdKE/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
