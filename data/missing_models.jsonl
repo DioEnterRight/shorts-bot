@@ -248,3 +248,5 @@
 {"ts": "2027-01-01T10:16:12Z", "video": "20270101-152934-en-cheque-float", "by": "claude", "asked": "bicycle", "then": "made/bicycle", "where": "beat 6 prop 1"}
 {"ts": "2027-01-01T14:07:51Z", "video": "20270101-193517-en-cigarettes-as-money-in-a-pri", "by": "claude", "asked": "cigarette", "then": "made/cigarette", "where": "beat 1 prop 1"}
 {"ts": "2027-01-01T17:47:10Z", "video": "20270101-231552-en-the-burger-index-of-currenci", "by": "claude", "asked": "ruler", "then": "made/ruler", "where": "beat 5 prop 2"}
+{"ts": "2027-01-01T19:49:14Z", "video": "20270102-011729-en-walter-hunt-and-the-safety-p", "by": "claude", "asked": "wire_coil", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 1 prop 1"}
+{"ts": "2027-01-01T19:49:14Z", "video": "20270102-011729-en-walter-hunt-and-the-safety-p", "by": "claude", "asked": "safety_pin", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 3 prop 1"}

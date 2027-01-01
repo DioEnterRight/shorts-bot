@@ -6609,6 +6609,24 @@
       "video_id": "20270101-231552-en-the-burger-index-of-currenci",
       "status": "produced",
       "created": "2027-01-02T01:15+05:30"
+    },
+    {
+      "canonical_en": "How did Walter Hunt invent the safety pin to pay a $15 debt, sell the rights for $400, and miss the fortune?",
+      "question": "Who invented the safety pin, and what did they earn from it?",
+      "hook": "A man twisted a piece of wire to pay a fifteen-dollar debt.",
+      "angle": "It is a rise-and-fall about the cost of selling too early. A second twist: he held back another invention to protect seamstresses.",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "rise_and_fall",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20270102-011729-en-walter-hunt-and-the-safety-p",
+      "status": "produced",
+      "created": "2027-01-02T02:38+05:30"
     }
   ],
   "backlog": [
@@ -7836,43 +7854,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-26T17:47+05:30"
-    },
-    {
-      "canonical_en": "How did Walter Hunt invent the safety pin to pay a $15 debt, sell the rights for $400, and miss the fortune?",
-      "title": "The $15 Debt That Made the Safety Pin",
-      "question": "Who invented the safety pin, and what did they earn from it?",
-      "hook": "A man twisted a piece of wire to pay a fifteen-dollar debt.",
-      "angle": "It is a rise-and-fall about the cost of selling too early. A second twist: he held back another invention to protect seamstresses.",
-      "why_care": "It shows how small money decisions can cost you a fortune.",
-      "payoff": "His pin earned others millions, and he got four hundred dollars.",
-      "visual_moments": [
-        "A man twisting wire at a workbench",
-        "A buyer counting out $400 onto a table",
-        "A giant safety pin next to a tiny coin stack"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "One Decision That Broke It",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_object",
-        "structure": "rise_and_fall",
-        "hook": "strange_action",
-        "tone": "dark_funny",
-        "ending": "number_punch"
-      },
-      "research_basis": "Evergreen from memory: the 1849 patent, the $15 debt and the $400 sale are commonly cited. Verify them.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-31T06:05+05:30"
     },
     {
       "canonical_en": "A 20-year-old builds multi-port phone-charging boards and rents them to wedding caterers and decorators, netting ₹15,000 in 45 days (R3)",
