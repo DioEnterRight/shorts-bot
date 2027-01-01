@@ -12627,12 +12627,15 @@
         "ending": "callback"
       },
       "tag": "vid-20270101-081800-en-fake-reference-prices",
-      "status": "queued",
+      "status": "published",
       "created": "2027-01-01T09:54+05:30",
       "slot": "2027-01-01 12:00",
       "ig_media_id": "17983618352932386",
       "ig_link": "https://www.instagram.com/reel/DhpL1kMpAkj/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "OCVor-LqmJU",
+      "yt_state": "posted",
+      "published_at": "2027-01-01T12:37+05:30"
     }
   ],
   "version": 2,
