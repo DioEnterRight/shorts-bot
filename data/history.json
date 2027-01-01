@@ -12708,6 +12708,32 @@
       "ig_media_id": "18160063996554818",
       "ig_link": "https://www.instagram.com/reel/Dhp78feuES3/",
       "ig_state": "posted"
+    },
+    {
+      "id": "20270101-171855-en-the-tiny-touch-that-raised-t",
+      "title": "The Tiny Touch That Raised the Tip",
+      "topic": "The tiny touch that raised the tip",
+      "canonical_en": "Why does a server who lightly touches a diner get bigger tips?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "paradox",
+      "hook_line": "A quick touch on the shoulder made strangers leave bigger tips.",
+      "duration": 67.13,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_experiment",
+        "hook": "what_if_you",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20270101-171855-en-the-tiny-touch-that-raised-t",
+      "status": "queued",
+      "created": "2027-01-01T19:33+05:30"
     }
   ],
   "version": 2,

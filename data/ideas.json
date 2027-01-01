@@ -6555,6 +6555,24 @@
       "video_id": "20270101-152934-en-cheque-float",
       "status": "produced",
       "created": "2027-01-01T17:17+05:30"
+    },
+    {
+      "canonical_en": "Why does a server who lightly touches a diner get bigger tips?",
+      "question": "Why do waiters who touch your shoulder get bigger tips?",
+      "hook": "A two-second touch made diners tip more.",
+      "angle": "Uses the 1984 Crusco and Wetzel restaurant field study, which found touching raised tips. Told through one diner and one check. The script says plainly that it's one small field study, not a law.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_experiment",
+        "hook": "what_if_you",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20270101-171855-en-the-tiny-touch-that-raised-t",
+      "status": "produced",
+      "created": "2027-01-01T19:33+05:30"
     }
   ],
   "backlog": [
@@ -7953,43 +7971,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2027-01-01T04:06+05:30"
-    },
-    {
-      "canonical_en": "Why does a server who lightly touches a diner get bigger tips?",
-      "title": "The Tiny Touch That Raised the Tip",
-      "question": "Why do waiters who touch your shoulder get bigger tips?",
-      "hook": "A two-second touch made diners tip more.",
-      "angle": "Uses the 1984 Crusco and Wetzel restaurant field study, which found touching raised tips. Told through one diner and one check. The script says plainly that it's one small field study, not a law.",
-      "why_care": "It shows how small things sway what we give without our noticing.",
-      "payoff": "You'd never notice the touch, but your tip would.",
-      "visual_moments": [
-        "A waiter rests a hand on a diner's shoulder while the check comes in",
-        "A bill tray with two piles of coins, one taller",
-        "A split screen of two identical tables with different tips"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Weird Brain Bargains",
-      "hook_type": "what_if",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "the_experiment",
-        "hook": "what_if_you",
-        "tone": "cozy_clever",
-        "ending": "you_lesson"
-      },
-      "research_basis": "Recalled from memory, not searched this session: Crusco and Wetzel, Personality and Social Psychology Bulletin, 1984. Re-check the figures and note the small sample before scripting.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2027-01-01T17:17+05:30"
     }
   ]
 }
