@@ -1735,6 +1735,12 @@
       "video_id": "LI6fceOSGwY",
       "local_id": "20270101-193517-en-cigarettes-as-money-in-a-pri",
       "source": "this-repo"
+    },
+    {
+      "ts": "2027-01-01T21:43:15+00:00",
+      "video_id": "eMZA-4FmG3Y",
+      "local_id": "20270101-231552-en-the-burger-index-of-currenci",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2893,6 +2899,10 @@
     {
       "ts": "2027-01-01T19:06:49+00:00",
       "local_id": "20270101-193517-en-cigarettes-as-money-in-a-pri"
+    },
+    {
+      "ts": "2027-01-01T21:43:15+00:00",
+      "local_id": "20270101-231552-en-the-burger-index-of-currenci"
     }
   ],
   "attempts": [
@@ -4340,6 +4350,11 @@
       "ts": "2027-01-01T19:06:49+00:00",
       "local_id": "20270101-193517-en-cigarettes-as-money-in-a-pri",
       "result": "ok"
+    },
+    {
+      "ts": "2027-01-01T21:43:15+00:00",
+      "local_id": "20270101-231552-en-the-burger-index-of-currenci",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4368,5 +4383,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2027-01-01T21:31:13+00:00"
+  "last_reconcile": "2027-01-01T21:43:15+00:00"
 }

@@ -12804,12 +12804,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20270101-231552-en-the-burger-index-of-currenci",
-      "status": "queued",
+      "status": "published",
       "created": "2027-01-02T01:15+05:30",
       "slot": "2027-01-02 02:24",
       "ig_media_id": "18388498663246664",
       "ig_link": "https://www.instagram.com/reel/DhqtckoCtcb/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "eMZA-4FmG3Y",
+      "yt_state": "posted",
+      "published_at": "2027-01-02T03:13+05:30"
     },
     {
       "id": "20270102-011729-en-walter-hunt-and-the-safety-p",
