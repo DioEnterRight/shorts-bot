@@ -8089,7 +8089,8 @@
       "ig_state": "posted",
       "yt_video_id": "9hxfDKLliDQ",
       "yt_state": "posted",
-      "published_at": "2026-12-18T15:28+05:30"
+      "published_at": "2026-12-18T15:28+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261218-135001-en-the-1877-phantom-stock-schem",
@@ -12668,7 +12669,11 @@
       },
       "tag": "vid-20270101-125507-en-clarence-birdseye-and-frozen",
       "status": "queued",
-      "created": "2027-01-01T15:27+05:30"
+      "created": "2027-01-01T15:27+05:30",
+      "slot": "2027-01-01 16:48",
+      "ig_media_id": "18087278540753761",
+      "ig_link": "https://www.instagram.com/reel/Dhpril5OVoi/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
