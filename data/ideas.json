@@ -6591,6 +6591,24 @@
       "video_id": "20270101-193517-en-cigarettes-as-money-in-a-pri",
       "status": "produced",
       "created": "2027-01-01T23:13+05:30"
+    },
+    {
+      "canonical_en": "The Big Mac Index, created by The Economist in 1986 as a joke, and what it says about currencies",
+      "question": "How can a burger show whether a currency is overpriced?",
+      "hook": "Economists use a burger to measure whether money is overpriced.",
+      "angle": "Started in 1986 as a light-hearted guide, it compares the same burger in different countries to show which currencies look too strong or weak.",
+      "variants": {
+        "perspective": "the_numbers",
+        "structure": "myth_bust",
+        "hook": "paradox_fact",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20270101-231552-en-the-burger-index-of-currenci",
+      "status": "produced",
+      "created": "2027-01-02T01:15+05:30"
     }
   ],
   "backlog": [
@@ -7989,43 +8007,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2027-01-01T04:06+05:30"
-    },
-    {
-      "canonical_en": "The Big Mac Index, created by The Economist in 1986 as a joke, and what it says about currencies",
-      "title": "The Burger That Measures Currencies",
-      "question": "How can a burger show whether a currency is overpriced?",
-      "hook": "Economists use a burger to measure whether money is overpriced.",
-      "angle": "Started in 1986 as a light-hearted guide, it compares the same burger in different countries to show which currencies look too strong or weak.",
-      "why_care": "It makes exchange rates feel like price tags you can compare at a counter.",
-      "payoff": "It began as a joke, and now central bankers and students quote it.",
-      "visual_moments": [
-        "Same burger on a counter in two cities with different price flags",
-        "A scale with currency coins on one side and a burger on the other",
-        "Map of burger prices"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "Money Mechanics",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "the_numbers",
-        "structure": "myth_bust",
-        "hook": "paradox_fact",
-        "tone": "wonder",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "evergreen (The Economist, Pam Woodall 1986); not searched live",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2027-01-01T23:13+05:30"
     }
   ]
 }

@@ -12780,6 +12780,32 @@
       "yt_video_id": "LI6fceOSGwY",
       "yt_state": "posted",
       "published_at": "2027-01-02T00:36+05:30"
+    },
+    {
+      "id": "20270101-231552-en-the-burger-index-of-currenci",
+      "title": "The Burger That Measures Currencies",
+      "topic": "The burger index of currencies",
+      "canonical_en": "The Big Mac Index, created by The Economist in 1986 as a joke, and what it says about currencies",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "Economists measure whether money is overpriced using a burger.",
+      "duration": 60.79,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_numbers",
+        "structure": "myth_bust",
+        "hook": "paradox_fact",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20270101-231552-en-the-burger-index-of-currenci",
+      "status": "queued",
+      "created": "2027-01-02T01:15+05:30"
     }
   ],
   "version": 2,
