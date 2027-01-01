@@ -12592,12 +12592,15 @@
         "ending": "callback"
       },
       "tag": "vid-20270101-051324-en-tulip-mania-myth",
-      "status": "queued",
+      "status": "published",
       "created": "2027-01-01T08:16+05:30",
       "slot": "2027-01-01 09:36",
       "ig_media_id": "18163640110519405",
       "ig_link": "https://www.instagram.com/reel/Dho6AApvyBi/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "qU8O1yoeyhs",
+      "yt_state": "posted",
+      "published_at": "2027-01-01T10:24+05:30"
     },
     {
       "id": "20270101-081800-en-fake-reference-prices",

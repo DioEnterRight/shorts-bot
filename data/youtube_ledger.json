@@ -1693,6 +1693,12 @@
       "video_id": "KhRK4Is1Ano",
       "local_id": "20270101-041051-en-sunk-cost-at-the-diner",
       "source": "this-repo"
+    },
+    {
+      "ts": "2027-01-01T04:54:47+00:00",
+      "video_id": "qU8O1yoeyhs",
+      "local_id": "20270101-051324-en-tulip-mania-myth",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2823,6 +2829,10 @@
     {
       "ts": "2027-01-01T02:07:29+00:00",
       "local_id": "20270101-041051-en-sunk-cost-at-the-diner"
+    },
+    {
+      "ts": "2027-01-01T04:54:47+00:00",
+      "local_id": "20270101-051324-en-tulip-mania-myth"
     }
   ],
   "attempts": [
@@ -4235,6 +4245,11 @@
       "ts": "2027-01-01T02:07:29+00:00",
       "local_id": "20270101-041051-en-sunk-cost-at-the-diner",
       "result": "ok"
+    },
+    {
+      "ts": "2027-01-01T04:54:47+00:00",
+      "local_id": "20270101-051324-en-tulip-mania-myth",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4263,5 +4278,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2027-01-01T04:42:38+00:00"
+  "last_reconcile": "2027-01-01T04:54:47+00:00"
 }
