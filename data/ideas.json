@@ -6519,6 +6519,24 @@
       "video_id": "20270101-081800-en-fake-reference-prices",
       "status": "produced",
       "created": "2027-01-01T09:54+05:30"
+    },
+    {
+      "canonical_en": "How did Clarence Birdseye's frozen fish, which people laughed at, become a company sold in 1929 for about $22 million?",
+      "question": "How did a fish-freezing hobby turn into a fortune?",
+      "hook": "He nailed fish to the ice and left them there.",
+      "angle": "It starts with the strange act on the Labrador ice. The business lesson, that slow freezing ruins food, is shown with a physical before and after.",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "triumphant_underdog",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20270101-125507-en-clarence-birdseye-and-frozen",
+      "status": "produced",
+      "created": "2027-01-01T15:27+05:30"
     }
   ],
   "backlog": [
@@ -7746,43 +7764,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-26T17:47+05:30"
-    },
-    {
-      "canonical_en": "How did Clarence Birdseye's frozen fish, which people laughed at, become a company sold in 1929 for about $22 million?",
-      "title": "He Froze Fish and Got Laughed At",
-      "question": "How did a fish-freezing hobby turn into a fortune?",
-      "hook": "He nailed fish to the ice and left them there.",
-      "angle": "It starts with the strange act on the Labrador ice. The business lesson, that slow freezing ruins food, is shown with a physical before and after.",
-      "why_care": "Dinner in your freezer started as a failed experiment people mocked.",
-      "payoff": "The shops that said no to frozen food ended up renting freezers for it.",
-      "visual_moments": [
-        "A man on the ice with fish freezing stiff",
-        "A grocer waving away a frozen box",
-        "A split plate: mushy slow-frozen fish and firm fast-frozen fish"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Mocked Then Proven Right",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_object",
-        "structure": "laughed_at_then_right",
-        "hook": "strange_action",
-        "tone": "triumphant_underdog",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "Evergreen from memory: Labrador observations, the 1920s fast-freezing method and the 1929 sale to a food conglomerate for about $22 million. Verify the details.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-31T06:05+05:30"
     },
     {
       "canonical_en": "How did Walter Hunt invent the safety pin to pay a $15 debt, sell the rights for $400, and miss the fortune?",

@@ -12643,6 +12643,32 @@
       "yt_video_id": "OCVor-LqmJU",
       "yt_state": "posted",
       "published_at": "2027-01-01T12:37+05:30"
+    },
+    {
+      "id": "20270101-125507-en-clarence-birdseye-and-frozen",
+      "title": "He Froze Fish and Got Laughed At",
+      "topic": "Clarence Birdseye and frozen fish",
+      "canonical_en": "How did Clarence Birdseye's frozen fish, which people laughed at, become a company sold in 1929 for about $22 million?",
+      "language": "en",
+      "theme": "story",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "Clarence Birdseye left fresh fish on the Labrador ice and watched them freeze.",
+      "duration": 57.93,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "triumphant_underdog",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20270101-125507-en-clarence-birdseye-and-frozen",
+      "status": "queued",
+      "created": "2027-01-01T15:27+05:30"
     }
   ],
   "version": 2,
