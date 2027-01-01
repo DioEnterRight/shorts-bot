@@ -12674,6 +12674,32 @@
       "ig_media_id": "18087278540753761",
       "ig_link": "https://www.instagram.com/reel/Dhpril5OVoi/",
       "ig_state": "posted"
+    },
+    {
+      "id": "20270101-152934-en-cheque-float",
+      "title": "Where Your Money Goes While It Waits",
+      "topic": "Cheque float",
+      "canonical_en": "Why does a cheque take days to clear, and who holds your money while it does (the float)?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "Your money can be in two places at once.",
+      "duration": 54.71,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "chain_reaction",
+        "hook": "impossible_object",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "tag": "vid-20270101-152934-en-cheque-float",
+      "status": "queued",
+      "created": "2027-01-01T17:17+05:30"
     }
   ],
   "version": 2,
