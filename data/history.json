@@ -8123,7 +8123,8 @@
       "ig_state": "posted",
       "yt_video_id": "Pm0QtRaABA4",
       "yt_state": "posted",
-      "published_at": "2026-12-18T17:49+05:30"
+      "published_at": "2026-12-18T17:49+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261218-161602-en-the-atm-handshake-fee",
@@ -12702,7 +12703,11 @@
       },
       "tag": "vid-20270101-152934-en-cheque-float",
       "status": "queued",
-      "created": "2027-01-01T17:17+05:30"
+      "created": "2027-01-01T17:17+05:30",
+      "slot": "2027-01-01 19:12",
+      "ig_media_id": "18160063996554818",
+      "ig_link": "https://www.instagram.com/reel/Dhp78feuES3/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
