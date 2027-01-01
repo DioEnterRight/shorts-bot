@@ -12558,12 +12558,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20270101-041051-en-sunk-cost-at-the-diner",
-      "status": "queued",
+      "status": "published",
       "created": "2027-01-01T05:08+05:30",
       "slot": "2027-01-01 07:12",
       "ig_media_id": "18042901826681787",
       "ig_link": "https://www.instagram.com/reel/DhopkJFBdKE/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "KhRK4Is1Ano",
+      "yt_state": "posted",
+      "published_at": "2027-01-01T07:37+05:30"
     }
   ],
   "version": 2,

@@ -1687,6 +1687,12 @@
       "video_id": "A6nKTH4KWXQ",
       "local_id": "20270101-005341-en-times-square-ball-drop-origi",
       "source": "this-repo"
+    },
+    {
+      "ts": "2027-01-01T02:07:29+00:00",
+      "video_id": "KhRK4Is1Ano",
+      "local_id": "20270101-041051-en-sunk-cost-at-the-diner",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2813,6 +2819,10 @@
     {
       "ts": "2026-12-31T23:38:57+00:00",
       "local_id": "20270101-005341-en-times-square-ball-drop-origi"
+    },
+    {
+      "ts": "2027-01-01T02:07:29+00:00",
+      "local_id": "20270101-041051-en-sunk-cost-at-the-diner"
     }
   ],
   "attempts": [
@@ -4220,6 +4230,11 @@
       "ts": "2026-12-31T23:38:57+00:00",
       "local_id": "20270101-005341-en-times-square-ball-drop-origi",
       "result": "ok"
+    },
+    {
+      "ts": "2027-01-01T02:07:29+00:00",
+      "local_id": "20270101-041051-en-sunk-cost-at-the-diner",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4248,5 +4263,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2027-01-01T01:54:54+00:00"
+  "last_reconcile": "2027-01-01T02:07:29+00:00"
 }
