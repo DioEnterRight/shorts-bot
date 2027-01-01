@@ -1729,6 +1729,12 @@
       "video_id": "kqbQ0vr1nCQ",
       "local_id": "20270101-171855-en-the-tiny-touch-that-raised-t",
       "source": "this-repo"
+    },
+    {
+      "ts": "2027-01-01T19:06:49+00:00",
+      "video_id": "LI6fceOSGwY",
+      "local_id": "20270101-193517-en-cigarettes-as-money-in-a-pri",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2883,6 +2889,10 @@
     {
       "ts": "2027-01-01T16:49:17+00:00",
       "local_id": "20270101-171855-en-the-tiny-touch-that-raised-t"
+    },
+    {
+      "ts": "2027-01-01T19:06:49+00:00",
+      "local_id": "20270101-193517-en-cigarettes-as-money-in-a-pri"
     }
   ],
   "attempts": [
@@ -4325,6 +4335,11 @@
       "ts": "2027-01-01T16:49:17+00:00",
       "local_id": "20270101-171855-en-the-tiny-touch-that-raised-t",
       "result": "ok"
+    },
+    {
+      "ts": "2027-01-01T19:06:49+00:00",
+      "local_id": "20270101-193517-en-cigarettes-as-money-in-a-pri",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4353,5 +4368,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2027-01-01T18:55:32+00:00"
+  "last_reconcile": "2027-01-01T19:06:49+00:00"
 }

@@ -12771,12 +12771,15 @@
         "ending": "still_today"
       },
       "tag": "vid-20270101-193517-en-cigarettes-as-money-in-a-pri",
-      "status": "queued",
+      "status": "published",
       "created": "2027-01-01T23:13+05:30",
       "slot": "2027-01-02 00:00",
       "ig_media_id": "18347950405273770",
       "ig_link": "https://www.instagram.com/reel/DhqdCwPxGPb/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "LI6fceOSGwY",
+      "yt_state": "posted",
+      "published_at": "2027-01-02T00:36+05:30"
     }
   ],
   "version": 2,
