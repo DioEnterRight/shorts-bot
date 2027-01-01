@@ -246,3 +246,4 @@
 {"ts": "2027-01-01T07:46:15Z", "video": "20270101-125507-en-clarence-birdseye-and-frozen", "by": "claude", "asked": "fish", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 1 prop 1"}
 {"ts": "2027-01-01T07:46:15Z", "video": "20270101-125507-en-clarence-birdseye-and-frozen", "by": "claude", "asked": "fillet_ice", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 6 prop 1"}
 {"ts": "2027-01-01T10:16:12Z", "video": "20270101-152934-en-cheque-float", "by": "claude", "asked": "bicycle", "then": "made/bicycle", "where": "beat 6 prop 1"}
+{"ts": "2027-01-01T14:07:51Z", "video": "20270101-193517-en-cigarettes-as-money-in-a-pri", "by": "claude", "asked": "cigarette", "then": "made/cigarette", "where": "beat 1 prop 1"}

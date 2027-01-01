@@ -12746,6 +12746,32 @@
       "yt_video_id": "kqbQ0vr1nCQ",
       "yt_state": "posted",
       "published_at": "2027-01-01T22:19+05:30"
+    },
+    {
+      "id": "20270101-193517-en-cigarettes-as-money-in-a-pri",
+      "title": "The Prison Camp That Ran on Cigarettes",
+      "topic": "Cigarettes as money in a prisoner-of-war camp",
+      "canonical_en": "Why prisoners of war in WWII camps used cigarettes as money, and what happened to prices",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "In a prison camp, a cigarette was worth more than a coin.",
+      "duration": 63.25,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "myth_bust",
+        "hook": "paradox_fact",
+        "tone": "wonder",
+        "ending": "still_today"
+      },
+      "tag": "vid-20270101-193517-en-cigarettes-as-money-in-a-pri",
+      "status": "queued",
+      "created": "2027-01-01T23:13+05:30"
     }
   ],
   "version": 2,
