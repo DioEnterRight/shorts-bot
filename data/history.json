@@ -12737,12 +12737,15 @@
         "ending": "you_lesson"
       },
       "tag": "vid-20270101-171855-en-the-tiny-touch-that-raised-t",
-      "status": "queued",
+      "status": "published",
       "created": "2027-01-01T19:33+05:30",
       "slot": "2027-01-01 21:36",
       "ig_media_id": "18406135216201062",
       "ig_link": "https://www.instagram.com/reel/DhqMdzBigHl/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "kqbQ0vr1nCQ",
+      "yt_state": "posted",
+      "published_at": "2027-01-01T22:19+05:30"
     }
   ],
   "version": 2,
