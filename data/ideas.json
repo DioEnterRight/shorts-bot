@@ -6501,6 +6501,24 @@
       "video_id": "20270101-051324-en-tulip-mania-myth",
       "status": "produced",
       "created": "2027-01-01T08:16+05:30"
+    },
+    {
+      "canonical_en": "Why does a store's price tag trick you more when it shows a bigger 'original' price you never saw anyone pay?",
+      "question": "Why does a sale price feel real when the old price never was?",
+      "hook": "Imagine a coat that was never sold at its original price.",
+      "angle": "A story of one shopper in a 1930s department store watching a tag change. It is a different mechanism from the already-made anchoring and crossed-out-price videos, so it needs a fresh angle, such as rules on 'reference prices'.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "myth_flip",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20270101-081800-en-fake-reference-prices",
+      "status": "produced",
+      "created": "2027-01-01T09:54+05:30"
     }
   ],
   "backlog": [
@@ -7936,43 +7954,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2027-01-01T04:06+05:30"
-    },
-    {
-      "canonical_en": "Why does a store's price tag trick you more when it shows a bigger 'original' price you never saw anyone pay?",
-      "title": "The Price Nobody Ever Paid",
-      "question": "Why does a sale price feel real when the old price never was?",
-      "hook": "Imagine a coat that was never sold at its original price.",
-      "angle": "A story of one shopper in a 1930s department store watching a tag change. It is a different mechanism from the already-made anchoring and crossed-out-price videos, so it needs a fresh angle, such as rules on 'reference prices'.",
-      "why_care": "Teaches you to spot fake discounts before spending.",
-      "payoff": "The sale was real. The old price was the lie.",
-      "visual_moments": [
-        "A clerk swapping tags at night",
-        "A shopper holding two prices side by side",
-        "A line at the door for a sale"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "story",
-      "series": "Price Psychology",
-      "hook_type": "myth_busting",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "why_mechanism",
-        "hook": "myth_flip",
-        "tone": "dark_funny",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen. It may overlap with past crossed-out-price ideas, so the writer should check it first.",
-      "scores": {
-        "curiosity": 6,
-        "originality": 4,
-        "visual": 7,
-        "clarity": 8,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2027-01-01T08:16+05:30"
     }
   ]
 }

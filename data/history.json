@@ -12598,6 +12598,32 @@
       "ig_media_id": "18163640110519405",
       "ig_link": "https://www.instagram.com/reel/Dho6AApvyBi/",
       "ig_state": "posted"
+    },
+    {
+      "id": "20270101-081800-en-fake-reference-prices",
+      "title": "The Price Nobody Ever Paid",
+      "topic": "Fake reference prices",
+      "canonical_en": "Why does a store's price tag trick you more when it shows a bigger 'original' price you never saw anyone pay?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "paradox",
+      "hook_line": "The coat was on sale, but it never cost full price.",
+      "duration": 59.01,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "myth_flip",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "tag": "vid-20270101-081800-en-fake-reference-prices",
+      "status": "queued",
+      "created": "2027-01-01T09:54+05:30"
     }
   ],
   "version": 2,
