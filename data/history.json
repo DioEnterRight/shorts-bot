@@ -7987,7 +7987,8 @@
       "ig_state": "posted",
       "yt_video_id": "aBIB7s27vnE",
       "yt_state": "posted",
-      "published_at": "2026-12-18T07:50+05:30"
+      "published_at": "2026-12-18T07:50+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261218-061523-en-the-black-tom-explosion",
@@ -12592,7 +12593,11 @@
       },
       "tag": "vid-20270101-051324-en-tulip-mania-myth",
       "status": "queued",
-      "created": "2027-01-01T08:16+05:30"
+      "created": "2027-01-01T08:16+05:30",
+      "slot": "2027-01-01 09:36",
+      "ig_media_id": "18163640110519405",
+      "ig_link": "https://www.instagram.com/reel/Dho6AApvyBi/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
