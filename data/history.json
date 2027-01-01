@@ -8258,7 +8258,8 @@
       "ig_state": "posted",
       "yt_video_id": "IlZoF0J4FsM",
       "yt_state": "posted",
-      "published_at": "2026-12-19T04:50+05:30"
+      "published_at": "2026-12-19T04:50+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261219-035723-en-why-luxury-brands-burn-unsol",
@@ -12838,7 +12839,11 @@
       },
       "tag": "vid-20270102-011729-en-walter-hunt-and-the-safety-p",
       "status": "queued",
-      "created": "2027-01-02T02:38+05:30"
+      "created": "2027-01-02T02:38+05:30",
+      "slot": "2027-01-02 04:48",
+      "ig_media_id": "17904511533397431",
+      "ig_link": "https://www.instagram.com/reel/Dhq978LByaM/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
