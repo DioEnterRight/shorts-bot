@@ -1711,6 +1711,12 @@
       "video_id": "xvll6H8MRV0",
       "local_id": "20270101-015140-hi-fruit-crate-wall-shelves-bus",
       "source": "this-repo"
+    },
+    {
+      "ts": "2027-01-01T11:48:02+00:00",
+      "video_id": "EtHSXaKkRic",
+      "local_id": "20270101-125507-en-clarence-birdseye-and-frozen",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2853,6 +2859,10 @@
     {
       "ts": "2027-01-01T09:30:49+00:00",
       "local_id": "20270101-015140-hi-fruit-crate-wall-shelves-bus"
+    },
+    {
+      "ts": "2027-01-01T11:48:02+00:00",
+      "local_id": "20270101-125507-en-clarence-birdseye-and-frozen"
     }
   ],
   "attempts": [
@@ -4280,6 +4290,11 @@
       "ts": "2027-01-01T09:30:49+00:00",
       "local_id": "20270101-015140-hi-fruit-crate-wall-shelves-bus",
       "result": "ok"
+    },
+    {
+      "ts": "2027-01-01T11:48:02+00:00",
+      "local_id": "20270101-125507-en-clarence-birdseye-and-frozen",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4308,5 +4323,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2027-01-01T11:43:22+00:00"
+  "last_reconcile": "2027-01-01T11:48:02+00:00"
 }

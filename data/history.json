@@ -12668,12 +12668,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20270101-125507-en-clarence-birdseye-and-frozen",
-      "status": "queued",
+      "status": "published",
       "created": "2027-01-01T15:27+05:30",
       "slot": "2027-01-01 16:48",
       "ig_media_id": "18087278540753761",
       "ig_link": "https://www.instagram.com/reel/Dhpril5OVoi/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "EtHSXaKkRic",
+      "yt_state": "posted",
+      "published_at": "2027-01-01T17:18+05:30"
     },
     {
       "id": "20270101-152934-en-cheque-float",
