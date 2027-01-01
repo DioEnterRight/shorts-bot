@@ -12703,12 +12703,15 @@
         "ending": "callback"
       },
       "tag": "vid-20270101-152934-en-cheque-float",
-      "status": "queued",
+      "status": "published",
       "created": "2027-01-01T17:17+05:30",
       "slot": "2027-01-01 19:12",
       "ig_media_id": "18160063996554818",
       "ig_link": "https://www.instagram.com/reel/Dhp78feuES3/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "tQBSzkNPBOE",
+      "yt_state": "posted",
+      "published_at": "2027-01-01T20:08+05:30"
     },
     {
       "id": "20270101-171855-en-the-tiny-touch-that-raised-t",

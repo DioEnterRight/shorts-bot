@@ -1717,6 +1717,12 @@
       "video_id": "EtHSXaKkRic",
       "local_id": "20270101-125507-en-clarence-birdseye-and-frozen",
       "source": "this-repo"
+    },
+    {
+      "ts": "2027-01-01T14:38:27+00:00",
+      "video_id": "tQBSzkNPBOE",
+      "local_id": "20270101-152934-en-cheque-float",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2863,6 +2869,10 @@
     {
       "ts": "2027-01-01T11:48:02+00:00",
       "local_id": "20270101-125507-en-clarence-birdseye-and-frozen"
+    },
+    {
+      "ts": "2027-01-01T14:38:27+00:00",
+      "local_id": "20270101-152934-en-cheque-float"
     }
   ],
   "attempts": [
@@ -4295,6 +4305,11 @@
       "ts": "2027-01-01T11:48:02+00:00",
       "local_id": "20270101-125507-en-clarence-birdseye-and-frozen",
       "result": "ok"
+    },
+    {
+      "ts": "2027-01-01T14:38:27+00:00",
+      "local_id": "20270101-152934-en-cheque-float",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4323,5 +4338,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2027-01-01T14:18:44+00:00"
+  "last_reconcile": "2027-01-01T14:38:27+00:00"
 }
