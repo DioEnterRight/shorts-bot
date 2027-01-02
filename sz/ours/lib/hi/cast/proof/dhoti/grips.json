@@ -1,0 +1,54 @@
+{
+ "who": "dhoti",
+ "prop": "br_handlamp",
+ "prop_module": "sz/ours/props/br_handlamp.js",
+ "prop_sha": "1f443f825373f1fa",
+ "stagecheck_pass": true,
+ "stagecheck": [
+  "STAGECHECK: pass (no findings)"
+ ],
+ "grips": [
+  {
+   "file": "sz/ours/cast/proof/dhoti/grips/g00_t1.10.jpg",
+   "t": 1.1,
+   "prop": "handlamp",
+   "moment": "take",
+   "hands": "dhoti R"
+  },
+  {
+   "file": "sz/ours/cast/proof/dhoti/grips/g01_t1.60.jpg",
+   "t": 1.6,
+   "prop": "handlamp",
+   "moment": "carry",
+   "hands": "dhoti R"
+  },
+  {
+   "file": "sz/ours/cast/proof/dhoti/grips/g02_t2.00.jpg",
+   "t": 2.0,
+   "prop": "handlamp",
+   "moment": "set down",
+   "hands": "dhoti R"
+  },
+  {
+   "file": "sz/ours/cast/proof/dhoti/grips/g03_t2.90.jpg",
+   "t": 2.9,
+   "prop": "handlamp",
+   "moment": "set down",
+   "hands": "dhoti R"
+  },
+  {
+   "file": "sz/ours/cast/proof/dhoti/grips/g04_t3.80.jpg",
+   "t": 3.8,
+   "prop": "handlamp",
+   "moment": "set down",
+   "hands": "dhoti R"
+  },
+  {
+   "file": "sz/ours/cast/proof/dhoti/grips/g05_t3.90.jpg",
+   "t": 3.9,
+   "prop": "handlamp",
+   "moment": "let go",
+   "hands": "dhoti R"
+  }
+ ]
+}

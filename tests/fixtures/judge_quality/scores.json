@@ -1,0 +1,362 @@
+[
+ [
+  "prop",
+  1,
+  {
+   "pack bicycle": {
+    "design": 4,
+    "shape": 3,
+    "surface": 2,
+    "detail": 3,
+    "life": 2,
+    "light": 3,
+    "weakest": "frame + saddle: plain smooth tubes and leather with no welds, lugs, stitching or wear -> add lug joints, chain, saddle stitching and some scuffing on the paint"
+   },
+   "ours clock1": {
+    "design": 4,
+    "shape": 3,
+    "surface": 2,
+    "detail": 3,
+    "life": 2,
+    "light": 2,
+    "weakest": "case wood: flat orange with faint stripes and an even fill light -> add real wood grain, a varnish gloss, some dial ageing and a directional key light"
+   },
+   "ours clock3": {
+    "design": 3,
+    "shape": 3,
+    "surface": 2,
+    "detail": 3,
+    "life": 2,
+    "light": 2,
+    "weakest": "pendulum bob: a plain flat-yellow ball with no metal reflection, and the case seam is a visible gap -> make the bob brass with reflections and close the seam crack"
+   },
+   "ours bench0": {
+    "design": 4,
+    "shape": 4,
+    "surface": 2,
+    "detail": 3,
+    "life": 2,
+    "light": 3,
+    "weakest": "slats: flat dark brown boards with no grain or edge wear -> add wood grain, rounded slat edges and patina on the cast iron"
+   },
+   "ours clock0": {
+    "design": 4,
+    "shape": 3,
+    "surface": 3,
+    "detail": 4,
+    "life": 3,
+    "light": 4,
+    "weakest": "case body: raw octagon boxes with hard unbevelled edges -> add mouldings, bevelled trim and corbels on the lower box"
+   },
+   "pack vault1": {
+    "design": 3,
+    "shape": 3,
+    "surface": 3,
+    "detail": 3,
+    "life": 2,
+    "light": 3,
+    "weakest": "lock plates: matte-blue rounded boxes with repeated rivets -> give the steel scratches, edge wear and a varied rivet layout"
+   },
+   "ours lamp0": {
+    "design": 3,
+    "shape": 3,
+    "surface": 1,
+    "detail": 2,
+    "life": 1,
+    "light": 3,
+    "weakest": "lantern body: a bare flat grey cylinder -> add painted-metal wear, dents, rust at the seams, a glass lens refraction and vent detail"
+   },
+   "pack coffee": {
+    "design": 4,
+    "shape": 3,
+    "surface": 3,
+    "detail": 4,
+    "life": 5,
+    "light": 4,
+    "weakest": "table legs/apron: straight square legs with no turning or chamfer -> taper or turn the legs and add an apron moulding"
+   },
+   "ours lamp2": {
+    "design": 3,
+    "shape": 2,
+    "surface": 1,
+    "detail": 2,
+    "life": 1,
+    "light": 2,
+    "weakest": "lantern door side: a flat grey panel with a stuck-on door and black block hinges -> model the hinges and latch, add rivets, wear and soot"
+   },
+   "ours bench4": {
+    "design": 5,
+    "shape": 4,
+    "surface": 4,
+    "detail": 4,
+    "life": 4,
+    "light": 4,
+    "weakest": "bench behind the character: plain flat boards that stay bare -> add grain and wear to the bench slats"
+   },
+   "pack vault": {
+    "design": 4,
+    "shape": 4,
+    "surface": 4,
+    "detail": 5,
+    "life": 4,
+    "light": 5,
+    "weakest": "lock plates: three identical copies, evenly spaced -> vary the plate sizes and add scratches around the keyholes"
+   },
+   "pack crate": {
+    "design": 3,
+    "shape": 3,
+    "surface": 4,
+    "detail": 4,
+    "life": 4,
+    "light": 3,
+    "weakest": "crate edges: sharp unbevelled boards and a decal that is too uniform -> bevel the board edges and fade/chip the stencil"
+   },
+   "ours clock2": {
+    "design": 3,
+    "shape": 2,
+    "surface": 2,
+    "detail": 2,
+    "life": 2,
+    "light": 2,
+    "weakest": "case interior: flat orange and brown planes with no grain and visible seam gaps -> add wood grain, close the seams and add depth to the back board"
+   }
+  }
+ ],
+ [
+  "prop",
+  2,
+  {
+   "ours clock0": {
+    "design": 4,
+    "shape": 3,
+    "surface": 3,
+    "detail": 3,
+    "life": 2,
+    "light": 3,
+    "weakest": "case body: flat orange wood with even grain on every face, edges sharp -> add darker varnish, bevelled/moulded edges on the octagon and box, wear at the corners"
+   },
+   "ours lamp0": {
+    "design": 3,
+    "shape": 3,
+    "surface": 1,
+    "detail": 2,
+    "life": 1,
+    "light": 2,
+    "weakest": "lamp body: plain grey CG metal with no rivets, dents, soot or patina -> add seams, rivets, chipped paint, soot near the vent, rust at the base"
+   },
+   "ours bench0": {
+    "design": 4,
+    "shape": 4,
+    "surface": 2,
+    "detail": 3,
+    "life": 2,
+    "light": 3,
+    "weakest": "slats: flat dark-brown planks, one per side, no grain -> split into 3–4 slats with weathered grain, rounded edges and worn paint on the cast iron"
+   },
+   "pack vault1": {
+    "design": 3,
+    "shape": 3,
+    "surface": 3,
+    "detail": 3,
+    "life": 2,
+    "light": 3,
+    "weakest": "lock plates: clean blue paint and identical rivets everywhere -> add scratches round the keyholes, paint wear on the edges, vary the rivet heads"
+   },
+   "pack vault": {
+    "design": 5,
+    "shape": 4,
+    "surface": 4,
+    "detail": 4,
+    "life": 3,
+    "light": 5,
+    "weakest": "door metal: big blue panel is smooth and clean under the hinge straps -> add hammered texture, rust streaks under the rivets, scuffs near the floor"
+   },
+   "ours clock1": {
+    "design": 4,
+    "shape": 3,
+    "surface": 3,
+    "detail": 3,
+    "life": 2,
+    "light": 3,
+    "weakest": "dial: clean flat cream print, case grain stretched -> add an aged dial with fine cracks, a domed glass reflection, fix the grain scale on the case"
+   },
+   "pack coffee": {
+    "design": 4,
+    "shape": 3,
+    "surface": 3,
+    "detail": 4,
+    "life": 5,
+    "light": 4,
+    "weakest": "table: legs and apron are plain square boxes -> turn or taper the legs, bevel the top edge, add rings and scratches on the top"
+   },
+   "ours lamp2": {
+    "design": 3,
+    "shape": 3,
+    "surface": 1,
+    "detail": 2,
+    "life": 1,
+    "light": 2,
+    "weakest": "body and door: bare grey surface, door is just a flat raised panel -> add hinges, a latch, rivets, soot and paint wear"
+   },
+   "pack crate": {
+    "design": 4,
+    "shape": 4,
+    "surface": 5,
+    "detail": 4,
+    "life": 4,
+    "light": 4,
+    "weakest": "stencil: crisp decal sits on top of the wood -> break it up with grain, fade and chips; add nail-head rust streaks"
+   },
+   "pack bicycle": {
+    "design": 4,
+    "shape": 4,
+    "surface": 3,
+    "detail": 4,
+    "life": 2,
+    "light": 4,
+    "weakest": "drivetrain: no chain and the frame paint is clean -> add a chain and cranks, chips on the frame, worn leather on the saddle and grips"
+   },
+   "ours clock2": {
+    "design": 3,
+    "shape": 2,
+    "surface": 2,
+    "detail": 2,
+    "life": 2,
+    "light": 2,
+    "weakest": "case interior: flat, evenly lit orange and brown boxes; plastic-looking gold bob -> add a darker varnish with grain, inner bevels, brushed brass with tarnish, AO in the corners"
+   },
+   "ours clock3": {
+    "design": 3,
+    "shape": 3,
+    "surface": 2,
+    "detail": 3,
+    "life": 2,
+    "light": 3,
+    "weakest": "pendulum bob: huge smooth CG-yellow sphere -> flatten it into a disc with brushed brass, tarnish and a rim bevel; darken the back board grain"
+   },
+   "ours bench4": {
+    "design": 5,
+    "shape": 4,
+    "surface": 4,
+    "detail": 4,
+    "life": 4,
+    "light": 3,
+    "weakest": "character on bench: weak contact shadow where the body meets the seat -> add AO under the coat, darken the shadow and soften it under the boots"
+   }
+  }
+ ],
+ [
+  "place",
+  1,
+  {
+   "ours groA4": {
+    "design": 1,
+    "shape": 2,
+    "surface": 2,
+    "detail": 1,
+    "life": 1,
+    "light": 2,
+    "weakest": "sacks: brown blobs with no label, seam or weave, on a bare wall -> add a burlap texture, tie seams, printed labels and a shelf/props on the wall"
+   },
+   "ours groB0": {
+    "design": 2,
+    "shape": 1,
+    "surface": 2,
+    "detail": 2,
+    "life": 1,
+    "light": 2,
+    "weakest": "building shell: bare brick box with a flat open roof and blank side walls -> add a cornice, a parapet cap, a roof, side windows, downpipes and a ground plinth"
+   },
+   "ours groA2": {
+    "design": 4,
+    "shape": 3,
+    "surface": 3,
+    "detail": 4,
+    "life": 3,
+    "light": 4,
+    "weakest": "left door frame: thick flat white slab with no moulding -> add a bevelled casing and panelled door, and break up the uniform rows of cans"
+   },
+   "ours groA0": {
+    "design": 4,
+    "shape": 3,
+    "surface": 3,
+    "detail": 4,
+    "life": 3,
+    "light": 3,
+    "weakest": "base panels and pavement: flat cream rectangles and a bare grey ground -> add raised panel mouldings, a kick-plate trim and a worn stone step"
+   },
+   "ours groA1": {
+    "design": 4,
+    "shape": 3,
+    "surface": 3,
+    "detail": 4,
+    "life": 3,
+    "light": 4,
+    "weakest": "counter front: flat cream panels with no moulding -> add a beaded frame like p06, plus scuffs on the floor tiles"
+   },
+   "ours groB1": {
+    "design": 4,
+    "shape": 4,
+    "surface": 3,
+    "detail": 4,
+    "life": 4,
+    "light": 4,
+    "weakest": "floor and walls: clean flat tiles and a bare plaster wall -> add grout dirt and wear paths, a skirting board and a dado rail"
+   },
+   "pack cab": {
+    "design": 5,
+    "shape": 4,
+    "surface": 3,
+    "detail": 5,
+    "life": 3,
+    "light": 3,
+    "weakest": "foreground floor plate: a flat grey slab floating on a white void, with weak contact shadows -> bevel it, add rivets, rust and soot, and ground it with AO"
+   },
+   "ours groB2": {
+    "design": 4,
+    "shape": 3,
+    "surface": 3,
+    "detail": 3,
+    "life": 3,
+    "light": 3,
+    "weakest": "register body: flat untextured gold, and the drawer is plain blocks -> add brass wear, embossed scrollwork, bevelled drawer fronts and handles"
+   },
+   "pack office": {
+    "design": 4,
+    "shape": 4,
+    "surface": 4,
+    "detail": 4,
+    "life": 4,
+    "light": 3,
+    "weakest": "desk edge and lighting: square slab edge, flat even light, weak shadows under the laptop and notebook -> bevel or mould the edge, add a key light and contact AO"
+   },
+   "ours groA3": {
+    "design": 3,
+    "shape": 3,
+    "surface": 2,
+    "detail": 3,
+    "life": 2,
+    "light": 3,
+    "weakest": "register: smooth plastic-looking gold with no wheel emblem, and a bare block base -> restore the side medallion, add metal roughness variation and plinth mouldings"
+   },
+   "pack kitchen": {
+    "design": 3,
+    "shape": 3,
+    "surface": 3,
+    "detail": 2,
+    "life": 2,
+    "light": 4,
+    "weakest": "kitchen: big bare floor and empty counters, mirror-gloss tiles -> add a rug, clutter on the counters and table, lower the tile gloss and add grout wear"
+   },
+   "ours groB3": {
+    "design": 2,
+    "shape": 2,
+    "surface": 2,
+    "detail": 2,
+    "life": 2,
+    "light": 2,
+    "weakest": "flour sacks and cans: the stretched 'FLOUR' print clips, cans are plain cylinders, the upper wall is bare -> wrap labels properly, add burlap texture, can labels and wall props"
+   }
+  }
+ ]
+]

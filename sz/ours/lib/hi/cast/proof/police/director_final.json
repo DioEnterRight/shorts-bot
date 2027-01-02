@@ -1,0 +1,67 @@
+{
+ "id": "police",
+ "stage": "final",
+ "round": 4,
+ "sha": "7fb6c679b481cde0",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "74adb0faf6992854",
+  "sight": "1969",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Ours holds up next to the pack cast. It has the same thick outline, the same shaded fill and the same mitten fists with cuffs. It has more detail than the pack, with flap pockets, boards, a buckle, a cockade and a moustache, and the khaki, navy cord and brown boots stay inside the pack palette. Nothing is clearly weaker. One small thing: the lighter hair or head-card sliver at the right edge of the head in the 3/4 scene frame (right panel, about the cap's right side) is also in the pack's own side views.",
+   "2": "Yes. At phone size the khaki peaked cap with its round cockade, the moustache, the blue whistle cord and the khaki coat read at once. He reads as a police officer even at about 60 px of head.",
+   "3": "No blocking fault. The outlines are clean, with no holes or flicker. The can hangs from the handle with the cuffed fist on it in all three scene frames, with no clipping and no gap. In the walking frame the boots and legs sit correctly behind and beside the can. The only thing I noted is the light sliver at the head edge in the right-hand scene frame, which is minor and matches the pack."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene frame 3",
+    "what": "A light sliver shows at the right edge of the head in 3/4 view, probably the back of the head card. The pack's side views show the same thing.",
+    "fix": "Optional: tint the back-of-head edge to the hair colour."
+   },
+   {
+    "severity": "note",
+    "time": "model",
+    "what": "The cockade, the blank name plate and the ribbon colours are not sourced beyond the facts list, but they match it (plain round cockade, no lettering).",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "bc5e9d3c603010b5",
+   "verdict": "fix",
+   "fixes": [
+    "Whistle cord not visible",
+    "Transparent cap crown and shirt hem",
+    "The cap crown and the torso hem render semi-transparent. The cap interior shows as a pale glassy bowl, and the legs and hem blend through. This is an overlap and render fault that a viewer reads as a ",
+    "The navy whistle cord is missing on every view. The facts name it as the one strong trait."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "169a14f785df6922",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 3,
+   "sha": "4eba66f2c37337ad",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

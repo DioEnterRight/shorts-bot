@@ -1,0 +1,54 @@
+{
+ "who": "ward_nurse",
+ "prop": "br_handlamp",
+ "prop_module": "sz/ours/props/br_handlamp.js",
+ "prop_sha": "1f443f825373f1fa",
+ "stagecheck_pass": true,
+ "stagecheck": [
+  "STAGECHECK: pass (no findings)"
+ ],
+ "grips": [
+  {
+   "file": "sz/ours/cast/proof/ward_nurse/grips/g00_t1.10.jpg",
+   "t": 1.1,
+   "prop": "handlamp",
+   "moment": "take",
+   "hands": "ward_nurse R"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_nurse/grips/g01_t1.60.jpg",
+   "t": 1.6,
+   "prop": "handlamp",
+   "moment": "carry",
+   "hands": "ward_nurse R"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_nurse/grips/g02_t2.00.jpg",
+   "t": 2.0,
+   "prop": "handlamp",
+   "moment": "set down",
+   "hands": "ward_nurse R"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_nurse/grips/g03_t3.00.jpg",
+   "t": 3.0,
+   "prop": "handlamp",
+   "moment": "set down",
+   "hands": "ward_nurse R"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_nurse/grips/g04_t3.80.jpg",
+   "t": 3.8,
+   "prop": "handlamp",
+   "moment": "set down",
+   "hands": "ward_nurse R"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_nurse/grips/g05_t3.90.jpg",
+   "t": 3.9,
+   "prop": "handlamp",
+   "moment": "let go",
+   "hands": "ward_nurse R"
+  }
+ ]
+}

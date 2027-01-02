@@ -1,0 +1,94 @@
+{
+ "id": "chaiwala",
+ "stage": "mid",
+ "round": 6,
+ "sha": "0899e10fad130ff7",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e0db5b32c746645e",
+  "sight": "8675",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the room's light the face, deep skin, dark hair and moustache read clearly. So do the red and white check gamcha, the blue shirt with rolled cuffs, the blue check lungi band, the cream apron with its stains and pocket (last frame), and the brown shoes. The thick black outline keeps the cream apron from blending into the cream floor tiles. Nothing is lost against the background. The grey at the temples is faint at strip size, but it shows in rough_views, which is already passed.",
+   "2": "Yes. At about 1.1 s the hand comes down to the handle. By 1.6 s the lamp hangs from the fist, the arm swings with the walk, and the lamp passes in front of the back leg without clipping the body. At about 2.0 to 3.8 s the lamp is lowered onto the box. It is settled and centred by 3.8 s and the fist lets go at 3.9 s with no pop. I saw no slide and no jump. At 2.8 s (g03) the lamp is still mid-approach and its base overhangs the box's right edge, but it is centred by 3.8 s.",
+   "3": "Yes. The gamcha stays on the neck with both ends down the chest in the front and three-quarter views. In profile and walking it stays on the shoulders and chest and does not detach. The hair is a solid cap and does not move. There is no headwear."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "2.8 s (g03)",
+    "what": "While the lamp is carried in to be set down, its base overhangs the box's right edge. It is centred on the box by 3.8 s.",
+    "fix": "Optional: aim the set-down point at the box centre earlier so the lamp is never half off the edge."
+   },
+   {
+    "severity": "note",
+    "time": "1.6 to 2.0 s",
+    "what": "The grey lamp is the shared test prop. Its handle apex is hidden behind the fist, so the grip reads as holding it from above. It looks natural.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": [
+  {
+   "round": 1,
+   "sha": "289cd939bb719209",
+   "verdict": "fix",
+   "fixes": [
+    "The held prop is a 'handlamp'. The facts name the chaiwala's own props as the kettle and the chai_rack. The proof does not show either of them.",
+    "A white glare blob sits on the lamp's top cap in the carry crop (g01). A viewer could read it as a render fault.",
+    "At let-go the fist sits right on the handle apex with almost no clearance. It reads as touching, not as a gap."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "289cd939bb719209",
+   "verdict": "fix",
+   "fixes": [
+    "The held prop is a 'handlamp'. The facts name the chaiwala's own props as the kettle and the chai_rack. The proof does not show either of them.",
+    "The held prop is a handlamp (a can-like body with a bail handle), not the kettle or chai_rack the facts name as his own props. A fixture prop is fine for a grip test, but it is not his tea kit.",
+    "A white glare blob sits on the lamp's top cap in the carry crop (g01). A viewer could read it as a render fault.",
+    "At let-go the fist sits right on the handle apex with almost no clearance. It reads as touching, not as a gap."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "289cd939bb719209",
+   "verdict": "fix",
+   "fixes": [
+    "The prop in the grip test is a grey handlamp. The facts name the kettle and the chai_rack as his own held props, and neither is shown here.",
+    "The fist at 'let go' rests right at the top of the handle loop, with the lamp already standing on the box."
+   ]
+  },
+  {
+   "round": 4,
+   "sha": "289cd939bb719209",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 5,
+   "sha": "e78bdf634d93629f",
+   "verdict": "fix",
+   "fixes": [
+    "The lamp's base hangs slightly over the front edge of the box while it is lowered. This is cosmetic and it ends up fully on the top."
+   ]
+  }
+ ]
+}

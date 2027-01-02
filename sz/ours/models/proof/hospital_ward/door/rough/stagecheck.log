@@ -1,0 +1,22 @@
+stagecheck: 0 figures, 4 objects, 152 frames at 10 fps .......
+places: P0@0.00s · shots: 1 · cuts listed: 0 (0 jump in time)
+declared exceptions:
+  free: /^hospital ward$/ 1–1.9 · the full-model test works 'window 1 leaf left' by itself
+  free: /^window 1 leaf left \(in hospital ward\)$/ 1–1.9 · the full-model test works 'window 1 leaf left' by itself
+  free: /^hospital ward$/ 2–2.9 · the full-model test works 'window 1 leaf right' by itself
+  free: /^window 1 leaf right \(in hospital ward\)$/ 2–2.9 · the full-model test works 'window 1 leaf right' by itself
+  free: /^hospital ward$/ 3.3–4.2 · the full-model test works 'window 2 leaf left' by itself
+  free: /^window 2 leaf left \(in hospital ward\)$/ 3.3–4.2 · the full-model test works 'window 2 leaf left' by itself
+  free: /^hospital ward$/ 4.2–5.1000000000000005 · the full-model test works 'window 2 leaf right' by itself
+  free: /^window 2 leaf right \(in hospital ward\)$/ 4.2–5.1000000000000005 · the full-model test works 'window 2 leaf right' by itself
+  free: /^hospital ward$/ 6.6–7.5 · the full-model test works 'ward door far leaf' by itself
+  free: /^ward door far leaf \(in hospital ward\)$/ 6.6–7.5 · the full-model test works 'ward door far leaf' by itself
+  free: /^hospital ward$/ 7.8–8.7 · the full-model test works 'ward door near leaf' by itself
+  free: /^ward door near leaf \(in hospital ward\)$/ 7.8–8.7 · the full-model test works 'ward door near leaf' by itself
+  free: /^hospital ward$/ 10.9–11.8 · the full-model test works 'switch 1' by itself
+  free: /^switch 1 \(in hospital ward\)$/ 10.9–11.8 · the full-model test works 'switch 1' by itself
+  free: /^hospital ward$/ 11.8–12.700000000000001 · the full-model test works 'switch 2' by itself
+  free: /^switch 2 \(in hospital ward\)$/ 11.8–12.700000000000001 · the full-model test works 'switch 2' by itself
+  free: /^hospital ward$/ 12.7–13.6 · the full-model test works 'switch 3' by itself
+  free: /^switch 3 \(in hospital ward\)$/ 12.7–13.6 · the full-model test works 'switch 3' by itself
+STAGECHECK: pass (no findings)

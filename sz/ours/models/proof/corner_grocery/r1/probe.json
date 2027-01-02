@@ -1,0 +1,925 @@
+{
+ "size": [
+  9.1868,
+  4.9,
+  13.872
+ ],
+ "min": [
+  -5.1162,
+  0,
+  -12.4711
+ ],
+ "max": [
+  4.0706,
+  4.9,
+  1.4008
+ ],
+ "triangles": 1024655,
+ "meshes": 454,
+ "names": [
+  "A-board lettering",
+  "adjuster boss",
+  "amount frame",
+  "amount glass",
+  "back panel",
+  "badge",
+  "barrel hoops",
+  "barrels",
+  "base",
+  "base trim",
+  "beam",
+  "beans",
+  "bearings",
+  "body",
+  "boss",
+  "brick walls",
+  "broom",
+  "butter and eggs",
+  "canned goods",
+  "case floor",
+  "case foot",
+  "case lining",
+  "case planks",
+  "casing",
+  "casing screws",
+  "casing trim",
+  "ceiling bed",
+  "ceiling cove",
+  "ceiling joists",
+  "chart",
+  "chart glass",
+  "cheeks",
+  "cheese",
+  "chips",
+  "coffee mill gilt",
+  "coffee scoop",
+  "coin bowls",
+  "coins",
+  "column",
+  "column trim",
+  "corner grocery concrete",
+  "corner grocery frame",
+  "corner grocery galvanized",
+  "corner grocery gilt",
+  "corner grocery glass",
+  "corner grocery green",
+  "corner grocery iron",
+  "corner grocery oak",
+  "corner grocery oak_dark",
+  "corner grocery soil",
+  "corner grocery stone",
+  "corner grocery tar",
+  "corner grocery timber",
+  "counter boards",
+  "counter mouldings",
+  "counter packets",
+  "counter scale enamel",
+  "crank handle",
+  "crate plants",
+  "crates",
+  "crown",
+  "dairy sign posts",
+  "dividers",
+  "drawer box",
+  "drawer front",
+  "drawer knob",
+  "drawer lines",
+  "drawer pull",
+  "drum",
+  "drum bolts",
+  "floor bed",
+  "flour sacks",
+  "foot",
+  "foot bolts",
+  "foot buttons",
+  "front wall lining",
+  "gondola",
+  "gondola goods",
+  "ground coffee",
+  "hand truck",
+  "hinge knuckles",
+  "hinge leaf",
+  "hopper",
+  "hopper bands",
+  "hopper collar",
+  "hopper lid",
+  "knife blocks",
+  "knob nut",
+  "ladder rail",
+  "lamp rods",
+  "lid",
+  "lining",
+  "link rod",
+  "linoleum floor",
+  "lock ring",
+  "medallion",
+  "milk bottles",
+  "note clips",
+  "notes",
+  "oil cans",
+  "oil damper",
+  "opal lamps",
+  "packets",
+  "pan",
+  "pan boss",
+  "pan spider",
+  "pan stem",
+  "paper bags",
+  "paper stand",
+  "partition",
+  "pedestal",
+  "plant shelf",
+  "plaque",
+  "plaster walls",
+  "pointer",
+  "poise weight",
+  "rack irons",
+  "rear reveal",
+  "refrigerator",
+  "refrigerator grille",
+  "refrigerator shelves",
+  "return spring",
+  "rosette",
+  "scale door",
+  "screws",
+  "service counter",
+  "service counter front",
+  "shelf backs",
+  "shop sign",
+  "skirting",
+  "spirit level",
+  "stem collars",
+  "stock cartons",
+  "stock floor bed",
+  "stock room boarding",
+  "stock room bulb",
+  "stock room ceiling",
+  "stock room floor",
+  "stock room frame",
+  "stock shelves",
+  "stray beans",
+  "sweets",
+  "tare screw",
+  "tin ceiling",
+  "trim line",
+  "wall rack",
+  "wall shelves",
+  "window crates",
+  "window display",
+  "window fruit",
+  "window steps",
+  "wrapping paper"
+ ],
+ "handles": [
+  {
+   "name": "crank handle",
+   "min": [
+    -2.3527,
+    1.5824,
+    -6.188
+   ],
+   "max": [
+    -2.3237,
+    1.6114,
+    -6.08
+   ]
+  },
+  {
+   "name": "crank handle",
+   "min": [
+    -2.3437,
+    1.5914,
+    -6.18
+   ],
+   "max": [
+    -2.3327,
+    1.6024,
+    -6.08
+   ]
+  },
+  {
+   "name": "crank handle",
+   "min": [
+    -2.3561,
+    1.5789,
+    -6.166
+   ],
+   "max": [
+    -2.3203,
+    1.6146,
+    -6.094
+   ]
+  }
+ ],
+ "grips": [],
+ "opens": [
+  {
+   "name": "awning arms",
+   "part": "awning arms",
+   "kind": "turn",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     72
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "front door",
+   "part": "front door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "linoleum floor",
+    "gondola",
+    "gondola goods",
+    "service counter",
+    "service counter front",
+    "tin ceiling",
+    "wall shelves",
+    "partition",
+    "plaster walls",
+    "stock room door",
+    "canned goods",
+    "packets"
+   ]
+  },
+  {
+   "name": "rear door",
+   "part": "rear door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "stock room floor",
+    "stock shelves",
+    "stock cartons",
+    "partition",
+    "stock room ceiling",
+    "plaster walls",
+    "barrels",
+    "stock room door",
+    "crates",
+    "hand truck",
+    "stock room frame"
+   ]
+  },
+  {
+   "name": "A-board rear leaf",
+   "part": "A-board rear leaf",
+   "kind": "turn",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     19
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "stock room door",
+   "part": "stock room door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     95
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "stock room floor",
+    "stock shelves",
+    "stock cartons",
+    "plaster walls",
+    "flour sacks",
+    "crates",
+    "stock room ceiling",
+    "barrels",
+    "stock room boarding",
+    "wall rack",
+    "oil cans"
+   ]
+  },
+  {
+   "name": "refrigerator door 1",
+   "part": "refrigerator door 1",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     95
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "milk bottles",
+    "butter and eggs",
+    "cheese",
+    "refrigerator shelves",
+    "refrigerator"
+   ]
+  },
+  {
+   "name": "refrigerator door 2",
+   "part": "refrigerator door 2",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     95
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "milk bottles",
+    "butter and eggs",
+    "cheese",
+    "refrigerator shelves",
+    "refrigerator"
+   ]
+  },
+  {
+   "name": "refrigerator door 3",
+   "part": "refrigerator door 3",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     95
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "milk bottles",
+    "butter and eggs",
+    "cheese",
+    "refrigerator shelves",
+    "refrigerator"
+   ]
+  },
+  {
+   "name": "rolling ladder",
+   "part": "rolling ladder",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     2.5
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hand truck wheels",
+   "part": "hand truck wheels",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register drawer",
+   "part": "register drawer",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.29
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "notes",
+    "coins",
+    "coin bowls",
+    "dividers",
+    "drawer box",
+    "note clips",
+    "case lining"
+   ]
+  },
+  {
+   "name": "register key 1",
+   "part": "register key 1",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 2",
+   "part": "register key 2",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 3",
+   "part": "register key 3",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 4",
+   "part": "register key 4",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 5",
+   "part": "register key 5",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 6",
+   "part": "register key 6",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 7",
+   "part": "register key 7",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 8",
+   "part": "register key 8",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 9",
+   "part": "register key 9",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 10",
+   "part": "register key 10",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 11",
+   "part": "register key 11",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 12",
+   "part": "register key 12",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 13",
+   "part": "register key 13",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 14",
+   "part": "register key 14",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 15",
+   "part": "register key 15",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 16",
+   "part": "register key 16",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 17",
+   "part": "register key 17",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 18",
+   "part": "register key 18",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 19",
+   "part": "register key 19",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 20",
+   "part": "register key 20",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "amount tablet 1",
+   "part": "amount tablet 1",
+   "kind": "push",
+   "motion": "rise",
+   "limits": {
+    "m": [
+     0,
+     0.082
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "amount tablet 2",
+   "part": "amount tablet 2",
+   "kind": "push",
+   "motion": "rise",
+   "limits": {
+    "m": [
+     0,
+     0.082
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "amount tablet 3",
+   "part": "amount tablet 3",
+   "kind": "push",
+   "motion": "rise",
+   "limits": {
+    "m": [
+     0,
+     0.082
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "amount tablet 4",
+   "part": "amount tablet 4",
+   "kind": "push",
+   "motion": "rise",
+   "limits": {
+    "m": [
+     0,
+     0.082
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register crank",
+   "part": "register crank",
+   "kind": "turn",
+   "motion": "crank",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register lock",
+   "part": "register lock",
+   "kind": "turn",
+   "motion": "key",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "scale pan",
+   "part": "scale pan",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.015
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "levelling foot 1",
+   "part": "levelling foot 1",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "levelling foot 2",
+   "part": "levelling foot 2",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "levelling foot 3",
+   "part": "levelling foot 3",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "levelling foot 4",
+   "part": "levelling foot 4",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "scale door",
+   "part": "scale door",
+   "kind": "hinge",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "beam",
+    "poise weight",
+    "oil damper",
+    "return spring",
+    "knife blocks",
+    "base",
+    "lining",
+    "tare screw",
+    "link rod"
+   ]
+  },
+  {
+   "name": "mill wheels",
+   "part": "mill wheels",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "grind screw",
+   "part": "grind screw",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hopper lid",
+   "part": "hopper lid",
+   "kind": "hinge",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     115
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "beans",
+    "hopper"
+   ]
+  },
+  {
+   "name": "mill drawer",
+   "part": "mill drawer",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.15
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "ground coffee",
+    "drawer box",
+    "coffee scoop",
+    "stray beans",
+    "foot"
+   ]
+  }
+ ],
+ "sections": [
+  "sales floor",
+  "stock room"
+ ],
+ "spec": null
+}

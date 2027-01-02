@@ -1,0 +1,1092 @@
+{
+ "step": "hook",
+ "about": "The form of the first spoken line: what it opens on and how the sentence is built.",
+ "options": {
+  "pronoun_act": {
+   "what": "The line starts with he or she, already doing something odd with a thing in their hands.",
+   "how": "Start with He or She (Hindi: वह). Name one strange act with one thing we can see. Add a second small act with and. Do not say who the person is or why they do it.",
+   "not": "A job title and a life story first, or the reason inside the same line.",
+   "from": "pack org-story/script.md Openings: strange deliberate act; kit hooks strange_action (en), ajeeb_kaam (hi)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "sly",
+    "intimate"
+   ],
+   "p": {
+    "first": "person",
+    "words": [
+     9,
+     16
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "He built the glass boxes for the paintings, and then he hid in a storeroom.",
+      "bad": "A clever handyman planned the most famous theft of all time.",
+      "why": "an act we see, no label"
+     },
+     {
+      "src": "examples/en.json potato-guards",
+      "good": "She wore potato flowers in her hair, and the whole court stared.",
+      "bad": "The potato became popular thanks to royal marketing.",
+      "why": "one odd thing to draw"
+     },
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "He swept each pudding cup off the shelf, then hurried to the next shop.",
+      "bad": "An engineer found a smart way to get free flights.",
+      "why": "the act, not the plan"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "वह दुकान की हर पुडिंग उठा लेता, और अगली दुकान चल देता।",
+      "bad": "एक इंजीनियर ने मुफ़्त सफ़र का जुगाड़ निकाला।",
+      "why": "काम दिखता है, वजह छिपी है"
+     },
+     {
+      "src": "examples/hi.json red-guide",
+      "good": "वह अपनी ही छपी लाल किताबें सबको पकड़ाता, और एक पैसा भी नहीं लेता।",
+      "bad": "एक कंपनी ने मार्केटिंग का अनोखा तरीका अपनाया।",
+      "why": "हाथ में चीज़ है"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "वह रोज़ खाली टिफ़िन लेकर बैंक जाता, और लाइन में सबसे आगे खड़ा होता।",
+      "bad": "एक गरीब आदमी की अनोखी आदत थी।",
+      "why": "अजीब काम, सामने दिखे"
+     }
+    ]
+   }
+  },
+  "once_then_more": {
+   "what": "First one of something odd; then it happens again, or far bigger.",
+   "how": "Start with First (Hindi: पहले) and one small odd act with an object. Then a sentence that starts with Then (Hindi: फिर) and does the same act again or much bigger. Keep the same object in the picture.",
+   "not": "The second sentence explains the first instead of repeating the act.",
+   "from": "pack org-story/script.md Structure tools: escalation, First one then the whole; kit hook paradox_fact Twice",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "playful",
+    "funny",
+    "busy",
+    "shock"
+   ],
+   "p": {
+    "first": "person",
+    "words": [
+     11,
+     19
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json eiffel-tower",
+      "good": "First one man bought the Eiffel Tower. Then the seller went back and sold it again.",
+      "bad": "A famous con man ran a very clever scam on scrap dealers.",
+      "why": "the repeat is the hook"
+     },
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "First a few lottery tickets. Then so many that two machines ran all day.",
+      "bad": "One man understood the lottery better than anyone else.",
+      "why": "small, then big"
+     },
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "First one shelf of pudding went. Then every shelf in the next shop.",
+      "bad": "He became obsessed with collecting pudding cups for miles.",
+      "why": "the pile grows on screen"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "पहले ठग ने टावर एक बार बेचा। फिर लौट कर वही टावर दोबारा बेच दिया।",
+      "bad": "एक मशहूर ठग की चालाकी की कहानी सुनिए।",
+      "why": "दोहराव ही हुक है"
+     },
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "पहले एक दुकान की पुडिंग गई। फिर अगली दुकान की भी पूरी शेल्फ़ गई।",
+      "bad": "उस पर पुडिंग इकट्ठा करने का भूत सवार था।",
+      "why": "ढेर बढ़ता दिखता है"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "पहले हलवाई ने एक थाली लड्डू बाँटे। फिर अपनी पूरी दुकान ही बाँट दी।",
+      "bad": "हलवाई बड़ा दिलदार आदमी था।",
+      "why": "छोटा, फिर बहुत बड़ा"
+     }
+    ]
+   }
+  },
+  "object_travels": {
+   "what": "A small object is the subject of the line and goes somewhere it has no business going.",
+   "how": "Make one small object the first words and the subject. Give it a journey: it goes, falls, rides or sits somewhere unexpected. No person does the main verb.",
+   "not": "A person is still the subject, or the object is too big or vague to draw.",
+   "from": "pack org-story/script.md Openings: Always: drawable object first; kit perspective the_object / cheez_ki_kahani",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "calm",
+    "intimate",
+    "playful"
+   ],
+   "p": {
+    "first": "object",
+    "words": [
+     8,
+     17
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "One salami sandwich went along on a night raid under ten layers of locks.",
+      "bad": "A gang of four carried out a brilliant diamond robbery.",
+      "why": "the lunch leads, not the gang"
+     },
+     {
+      "src": "examples/en.json burr-hook",
+      "good": "One burr got a free ride home by clinging to a man's trousers.",
+      "bad": "A Swiss engineer invented something while walking his dog.",
+      "why": "the small thing is the hero"
+     },
+     {
+      "src": "examples/en.json sticky-note",
+      "good": "A little yellow slip fell out of a songbook onto the church floor.",
+      "bad": "A chemist accidentally created one of history's best products.",
+      "why": "a thing falls, we watch"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "एक सलामी सैंडविच चोरों के साथ आधी रात को तिजोरी तक चला गया।",
+      "bad": "चार चोरों ने हीरों की बड़ी चोरी की।",
+      "why": "सैंडविच आगे, चोर पीछे"
+     },
+     {
+      "src": "examples/hi.json burr-hook",
+      "good": "एक काँटेदार बीज किसी की पैंट से चिपक कर घर तक आ गया।",
+      "bad": "एक इंजीनियर को सैर पर एक आइडिया आया।",
+      "why": "छोटी चीज़ हीरो है"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "रसोई की एक पुरानी चम्मच अख़बार में लिपट कर थाने तक पहुँच गई।",
+      "bad": "पुलिस को एक अजीब सबूत मिला।",
+      "why": "चीज़ ख़ुद सफ़र करती है"
+     }
+    ]
+   }
+  },
+  "worth_more": {
+   "what": "A cheap thing on screen is said to be worth more than something that should cost far more.",
+   "how": "Name a cheap thing the viewer sees. Say it is worth more, or will bring more, than a bigger thing. Use only a value your facts hold. Do not say how.",
+   "not": "A price with nothing to compare it to, or a value the facts do not hold.",
+   "from": "kit hooks impossible_object (en), ajeeb_cheez (hi)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "sly",
+    "curious",
+    "grand"
+   ],
+   "p": {
+    "first": "money",
+    "words": [
+     10,
+     18
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "The label on this pudding cup is worth more than the pudding inside.",
+      "bad": "This pudding offer was one of the best deals ever.",
+      "why": "two things we can compare"
+     },
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "This dusty leather bag will bring two tired men more than half a million dollars.",
+      "bad": "Two men made a huge amount of money with a bag.",
+      "why": "cheap look, huge value"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "The bent spoon on this stall is worth more than the whole stall.",
+      "bad": "Some old things are surprisingly valuable.",
+      "why": "one object beats a bigger one"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "पुडिंग के इस कप से भी महँगा उसके ऊपर चिपका लेबल है।",
+      "bad": "यह पुडिंग वाला ऑफ़र बड़े काम का था।",
+      "why": "कप और लेबल की टक्कर"
+     },
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "चमड़े के इस धूल भरे थैले में पाँच लाख डॉलर से भी बड़ी कमाई है।",
+      "bad": "दो आदमियों ने थैले से खूब पैसा कमाया।",
+      "why": "मामूली चीज़, भारी रक़म"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "इस ढाबे का काला पड़ा तवा, उसकी नई रसोई से भी महँगा है।",
+      "bad": "पुरानी चीज़ें कभी कभी क़ीमती होती हैं।",
+      "why": "तवा दिखता है, टक्कर साफ़"
+     }
+    ]
+   }
+  },
+  "number_pile": {
+   "what": "The line opens on a big spoken number of one thing, piled or placed where it does not fit.",
+   "how": "Start with the number, written as words. Then the thing. Then where it sits or what it blocks, so the picture shows the pile. Use only a number from your facts.",
+   "not": "A number about money or years with no objects to draw.",
+   "from": "pack org-story/script.md Openings: Language (numbers get an object); kit hooks giant_number / bada_number",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "shock",
+    "grand",
+    "busy"
+   ],
+   "p": {
+    "first": "number",
+    "words": [
+     11,
+     18
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "Twelve thousand cups of pudding filled one man's garage, and then his living room.",
+      "bad": "A man once bought a very large amount of pudding.",
+      "why": "the pile fills the house"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "Ten layers of locks and sensors stood between four thieves and the diamonds.",
+      "bad": "The vault was one of the most secure places on the planet.",
+      "why": "a number we can stack"
+     },
+     {
+      "src": "examples/en.json eiffel-tower",
+      "good": "Seven thousand tons of iron were put up for sale in a hotel.",
+      "bad": "A huge landmark was once sold by a swindler.",
+      "why": "weight against a small room"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "बारह हज़ार कप पुडिंग, और एक आदमी का गैराज भी छोटा पड़ गया।",
+      "bad": "एक आदमी ने बहुत सारी पुडिंग ख़रीद ली।",
+      "why": "ढेर आँखों के सामने"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "सात हज़ार टन लोहा, और उसे बेचने की जगह बस एक होटल।",
+      "bad": "एक ठग ने बहुत बड़ी चीज़ बेच दी।",
+      "why": "भारी माल, छोटा कमरा"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "चालीस साइकिलें एक पेड़ से बँधी थीं, और घंटी किसी पर भी नहीं।",
+      "bad": "गाँव में चोरी की कई घटनाएँ हुईं।",
+      "why": "गिनती के साथ तस्वीर"
+     }
+    ]
+   }
+  },
+  "rule_deal": {
+   "what": "The first line states a rule as a deal: do this small thing, and something big must follow.",
+   "how": "State the rule as cause, comma, result. In Hindi use जो or जिस. The first part is a small action with an object. The second part is what has to happen. Say it flatly, like a fact. Do not say who used it.",
+   "not": "The rule is explained with words like policy or system and nothing to hold.",
+   "from": "pack org-story/script.md Openings: system paradox; kit hook secret_rule; kit perspective sarkari_niyam",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "sly",
+    "busy"
+   ],
+   "p": {
+    "first": "rule",
+    "words": [
+     11,
+     19
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "Mail ten labels from a frozen dinner, and the company has to send a thousand air miles.",
+      "bad": "A food company once ran a generous frequent flyer promotion.",
+      "why": "labels in, miles out"
+     },
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "Let the big prize go unwon, and the money rolls down to the small winners.",
+      "bad": "This lottery had a strange rule that few people understood.",
+      "why": "the rule itself hooks"
+     },
+     {
+      "src": "examples/en.json one-olive",
+      "good": "Add one more thing to an airline salad, and the price of the salad climbs.",
+      "bad": "Airlines have complicated ways of pricing their meals.",
+      "why": "a rule we can plate"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "जो भी ठंडे खाने के दस लेबल भेजे, उसे कंपनी हज़ार हवाई मील देगी।",
+      "bad": "एक कंपनी का ऑफ़र काफ़ी दिलदार था।",
+      "why": "छोटा काम, बड़ा इनाम"
+     },
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "जिस हफ़्ते बड़ा इनाम कोई न जीते, उस हफ़्ते पैसा छोटे विजेताओं में बह जाता है।",
+      "bad": "इस लॉटरी का नियम बड़ा अजीब था।",
+      "why": "नियम ही कहानी खोलता है"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "इस मोहल्ले में जिसका भी दूध पहले फटे, सबकी चाय उसी के घर बनती है।",
+      "bad": "इस मोहल्ले की एक परंपरा है।",
+      "why": "नियम सीधा, तस्वीर साफ़"
+     }
+    ]
+   }
+  },
+  "superlative_claim": {
+   "what": "A bold claim with the most, the hardest or the weakest, attached to an everyday thing.",
+   "how": "Open with The and a most-word (Hindi: सबसे). Make a claim that sounds wrong about one plain object or person. The story must prove it true. Do not give the proof.",
+   "not": "An empty most amazing story ever, with no object in it.",
+   "from": "pack org-story/script.md Openings: contrarian claim; kit hooks myth_flip / myth_ulta",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "serious",
+    "grand",
+    "curious",
+    "playful"
+   ],
+   "p": {
+    "first": "claim",
+    "words": [
+     11,
+     19
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json potato-guards",
+      "good": "The hardest thing to sell to a hungry man was once a potato.",
+      "bad": "This is one of the most amazing food stories ever told.",
+      "why": "a claim that sounds wrong"
+     },
+     {
+      "src": "examples/en.json red-guide",
+      "good": "The most feared restaurant judge on Earth began by selling tyres.",
+      "bad": "The most famous food guide has a very surprising history.",
+      "why": "two things that do not fit"
+     },
+     {
+      "src": "examples/en.json sticky-note",
+      "good": "The most useless glue ever made had one man showing it to everyone.",
+      "bad": "The best inventions often come from the biggest mistakes.",
+      "why": "weak thing, stubborn man"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "भूखे आदमी को बेचने में सबसे मुश्किल चीज़ कभी एक आलू था।",
+      "bad": "यह खाने की सबसे अनोखी कहानी है।",
+      "why": "उल्टा लगने वाला दावा"
+     },
+     {
+      "src": "examples/hi.json red-guide",
+      "good": "दुनिया के सबसे डरावने खाना-जज ने अपनी शुरुआत टायर बेचकर की थी।",
+      "bad": "इस मशहूर किताब का इतिहास बड़ा रोचक है।",
+      "why": "दो बेमेल चीज़ें"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "पूरे बाज़ार की सबसे महँगी चीज़ वह खाली कुर्सी थी, जिस पर कोई नहीं बैठता।",
+      "bad": "बाज़ार में कई महँगी चीज़ें थीं।",
+      "why": "मामूली चीज़ पर बड़ा दावा"
+     }
+    ]
+   }
+  },
+  "reported_words": {
+   "what": "The first words are what someone said; then who said it, with the thing in their hand or in front of them.",
+   "how": "Start with the spoken words, then a comma, then who said them and one thing we see. Use only words your facts say were said. No quote marks and no names.",
+   "not": "Invented dialogue, or a wise moral that gives the ending away.",
+   "from": "kit hooks quote_open (en), taana_open (hi)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "funny",
+    "sly",
+    "intimate",
+    "tense"
+   ],
+   "p": {
+    "first": "quote",
+    "words": [
+     10,
+     18
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json potato-guards",
+      "good": "Food for pigs, said the starving people who would not touch a potato.",
+      "bad": "People in those days really hated eating potatoes.",
+      "why": "the insult comes first"
+     },
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "Getting ready for the end of the world, he told the staff, hugging his pudding.",
+      "bad": "He gave a funny excuse to the people at the shop.",
+      "why": "odd words, odd armful"
+     },
+     {
+      "src": "examples/en.json eiffel-tower",
+      "good": "Tell nobody about this, a man warned five scrap dealers at a grand hotel.",
+      "bad": "The swindler was careful to keep his plan a secret.",
+      "why": "a whisper we can stage"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "आलू तो सूअर खाते हैं, यह कह कर भूखे लोग मुँह फेर लेते थे।",
+      "bad": "उस ज़माने में लोग आलू पसंद नहीं करते थे।",
+      "why": "ताना पहले"
+     },
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "दुनिया ख़त्म होने वाली है, यह कह कर वह पुडिंग उठाता गया।",
+      "bad": "उसने दुकान में एक मज़ेदार बहाना बनाया।",
+      "why": "अजीब बात, भरे हुए हाथ"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "किसी को मत बताना, यह कह कर एक आदमी ने पाँच कबाड़ी बुलाए।",
+      "bad": "ठग अपनी योजना को गुप्त रखना चाहता था।",
+      "why": "फुसफुसाहट जो दिखे"
+     }
+    ]
+   }
+  },
+  "nobody_noticed": {
+   "what": "The line says that nobody at all saw something missing or wrong that is right in front of them.",
+   "how": "Start with Not one (Hindi: एक भी or किसी ने). Name who did not notice, then the thing that was wrong or missing. Show the empty spot in the picture. Do not say who took it.",
+   "not": "Saying something mysterious happened without naming the spot.",
+   "from": "pack org-story/script.md Openings: Always: frame 0 shows the object; examples mona-lisa l7, one-olive l9",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "calm",
+    "tense",
+    "sad",
+    "sly"
+   ],
+   "p": {
+    "first": "crowd",
+    "words": [
+     10,
+     18
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json one-olive",
+      "good": "Not one passenger noticed that something was missing from the salad.",
+      "bad": "An airline made a tiny change that nobody cared about.",
+      "why": "a gap we look for"
+     },
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "Not one person noticed that a museum wall stood empty all day long.",
+      "bad": "A very important painting vanished without a sound.",
+      "why": "the blank wall is the picture"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "Not one guard saw anything odd about the friendly man sharing their coffee.",
+      "bad": "The thief was very good at gaining the trust of guards.",
+      "why": "the viewer knows, they do not"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json one-olive",
+      "good": "एक भी यात्री को पता नहीं चला कि उसकी सलाद से कुछ ग़ायब है।",
+      "bad": "एयरलाइन ने एक छोटा सा बदलाव किया।",
+      "why": "कमी ढूँढने का मन करे"
+     },
+     {
+      "src": "examples/hi.json mona-lisa",
+      "good": "पूरे दिन किसी की नज़र उस ख़ाली दीवार पर नहीं पड़ी।",
+      "bad": "एक क़ीमती तस्वीर अचानक ग़ायब हो गई।",
+      "why": "ख़ाली जगह ही तस्वीर है"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "स्टेशन पर किसी ने ध्यान नहीं दिया कि बड़ी घड़ी की सुई उतर चुकी थी।",
+      "bad": "स्टेशन पर एक अनोखी चोरी हुई।",
+      "why": "भीड़ है, देखता कोई नहीं"
+     }
+    ]
+   }
+  },
+  "crowd_stares": {
+   "what": "A group of people is seen gaping at one odd sight.",
+   "how": "Start with All (Hindi: पूरा or सारे) and the watchers. Then what they do with their bodies. End on the odd thing they look at. Their reaction shows in frame 0. Do not say what it means.",
+   "not": "A crowd that is only excited or surprised, with nothing to look at.",
+   "from": "kit perspective the_witness / the_crowd (mohalla in hi)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "shock",
+    "funny",
+    "curious"
+   ],
+   "p": {
+    "first": "crowd",
+    "words": [
+     10,
+     19
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json potato-guards",
+      "good": "All the people of one village stood and stared over a fence at a sandy field.",
+      "bad": "People became very curious about what the farmer was growing.",
+      "why": "bodies and one sight"
+     },
+     {
+      "src": "examples/en.json rubber-tanks",
+      "good": "All at once two cyclists wobbled, and gaped at four men holding a tank.",
+      "bad": "Some locals saw something that they could not believe.",
+      "why": "the reaction is comedy"
+     },
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "All the rich bankers were up on a hill, and digging with their knives.",
+      "bad": "Wealthy investors were very excited about the discovery.",
+      "why": "grown men doing odd things"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "पूरा गाँव बाड़ पर झुककर एक बंजर खेत को घूर रहा था।",
+      "bad": "गाँव वालों को खेत के बारे में जिज्ञासा हुई।",
+      "why": "झुके हुए लोग, एक नज़ारा"
+     },
+     {
+      "src": "examples/en.json rubber-tanks",
+      "good": "दोनों साइकिल वाले गिरते गिरते बचे, क्योंकि चार आदमी टैंक उठाए चल रहे थे।",
+      "bad": "कुछ लोगों ने एक अविश्वसनीय चीज़ देखी।",
+      "why": "हड़बड़ाहट दिखती है"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "बाज़ार के सारे लोग एक बंद शटर को ऐसे देख रहे थे, जैसे मेला हो।",
+      "bad": "बाज़ार में उस दिन बड़ी हलचल थी।",
+      "why": "भीड़ और एक अजीब चीज़"
+     }
+    ]
+   }
+  },
+  "place_first": {
+   "what": "The line opens on an exact hidden or lonely spot, and then shows the odd thing that is there.",
+   "how": "Start with a spot, such as under, behind or on top of something small. Then a comma. Then the odd thing or act found there. Do not start with the word In, a city name or a year.",
+   "not": "A wide country or city as the place, so there is nothing to show close up.",
+   "from": "pack org-story/script.md Openings: first sentence holds a drawable object; one-spot opening",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "calm",
+    "serious",
+    "sad",
+    "intimate",
+    "tense"
+   ],
+   "p": {
+    "first": "place",
+    "words": [
+     11,
+     19
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "Under a false bottom in a trunk, the Mona Lisa lay flat in the dark.",
+      "bad": "The stolen painting was kept hidden for a very long time.",
+      "why": "we open the lid with the line"
+     },
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "Behind a bank counter, a leather bag sat locked away, and nobody was told what it held.",
+      "bad": "Two strangers arrived at a bank with a mysterious package.",
+      "why": "a spot with a secret"
+     },
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "On a lonely western hill, the richest men of a city were digging with knives.",
+      "bad": "A group of wealthy men travelled far to check a find.",
+      "why": "place, then the wrong act"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa",
+      "good": "संदूक की नकली तली के नीचे, मोना लीसा अँधेरे में पड़ी थी।",
+      "bad": "चोरी की तस्वीर को लंबे समय तक छिपाया गया।",
+      "why": "ढक्कन खुलता दिखता है"
+     },
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "पश्चिम की सुनसान पहाड़ी पर, शहर के रईस चाकू से ज़मीन खोद रहे थे।",
+      "bad": "कुछ अमीर लोग खोज देखने दूर तक गए।",
+      "why": "जगह, फिर उल्टा काम"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "रेलवे स्टेशन की बेंच के नीचे, ताला लगा एक टीन का बक्सा पड़ा था।",
+      "bad": "स्टेशन पर एक लावारिस सामान मिला।",
+      "why": "कोना तय, चीज़ साफ़"
+     }
+    ]
+   }
+  },
+  "warning_sign": {
+   "what": "The line is a warning sign to look out for: if this odd thing happens, that will follow.",
+   "how": "Start with If (Hindi: अगर). Name an odd thing a stranger or a place does, with an object. Then what it means. Say someone or a stranger, not you. The story must show that the sign is true.",
+   "not": "A vague life lesson, or a promise the story never proves.",
+   "from": "pack org-story/script.md Openings: promise to the viewer; kit hook conditional_promise / agar_aap_hook",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "serious",
+    "hopeful",
+    "sly"
+   ],
+   "p": {
+    "first": "rule",
+    "words": [
+     12,
+     20
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "If a stranger will not say what is in his bag, someone is about to lose money.",
+      "bad": "Here is how to protect yourself from clever tricksters.",
+      "why": "a sign to watch for"
+     },
+     {
+      "src": "examples/en.json eiffel-tower",
+      "good": "If a man at a grand hotel makes five dealers swear secrecy, one of them will pay.",
+      "bad": "You should always be careful when a deal sounds secret.",
+      "why": "a scene, then its price"
+     },
+     {
+      "src": "examples/en.json potato-guards",
+      "good": "If a field is guarded all day, the neighbours will want to know what grows there.",
+      "bad": "People are always curious about things that are hidden.",
+      "why": "sign, then what follows"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "अगर कोई अजनबी अपना थैला खोलने से मना करे, तो किसी का पैसा डूबने वाला है।",
+      "bad": "ठगों से बचने के कुछ तरीके जान लीजिए।",
+      "why": "पहचानने लायक निशानी"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "अगर होटल में कोई आदमी पाँच कबाड़ियों से चुप रहने को कहे, तो किसी की जेब कटने वाली है।",
+      "bad": "गुप्त सौदों से हमेशा सावधान रहें।",
+      "why": "दृश्य, फिर चेतावनी"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "अगर दूधवाला बिना आवाज़ दिए गली से निकल जाए, तो डिब्बे में कुछ गड़बड़ है।",
+      "bad": "कुछ लोग बड़े चालाक होते हैं।",
+      "why": "रोज़ की चीज़, अजीब इशारा"
+     }
+    ]
+   }
+  },
+  "looks_then_not": {
+   "what": "One sentence shows a normal thing; the next one breaks it.",
+   "how": "Write two short sentences. First: it looked like a normal or a mighty thing. Second starts with Then or But (Hindi: फिर or बस) and shows the one odd thing that happens to it. Keep the reason for later.",
+   "not": "The second sentence only says that it was not what it seemed.",
+   "from": "kit hook impossible_object; examples rubber-tanks l1 and l5",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "playful",
+    "shock",
+    "funny",
+    "curious"
+   ],
+   "p": {
+    "first": "object",
+    "words": [
+     13,
+     20
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json rubber-tanks",
+      "good": "It looked like a real tank from the sky. Then four men picked it up.",
+      "bad": "The army had a secret that fooled even the best eyes.",
+      "why": "seen, then broken"
+     },
+     {
+      "src": "examples/en.json one-olive",
+      "good": "It looked like any salad on a plane. But one thing on it was about to vanish.",
+      "bad": "A simple meal hid a surprising business secret.",
+      "why": "normal, then a gap"
+     },
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "It looked like a plain frozen dinner. Then he read the small print on the box.",
+      "bad": "Something very ordinary turned out to be special.",
+      "why": "dull box, sharp turn"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/en.json rubber-tanks",
+      "good": "ऊपर से वह असली टैंक लगता था। फिर चार आदमियों ने उसे गोद में उठा लिया।",
+      "bad": "फ़ौज के पास एक गुप्त चाल थी।",
+      "why": "पहले भरोसा, फिर झटका"
+     },
+     {
+      "src": "examples/hi.json one-olive",
+      "good": "वह जहाज़ में परोसा गया आम सलाद था। बस उसकी एक चीज़ ग़ायब होने वाली थी।",
+      "bad": "साधारण खाने में एक बड़ा राज़ छिपा था।",
+      "why": "आम थाली, एक कमी"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "वह पानी का एक साधारण घड़ा दिखता था। फिर उसके अंदर से घंटी बजने लगी।",
+      "bad": "घड़े में कुछ ख़ास बात थी।",
+      "why": "घड़ा देखो, आवाज़ सुनो"
+     }
+    ]
+   }
+  },
+  "the_one_who": {
+   "what": "One person is named by a trusted or humble deed, and turns out to be the one doing something that clashes.",
+   "how": "Start with The man who, The clerk who or the like (Hindi: जिस or जो). Say the trusted or humble thing they did. Then say the same person was the one who (Hindi: वही) does the clashing thing. No names.",
+   "not": "Two facts about the same person that do not clash.",
+   "from": "pack org-story/script.md Openings: role + odd act; kit perspective the_insider",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "sly",
+    "serious",
+    "intimate",
+    "hopeful",
+    "sad"
+   ],
+   "p": {
+    "first": "person",
+    "words": [
+     13,
+     20
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "The man who built the cases for the paintings was the one who hid in the dark all night.",
+      "bad": "A worker at the museum used his knowledge to commit a theft.",
+      "why": "trusted job, hidden man"
+     },
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "The clerk who had to lock the bag away was the first one who looked inside.",
+      "bad": "A bank worker became curious about a strange deposit.",
+      "why": "his duty, then his peek"
+     },
+     {
+      "src": "examples/en.json sticky-note",
+      "good": "The chemist who made the weakest glue was the one who would not stop showing it.",
+      "bad": "A scientist refused to give up on his failed experiment.",
+      "why": "failure carried proudly"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa",
+      "good": "जिस आदमी ने तस्वीरों के काँच के डिब्बे बनाए थे, वही रात भर कोठरी में छिपा रहा।",
+      "bad": "म्यूज़ियम के एक कर्मचारी ने अपनी जानकारी का फ़ायदा उठाया।",
+      "why": "भरोसे वाला आदमी छिपा है"
+     },
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "जो क्लर्क थैला तिजोरी में रखने गया था, उसी ने पहले अंदर झाँका।",
+      "bad": "बैंक के एक कर्मचारी को जिज्ञासा हुई।",
+      "why": "ड्यूटी, फिर ताक-झाँक"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "जो आदमी पूरे मोहल्ले के ताले बनाता था, आज अपने ही दरवाज़े के बाहर बैठा था।",
+      "bad": "एक तालेवाले के साथ अजीब घटना हुई।",
+      "why": "हुनर और हालत टकराते हैं"
+     }
+    ]
+   }
+  },
+  "caught_midway": {
+   "what": "The film opens in the middle of an action: the first word is the doing, and the person comes after.",
+   "how": "Start with an -ing action on an object (Hindi: करते करते or उठाए). Then a comma. Then who is doing it and the second surprising thing that happens in the same moment. Frame 0 is already moving.",
+   "not": "A calm setup before the action, or an -ing word about a feeling.",
+   "from": "pack org-story/script.md Openings: crime in progress; opening in the middle of the act",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "busy",
+    "funny",
+    "playful"
+   ],
+   "p": {
+    "first": "object",
+    "words": [
+     11,
+     19
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json rubber-tanks",
+      "good": "Carrying a tank across a road, four soldiers nearly caused a bicycle crash.",
+      "bad": "Some soldiers were doing something that looked impossible.",
+      "why": "we arrive mid-step"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "Sharing coffee with the guards, a friendly trader filmed their vault with a pen.",
+      "bad": "A thief spent a long time preparing for the robbery.",
+      "why": "friendly act, secret act"
+     },
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "Creeping down the back stairs, a handyman held something flat under his smock.",
+      "bad": "Early one morning, a man quietly left the museum.",
+      "why": "movement and a shape"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/en.json rubber-tanks",
+      "good": "टैंक उठाकर सड़क पार करते हुए, चार सिपाहियों ने साइकिल वालों के होश उड़ा दिए।",
+      "bad": "कुछ सिपाही एक अजीब काम कर रहे थे।",
+      "why": "चलती हरकत से शुरू"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "पहरेदारों के साथ कॉफ़ी पीते पीते, एक व्यापारी कलम से तिजोरी की फ़िल्म बना रहा था।",
+      "bad": "चोर ने चोरी की लंबी तैयारी की।",
+      "why": "ऊपर दोस्ती, नीचे चाल"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "सब्ज़ी तौलते तौलते, दुकानदार ने बाट के नीचे से एक सिक्का निकाला।",
+      "bad": "दुकानदार की एक पुरानी आदत थी।",
+      "why": "हाथ चलते दिखते हैं"
+     }
+    ]
+   }
+  },
+  "sum_paid": {
+   "what": "The line opens on a sum of money and shows the strange thing it went for.",
+   "how": "Start with For and the sum, written as words (Hindi: sum, then में जो मिला). Then what was got for it, something we can see and would not expect. Use only a sum from your facts.",
+   "not": "A sum with nothing bought, or the final profit given away at once.",
+   "from": "kit hook result_first; kit perspective follow_the_money / bahi_khata",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "shock",
+    "grand",
+    "sad",
+    "busy"
+   ],
+   "p": {
+    "first": "money",
+    "words": [
+     10,
+     17
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "For half a million dollars, some rich men got one lonely hill.",
+      "bad": "Investors lost a huge sum in a famous fraud.",
+      "why": "money against a bare hill"
+     },
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "For two thousand dollars, he got a kitchen table buried in lottery paper.",
+      "bad": "A man spent a lot of money on the lottery to test it.",
+      "why": "the sum is visible paper"
+     },
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "For three thousand dollars, one man got more pudding than his house could hold.",
+      "bad": "An engineer paid a fair amount for his clever plan.",
+      "why": "money turns into a pile"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "तीन हज़ार डॉलर में जो मिला, वह पुडिंग का पूरा पहाड़ था।",
+      "bad": "एक इंजीनियर ने अपनी योजना में अच्छा पैसा लगाया।",
+      "why": "पैसा ढेर बन गया"
+     },
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "दो हज़ार डॉलर में जो मिला, वह टिकटों से ढकी रसोई की मेज़ थी।",
+      "bad": "एक आदमी ने लॉटरी पर काफ़ी पैसा ख़र्च किया।",
+      "why": "रक़म काग़ज़ बनकर दिखी"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "पाँच सौ रुपये में जो हाथ आया, वह एक बंद पुरानी घड़ी थी।",
+      "bad": "उसने कबाड़ी से सस्ते में कुछ ख़रीदा।",
+      "why": "दाम साफ़, चीज़ अजीब"
+     }
+    ]
+   }
+  }
+ }
+}

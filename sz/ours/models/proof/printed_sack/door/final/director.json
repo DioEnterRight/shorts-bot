@@ -1,0 +1,65 @@
+{
+ "id": "printed_sack",
+ "stage": "final",
+ "module_sha": "5d162353ff102c56",
+ "film_sha": "bae1e91a7a3a24c0",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "5d162353ff102c56+bae1e91a7a3a24c0+final",
+  "sight": "4448",
+  "verdict": "pass",
+  "answers": {
+   "1": "There is no door. The one moving part is the paper label. At 2.0-3.0 s its lower-right corner lifts and folds back about the corner, so it turns and does not slide, shrink or vanish. After that the whole label sits lower, a slide of about 2.8 cm that matches the packet. At 4.28 s it lies flat again with its corners slightly curled.",
+   "2": "This model has no inside. It is a stuffed, printed cloth sack, closed, with a twisted cord seam at one end. What is under the peeled corner is the label's own back, a grey-blue sheet. Under the lifted flap the printed cloth shows through its print, with the flowers visible. That is correct for a stuck-on label.",
+   "3": "No hole, tear or see-through wall. The label does not pass through the cloth. The label's flat back lies on the cloth where it has left it. The sack's lower seam is a dark blue wavy hem on all views, with no gap.",
+   "4": "Yes. At t02.72 the peeled corner is large, in focus and fully lit, and the label text is readable. Camera motion blur on the grass is only a background effect.",
+   "5": "The motion pair (rest left, end of travel right) is right for a soaked paper label. The label sits lower and slightly rotated, and its rounded corner is a little lifted. That is plausible for the real type. The 0.028 m travel is assumed (A), and is acceptable.",
+   "6": "No hole, no floating part and no part passing through another. The label lies on the cloth and the cord seam sits on the end seam. The only thing that reads as floating is the sack in the demo grass scene (see findings).",
+   "7": "Ours is as well made as the PACK money_bag. The cloth weave, the soft stuffed bulges, the printed flowers, the label's crisp type and its border are good, and the cloth shading is more convincing than the pack's. Nothing is clearly worse. The sack's lower-edge hem and the label's back are plainer than the rest, but that is minor."
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t02.72.jpg",
+    "where": "2.7 s, the peeled flap on the label's lower right",
+    "what": "The back of the lifted label is a cold blue-grey with dark stripes, like metal foil or a mirror. A wet paper back would be pale paper, the same warm cream as the label front.",
+    "viewer": "The flap looks like foil or a foreign object instead of paper.",
+    "fix": "Tint the label's back to a warm off-white paper with a faint print show-through, and drop the blue-grey stripes."
+   },
+   {
+    "about": "light",
+    "severity": "note",
+    "file": "strip1.jpg",
+    "where": "0.0-2.0 s, under the sack in the grass scene",
+    "what": "There is no contact shadow under the sack on the demo grass, so it looks as if it hovers a little. The side_by_side floor render has a proper shadow.",
+    "viewer": "The sack seems to float above the grass.",
+    "fix": "Add a contact shadow or sink the sack's base slightly into the grass in the demo."
+   }
+  ],
+  "right": [
+   "The label's lift and slide read clearly as a soaked paper label peeling.",
+   "The printed flower cloth, with its weave and stuffed volume, fits the look_pack's bright toy-like world.",
+   "The label type and border (TALLGRASS FLOUR 48 LBS.) are crisp and legible.",
+   "The twisted cord seam at the end of the sack is the right sort of detail for a flour sack of that era.",
+   "The label ends flat and clean on the sack's face after its slide."
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.39.jpg",
+  "t01.17.jpg",
+  "t01.94.jpg",
+  "t02.72.jpg",
+  "t03.50.jpg",
+  "t04.28.jpg",
+  "t05.06.jpg",
+  "t05.83.jpg",
+  "t06.61.jpg",
+  "side_by_side.jpg"
+ ]
+}

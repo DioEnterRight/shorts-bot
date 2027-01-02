@@ -1,0 +1,102 @@
+{
+ "who": "collegian",
+ "prop": "himachali_cap",
+ "sha": "d00a0c6afd9e0bc9",
+ "times": [
+  1.1,
+  2.1,
+  3.1,
+  3.7
+ ],
+ "page": "episodes/ex-cast-grip",
+ "q": "s=.25&who=collegian&prop=himachali_cap",
+ "part": "handle",
+ "plant": null,
+ "grips": [
+  {
+   "t": 1.1,
+   "who": "collegian",
+   "hand": "R",
+   "part": "himachali cap handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 22.5,
+   "body_mm": 55,
+   "thick_mm": 61.2,
+   "wrap_deg": 316.6,
+   "axis_deg": 11.7,
+   "wrist_deg": 7.8,
+   "along": 0.16,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.282,
+    0.583
+   ]
+  },
+  {
+   "t": 2.1,
+   "who": "collegian",
+   "hand": "R",
+   "part": "himachali cap handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 22.7,
+   "body_mm": 55,
+   "thick_mm": 61,
+   "wrap_deg": 317.7,
+   "axis_deg": 10,
+   "wrist_deg": 29.3,
+   "along": 0.16,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.399,
+    0.567
+   ]
+  },
+  {
+   "t": 3.1,
+   "who": "collegian",
+   "hand": "R",
+   "part": "himachali cap handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 22.4,
+   "body_mm": 54.6,
+   "thick_mm": 61.1,
+   "wrap_deg": 316.8,
+   "axis_deg": 10.7,
+   "wrist_deg": 29.3,
+   "along": 0.17,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.731,
+    0.563
+   ]
+  },
+  {
+   "t": 3.7,
+   "who": "collegian",
+   "hand": "R",
+   "part": "himachali cap handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 22.5,
+   "body_mm": 54.8,
+   "thick_mm": 61.2,
+   "wrap_deg": 316.6,
+   "axis_deg": 11.4,
+   "wrist_deg": 24.7,
+   "along": 0.16,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.736,
+    0.57
+   ]
+  }
+ ],
+ "missing": []
+}

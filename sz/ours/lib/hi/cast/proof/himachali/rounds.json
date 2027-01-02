@@ -1,0 +1,43 @@
+{
+ "rounds": [
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The back of the head shows a skin-coloured lower half under a scalloped hair edge. It reads as a wig or bowl cut on a bald head, and it does not match the pack, whose characters have full hair or a hair-coloured back of head."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "8257f7bed72df3ef",
+   "director_round": 1
+  },
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "13e0896a6b294061",
+   "director_round": 2
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "1b04dd17abdc0c84",
+   "director_round": 1
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "1b04dd17abdc0c84",
+   "director_round": 1
+  }
+ ]
+}

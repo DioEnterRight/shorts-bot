@@ -1,0 +1,98 @@
+{
+ "id": "crush_depot",
+ "stage": "final",
+ "module_sha": "10cff9f555546dd3",
+ "film_sha": "d098f8bfa706f100",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "10cff9f555546dd3+d098f8bfa706f100+final",
+  "sight": "7044",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. Every hinged part turns about its hinge edge: the waiting-room, office and baggage-room doors (strip1 t02.5, t10.5-11.5; strip2 t21.5) and the stove door. The ticket shutter, freight door and the three window sashes slide along their guides (strip1 t00-02, t17-17.5; strip2 t23-25), as on a double-hung window. Nothing shrinks or vanishes. The telegraph key moves so little (3 deg) that its rest and pressed cells look the same.",
+   "2": "Yes. Waiting room: stove with pipe on an iron pan, slatted bench, wainscot, timetable, window. Office: counter with books on a lower shelf, a table with the telegraph key and its wire, a wall lamp, a train board, a pigeonhole rack. Freight and baggage room: board-lined walls, an open shelf rack, a wall lamp, a picketed corner with a small barred window and a Z-braced door. Each has its own shape at a different depth. Opened, the stove shows a red grate, a small interior but a real one.",
+   "3": "No hole or tear in a solid part. The see-through slats of the picketed baggage corner (strip2 t20.5-22, t27-28) and the open sash openings are the real design: the background shows through, the edges are clean, and the picket corner is in the Berg/NPS facts. No part passes through another in the strips.",
+   "4": "Yes. Every opening is lit by warm window light or the wall lamps and is in focus. The ticket window is the weakest: it opens onto a flat cream panel with no visible depth (see the note).",
+   "5": "No pair is wrong. The ticket shutter slides up, the freight door slides sideways, and the sashes slide up, as on the real type. The doors, the stove door and the key swing or push as expected. The key's travel is barely visible, and the pair also shows its green wire standing straight up.",
+   "6": "No hole, missing face, flat stand-in or floating part found. The ticket window's cream back (strip1 t01.0-01.5) could be read as a flat picture, but it fits as an office back wall and is clean. It is a note, not a blocker.",
+   "7": "Ours is a different type, so I did not compare type or colour. The shapes are clean and the materials (board-and-batten, wainscot, plank floor, shingles) read well. It looks plainer than the PACK models. The stove and bench are low-detail, the plaster walls are flat with no bevels or wear, and the exterior has little trim beyond the brackets. These are weaker, not wrong."
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "motion_pairs.jpg / strip1.jpg",
+    "where": "ticket shutter, end of travel (strip1 t01.00-t01.50)",
+    "what": "With the shutter up, the opening shows a flat cream panel with no depth, and the grille bars shrink to a short fringe under the arch. There is no counter, desk or office interior behind it.",
+    "viewer": "The window looks like a painted cream board, not an opening into the office.",
+    "fix": "Put a visible office interior behind the wicket: a shelf, a clerk's desk, or a darker, lit back wall with depth."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "motion_pairs.jpg",
+    "where": "telegraph key cell",
+    "what": "The 3 deg key push is almost invisible between rest and moved.",
+    "viewer": "The cell reads as a duplicate: nothing seems to move.",
+    "fix": "Optionally show a bigger lever dip or press the key from a lower angle."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "strip1.jpg",
+    "where": "t03.00-t04.50 and t13.00-t15.00",
+    "what": "A thin wire hangs straight down from the ceiling to the key, and another thin line rises from the stove pipe. The facts do not source either. A real wire would come in from an insulator on the wall or window.",
+    "viewer": "It looks like a string hanging in the air.",
+    "fix": "Route the wire from a wall or window insulator, not straight from the ceiling."
+   },
+   {
+    "about": "other",
+    "severity": "note",
+    "file": "side_by_side.jpg",
+    "where": "OURS cells",
+    "what": "Stove, bench and walls are less detailed than the PACK models: no bevels, little wear, flat plaster.",
+    "viewer": "It reads clean but a little plain.",
+    "fix": "Add small detail: stove rivets and ring, bench wear, plaster or board edges."
+   }
+  ],
+  "right": [
+   "The doors and the freight barn door move correctly about their hinges and hangers and show real, furnished interiors.",
+   "The era and region read as a 1890s Kansas depot: board-and-batten, wainscot, a pot-bellied stove, a train board, a timetable, a ticket window, a picketed baggage corner.",
+   "The double-hung sashes slide cleanly and show the outdoor sky and fence.",
+   "The warm sunset lighting matches the house look, and the openings are lit and in focus.",
+   "The picketed baggage corner is a clean, deliberate see-through design with no gaps in solid parts."
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.59.jpg",
+  "t01.77.jpg",
+  "t02.96.jpg",
+  "t04.14.jpg",
+  "t05.33.jpg",
+  "t06.51.jpg",
+  "t07.69.jpg",
+  "t08.88.jpg",
+  "t10.06.jpg",
+  "t11.24.jpg",
+  "t12.42.jpg",
+  "t13.61.jpg",
+  "t14.79.jpg",
+  "t15.97.jpg",
+  "t17.16.jpg",
+  "t18.34.jpg",
+  "t19.52.jpg",
+  "t20.71.jpg",
+  "t21.89.jpg",
+  "t23.07.jpg",
+  "t24.26.jpg",
+  "t25.44.jpg",
+  "t26.62.jpg",
+  "t27.81.jpg",
+  "side_by_side.jpg"
+ ]
+}

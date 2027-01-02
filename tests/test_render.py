@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -64,6 +65,59 @@ def test_qc_rejects_wrong_format(tmp_path):
     assert "1080x1920" in str(e.value) and "frame rate" in str(e.value)
 
 
+SAME = "fps=30,scale=1080:1920,setsar=1,format=yuv420p"
+
+
+def filler(preview, a: int, b: int, out) -> None:
+    """Frames a to b of the film from the small preview, which has fewer pictures a second: first the film's 30, then the cut."""
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(preview), "-vf", f"{SAME},trim=start_frame={a}:end_frame={b + 1},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=2,trim=end_frame={b + 1 - a}", "-c:v", "libx264",
+                    "-crf", "16", "-an", str(out)], check=True)
+
+
+def joined(files: list, out) -> None:
+    """The parts behind each other by their pictures, whatever time base each file has."""
+    cut = ";".join(f"[{i}:v]{SAME},setpts=PTS-STARTPTS[v{i}]" for i in range(len(files))) + ";" + "".join(f"[v{i}]" for i in range(len(files))) + f"concat=n={len(files)}:v=1:a=0[v]"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *[x for f in files for x in ("-i", str(f))], "-filter_complex", cut, "-map", "[v]", "-c:v", "libx264", "-crf", "16", "-r", "30", str(out)], check=True)
+
+
+def test_the_parts_of_the_slow_test_make_a_film_of_the_right_length(tmp_path):
+    """The first try on GitHub gave 10 and 105 seconds for a film of 60: the preview has another picture rate than the film."""
+    src = lambda rate, sec, name, size: subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"testsrc=r={rate}:d={sec}:s={size}", "-pix_fmt", "yuv420p", str(tmp_path / name)], check=True) and tmp_path / name
+    preview, real = src(10, 6, "preview.mp4", "108x192"), src(30, 2, "real.mp4", "1080x1920")
+    filler(preview, 0, 59, tmp_path / "a.mp4")
+    filler(preview, 120, 179, tmp_path / "c.mp4")
+    joined([tmp_path / "a.mp4", real, tmp_path / "c.mp4"], tmp_path / "out.mp4")
+    got = subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v", "-show_entries", "stream=nb_read_frames", "-of", "csv=p=0", str(tmp_path / "out.mp4")], capture_output=True, text=True, check=True)
+    assert int(got.stdout.strip().strip(",")) == 180
+
+
+
+def in_parts(monkeypatch, tmp_path, parts: int = 6):
+    """The final picture in parts, each inside the film's own drawing limit (one machine without a card needs longer than an hour for the whole; the daily films use the render farm).
+    SLOW_PART=2/6 in the environment: this machine draws only part 2 in full quality and fills the rest from the small preview, so six machines prove the whole film side by side."""
+    import os
+
+    from pipeline import farm
+
+    mine = int(os.environ["SLOW_PART"].split("/")[0]) if os.environ.get("SLOW_PART") else None
+    whole = studio.render_any
+
+    def draw(cfg, vid, vdir, comp, out, timeout, preview=None):
+        if comp != "Video":
+            return whole(cfg, vid, vdir, comp, out, timeout, preview=preview)
+        files = []
+        for k, (a, b) in enumerate(farm.split(farm.total_frames(vdir), parts), 1):
+            f = tmp_path / f"part{k}.mp4"
+            if mine in (None, k):
+                studio.render(vid, comp, f, timeout, frames=(a, b))
+            else:
+                filler(preview, a, b, f)
+            files.append(f)
+        joined(files, out)
+        return Path(out)
+    monkeypatch.setattr(studio, "render_any", draw)
+
+
 @pytest.mark.slow
 @pytest.mark.skipif(not models_present(), reason="Kokoro model not downloaded (python -m pipeline.fetch_models)")
 @pytest.mark.skipif(not (studio.CODE / "node_modules" / "remotion").exists(), reason="run npm ci in the kit's code/ first")
@@ -71,6 +125,7 @@ def test_offline_end_to_end(tmp_state, monkeypatch, tmp_path):
     from pipeline import produce
 
     monkeypatch.setattr(produce, "OUT", tmp_path / "out")
+    in_parts(monkeypatch, tmp_path)
     cfg = produce.load_config()
     work, meta, _script, _ = produce.produce_one(cfg, {"videos": []}, {"allocation": {}}, test=True, language="en", theme="story")
     final = work / "final.mp4"

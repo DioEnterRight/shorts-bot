@@ -1,0 +1,50 @@
+{
+ "id": "ward_tray",
+ "module_sha": "48107097f5e0f6e9",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "48107097f5e0f6e9",
+  "sight": "3120",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as a stainless rectangular instrument tray with a raised rim and rounded corners. On it are a kidney dish with cotton swabs, a 10 ml glass syringe with a blue plunger, artery forceps, and two brown bottles labelled 'District Hospital, Tincture Iodine I.P. 2% w/v' and 'Gentian Violet'. A bottle cap lies beside its bottle. Nothing belongs to another type, era or region. The I.P. label, the iodine and gentian violet, the glass syringe and the plain steel fit an Indian government ward from 1970 to today. The only unsourced details are the label text and colours, which the facts mark as our own.",
+   "2": "Nothing floats, clips, tears or has a hole. At t0.00 the bottles, dish, syringe and forceps all sit on the tray floor with contact shadows, and the cap rests flat beside its bottle (t2.00). The only see-through gaps are the forceps' finger rings and the open bottle mouth. Both are real open parts of the design, with clean edges and the tray floor visible through them. The faint embossed rectangle inside the tray floor and the smudgy staining are surface detail, not a seam.",
+   "3": "Size is right. The tray is about 0.36 x 0.26 m, and the 10 ml syringe, the 15 cm forceps and the 6.5 cm bottles are in proportion to it and to the table planks. Nothing is held and no figure stands beside it.",
+   "4": "Yes. It has clean PBR metal, soft bevelled rims that catch the warm light, readable silhouettes, and the same warm graded lighting as the look_pack frames. The tray is not a stack of raw primitives.",
+   "5": "Ours looks at least as well made as the PACK coffee pot, with bevelled rims, graduation marks on the syringe and label text on the bottles. Nothing is clearly worse. At t1.00 the steel reads slightly brown and pewter-like, and the tray floor looks smudgy and murky. That is taste, not a fault."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t0.00-t2.00",
+    "what": "The tray steel reads warm and pewter-brown with murky smudges, less bright than typical stainless. This is the aging layer plus the warm light.",
+    "fix": "Optional: a slightly cooler, brighter steel tint."
+   },
+   {
+    "severity": "note",
+    "time": "t1.00",
+    "what": "The forceps jaws are thin and tweezer-like at phone size.",
+    "fix": "Optional: thicken the jaws a little."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "Label text and bottle colours are our own, not sourced.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

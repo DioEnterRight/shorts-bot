@@ -1,0 +1,70 @@
+{
+ "id": "us_neighbor",
+ "stage": "rough",
+ "round": 5,
+ "sha": "1ac4340bea15b7c3",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "11291ed42cc821f7",
+  "sight": "8110",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "She is the same cast as the pack figures. The head is a round white ball with the same thick ink outline. The limbs are thin sticks, the colour areas are flat with soft shading, the mitten hands have navy cuffs, and the shoes are the same chunky boots. Her sleeves are drawn as a thin dark-red stick line like the pack girl's arms. Her bob puffs match the pack's hair shapes. Nothing clashes.",
+   "2": "Yes. The front shows a coral coat with a double row of navy buttons, a navy belt, a cream collar, a navy hat with a cream band and a waved blond bob on both sides. The side shows the same coat, the belt, the dark-red sleeve and the cream collar wedge. The back shows the blond bob with strand lines, the coral coat and the navy belt. At the back the cream collar is not clearly separate from the pale neck, so 'collar all round' reads only on the front and three-quarter views. I could not zoom in to be sure.",
+   "3": "No. The hat sits on the head in every view. The hair puffs stay attached to both sides of the head from front to back. The collar ends above the shoulders with no tear. No part of the costume crosses the outline, and nothing jumps between views.",
+   "4": "Yes. She is an ordinary, well-dressed small-town woman of 1938 in a coat, bob and small hat. She has no lettering, brand, emblem or caricature.",
+   "5": "Yes. In all eight phases the feet are planted on the ground line and the knees bend forward. The coat, belt, buttons, collar and hat stay on the body in every phase. In the walk frames with the arm swung forward, the dark-red sleeve line and navy cuff stay joined to the shoulder."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "back view",
+    "what": "The cream collar is hard to tell from the pale neck at the back. It is clear at the front and in three-quarter view.",
+    "fix": "Optional: make the back collar edge slightly wider or add a thin outline so 'all round' reads from behind."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "4b85572488e5a3cd",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "36c3f5204e161cf9",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 3,
+   "sha": "927f698a9b834187",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 4,
+   "sha": "e9d796ca1bc80d87",
+   "verdict": "fix",
+   "fixes": [
+    "Diagonal strap or seam line across the torso",
+    "Cream collar missing at the back and almost gone at the side",
+    "The facts say 'a wide cream collar all round', but the back views show no cream collar. The hair meets bare coral coat, with at most a thin pale sliver. In the side view the collar is also almost gone",
+    "A long diagonal line runs from the neck across the coat to the hip in the 3/4, side and back-3/4 views and in walk frames 2-4 (top row). It reads as a bag strap with no bag, or a stray seam crossing t"
+   ]
+  }
+ ]
+}

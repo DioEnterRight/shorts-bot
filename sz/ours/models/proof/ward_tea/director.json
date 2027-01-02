@@ -1,0 +1,44 @@
+{
+ "id": "ward_tea",
+ "module_sha": "072e4c6953cb7937",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "072e4c6953cb7937",
+  "sight": "4839",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as an Indian cutting-chai tumbler. It is a small, slightly tapered clear glass with about twelve vertical flutes on the lower body, a thick base and a rolled rim. It holds milky brown tea with foam bubbles. I see nothing from another type, era or region. There is no handle, no saucer, no cup or mug shape and no steam-era or Western feature. The wooden table and green plank wall fit a ward or tea stall.",
+   "2": "No floating part, no pass-through, no hole and no tear. The glass is meant to be see-through: the background shows through the clear wall, the rim is clean, and the base is thick and solid. In t0.00 the tea looks narrower than the glass and leaves a visible gap at each side. This comes from the camera's perspective and the glass's taper. In t2.00 the tea meets the wall, so it is not a fault. I see faint ghost lines and refraction streaks near the base in t0.00 (lower right). They read as glass refraction, so this is a note only.",
+   "3": "The proportions fit the facts. The glass is about 0.055 x 0.085 m, drawn at 0.06 x 0.09 m. The height-to-width ratio looks right for a cutting-chai glass, and the tea level is plausible. No figure stands beside it. It is shown as a hero close-up, which is fine.",
+   "4": "Yes. It has clean PBR glass with soft bevelled rim highlights, a warm sun-lit glow, and readable flutes. The tea has a meniscus, foam bubbles, ripples and a splash crown with droplets. It is not a stack of raw primitives. The warm, saturated light matches the look_pack's sunset and golden palette.",
+   "5": "Ours looks at least as well made as the PACK coffee pot. The materials, the interior (tea, foam and ripples seen through the glass) and the rim bevels are richer. Nothing is clearly worse. The glass is more realistic and less toy-like than the pack's flat-shaded pot, but the clear wall and warm light still sit in the same world."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The tea surface looks narrower than the glass at the rim, with a small gap to the wall and an empty upper third. It could read as the tea floating inside the glass.",
+    "fix": "Optional: raise the fill a little and make the tea fit the inner wall more tightly. This is [A] and not sourced."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00 base",
+    "what": "Faint ghost lines and wavy refraction at the base edge.",
+    "fix": "Optional polish only."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

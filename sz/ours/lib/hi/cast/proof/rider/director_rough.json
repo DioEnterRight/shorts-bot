@@ -1,0 +1,59 @@
+{
+ "id": "rider",
+ "stage": "rough",
+ "round": 2,
+ "sha": "ad93898b18c4858b",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "4f2e2525a7fb4655",
+  "sight": "9710",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, he is the same cast as the pack characters. He has the same ball head, thick ink outline, thin stick arms and legs, flat colour areas, mitten fists with cuffs, and small boots. Differences are all as the facts intend: wheat skin with cheek blush and stubble where the pack heads are white, a helmet wider than the pack's caps, and a big bag that no pack character has. The lacing on the shoes is the same.",
+   "2": "Yes, from all three views. The front shows the graphite helmet with the pale-blue visor pushed up, the blue windcheater with one white stripe, a front zip, two dark bag straps, dark jeans and dark shoes, and a square bag edge behind each shoulder. The side shows the bag as a box on his back and the strap over his chest. The back shows the square bag with a flap and handle panel, and the helmet. Nothing is missing. He reads as a parcel rider.",
+   "3": "No tears or floating parts in any view. The bag, straps and helmet stay attached in the front, 3/4, side, back and walk views. In the walk strip the far hand sits low and half-hidden behind the hip in top-row frames 1 and 3. That is the normal puppet far arm, not a fault. Nothing jumps between the views.",
+   "4": "Yes. He is an ordinary young delivery rider with a relaxed face and no caricature or deity look. There is no brand, no lettering and no company colours. The reflective stripe is plain white.",
+   "5": "Yes. The feet are planted in all eight phases, with boots flat or lifting in a normal stride. The legs bend as stick curves toward the front, and the legs cross in the passing phases. The jacket, bag, straps and helmet stay on the body throughout. In bottom-row frames 1 and 4 a fist overlaps the thigh, which is only a pose note."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "views, faces, walk",
+    "what": "A thin headset boom runs from the helmet to the chin. The facts do not name it.",
+    "fix": "Keep it or drop it. It is unsourced, so it is not required."
+   },
+   {
+    "severity": "note",
+    "time": "back view",
+    "what": "A white stripe runs across the helmet's back. The facts give one reflective stripe, on the windcheater.",
+    "fix": "Optional: drop it so the only stripe is the one on the jacket."
+   },
+   {
+    "severity": "note",
+    "time": "walk strip, bottom row frames 1 and 4",
+    "what": "A hand rests on or crosses in front of the thigh in the near-front walk phases.",
+    "fix": "Optional: swing the hands a little further from the legs."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "00b8f326ace22d2c",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

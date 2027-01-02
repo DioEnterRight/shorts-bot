@@ -1,0 +1,62 @@
+{
+ "id": "printed_sack",
+ "stage": "rough",
+ "module_sha": "5d162353ff102c56",
+ "film_sha": "bae1e91a7a3a24c0",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "5d162353ff102c56+bae1e91a7a3a24c0+rough",
+  "sight": "3037",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. At 1.17 s the label is still flat. At 1.94 s its right corner has soaked loose and peeled back as a solid flap that stays attached to the label. By 2.72 s the paper lies back flat, and by 3.50 s it has slid down about 3 cm. It peels about a corner and slides. It does not shrink or vanish. No hand is involved, as expected.",
+   "2": "This is a closed sack, so there is no inside to show. What the peel exposes is the printed flowered cloth under the label, with the label's edge, its print and its soaked grey-blue back. That is right for a paper label. The tied twine loop at the end of the seam is visible at 0.39 s.",
+   "3": "None found. The peeled flap is a solid, clean-edged sheet that shows the cloth below it, with no hole or missing face. At 1.94 s the flap overlaps the label's own corner without poking through the cloth.",
+   "4": "Yes. The label and the peel are lit and in focus, and the peel is centred at 1.94 s. Nothing hides the opening.",
+   "5": "The pair sheet shows the label at rest and at the end of its travel, lower by about 2.8 cm, with a soft rounded corner left where it peeled. A paper label that soaks loose, peels and slides down is right for the real thing. The travel is assumed (A) and looks plausible.",
+   "6": "No hole, see-through wall, floating part or part passing through another in any frame. The sack is a closed cloth volume with a seam and twine. The only gap is the peeled flap, and it is a real part of the design.",
+   "7": "Ours looks at least as well made as PACK. It has a woven cloth texture, bevelled and puffy folds, a printed label with a paper back and a stitched seam with twine, where PACK is a cartoon bag. Nothing in ours is clearly worse."
+  },
+  "findings": [
+   {
+    "about": "light",
+    "severity": "note",
+    "file": "t00.39.jpg (also t05.06.jpg, t05.83.jpg, t06.61.jpg)",
+    "where": "whole clip, under the sack",
+    "what": "The sack has no contact shadow on the grass and looks like it hovers over the meadow. The demo stage is a bright, saturated, realistic meadow, not the soft cartoon look of the look_pack.",
+    "viewer": "The sack reads as floating, and the realistic grass is off-house-style.",
+    "fix": "In the film, place the sack on a surface with ground contact shadow. This is demo-stage only, so nothing needs changing in the model."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t00.39.jpg; side_by_side.jpg",
+    "where": "overall shape at 0.39 s and the wide view",
+    "what": "The sack is quite puffy and pillow-like, which is plausible for a full 48 lb flour sack. The peeled flap's back looks different in two renders: blue-grey with stripes at 1.94 s, plain cream-grey in side_by_side.",
+    "viewer": "Barely noticeable, and it reads as a wet paper back either way.",
+    "fix": "Optional: keep the label's back the same in every render."
+   }
+  ],
+  "right": [
+   "The label peel is a believable soak, corner lift, flatten and slide, and it stays attached",
+   "The printed cotton flower sack with the Tallgrass Flour 48 LBS label reads clearly on a phone",
+   "The cloth texture, folds and twine loop are well made, better than the pack's own bag",
+   "The label text stays legible through the whole motion"
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.39.jpg",
+  "t01.17.jpg",
+  "t01.94.jpg",
+  "t02.72.jpg",
+  "t03.50.jpg",
+  "t04.28.jpg",
+  "t05.06.jpg",
+  "t05.83.jpg",
+  "t06.61.jpg",
+  "side_by_side.jpg"
+ ]
+}

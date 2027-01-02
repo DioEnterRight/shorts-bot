@@ -1,0 +1,31 @@
+{
+ "rounds": [
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "65f82890d32de4f6",
+   "director_round": 1
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "78a0ffcfbc4febcd",
+   "director_round": 1
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "78a0ffcfbc4febcd",
+   "director_round": 1
+  }
+ ]
+}

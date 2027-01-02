@@ -1,0 +1,261 @@
+{
+ "size": [
+  8.58,
+  3.594,
+  6.54
+ ],
+ "min": [
+  -3.24,
+  -0.154,
+  -2.84
+ ],
+ "max": [
+  5.34,
+  3.44,
+  3.7
+ ],
+ "triangles": 100892,
+ "meshes": 75,
+ "names": [
+  "bed number",
+  "ceiling",
+  "ceiling beam",
+  "conduit",
+  "corridor ceiling",
+  "corridor end",
+  "corridor floor",
+  "corridor wall",
+  "curtain rail",
+  "door frame",
+  "fanlight",
+  "far wall",
+  "floor slab",
+  "health poster",
+  "left wall",
+  "mosaic floor",
+  "near wall",
+  "notice frame",
+  "paint line",
+  "right wall",
+  "silence notice",
+  "skirting",
+  "socket",
+  "switch bases",
+  "switchboard",
+  "tube",
+  "tube light",
+  "window bars",
+  "window curtains",
+  "window frames",
+  "window sills"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "window 1 leaf left",
+   "part": "window 1 leaf left",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "mosaic floor",
+    "near wall",
+    "right wall",
+    "left wall",
+    "ceiling",
+    "ceiling beam",
+    "door frame",
+    "notice frame",
+    "silence notice",
+    "skirting",
+    "paint line",
+    "window curtains"
+   ]
+  },
+  {
+   "name": "window 1 leaf right",
+   "part": "window 1 leaf right",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "mosaic floor",
+    "near wall",
+    "right wall",
+    "left wall",
+    "ceiling",
+    "ceiling beam",
+    "door frame",
+    "notice frame",
+    "silence notice",
+    "skirting",
+    "paint line",
+    "window curtains"
+   ]
+  },
+  {
+   "name": "window 2 leaf left",
+   "part": "window 2 leaf left",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "mosaic floor",
+    "near wall",
+    "right wall",
+    "left wall",
+    "ceiling",
+    "ceiling beam",
+    "door frame",
+    "notice frame",
+    "silence notice",
+    "skirting",
+    "paint line",
+    "window curtains"
+   ]
+  },
+  {
+   "name": "window 2 leaf right",
+   "part": "window 2 leaf right",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "mosaic floor",
+    "near wall",
+    "right wall",
+    "left wall",
+    "ceiling",
+    "ceiling beam",
+    "door frame",
+    "notice frame",
+    "silence notice",
+    "skirting",
+    "paint line",
+    "window curtains"
+   ]
+  },
+  {
+   "name": "ward door far leaf",
+   "part": "ward door far leaf",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "mosaic floor",
+    "left wall",
+    "far wall",
+    "near wall",
+    "ceiling",
+    "ceiling beam",
+    "notice frame",
+    "silence notice",
+    "health poster",
+    "skirting",
+    "paint line",
+    "floor slab"
+   ]
+  },
+  {
+   "name": "ward door near leaf",
+   "part": "ward door near leaf",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "mosaic floor",
+    "left wall",
+    "far wall",
+    "near wall",
+    "ceiling",
+    "ceiling beam",
+    "notice frame",
+    "silence notice",
+    "health poster",
+    "skirting",
+    "paint line",
+    "floor slab"
+   ]
+  },
+  {
+   "name": "switch 1",
+   "part": "switch 1",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     28
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "switch 2",
+   "part": "switch 2",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     28
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "switch 3",
+   "part": "switch 3",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     28
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [
+  "ward"
+ ],
+ "spec": null
+}

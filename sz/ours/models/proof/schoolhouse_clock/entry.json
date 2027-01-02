@@ -1,0 +1,33 @@
+{
+ "id": "schoolhouse_clock",
+ "what": "Long-drop octagon wall clock: oak case, hinged brass bezel, painted dial, glass door, pendulum, movement and gong (ours, real size)",
+ "module": "sz/ours/lib/en/props/schoolhouse_clock.js",
+ "episode_path": "props/schoolhouse_clock.js",
+ "demo": "m=props/schoolhouse_clock",
+ "tags": {
+  "kind": "wall clock",
+  "power": "none",
+  "era": [
+   1885,
+   1950
+  ],
+  "region": "US",
+  "scale": 1.0
+ },
+ "type": "long-drop octagon school regulator (Ansonia Regulator A type)",
+ "copy_for": "sz/ours/lib/en/props/schoolhouse_clock.js",
+ "replaces": [
+  "made/wall_clock",
+  "made/wall_clock_big"
+ ],
+ "target_m": [
+  0.4445,
+  0.813,
+  0.14
+ ],
+ "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-24",
+ "licence": "own work (Cons & Coins) on the ORG engine",
+ "proof": "sz/ours/models/proof/schoolhouse_clock/",
+ "glb": null,
+ "facts": "17.5 x 5.5 x 32 in (dealer listing on chairish.com, read as a search summary only). Painted tin dial, Roman numbers, brass bezel, glass door, brass bob, eight-day strike on a wire gong, directions label: Seth Thomas drop octagon of 1910 (delaneyantiqueclocks.com 225087). [A] inner measures, hinge sides, pendulum length, lettering, travels, end of the era."
+}

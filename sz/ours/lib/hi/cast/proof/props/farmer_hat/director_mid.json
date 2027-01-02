@@ -1,0 +1,68 @@
+{
+ "id": "farmer_hat",
+ "stage": "mid",
+ "round": 3,
+ "sha": "202c29b9bde65122",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "bab2e94c1ca1fd66",
+  "sight": "4049",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The hat reads at once as a wide woven bamboo field hat. It has a low cone crown with a small knob, a wide flat brim with a lattice weave, and a hollow underside that is visible in the rough view. In the rough views and the 12-frame mid strip I found nothing missing, floating or holed, and no part passes through another. The stand is on the crate. In g00 and g02 the posts' pins touch the brim sides, and the low edge rests on the board with two pegs showing under it. The first picture shows the same man twice, once with the hat on his head and once bare-headed with the hat held out in his hand, as the facts say.",
+   "2": "Yes. The held hat is a little over real size: about 2x his torso width in the grip crops, against about 1.7x for the worn hat in the rough view. The close high camera adds some enlargement. It looks like a big brim, not a prop that is too large.",
+   "3": "Yes. In the 12-frame strip he reaches over the crate and takes the hat by the far rim at 1.0 s. He carries it level in front of his hips at 2.4 s, with no wobble and nothing passing through his body. At 3.8 s he sets it down on the right stand, and at 4.1 s he lets go. His wrist stays at the rim the whole time, and in the last frame his hands open. The hat never passes through the crates or the posts."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.0-4.1 s",
+    "what": "The grip is at the far rim and the fist is small against the hat, with the hat's rim overlapping the bottom of the hand. It reads as a rim grip and is not a fault.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "2.4 s",
+    "what": "The hat is held almost flat-on to the high camera, so its cone profile cannot be read in the carry.",
+    "fix": "Optional: tilt it a few degrees toward the camera so the crown shows."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "mid_strip.jpg"
+ ],
+ "grips": 4,
+ "history": [
+  {
+   "round": 1,
+   "sha": "c81f7dce7c120b0f",
+   "verdict": "fix",
+   "fixes": [
+    "grip g03: a gap between the hand and the prop",
+    "Sliced or missing brim section",
+    "Hand not on the hat at touch",
+    "Hat unsupported after release",
+    "The lower-left rim of the hat is cut off in a straight line, as if sliced. This is either a missing face on the brim or the hat passing through the slab or floor plane. A viewer reads it as a torn or ",
+    "The 'touch' moment has a gap. The hand is at the hip and the hat is about 40 px away, so it touches nothing.",
+    "After the hand lets go, the hat stays tilted upright on the slab with no support. The rim hovers just above or inside the slab top and the hat does not lean on anything."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "0ca6e3360679905b",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

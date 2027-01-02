@@ -1,0 +1,40 @@
+{
+ "who": "collegian",
+ "prop": "topi_cap",
+ "prop_module": "sz/ours/props/topi_cap.js",
+ "prop_sha": "8eff9994513b3b3d",
+ "stagecheck_pass": true,
+ "stagecheck": [
+  "STAGECHECK: pass (no findings)"
+ ],
+ "grips": [
+  {
+   "file": "sz/ours/cast/proof/props/topi_cap/grips/g00_t0.90.jpg",
+   "t": 0.9,
+   "prop": "topi cap",
+   "moment": "take",
+   "hands": "collegian R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/topi_cap/grips/g01_t2.40.jpg",
+   "t": 2.4,
+   "prop": "topi cap",
+   "moment": "carry",
+   "hands": "collegian R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/topi_cap/grips/g02_t3.80.jpg",
+   "t": 3.8,
+   "prop": "topi cap",
+   "moment": "set down",
+   "hands": "collegian R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/topi_cap/grips/g03_t4.20.jpg",
+   "t": 4.2,
+   "prop": "topi cap",
+   "moment": "let go",
+   "hands": "collegian R"
+  }
+ ]
+}

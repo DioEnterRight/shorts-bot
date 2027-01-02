@@ -1,0 +1,78 @@
+{
+ "id": "auto_driver",
+ "stage": "final",
+ "round": 6,
+ "sha": "ed2daeeab4eaf811",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "c6dd3b4e20c13dcf",
+  "sight": "3482",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Ours matches the pack in line weight, outline, flat shading with ribbed texture, face charm and hand style. The face is stronger than the pack's, with heavy lids, moustache, stubble and a smirk. The one weaker spot is the back view. The hair is almost a flat black blob with a single thin highlight, where the pack's backs show a clear hair sheen. The costume is complete against the facts: khaki shirt over a red tee, a round pocket badge, a blue handkerchief, a key ring on the belt, dark jeans, black slip-ons, swept-back hair with sunglasses pushed up, and brown skin. The facts name no lettering, and none is visible.",
+   "2": "Yes. At phone size the heavy-lidded smirking face, the sunglasses on the hair and the khaki body with the blue neck scarf read at once. The red tee shows only in the front view and is hidden in the scene's 3/4 views. The keys and the badge are too small to read on the phone strip, which is acceptable for a trait prop.",
+   "3": "I see no real fault. The outline is clean, and I see no holes, flicker or wrong overlaps. In the scene frames the hand sits on the can's handle with no gap and no clipping. The feet are partly hidden behind the can and box in the first and third frames, but that reads as natural depth. One small grey patch sits at the right temple in the scene's 3/4 views. It may be a hair or ear highlight, so I list it as a note."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene frames 1 and 3",
+    "what": "A small light grey patch at the temple or sideburn in the 3/4 view. It could read as grey hair, which the facts do not name.",
+    "fix": "Optional. Darken it to match the black hair, or leave it if it is meant as an ear or hair highlight."
+   },
+   {
+    "severity": "note",
+    "time": "back view",
+    "what": "The back of the hair is a nearly flat black mass, where the pack's backs show a hair sheen.",
+    "fix": "Optional. Add a second highlight arc to the back of the hair."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "97878bb611c2f29e",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "97878bb611c2f29e",
+   "verdict": "reject",
+   "fixes": [
+    "no judge answered (Claude and the free models failed)"
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "97878bb611c2f29e",
+   "verdict": "reject",
+   "fixes": [
+    "no judge answered (Claude and the free models failed)"
+   ]
+  },
+  {
+   "round": 4,
+   "sha": "97878bb611c2f29e",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 5,
+   "sha": "ef89ae9608d3c834",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "id": "ward_tea",
+ "stage": "rough",
+ "module_sha": "072e4c6953cb7937",
+ "film_sha": "0fb2f75a49e0b268",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "072e4c6953cb7937+0fb2f75a49e0b268+rough",
+  "sight": "3749",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Not applicable. A tea glass has no door or hinged part, and the packet lists no motions. The 9 door-test stills (0.22 to 3.78 s) show only an orbiting camera on a static glass. Nothing slides, shrinks or vanishes.",
+   "2": "A tea glass is a solid vessel, so it has no inner shell to open. I looked instead at what is inside the glass. I see a thick glass base (about 9.6 mm) with a pale ring, a body of brown chai with a lit surface, a bright meniscus rim, and foam bubbles of different sizes clustered at the edge. The twelve flutes show as vertical facets through the liquid. It reads as a real volume, not a flat picture or a black hole.",
+   "3": "No hole, torn face or part passing through another. The only see-through areas are the clear glass wall above the liquid and the clear base ring. The table and the window light show through them with clean edges, as on a real tumbler. That is an open design, not a fault. The hazy double edge on the outer wall is soft refraction and reads as glass.",
+   "4": "Yes. The liquid, the foam and the flutes are lit warmly and sharp in every still. The shadow bars from the window fall across the table and the glass without hiding the glass. There are no black or blown-out areas. The small highlights at 0.22 s and 1.56 s read as glints.",
+   "5": "The motions list is empty and the glass has no moving parts, so there is no motion_pairs sheet to judge. Nothing is wrong.",
+   "6": "No hole, back of a face, flat stand-in, floating part or clipping in any still. The liquid sits inside the glass, the foam sits on the liquid, and the glass stands on the table with no gap. The 0.06 x 0.09 m size and the proportions look right for a government-ward tea glass.",
+   "7": "Ours looks at least as well made as the PACK coffee pot. The glass has a bevelled rim, glass thickness, a believable liquid with a meniscus, foam, and flutes. The splash frame is a clear plus. The weaker points are minor. The outer glass wall looks slightly milky and doubled at the edges, and the base ring is soft and a little flat. Neither is clearly worse than the pack."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.22-3.78 s",
+    "what": "The outer glass wall has a faint ghosted double edge and a milky haze, so the glass looks slightly thick. The flutes are sourced, but they read mainly through the liquid, not on the wall.",
+    "fix": "Optional polish: a crisper rim line and a little less haze on the wall."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The tea colour, the foam amount and the exact flute look are [A] in the facts. They look right for a ward chai glass.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t00.22.jpg",
+  "t00.67.jpg",
+  "t01.11.jpg",
+  "t01.56.jpg",
+  "t02.00.jpg",
+  "t02.44.jpg",
+  "t02.89.jpg",
+  "t03.33.jpg",
+  "t03.78.jpg",
+  "side_by_side.jpg"
+ ]
+}

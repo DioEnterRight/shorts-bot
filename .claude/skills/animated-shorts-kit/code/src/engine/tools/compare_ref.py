@@ -4,7 +4,7 @@ Every later prompt scores its pictures with this tool (references/14_REEL_LOOK.m
   python compare_ref.py OURS [--ref v10@37.4 | --auto] [--our-video V.mp4] [--name label] [--out DIR]
     OURS          a PNG/JPG still, or VIDEO@seconds (a frame of one of our renders)
     --ref         the reel frame to compare with: <reel id>@<seconds> (reel files: $REEL_REF_DIR or
-                  C:/Users/Asus/shorts-bot-local/reel_ref/segmentzerostories/<id>.mp4)
+                  C:/Users/Asus/shorts-bot-local/reel_ref/reference_channel/<id>.mp4)
     --auto        pick the reel segment whose look numbers are closest (reference/reels/INDEX.json; the choice is logged)
     --our-video   our whole video: adds cut rate and loudness (integrated LUFS, LRA) vs the reel; else those are "n/a"
   -> DIR/<date>/<name>_side.jpg (ours left, reel right), <name>_hist.png, <name>.json, <name>.md
@@ -38,7 +38,7 @@ KIT = HERE.parents[3]
 CODE = HERE.parents[2]
 INDEX = KIT / "reference" / "reels" / "INDEX.json"
 STYLE_SPEC = KIT / "library" / "style_spec.json"
-REEL_DIR = Path(os.environ.get("REEL_REF_DIR", "C:/Users/Asus/shorts-bot-local/reel_ref/segmentzerostories"))
+REEL_DIR = Path(os.environ.get("REEL_REF_DIR", "C:/Users/Asus/shorts-bot-local/reel_ref/reference_channel"))
 WIDTH = 540
 SCORED = ["luma_mean", "luma_contrast_std", "sat_mean", "cct_k", "edge_density", "sharpness", "dof_ratio", "highlight_frac", "vignette", "haze"]
 

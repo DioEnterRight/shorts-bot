@@ -1,0 +1,1067 @@
+{
+ "step": "title",
+ "about": "The form of the title: fifteen frames that differ in how the line is built, not only in its words.",
+ "options": {
+  "why_small_beats_big": {
+   "what": "The title asks why a small thing did more than a big one",
+   "how": "Write 'Why', then the small thing from the story, then what it beat, with one comparing word such as more, better or than. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
+   "not": "A plain 'Why X did Y' with no small thing against a big thing.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: the paradox. Form only, facts from sz/ours/examples.",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "playful",
+    "sly"
+   ],
+   "p": {
+    "lead": "why",
+    "shape": {
+     "en": "Why [a small thing] [did more] Than [the big thing]",
+     "hi": "[chhoti cheez] ... Se [behtar/mehenga] ... Kyun"
+    },
+    "chars": [
+     34,
+     58
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "Why a Pudding Label Was Worth More Than the Pudding",
+      "bad": "Why This Man Bought So Much Pudding",
+      "why": "the good one puts two sizes side by side"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "Why a Sandwich Did More Than Ten Locks Could",
+      "bad": "The Sandwich That Ended a Heist",
+      "why": "a contrast, not 'the X that'"
+     },
+     {
+      "src": "examples/en.json potato-guards",
+      "good": "Why a Stolen Potato Did Better Than an Order",
+      "bad": "Why People Started Eating Potatoes",
+      "why": "names the odd thing that worked"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "Pudding Se Mehenga Uska Label Kyun Tha?",
+      "bad": "Pudding Wale Aadmi Ki Kahani",
+      "why": "do cheezon ka ulta mol turant dikhta hai"
+     },
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "Zabardasti Se Chori Ka Aaloo Behtar Kyun Nikla?",
+      "bad": "Aaloo Ka Itihaas",
+      "why": "ek ulti baat, sawaal ke saath"
+     },
+     {
+      "src": "examples/hi.json red-guide",
+      "good": "Muft Se Daam Wali Kitab Ko Izzat Zyada Kyun Mili?",
+      "bad": "Laal Kitab Kaise Bani?",
+      "why": "muft aur daam ki takkar saamne hai"
+     }
+    ]
+   }
+  },
+  "how_with_cheap_thing": {
+   "what": "'How' plus an impossible win, ending on the cheap thing that did it",
+   "how": "Write 'How', then who, then the impossible thing they did, then 'With' and the one cheap tool from the story. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
+   "not": "Ending on a vague word like 'trick' or 'plan' in place of the real thing.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: the object. Form only, facts from sz/ours/examples.",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "sly",
+    "curious",
+    "busy",
+    "hopeful"
+   ],
+   "p": {
+    "lead": "paradox",
+    "shape": {
+     "en": "How [who] [did the impossible] With [cheap thing]",
+     "hi": "[cheap cheez] Se [kisne] [kya] Kaise [kiya]"
+    },
+    "chars": [
+     34,
+     48
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "How a Couple Beat a Lottery With School Maths",
+      "bad": "The Couple Who Beat the Lottery",
+      "why": "the tool is in the title"
+     },
+     {
+      "src": "examples/en.json rubber-tanks",
+      "good": "How 1,000 Men Posed as 30,000 With Rubber Tanks",
+      "bad": "The Army That Was Fake",
+      "why": "two numbers and the tool"
+     },
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "How an Engineer Flew the World With Pudding",
+      "bad": "The Man Who Flew for Free",
+      "why": "'pudding' is the surprise; 'The Man Who' is worn"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "Pudding Se Engineer Ne Duniya Kaise Ghoomi?",
+      "bad": "Muft Mein Duniya Ghoomne Wala Aadmi",
+      "why": "sasti cheez sabse pehle aati hai"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "Nakli Kagaz Se Thag Ne Eiffel Tower Kaise Becha?",
+      "bad": "Eiffel Tower Bechne Wala Aadmi",
+      "why": "tareeka bhi title mein hai"
+     },
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "Pehredaar Se Poore Desh Ko Aaloo Kaise Khilaya?",
+      "bad": "Aaloo Ki Anokhi Kahani",
+      "why": "pehredaar aur aaloo ka jod ajeeb hai"
+     }
+    ]
+   }
+  },
+  "did_it_then_more": {
+   "what": "Two short sentences: what someone did, then 'Then' and the bigger surprise",
+   "how": "Write the first deed in one short sentence starting with who did it. Start the second with 'Then' and give the next, stranger move. Never name the final outcome. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
+   "not": "The second sentence only repeats the first, or gives away the ending.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: the person. Form only, facts from sz/ours/examples.",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "sly",
+    "funny",
+    "shock",
+    "tense"
+   ],
+   "p": {
+    "lead": "paradox",
+    "shape": {
+     "en": "[Who] [did X]. Then [stranger move]",
+     "hi": "[kaam kiya]. Phir [aur ajeeb kaam]"
+    },
+    "chars": [
+     34,
+     56
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json eiffel-tower",
+      "good": "He Sold the Eiffel Tower. Then He Did It Again",
+      "bad": "The Man Who Sold the Eiffel Tower",
+      "why": "the second sentence opens a new question"
+     },
+     {
+      "src": "examples/en.json sticky-note",
+      "good": "He Made a Useless Glue. Then It Took Over Desks",
+      "bad": "The Glue That Changed Offices",
+      "why": "fail first, turn second"
+     },
+     {
+      "src": "examples/en.json potato-guards",
+      "good": "He Guarded His Potatoes. Then Sent Guards Home",
+      "bad": "The Field Nobody Could Enter",
+      "why": "the second move breaks the first"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "Eiffel Tower Becha. Phir Dobara Bech Diya",
+      "bad": "Eiffel Tower Ka Thag",
+      "why": "do vaakya, doosra jhatka deta hai"
+     },
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "Hazaaron Pudding Kharidi. Phir Daan Kar Di",
+      "bad": "Pudding Wala Engineer",
+      "why": "kharidna, phir de dena: ulta kadam"
+     },
+     {
+      "src": "examples/hi.json red-guide",
+      "good": "Laal Kitab Muft Baanti. Phir Daam Laga Diya",
+      "bad": "Ek Kitab Ki Kahani",
+      "why": "muft se daam tak ka palta"
+     }
+    ]
+   }
+  },
+  "two_numbers": {
+   "what": "Two hard numbers side by side, almost no other words",
+   "how": "Write a number and its thing, a comma, then a second number and its thing. Both numbers must be said or shown in the video. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
+   "not": "A number the video never says, or two numbers about the same thing.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: key words first. Form only, numbers from sz/ours/examples.",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "shock",
+    "serious",
+    "playful"
+   ],
+   "p": {
+    "lead": "number",
+    "shape": {
+     "en": "[number] [things], [number] [things]",
+     "hi": "[sankhya] [cheez], [sankhya] [cheez]"
+    },
+    "chars": [
+     24,
+     48
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "2 Cousins, 1 Bag of Rough Diamonds",
+      "bad": "The Great Diamond Hoax",
+      "why": "two counts and you can see the bag"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "$100 Million in Diamonds, 1 Salami Sandwich",
+      "bad": "The Billion Dollar Sandwich",
+      "why": "a huge number against one lunch"
+     },
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "1 Stolen Painting, 4 Empty Iron Pegs",
+      "bad": "The Day the Mona Lisa Vanished",
+      "why": "counts what the viewer will see"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "12,000 Pudding Cup, 10 Lakh Air Miles",
+      "bad": "Pudding Ka Kamaal",
+      "why": "do badi sankhya, koi faaltu shabd nahi"
+     },
+     {
+      "src": "examples/hi.json mona-lisa",
+      "good": "1 Mona Lisa, 4 Khaali Khoontiyan",
+      "bad": "Mona Lisa Ki Chori Ki Kahani",
+      "why": "ginti se hi drishya banta hai"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "1 Eiffel Tower, 2 Baar Bika",
+      "bad": "Duniya Ka Sabse Bada Thag",
+      "why": "1 aur 2 ka farq hi hook hai"
+     }
+    ]
+   }
+  },
+  "money_for_thing": {
+   "what": "Opens on a sum of money and what it was paid for",
+   "how": "Start with the money from the story, then 'for' or 'of' and the odd thing. Use only money the script says. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
+   "not": "Inventing a sum, or a sum with no odd thing beside it.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: the paradox. Form only, sums from sz/ours/examples.",
+   "langs": [
+    "en"
+   ],
+   "niches": [
+    "heist",
+    "scam",
+    "loophole",
+    "business"
+   ],
+   "moods": [
+    "sly",
+    "serious",
+    "busy",
+    "shock"
+   ],
+   "p": {
+    "lead": "price",
+    "shape": {
+     "en": "[sum of money] ... for [the odd thing]",
+     "hi": "[daam/paise] ... [ajeeb cheez]"
+    },
+    "chars": [
+     30,
+     52
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "$3,000 of Pudding for a Million Air Miles",
+      "bad": "Why You'd Pay $3,000 for Pudding",
+      "why": "money, object, prize in one line"
+     },
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "Half a Million Dollars for One Diamond Field",
+      "bad": "The Field Where Diamonds Grew",
+      "why": "the money shows what was at stake"
+     },
+     {
+      "src": "examples/en.json one-olive",
+      "good": "$40,000 a Year for One Black Olive",
+      "bad": "The Olive That Saved an Airline",
+      "why": "a big sum against a tiny thing"
+     }
+    ]
+   }
+  },
+  "when_it_happened": {
+   "what": "'When' plus one impossible-sounding moment you can picture",
+   "how": "Start with 'When', then the thing from the story, then the unbelievable thing it did. One moment only. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
+   "not": "Summing up the whole story, or starting with 'The day' or 'The story of'.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: the object. Form only, facts from sz/ours/examples.",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "grand",
+    "playful",
+    "curious",
+    "funny"
+   ],
+   "p": {
+    "lead": "object",
+    "shape": {
+     "en": "When [thing] [did the impossible]",
+     "hi": "Jab [cheez] [namumkin kaam]"
+    },
+    "chars": [
+     30,
+     52
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json sticky-note",
+      "good": "When a Useless Glue Reached Every Desk",
+      "bad": "The Glue That Failed",
+      "why": "a moment, not a label"
+     },
+     {
+      "src": "examples/en.json burr-hook",
+      "good": "When a Burr From a Dog Reached the Moon",
+      "bad": "The Burr That Changed Space Travel",
+      "why": "dog and Moon make the picture"
+     },
+     {
+      "src": "examples/en.json one-olive",
+      "good": "When One Olive Changed an Airline's Salads",
+      "bad": "Why Airlines Cut Costs",
+      "why": "one small thing doing something"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json burr-hook",
+      "good": "Jab Kutte Ka Kaanta Chaand Tak Pahunch Gaya",
+      "bad": "Hook Wali Patti Ka Itihaas",
+      "why": "kutta aur chaand, poori tasveer"
+     },
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "Jab Aaloo Ke Khet Par Pehra Lagaya Gaya",
+      "bad": "Aaloo Ki Kheti Ki Kahani",
+      "why": "ek ajeeb drishya saamne aata hai"
+     },
+     {
+      "src": "examples/hi.json mona-lisa",
+      "good": "Jab Mona Lisa Coat Ke Neeche Bahar Nikli",
+      "bad": "Mona Lisa Chori Kaand",
+      "why": "chori ko ek pal mein dikhata hai"
+     }
+    ]
+   }
+  },
+  "versus_and_winner": {
+   "what": "A contest in one line: this vs that, and who won",
+   "how": "Write the big side, 'vs', the small side, a colon, then 'The', who won and 'Won'. Use it only when the story really has two sides. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
+   "not": "Two sides the video never sets against each other, or no winner.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: the paradox. Form only, facts from sz/ours/examples.",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "playful",
+    "funny",
+    "sly"
+   ],
+   "p": {
+    "lead": "paradox",
+    "shape": {
+     "en": "[big side] vs [small side]: The [winner] Won",
+     "hi": "[ek taraf] vs [doosri taraf]: Jeet [kiski]"
+    },
+    "chars": [
+     34,
+     54
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "10 Layers of Locks vs One Sandwich: The Lunch Won",
+      "bad": "The Perfect Heist Gone Wrong",
+      "why": "both sides and the upset"
+     },
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "A Lottery vs School Maths: The Maths Won",
+      "bad": "The Man Who Beat the Lottery",
+      "why": "a fight the viewer can take a side in"
+     },
+     {
+      "src": "examples/en.json rubber-tanks",
+      "good": "Rubber Tanks vs a Real Army: The Rubber Won",
+      "bad": "The Fake Army Trick",
+      "why": "the weak side wins"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "Nakli Kagaz vs 5 Kabadi: Jeet Kagaz Ki",
+      "bad": "Paanch Kabadiyon Ki Kahani",
+      "why": "muqabla aur natija dono"
+     },
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "Pehredaar vs Gaon Wale: Jeet Gaon Walon Ki",
+      "bad": "Aaloo Kaise Mashhoor Hua",
+      "why": "do raaste, ek jeet"
+     },
+     {
+      "src": "examples/hi.json red-guide",
+      "good": "Muft Kitab vs Paise Wali Kitab: Jeet Paison Ki",
+      "bad": "Kitab Ka Daam",
+      "why": "do haalat ki takkar"
+     }
+    ]
+   }
+  },
+  "your_thing_began_odd": {
+   "what": "Talks to the viewer: your everyday thing has a strange start",
+   "how": "Start with 'Your', then a thing viewers still use or see today, then where it really came from. Use it only if the thing is still around. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
+   "not": "'Your' on a thing the viewer never touches, or a claim about India that the story does not make.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: the object. Form only, facts from sz/ours/examples.",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "intimate",
+    "hopeful",
+    "calm"
+   ],
+   "p": {
+    "lead": "object",
+    "shape": {
+     "en": "Your [everyday thing] [came from] [odd start]",
+     "hi": "Aapka/Aapki [roz ki cheez] [kahan se aayi]"
+    },
+    "chars": [
+     32,
+     56
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json sticky-note",
+      "good": "Your Sticky Notes Began as a Failed Glue",
+      "bad": "The Invention Nobody Wanted",
+      "why": "it is on the viewer's own desk"
+     },
+     {
+      "src": "examples/en.json burr-hook",
+      "good": "Your Hook-and-Loop Strap Began on a Dog",
+      "bad": "The Man Who Invented a Fastener",
+      "why": "a thing on their shoe, and a dog"
+     },
+     {
+      "src": "examples/en.json red-guide",
+      "good": "Your Restaurant Stars Began With Car Tyres",
+      "bad": "The Tyre Company That Rates Food",
+      "why": "speaks to the viewer's own dinner"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json red-guide",
+      "good": "Aapke Restaurant Ke Sitare Tyre Se Aaye",
+      "bad": "Tyre Company Ka Raaz",
+      "why": "aapka khana, tyre se rishta"
+     },
+     {
+      "src": "examples/hi.json burr-hook",
+      "good": "Aapke Strap Ka Hook Kutte Ki Sair Se Aaya",
+      "bad": "Ek Engineer Ki Khoj",
+      "why": "pairon ki cheez aur ek kutta"
+     },
+     {
+      "src": "examples/hi.json mona-lisa",
+      "good": "Aapki Jaani-Pehchani Mona Lisa Chori Se Chamki",
+      "bad": "Mona Lisa Itni Mashhoor Kyun Hai?",
+      "why": "jaani cheez ka anjaana sach"
+     }
+    ]
+   }
+  },
+  "quoted_words": {
+   "what": "Opens on a few words someone in the story says, then what they led to",
+   "how": "Put a short line from the script in double quotes first. Add a colon and the thing it is about. Quote only words the story says someone said. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
+   "not": "Making up a quote, or a quote that means nothing without the video.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: the person. Form only, speech from sz/ours/examples.",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "funny",
+    "intimate",
+    "sly",
+    "serious"
+   ],
+   "p": {
+    "lead": "person",
+    "shape": {
+     "en": "\"[words said]\": [what they led to]",
+     "hi": "\"[boli hui baat]\": [kis baat ki]"
+    },
+    "chars": [
+     34,
+     54
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json one-olive",
+      "good": "\"Leave It Out\": One Order Worth $40,000 a Year",
+      "bad": "The Boss Who Removed an Olive",
+      "why": "a voice is heard before the story starts"
+     },
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "\"The End of the World\": His Pudding Excuse",
+      "bad": "The Strange Pudding Buyer",
+      "why": "the odd words next to pudding"
+     },
+     {
+      "src": "examples/en.json red-guide",
+      "good": "\"What They Pay For\": A Red Book Gets a Price",
+      "bad": "The Book That Was Free",
+      "why": "his own reason is the hook"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "\"Duniya Khatam Hone Wali Hai\": Pudding Bahana",
+      "bad": "Pudding Kharidne Wala",
+      "why": "boli hui ajeeb baat pehle"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "\"Chup Rehna\": Eiffel Tower Ka Gupt Sauda",
+      "bad": "Eiffel Tower Scam",
+      "why": "raaz wali awaaz kheench leti hai"
+     },
+     {
+      "src": "examples/hi.json red-guide",
+      "good": "\"Koi Izzat Nahi\": Muft Laal Kitab Ka Faisla",
+      "bad": "Laal Kitab Ki Kahani",
+      "why": "kahani ki sabse tez baat"
+     }
+    ]
+   }
+  },
+  "after_the_event": {
+   "what": "'After' one event, the opposite of what you would expect",
+   "how": "Start with 'After' and the event. Then a comma and the surprising thing that came next. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
+   "not": "A result anyone would guess, such as 'After the Theft, Police Searched'.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: the paradox. Form only, facts from sz/ours/examples.",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "sad",
+    "shock",
+    "curious",
+    "calm"
+   ],
+   "p": {
+    "lead": "paradox",
+    "shape": {
+     "en": "After [event], [the unexpected thing]",
+     "hi": "[ghatna] Ke Baad [ulta natija]"
+    },
+    "chars": [
+     32,
+     54
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "After the Theft, Crowds Came to See Nothing",
+      "bad": "The Theft That Made a Painting Famous",
+      "why": "cause, then an effect that makes no sense"
+     },
+     {
+      "src": "examples/en.json burr-hook",
+      "good": "After a Dog Walk, He Built a New Fastener",
+      "bad": "The Swiss Man Who Copied Nature",
+      "why": "a tiny start and a big result"
+     },
+     {
+      "src": "examples/en.json potato-guards",
+      "good": "After the Guards Left, the Potato Thieves Came",
+      "bad": "Why France Grew Potatoes",
+      "why": "makes the viewer ask why the guards left"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa",
+      "good": "Chori Ke Baad Mona Lisa Sabse Mashhoor Hui",
+      "bad": "Mona Lisa Ki Chori",
+      "why": "chori ka ulta faayda"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "Eiffel Tower Bechne Ke Baad Woh Phir Lauta",
+      "bad": "Thag Victor Ki Kahani",
+      "why": "bhaagne wala wapas kyun aaya"
+     },
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "Pehredaaron Ke Jaane Ke Baad Aaloo Chori Hue",
+      "bad": "Aaloo Aur Raja",
+      "why": "pehra gaya, phir asli khel"
+     }
+    ]
+   }
+  },
+  "to_get_this_he_did_that": {
+   "what": "'To' reach a normal goal, someone did a strange thing",
+   "how": "Write 'To' and what the person wanted. Then a comma and the strange thing they did to get it. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
+   "not": "A normal method, or a goal the story never gives.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: the person. Form only, facts from sz/ours/examples.",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "sly",
+    "hopeful",
+    "busy",
+    "playful"
+   ],
+   "p": {
+    "lead": "person",
+    "shape": {
+     "en": "To [normal goal], [who] [strange method]",
+     "hi": "[maqsad] Ke Liye [kisne] [ajeeb tareeka]"
+    },
+    "chars": [
+     34,
+     54
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json potato-guards",
+      "good": "To Make France Eat Potatoes, He Posted Guards",
+      "bad": "The Man Who Made Potatoes Popular",
+      "why": "goal and method clash"
+     },
+     {
+      "src": "examples/en.json red-guide",
+      "good": "To Sell More Tyres, Two Brothers Wrote a Guide",
+      "bad": "The Guide That Changed Dining",
+      "why": "a book to sell rubber"
+     },
+     {
+      "src": "examples/en.json one-olive",
+      "good": "To Cut Airline Costs, He Took Away an Olive",
+      "bad": "The Airline That Saved Money",
+      "why": "a grand goal and a tiny act"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "Aaloo Khilane Ke Liye Usne Sipahi Lagaye",
+      "bad": "Aaloo Wala Chemist",
+      "why": "seedha maqsad, ulta tareeka"
+     },
+     {
+      "src": "examples/hi.json red-guide",
+      "good": "Tyre Bechne Ke Liye Do Bhaiyon Ne Kitab Chhapi",
+      "bad": "Do Bhaiyon Ka Business",
+      "why": "tyre aur kitab ka bemel jod"
+     },
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "Hawai Miles Ke Liye Usne 12,000 Pudding Li",
+      "bad": "Pudding Deal",
+      "why": "miles ke liye pudding: ajeeb"
+     }
+    ]
+   }
+  },
+  "one_rule_odd_result": {
+   "what": "Names one rule and the wild thing it led to",
+   "how": "Write 'One', what kind of rule it is, then the word 'Rule'. After it give what the rule said or paid. Use only a rule or order the story shows. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
+   "not": "The word 'loophole' or 'law' with no result, or a law the story never names.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: shape 'Why [rule] Made [result]'. Form only, facts from sz/ours/examples.",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "serious",
+    "curious",
+    "busy",
+    "sly"
+   ],
+   "p": {
+    "lead": "rule",
+    "shape": {
+     "en": "One [kind of] Rule: [what it did]",
+     "hi": "Ek Niyam: [shart ya hukm]"
+    },
+    "chars": [
+     32,
+     52
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "One Label Rule: 10 Labels Meant 1,000 Miles",
+      "bad": "The Loophole That Gave Free Flights",
+      "why": "the rule itself is the surprise"
+     },
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "One Lottery Rule Paid a Couple $26 Million",
+      "bad": "The Lottery Glitch",
+      "why": "rule and money in one line"
+     },
+     {
+      "src": "examples/en.json potato-guards",
+      "good": "One Guard Rule: Go Home Every Evening",
+      "bad": "Why the Guards Guarded Nothing",
+      "why": "an order that sounds wrong"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "Ek Niyam: 10 Label Bhejo, 1,000 Miles Pao",
+      "bad": "Pudding Wala Loophole",
+      "why": "niyam padhte hi dimaag chalta hai"
+     },
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "Ek Niyam: Har Shaam Pehredaar Ghar Jaayen",
+      "bad": "Pehredaaron Ka Raaz",
+      "why": "hukm khud hi ajeeb hai"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "Ek Niyam: Paanchon Kabadi Chup Rahenge",
+      "bad": "Eiffel Tower Ka Raaz",
+      "why": "raaz ka niyam hi shak jagata hai"
+     }
+    ]
+   }
+  },
+  "at_the_place": {
+   "what": "Starts at a place and shows the odd scene there",
+   "how": "Start with 'At', 'In' or 'On' and a place from the story. Then a comma and the strange thing a viewer would see there. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
+   "not": "Only the place and a year, or a place the video never shows.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: key words first. Form only, places from sz/ours/examples.",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "grand",
+    "tense",
+    "calm",
+    "serious"
+   ],
+   "p": {
+    "lead": "place",
+    "shape": {
+     "en": "At [place], [odd scene]",
+     "hi": "[jagah] Mein [ajeeb drishya]"
+    },
+    "chars": [
+     32,
+     56
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "At the Louvre, Crowds Queued for Four Iron Pegs",
+      "bad": "The Louvre Heist of 1911",
+      "why": "a scene, not a file name"
+     },
+     {
+      "src": "examples/en.json rubber-tanks",
+      "good": "At the Rhine, 1,000 Men Played an Army of 30,000",
+      "bad": "The Secret Unit of World War Two",
+      "why": "the river and the bluff"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "In a Patch of Woods, a Sandwich Solved a Heist",
+      "bad": "The Antwerp Diamond Heist",
+      "why": "an odd spot for a big case"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa",
+      "good": "Louvre Mein Khaali Khoontiyon Ke Aage Line Lagi",
+      "bad": "Louvre Museum Chori",
+      "why": "jagah aur ajeeb bheed"
+     },
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "Banjar Zameen Par Aaloo Ke Chakkar Lagate Sipahi",
+      "bad": "Aaloo Ki Kheti Ka Kissa",
+      "why": "khet par sipahi: ajeeb drishya"
+     },
+     {
+      "src": "examples/hi.json red-guide",
+      "good": "Tyre Ki Dukaan Mein Mez Ke Neeche Laal Kitab",
+      "bad": "Ek Dukaan Ki Kahani",
+      "why": "kitaab ki bezzati ka drishya"
+     }
+    ]
+   }
+  },
+  "only_because": {
+   "what": "A thing everyone accepts is that way only because of something tiny",
+   "how": "Name a thing people know, then how it is, then 'Only Because' and the small cause. The video must show that this is the cause. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
+   "not": "Using 'only' for a cause the script calls one of many.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: shape 'Why Do [objects] Have [feature]'. Form only, sz/ours/examples.",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "calm",
+    "curious",
+    "funny",
+    "hopeful"
+   ],
+   "p": {
+    "lead": "why",
+    "shape": {
+     "en": "[known thing] [is so] Only Because of [small cause]",
+     "hi": "Sirf [chhoti wajah] Ki Wajah Se [jaani cheez]"
+    },
+    "chars": [
+     34,
+     48
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json sticky-note",
+      "good": "Sticky Notes Are Yellow Only Because of a Drawer",
+      "bad": "Why Are Sticky Notes Yellow?",
+      "why": "answers half and keeps half"
+     },
+     {
+      "src": "examples/en.json red-guide",
+      "good": "Chefs Fear a Red Book Only Because of Tyres",
+      "bad": "Why Chefs Want Stars",
+      "why": "tyres explain a chef's fear"
+     },
+     {
+      "src": "examples/en.json burr-hook",
+      "good": "Astronauts Got Hooks Only Because of a Dog Walk",
+      "bad": "The Secret of Space Suits",
+      "why": "space and a dog walk"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json burr-hook",
+      "good": "Sirf Ek Kutte Ki Wajah Se Bani Hook Wali Patti",
+      "bad": "Hook Patti Kaise Bani?",
+      "why": "wajah sunte hi hairani"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "Sirf Sharm Ki Wajah Se Eiffel Tower Thag Bacha",
+      "bad": "Thag Kaise Bach Gaya?",
+      "why": "itni chhoti wajah, itna bada asar"
+     },
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "Sirf Pehredaaron Ki Wajah Se Aaloo Chal Pada",
+      "bad": "Aaloo Kab Aaya?",
+      "why": "pehredaar wajah? sunna padega"
+     }
+    ]
+   }
+  },
+  "what_has_it_to_do_with": {
+   "what": "Ties two things that do not belong together and asks what links them",
+   "how": "Write 'What', thing one, 'Has to Do With', thing two. Both things must be seen in the video and the video must join them. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
+   "not": "Two things that obviously belong together.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: the paradox. Form only, facts from sz/ours/examples.",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "playful",
+    "intimate",
+    "shock"
+   ],
+   "p": {
+    "lead": "why",
+    "shape": {
+     "en": "What [thing one] Has to Do With [thing two]",
+     "hi": "[cheez ek] Ka [cheez do] Se Kya Rishta?"
+    },
+    "chars": [
+     32,
+     48
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json red-guide",
+      "good": "What Tyres Have to Do With Your Dinner Out",
+      "bad": "Why Tyre Makers Judge Food",
+      "why": "two worlds in one line"
+     },
+     {
+      "src": "examples/en.json burr-hook",
+      "good": "What a Dog Walk Has to Do With Space Suits",
+      "bad": "How Nature Inspired NASA",
+      "why": "far apart, so the viewer stays"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "What a Salami Sandwich Has to Do With Diamonds",
+      "bad": "The Diamond Thieves' Big Mistake",
+      "why": "lunch and diamonds"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "Aaloo Ka Pehredaaron Se Kya Rishta?",
+      "bad": "Aaloo Kaise Mashhoor Hua",
+      "why": "sabzi aur sipahi ka bemel jod"
+     },
+     {
+      "src": "examples/hi.json mona-lisa",
+      "good": "Khaali Khoontiyon Ka Shohrat Se Kya Rishta?",
+      "bad": "Mona Lisa Ki Shohrat Ka Raaz",
+      "why": "do bemel cheezein, ek jigyasa"
+     },
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "Pudding Cup Ka Hawai Safar Se Kya Rishta?",
+      "bad": "Sasta Hawai Safar",
+      "why": "cup aur jahaaz ka jod"
+     }
+    ]
+   }
+  }
+ }
+}

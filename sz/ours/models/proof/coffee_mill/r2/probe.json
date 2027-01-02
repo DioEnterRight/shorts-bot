@@ -1,0 +1,157 @@
+{
+ "size": [
+  0.469,
+  0.652,
+  0.481
+ ],
+ "min": [
+  -0.199,
+  0,
+  -0.2405
+ ],
+ "max": [
+  0.27,
+  0.652,
+  0.2405
+ ],
+ "triangles": 45244,
+ "meshes": 47,
+ "names": [
+  "adjuster boss",
+  "beans",
+  "bearings",
+  "coffee mill gilt",
+  "coffee scoop",
+  "crank handle",
+  "drawer box",
+  "drawer front",
+  "drawer knob",
+  "drawer lines",
+  "drum",
+  "drum bolts",
+  "foot",
+  "foot bolts",
+  "foot buttons",
+  "ground coffee",
+  "hinge leaf",
+  "hopper",
+  "hopper bands",
+  "hopper collar",
+  "hopper lid",
+  "knob nut",
+  "medallion",
+  "pedestal",
+  "stray beans"
+ ],
+ "handles": [
+  {
+   "name": "crank handle",
+   "min": [
+    0.162,
+    0.5324,
+    0.1237
+   ],
+   "max": [
+    0.27,
+    0.5614,
+    0.1527
+   ]
+  },
+  {
+   "name": "crank handle",
+   "min": [
+    0.17,
+    0.5414,
+    0.1327
+   ],
+   "max": [
+    0.27,
+    0.5524,
+    0.1437
+   ]
+  },
+  {
+   "name": "crank handle",
+   "min": [
+    0.184,
+    0.5289,
+    0.1203
+   ],
+   "max": [
+    0.256,
+    0.5646,
+    0.1561
+   ]
+  }
+ ],
+ "grips": [],
+ "opens": [
+  {
+   "name": "mill wheels",
+   "part": "mill wheels",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "grind screw",
+   "part": "grind screw",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hopper lid",
+   "part": "hopper lid",
+   "kind": "hinge",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     115
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "beans",
+    "hopper"
+   ]
+  },
+  {
+   "name": "mill drawer",
+   "part": "mill drawer",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.15
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "ground coffee",
+    "drawer box",
+    "coffee scoop",
+    "stray beans",
+    "foot"
+   ]
+  }
+ ],
+ "sections": [
+  "coffee drawer"
+ ],
+ "spec": null
+}

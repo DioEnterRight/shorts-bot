@@ -1,0 +1,68 @@
+{
+ "id": "sherwani",
+ "stage": "rough",
+ "round": 4,
+ "sha": "abf5875261d95308",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "a06660ea5d807197",
+  "sight": "3848",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Same cast. It has the same barrel torso with a dark ink outline, the same round head, thin stick arms and legs, mitten fists with a coloured cuff, flat colour with a light cel shade, and the sleepy half-lidded face. The gold boots are blocky like the pack's boots. Differences are intended: a turban instead of hair, a patterned (brocade) fill on the torso, and maroon legs instead of black. The legs show a little more colour than the pack's black sticks, but they stay in the same stick style.",
+   "2": "Yes, it reads as an ivory-brocade bridegroom. Front: the maroon striped safa with a brooch and white plume, the short beard, the moustache, two pearl strings, gold buttons down the front, the maroon stole with a gold edge on one shoulder, and the gold shoes. Side: the plume, the turban and the stole edge on the torso read clearly. Back: the safa tail hangs behind the head and the stole hangs down the back with its gold border. The brocade pattern reads as a coat, but the torso shape is the pack barrel, so 'to the knee' is only implied by the hem trim. That is acceptable for this cast.",
+   "3": "Nothing floats or tears. The brooch and plume sit on the turban in all views. The turban rims stay inside the outline. The safa tail and the stole are separate strips on the back and do not jump between views. In the 3/4 view the pearls sit on the chest and the stole stays on the shoulder. The hair and beard shift slightly between front and 3/4 (black side hair shows at the left cheek) but this reads as normal turning.",
+   "4": "Respectful. It is an ordinary groom of today with a wedding turban and plume, no crown, no deity look, no caricature, no lettering, no brand and no real emblem. The small maroon chest mark reads as a pocket square.",
+   "5": "Yes. In all eight phases the costume stays on the body: the hem trim, stole, pearls and buttons stay in place and nothing tears. The feet are planted or in a normal passing step with the boot lifted. The legs are thin sticks, so the knee bend is only a slight forward angle, consistent with the pack. The top-row profile frames cross the legs cleanly."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "walk frames 1 and 5",
+    "what": "The hands are small mitten fists, and in the side and walk views the near hand hangs well in front of the hem. This matches the pack, but the hand colours are skin tone with a gold cuff, so they are less readable than the pack's dark gloves.",
+    "fix": "Optional: none required."
+   },
+   {
+    "severity": "note",
+    "time": "back view",
+    "what": "The safa tail and the stole are both red and gold strips on the back and can read as one double drape. The stole's gold border at the bottom is the clearer of the two.",
+    "fix": "Optional: make the safa tail a little shorter or narrower so the two strips are told apart on a phone."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "90bf6afd2d216d49",
+   "verdict": "fix",
+   "fixes": [
+    "Safa tail floats off the body in side and walk views",
+    "The safa tail hangs as a detached flap beside the head. It sticks out past the body outline with a gap to the back and neck, so it reads as a floating curtain. The facts say it falls down the back."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "efef12220b490d48",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 3,
+   "sha": "b74b936fa604a1a9",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "5 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'wash place', 'power': 'none', 'era': [1920, 1950], 'region': 'US', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [5.2235, 2.001, 1.7035] m vs target [5.224, 2.001, 1.704] (worst 0.0%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "30632 triangles (budget 150000)"
+  },
+  {
+   "rule": "motions",
+   "ok": true,
+   "detail": "1 parts work, 0 without motion, limits or source"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "0 grip points (not hand-held)"
+  }
+ ],
+ "angles": 5,
+ "size": [
+  5.2235,
+  2.001,
+  1.7035
+ ],
+ "triangles": 30632
+}

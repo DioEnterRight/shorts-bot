@@ -1,0 +1,63 @@
+{
+ "id": "sherwani",
+ "stage": "final",
+ "round": 4,
+ "sha": "59daf3804b969052",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "25391e1b7a1c053f",
+  "sight": "2776",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Nothing is weaker than the pack cast. The line weight, outline, flat colour and deadpan face match the Boater and the others. The sherwani has more detail than the pack: brocade, a gold hem zigzag, a striped safa with a brooch and plume, and a stole with a tail on the back. Two small notes. In the kitchen scene the ivory coat takes a lavender-grey cast from the light. The pearls and buttons also don't show there, because the torso is turned 3/4 or side-on.",
+   "2": "Yes. At phone size the striped maroon and gold safa with the white plume, and the dark moustache and beard on almond skin, read at once as a bridegroom or noble. The patterned ivory coat and the gold shoes read too. The silhouette (tall turban, long coat) is distinct from the pack's hats.",
+   "3": "No fault found. The outlines are clean and the can handle sits in the fist, with the hand resting on it and no clipping. The feet and legs are clean in the walk frame. The safa, plume and body overlaps show no tears, holes or flicker. There are no grip crops in the packet, so I judged the can grip only from the scene stills."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene frames",
+    "what": "The coat reads lavender-grey in the kitchen light and not ivory. The pearls, stole and buttons are not visible from the 3/4 side view.",
+    "fix": "Optional: nudge the coat tint warmer. The turnaround sheet already shows all the facts."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "b74b936fa604a1a9",
+   "verdict": "fix",
+   "fixes": [
+    "The back of the head is a black hole",
+    "Headgear breaks when the head tilts down",
+    "The safa tail is in different places per angle and is not down the back",
+    "The headgear changes between frames 1-2 and 3. The side drape disappears, a black mass with a white glint appears at the turban's top-left edge, and a dark-maroon peak covers the forehead and eyes. It",
+    "The back of the head is a flat black disc with no turban wrap or sheen, which reads as a hole. The pack's back views always carry colour.",
+    "The facts say the safa tail goes down the back, but the drape hangs beside the face in the front view and in front of the shoulder in the 3/4 view. The back view shows a short side drape plus a long c"
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "abf5875261d95308",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 3,
+   "sha": "9d670b27d4afbf9f",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

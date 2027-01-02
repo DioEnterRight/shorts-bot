@@ -1,0 +1,43 @@
+{
+ "id": "us_father",
+ "stage": "final",
+ "round": 1,
+ "sha": "c4ea7ebb79915d08",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "32e19acecb698d28",
+  "sight": "2526",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Our farmer holds up next to the pack cast. The line weight, outline, flat cel colour and charm match the teal-vest man in the side-by-side. The red check shirt, denim bib with brass buttons and pocket, the patch, the laced boots and the red cuffs all read. Small gaps, all notes. (a) The stubble is a few faint dots, weaker than the pack's bearded and freckled faces. (b) In the kitchen scene the hat is a duller tan than the bright golden straw of the turnaround. (c) The pack characters carry one small signature detail each (glasses, goggles, an orange stripe), and ours has none beyond the hat.",
+   "2": "Yes. On the phone strip the wide straw hat, the red check over blue overalls and the pink cheeks read at once. The can held at the end of a straight arm reads clearly too. The face is small under the big brim, but it is still readable.",
+   "3": "I found no blocking fault. The mid-step frame has soft legs and shoes, which is allowed. The torso is a little lighter and softer in that middle frame than in the other two. I could not see any background lines or colours continuing inside the outline, so I count it as motion blur or lighting and not as a see-through part. The arm line over the torso matches the pack style. The hat, outlines and hand cuff are clean. The no-lettering rule holds."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene frame 2",
+    "what": "The overalls and torso look slightly paler than in frames 1 and 3. This could be read as a ghosted body if the final film shows it for longer.",
+    "fix": "Optional: check that the torso opacity does not drop during the step."
+   },
+   {
+    "severity": "note",
+    "time": "scene vs turnaround",
+    "what": "The hat colour is duller in the kitchen light than in the turnaround. The stubble is faint.",
+    "fix": "Optional: add a little more saturation to the hat and make the stubble dots a bit stronger."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

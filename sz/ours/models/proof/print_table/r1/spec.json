@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "5 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'printing table', 'power': 'none', 'era': [1920, 1950], 'region': 'US', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [1.8322, 1.1398, 0.7964] m vs target [1.835, 1.143, 0.797] (worst 0.3%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "38024 triangles (budget 150000)"
+  },
+  {
+   "rule": "motions",
+   "ok": true,
+   "detail": "3 parts work, 0 without motion, limits or source"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "1 grip points (not hand-held)"
+  }
+ ],
+ "angles": 5,
+ "size": [
+  1.8322,
+  1.1398,
+  0.7964
+ ],
+ "triangles": 38024
+}

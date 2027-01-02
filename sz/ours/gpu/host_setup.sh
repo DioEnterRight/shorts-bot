@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-time setup of a rented Linux GPU box (Kaggle, Modal, Lightning) for the Segment Zero engine:
+# One-time setup of a rented Linux GPU box (Kaggle, Modal, Lightning) for the ORG engine:
 # Google Chrome, Node 22, the repo at a given ref, the channel workspace (sz/ours/setup_ws.sh), and the NVIDIA
 # graphics user-space (EGL/GLX/Vulkan) when the container only mounted the compute libraries.
 # Usage: bash host_setup.sh <workdir> [git ref]      (needs root or sudo, internet)

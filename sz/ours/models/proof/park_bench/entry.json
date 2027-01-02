@@ -1,0 +1,29 @@
+{
+ "id": "park_bench",
+ "what": "Paris Davioud park bench, single-sided: cast-iron sides, oak slats (two seat, one back), bolts; green or natural (ours, real size)",
+ "module": "sz/ours/lib/en/props/park_bench.js",
+ "episode_path": "props/park_bench.js",
+ "demo": "m=props/park_bench",
+ "tags": {
+  "kind": "park bench",
+  "power": "none",
+  "era": [
+   1860,
+   2026
+  ],
+  "region": "France",
+  "scale": 1
+ },
+ "type": "Banc Davioud, simple",
+ "copy_for": "sz/ours/lib/en/props/park_bench.js",
+ "target_m": [
+  2.0,
+  0.985,
+  0.62
+ ],
+ "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-23",
+ "licence": "own work (Cons & Coins) on the ORG engine",
+ "proof": "sz/ours/models/proof/park_bench/",
+ "glb": null,
+ "facts": "2000 x 615 mm, seat 430, back 980 mm; oak slats 2 x 135 x 35 (seat) and 135 x 45 (back); moulded cast-iron legs with ground fixing holes; Japy round-head bolts (urban-services.fr Davioud simple sheet). 1860s Paris, grey or bottle green, oak seats; city version 2.25 m (fr.wikipedia.org/wiki/Banc_Davioud), read 2026-12-23. The arms of Paris on the sides are left out. [A] curve and thickness of the castings, side positions, feet, paint colours."
+}

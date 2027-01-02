@@ -1,0 +1,53 @@
+{
+ "id": "ward_tray",
+ "stage": "rough",
+ "module_sha": "48107097f5e0f6e9",
+ "film_sha": "0fb2f75a49e0b268",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "48107097f5e0f6e9+0fb2f75a49e0b268+rough",
+  "sight": "6547",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "There is no hinged door. The parts that move all move in the right way. The forceps arm swings open about its screw joint: at 4.25 s one arm has turned out and its ring is at the lower left, so it pivots and does not slide or shrink. The syringe plunger slides out of the barrel along its axis, as a real one does. The kidney dish lifts straight up with its cotton still in it. The caps come off and lie on the tray beside their bottles, at 8.33 s and 9.44 s. Nothing vanishes or shrinks.",
+   "2": "Nothing here is a shell or a flat picture. The dish holds cotton wool balls with fibre detail. The clear syringe barrel holds a blue plunger and shows graduation ticks, a flange and a nozzle. The open iodine bottle shows a threaded neck and a dark inside. The forceps have a screw joint, ratchet teeth and finger rings. The tray has a rolled rim, a recessed floor and visible depth.",
+   "3": "I found no hole, missing face or tear. The clear syringe barrel and its pale flange are see-through on purpose, and its edges are clean. The cotton fuzz is irregular because it is cotton. Nothing passes through anything else, in the shut state or while parts move.",
+   "4": "Yes. The sunlit wood and the warm key light read well. The dish, syringe, forceps and bottles are all sharp and in view in the strips. The labels are legible: TINCTURE IODINE and GENTIAN VIOLET, with District Hospital and For External Use Only.",
+   "5": "All four pairs are right for the real type. The dish lifts clear and its cotton stays in it. The plunger slides out along the barrel axis. The forceps arm swings about the screw. The white cap on the violet bottle ends up laid beside the bottle on the tray, not floating. The travels are small and believable.",
+   "6": "No fault found. The faint translucent orange tint on the syringe flange (t01.67, t02.78) reads as a plastic collar. The small stub near the forceps jaws that stands slightly apart from the arm (t00.56, t05.00) reads as the ratchet catch. I could not see it clearly, so it is a note and not a fix. Nothing floats or is flat.",
+   "7": "Ours looks at least as well made as the pack coffee pot. It has bevelled rims, a rolled tray edge, glossy glass bottles with aged labels, threaded caps, and metal with believable reflections. Nothing is clearly worse. The tray floor is a slightly muddy grey and flat, and the dish's outer wall reads brownish. Both are taste notes."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "4.25-5.00 s",
+    "what": "The small ratchet catch near the forceps jaws and the ratchet on the open arm stand slightly apart and are hard to read as attached.",
+    "fix": "Optional: seat the catch tab clearly on its arm so it reads as one part."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The tray floor is a flat, slightly muddy grey and the stainless looks dull next to the bright bottles.",
+    "fix": "Optional: a little more specular or brushed-metal variation."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.56.jpg",
+  "t01.67.jpg",
+  "t02.78.jpg",
+  "t03.89.jpg",
+  "t05.00.jpg",
+  "t06.11.jpg",
+  "t07.22.jpg",
+  "t08.33.jpg",
+  "t09.44.jpg",
+  "side_by_side.jpg"
+ ]
+}

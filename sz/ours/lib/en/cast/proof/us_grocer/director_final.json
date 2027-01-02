@@ -1,0 +1,53 @@
+{
+ "id": "us_grocer",
+ "stage": "final",
+ "round": 2,
+ "sha": "3bb465b0a15a97b8",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "308743997f91d242",
+  "sight": "9503",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, it stands next to the pack cast. It has the same thick outline, flat colour and half-lidded eyes, and the pack's mitten hands and thin legs. The face is the clearest read: round wire glasses, pink cheeks, a smile, and grey-brown curled ear tufts on a bald crown. The red bow tie, green waistcoat and white apron with a pocket match the facts. It is slightly weaker in two places. The white shirt's thin stripes are almost invisible in every view. In the 3/4 and side turns the apron shows as a hard vertical split (dark trousers on one half, white apron on the other), which reads a little oddly. The pack characters have denser surface detail (beards, polka dots, knit texture). That is polish, not a fault.",
+   "2": "Yes. In the phone strip the bald head with ear tufts and glasses, the green top and the white-and-dark lower body read at once. The bow tie is tiny at that size, but the silhouette and colours carry it.",
+   "3": "I see no render fault. In the mid-step frame only the swinging leg and shoes are soft, which is allowed. Outlines are clean and there are no holes. The darker and lighter patches on the trousers and apron are sun and shadow, and the opacity check says the figure is solid. In the first and third frames the legs are mostly hidden behind the milk can, which is the camera angle. The hand sits on the can's handle with no gap and no clipping."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene frames 1-3",
+    "what": "The shirt stripes are not visible, and the apron reads as a half-split body in 3/4 and side views.",
+    "fix": "Optional: make the shirt stripes a little bolder, or add a faint apron edge or strap on the side view."
+   },
+   {
+    "severity": "note",
+    "time": "scene frame 3",
+    "what": "The grocer's right edge overlaps the chair behind. It looks solid, and the opacity check agrees.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "57e334c0e35a1614",
+   "verdict": "fix",
+   "fixes": [
+    "Side hair is a one-sided flat patch painted on the face",
+    "The side hair is a flat dark patch inside the head circle and only on one side in the front view. It does not read as hair at the sides and back, and it has no silhouette outside the outline like the "
+   ]
+  }
+ ]
+}

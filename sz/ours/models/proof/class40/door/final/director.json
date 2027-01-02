@@ -1,0 +1,141 @@
+{
+ "id": "class40",
+ "stage": "final",
+ "module_sha": "4a63023059e58fff",
+ "film_sha": "c4acfd0f3ae1ab9f",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "4a63023059e58fff+c4acfd0f3ae1ab9f+final+25285f77+f8859cb422350eff",
+  "sight": "2517",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The cab door swings inward about its left-edge hinge. It is a dark leaf at 2.5-3.0 s, a thick panel with its own window, and it stays attached to the frame the whole way, with no sliding, shrinking or vanishing. 1.0-1.6 s: both fists are on the two rails at chest height. 1.9-2.4 s: the left fist stays on the left rail and the right fist is on the door's own pull handle plate, not the rail (g02). From 2.8 s both fists are on the rails and run up them. Release: at 4.2 s the left fist is still on the left rail at hip height and the right hand has already left the right rail and hangs inside the cab. At 4.3 s the left hand is level with the door edge and the right hand hangs at the thigh. At 4.4 s both hands hang at the thighs, backs outward, with the arms still attached to the shoulders. Nothing crosses the cab wall or the door frame. The door leaf and the frame edge only occlude the left hand briefly, which is not clipping. At 8.0 s the right hand is on the power lever.",
+   "2": "Yes, it has a real inside. The cab has a cream wall and ceiling with a ceiling lamp. It has a green-framed window with grass and sky outside. It has two red swivel seats on black pedestals, a plank floor, and a dark desk with four dial gauges, a black indicator strip with a red and a blue lamp, push buttons, a bell, a pair of blue brake-valve stands with a brass lever, a blue water can, a wiper arm, and a handle on the back cab door. The parts are at different depths and have their own shapes.",
+   "3": "I found no hole, missing face or tear in a solid part. The only see-through areas are real open parts of the design: the open cab doorway (clean frame edges, with the lit cab behind it), the cab windows, and the gaps between the grab rails and the body. No part passes through another, and the door does not clip the frame while it moves. The arms stay outside the cab wall during the release.",
+   "4": "Yes. The doorway is bright and in focus while it opens. The cab interior is lit warmly and every named item is readable at 6.2-8.2 s. The only weak spot is the right fist on the power lever (g07), which is very dark. It still reads as a hand on the lever.",
+   "5": "Ours looks as well made as the pack model: it has bevels, rounded seats, gauges with needles, glossy rails, a stitched mitt cuff, and shadows. The pack loco is more stylised, with gold trim and a richer glow. Ours is plainer. The body sides are broad flat green panels with little relief, and the underframe and bogies are almost black blobs at distance. This is a taste note, since the real Class 40 has flat sides."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok",
+   "g06": "ok",
+   "g07": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "8.0-8.2 s",
+    "what": "The right fist on the power lever is dark and lost against the dark desk. It sits on the lever hub and the brass handle runs out past it, so it reads as a hold.",
+    "fix": "Optional: lighten the hand or add a rim light on the lever."
+   },
+   {
+    "severity": "note",
+    "time": "4.2-4.4 s",
+    "what": "The release is clean. The right hand lets go first at 4.2 s and both drop to the thighs without crossing the wall. The hands are a little limp and the fists hang straight down.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "0-1.0 s",
+    "what": "The side body and bogies are plain and dark compared with the pack loco.",
+    "fix": "Optional polish only. The facts do not call for more detail."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t04.20.jpg",
+  "t04.30.jpg",
+  "t04.40.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.20.jpg",
+  "t01.40.jpg",
+  "t02.50.jpg",
+  "t03.40.jpg",
+  "t04.60.jpg",
+  "t06.20.jpg",
+  "t08.20.jpg",
+  "side_by_side.jpg"
+ ],
+ "walk": {
+  "verdict": "pass",
+  "judge": "claude",
+  "answer": {
+   "film_sha": "4a63023059e58fff+c4acfd0f3ae1ab9f+final+25285f77+f8859cb422350eff+walk",
+   "sight": "8147",
+   "verdict": "pass",
+   "pass": true,
+   "answers": {
+    "1": "Yes. The walk goes through both cabs (0-17 s and 40-53 s: dials, levers, seats, a coat, a fire extinguisher, floorboards). It then goes through the engine room (18-35 s: engine block, boiler, blue cubicles, tool table, cubicle doors). After that it goes round the outside (36-73 s: sand boxes, bogies, roof hatches, shutters). Every room has walls, floor and ceiling, with detail objects and no black holes. The only dark areas are the underframe and the shutter interiors, and those show real equipment through the louvres.",
+    "2": "None is wrong for a Class 40. Doors, lids, hatches, the filler cap and the fuel cap all hinge from the right edge. The cab side window slides. The wipers sweep. Levers swing on their pivots. Buttons sink about 8 mm. Rotary knobs and switches turn about their axes, and the handbrake wheel turns. The AWS sunflower flips from black to yellow, which is correct. The pairs for radiator fan, steam valve, cooling valve, bogie and wheels barely differ left to right. That is expected for a symmetric spin or a 3 deg swing, so I take them as plausible, not wrong.",
+    "3": "No blocking fault. The open parts are all real ones with clean edges. These are the nose, gangway, cab and side doors, the roof hatches (t65-67), the shutters (t70), the fuel cap showing its mesh, and the battery door showing its box. The porthole in the engine-room door shows the room behind it, which is correct. No floating parts or clipping seen. Two small things, noted below: the NO SMOKING sign looks doubled at t17.5 and cut at the door edge at t52.5.",
+    "4": "Ours holds up well. The interior is richer than the pack's (gauges, valves, pipework, engine block, fittings). Exterior side panels and the nose are plainer, with fewer bevels and less specular rim than the glossy pack loco. This is polish only. Nothing is clearly worse."
+   },
+   "hands": {},
+   "findings": [
+    {
+     "severity": "note",
+     "time": "17.5 s, 52.5 s",
+     "what": "The NO SMOKING sign looks doubled or offset at t17.5 (\"NO SM|O SMOKING\"). At t52.5 it is cut at the door edge. It is probably the door swinging past or two overlapping frames. It is brief and not a hole.",
+     "fix": "Optional: check that the sign is not duplicated or z-fighting while the door moves."
+    },
+    {
+     "severity": "note",
+     "time": "end views",
+     "what": "The yellow warning panel is large and spans the nose lower half. The facts give only 'small yellow panel' (1960-67) and mark the layout as assumed.",
+     "fix": "Optional: shrink the panel toward the real small one."
+    },
+    {
+     "severity": "note",
+     "time": "0-4 s, ends1",
+     "what": "End 1 renders much darker than end 2 (a shadow in the lighting, not a fault).",
+     "fix": "None."
+    }
+   ],
+   "fixes": []
+  },
+  "files": [
+   "walk_ends1.jpg",
+   "walk_ends2.jpg",
+   "walk_motion_pairs1.jpg",
+   "walk_motion_pairs2.jpg",
+   "walk_strip1.jpg",
+   "walk_strip2.jpg",
+   "walk_strip3.jpg",
+   "walk_strip4.jpg",
+   "walk_strip5.jpg",
+   "walk_t01.53.jpg",
+   "walk_t04.58.jpg",
+   "walk_t07.63.jpg",
+   "walk_t10.69.jpg",
+   "walk_t13.74.jpg",
+   "walk_t16.79.jpg",
+   "walk_t19.85.jpg",
+   "walk_t22.90.jpg",
+   "walk_t25.95.jpg",
+   "walk_t29.01.jpg",
+   "walk_t32.06.jpg",
+   "walk_t35.11.jpg",
+   "walk_t38.17.jpg",
+   "walk_t41.22.jpg",
+   "walk_t44.27.jpg",
+   "walk_t47.33.jpg",
+   "walk_t50.38.jpg",
+   "walk_t53.43.jpg",
+   "walk_t56.49.jpg",
+   "walk_t59.54.jpg",
+   "walk_t62.59.jpg",
+   "walk_t65.65.jpg",
+   "walk_t68.70.jpg",
+   "walk_t71.75.jpg"
+  ]
+ }
+}

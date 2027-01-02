@@ -1,0 +1,115 @@
+{
+ "about": "Library sounds a listener approved (pipeline/sound_approved.py). Written by tools/sounds/approve.py; never by hand.",
+ "sounds": [
+  {
+   "id": "kenney-impactsounds_impactSoft_heavy_002",
+   "tag": "thump",
+   "words": "sack bag mailbag बोरे बोरी बोरि बोरो",
+   "kind": "hit",
+   "db": -9.3,
+   "cut": "kenney-impactsounds_impactSoft_heavy_002.flac",
+   "cut_sha256": "36e516369833b8406bbff9cad00f5056ec2978c445aa8d003922d46accfc7cb6",
+   "sample_sha256": "6b2df205544730eab0b7a825d80a7114f12342e0ba2b175d3d1038c9fc8f4146",
+   "source": {
+    "name": "kenney",
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sha256": "d130ae541951243d3f6ed963d0057450a445ffe117fbf9a084d34eb1635cb563"
+   },
+   "listener": "Codex, local playback",
+   "date": "2026-12-19",
+   "verdict": {
+    "ok": true,
+    "machine_ok": true,
+    "preview_ok": true,
+    "reasons": [],
+    "status": "pass",
+    "attempt": 1,
+    "metrics": {
+     "duration": 0.5723333333333334,
+     "sample_rate": 48000,
+     "channels": 2,
+     "lufs": -21.017530770935796,
+     "peak_db": -3.7417331857394274,
+     "clipped": 0,
+     "silence_ratio": 0.0,
+     "internal_silence": 0.0,
+     "noise_floor": -47.032715631494774,
+     "active_db": -13.352539362011168,
+     "noisy": false,
+     "edge_db": -180.0,
+     "seam_db": -180.0,
+     "quality": 1.0
+    },
+    "review": {
+     "listened": true,
+     "spectrogram": true,
+     "fit": true,
+     "clear": true,
+     "repetition_ok": true,
+     "notes": "The low thud adds weight to the bag. The retained fabric sound keeps it distinct under the voice."
+    },
+    "clap": 0.3599354326725006,
+    "threshold": 0.1354966014623642
+   },
+   "under": {
+    "tag": "cloth",
+    "db": -13.0
+   }
+  },
+  {
+   "id": "kenney-impactsounds_impactWood_light_003",
+   "tag": "piece",
+   "words": "board game बोर्ड गेम",
+   "kind": "hit",
+   "db": -16.7,
+   "cut": "kenney-impactsounds_impactWood_light_003.flac",
+   "cut_sha256": "30b94027b600d54fd3a709b75c630b7fa4f1c4f93b268d244000024069965b7d",
+   "sample_sha256": "d2d7ce145ca8f461298cafc73b53d75d03a84fb9eedb69f583400a09fef6f5a4",
+   "source": {
+    "name": "kenney",
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sha256": "cdfbe8af2fe7ff9ee28f337a0a989deee0f327620da456c8413644880e9d0004"
+   },
+   "listener": "Codex, local playback",
+   "date": "2026-12-19",
+   "verdict": {
+    "ok": true,
+    "machine_ok": true,
+    "preview_ok": true,
+    "reasons": [],
+    "status": "pass",
+    "attempt": 1,
+    "metrics": {
+     "duration": 0.26560416666666664,
+     "sample_rate": 48000,
+     "channels": 2,
+     "lufs": -23.971864641895348,
+     "peak_db": -3.7417331857394274,
+     "clipped": 0,
+     "silence_ratio": 0.0,
+     "internal_silence": 0.0,
+     "noise_floor": -44.33895366347227,
+     "active_db": -18.328214902879324,
+     "noisy": false,
+     "edge_db": -180.0,
+     "seam_db": -180.0,
+     "quality": 1.0
+    },
+    "review": {
+     "listened": true,
+     "spectrogram": true,
+     "fit": true,
+     "clear": true,
+     "repetition_ok": true,
+     "notes": "The short woody tap fits the game board. Its single attack falls below the spoken line and is only used once."
+    },
+    "clap": 0.23124903440475464,
+    "threshold": 0.1354966014623642
+   }
+  }
+ ]
+}

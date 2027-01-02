@@ -1,7 +1,7 @@
 # Reference reels as data (15 reels, `references/14_REEL_LOOK.md`)
 
 One folder per reel, `<id>_<topic>/` (id = v01..v15, the same ids 14_REEL_LOOK cites). The reel files themselves never
-enter the repo (`shorts-bot-local/reel_ref/segmentzerostories/<id>.mp4`, matched by the sha256 in `measured.json`).
+enter the repo (`shorts-bot-local/reel_ref/reference_channel/<id>.mp4`, matched by the sha256 in `measured.json`).
 
 | file | made by | holds |
 |---|---|---|

@@ -1,0 +1,53 @@
+{
+ "id": "ward_tea",
+ "stage": "final",
+ "module_sha": "072e4c6953cb7937",
+ "film_sha": "0fb2f75a49e0b268",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "072e4c6953cb7937+0fb2f75a49e0b268+final",
+  "sight": "2573",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "This is a tea glass with no hinged or opening part, and the packet lists no motions. The door-open strip (0 to 3.78 s) is a slow camera push-in over the glass, and the glass stays solid and shut. Nothing slides, shrinks or vanishes. No opening test applies, and nothing is missing that the real type has.",
+   "2": "The glass has no opening, but it has a real inside. I can see a thick clear glass base (about 10 mm) at the bottom. Above it is a brown chai body with a cream meniscus ring. Cream bubbles dot the surface, and the liquid is slightly narrower than the wall. Above the liquid the glass wall is empty down to the rim. The liquid goes from darker to lighter over the strip, which reads as milk swirling, not as a fault.",
+   "3": "I see no hole, tear, missing face or part passing through another. The only see-through is the clear glass wall, with the table and sun stripes showing through it. That is correct for a glass, and the rim and base edges are clean.",
+   "4": "Yes. The liquid, the bubbles, the rim and the base are all in focus and lit by the sunlit window stripes. The table grain and the sun shadows stay readable behind the glass. A few bright specular spots on the surface and rim read as glass highlights.",
+   "5": "There are no motions listed and no motion_pairs sheets, so none are wrong. A glass has no part that should move.",
+   "6": "No hole, floating part, flat stand-in or intersection. The glass sits on the table with a visible thick base. The liquid sits inside the wall with no gap or clipping. The fluted wall is a faint facet pattern with no tears.",
+   "7": "Ours is as well made as the PACK coffee pot, and arguably better. The glass has a real thick base, a meniscus ring, foam bubbles, wall reflections and a splash variant with crown drops. Nothing is clearly worse. The flutes are faint on the outer wall, but that is polish."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0-3.78 s",
+    "what": "The twelve flutes (a source-assumed fact) are only faintly visible as vertical facets on the wall. The glass reads as a tapered tumbler with a heavy base.",
+    "fix": "Optional: strengthen the flute facet highlights slightly. Not required."
+   },
+   {
+    "severity": "note",
+    "time": "0-3.78 s",
+    "what": "The chai goes from dark brown to a lighter tan over the strip. It reads as milk mixing in, not a fault.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "t00.22.jpg",
+  "t00.67.jpg",
+  "t01.11.jpg",
+  "t01.56.jpg",
+  "t02.00.jpg",
+  "t02.44.jpg",
+  "t02.89.jpg",
+  "t03.33.jpg",
+  "t03.78.jpg",
+  "side_by_side.jpg"
+ ]
+}

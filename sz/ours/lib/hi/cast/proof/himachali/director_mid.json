@@ -1,0 +1,43 @@
+{
+ "id": "himachali",
+ "stage": "mid",
+ "round": 1,
+ "sha": "1b04dd17abdc0c84",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "745b9f87fcaf9f26",
+  "sight": "2842",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light the grey cap with its red, green and yellow band stands out against the cream wall and yellow curtain. The black hair, moustache and wheat skin read cleanly. The brown waistcoat with its two pockets contrasts with the wall and the teal floor. The cream shirt shows only at the collar in the front view (last frame), which is acceptable. The dark trousers and brown shoes stay readable against the checker floor. The cap band is partly hidden in side-on frames, which the brief allows. Nothing is lost against the background.",
+   "2": "Yes. He walks up to the lamp and the fist reaches the handle. He lifts it and walks to the second box with the lamp hanging at knee height. He lowers it onto the box, lets go and steps back. I saw no slide or pop, and the lamp does not pass through his body or legs. One small note: at 3.1 s and 3.8 s the rear boot sits right at the box's top edge, which reads as standing behind the box and is acceptable.",
+   "3": "Yes. The cap stays on and the hair stays attached, with the side hair and the back hair lock in the same place in every frame. The waistcoat and the white cuffs stay on the body through the walk and the turn."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "3.1-3.8 s",
+    "what": "The rear boot sits on the box's top edge behind the lamp. It reads as standing behind the box.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": []
+}

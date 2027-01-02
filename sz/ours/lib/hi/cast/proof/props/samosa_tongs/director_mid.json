@@ -1,0 +1,48 @@
+{
+ "id": "samosa_tongs",
+ "stage": "mid",
+ "round": 1,
+ "sha": "606651bc69adb1c8",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "bcc49d933392d91d",
+  "sight": "9998",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The rough views show long, thin, flat steel tongs with a fat, golden, three-cornered samosa hanging from the tips, and the tips are visibly closed on its apex. Nothing floats, passes through another part or has a hole. The samosa is a clear cone with a seam, and the tongs arms read as two arms.",
+   "2": "Yes. The tongs are about twice the fist's length and the samosa is about the size of the fist. That reads as a little over real size and is clear on a phone. In the carry at 2.0 s the samosa hangs free at the tip and the arms cross the fist.",
+   "3": "Yes. At 1.1 s the fist takes the tongs from the crate top. At 2.0 s it carries them beside the body, with the tongs held out and the samosa clear of the crate and the leg. At 2.9 s it lowers them onto the second crate, and the samosa foot sits on the crate top. At 3.8 s and 4.0 s the tongs lie on the crate, the fist is on them, and nothing passes through the body or the crate. The mid strip shows a smooth walk and set-down."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.1-4.0 s",
+    "what": "In the grip crops the fist is a smooth, plain beige blob with no outline or fingers. The pack_cast hands and the rough-view halwai have a dark outline and a fingered fist.",
+    "fix": "Optional polish: give the grip-pose fist the same outlined, fingered look as the pack hands."
+   },
+   {
+    "severity": "note",
+    "time": "3.8-4.0 s",
+    "what": "The samosa sits near the right edge of the crate top, and its lower right corner overhangs the edge a little in the camera view.",
+    "fix": "Optional: set it a few cm further in so the whole foot stands on the crate."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "mid_strip.jpg"
+ ],
+ "grips": 5,
+ "history": []
+}

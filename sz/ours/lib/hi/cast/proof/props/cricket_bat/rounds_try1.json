@@ -1,0 +1,74 @@
+{
+ "rounds": [
+  {
+   "stage": "mid",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The drive does not read as a cricket stroke. The blade sweeps low and edge-on, then at contact hangs near-vertical. The ball lies on the ground at the toe, so the toe tip meets it, not the flat face. The ball vanishes by 4.83 s."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "955288795426cec9",
+   "director_round": 1
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "1b7f6a218d96687f",
+   "director_round": 2
+  },
+  {
+   "stage": "mid",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The lifted back boot shows its cuff opening as a flat grey or dark disc with no leg going into it. A viewer reads this as a hollow boot, a hole in a solid part."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "1beaf3e13373b475",
+   "director_round": 3
+  },
+  {
+   "stage": "mid",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The back boot shows an open, empty black tube at its top. The leg line ends beside it and does not enter it, so a solid part has a hole and the leg floats."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "44ef03656af31af4",
+   "director_round": 4
+  },
+  {
+   "stage": "mid",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The drive does not read as a stroke. At contact the bat hangs vertical in front of the legs with the ball at its edge. Then it snaps to a horizontal sweep on the right, with no visible face-to-ball hit and no ball leaving."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "1a080c0b52cb3b0c",
+   "director_round": 5
+  },
+  {
+   "stage": "mid",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The ball is never shown met by the bat face. It is on the ground at the foot in one frame and gone in the next, while the bat is still across the hip. The drive reads as the ball vanishing, not as a stroke.",
+    "finding: The ball changes place between the tap frames: on the ground right of the foot, then hanging at the bat toe at knee height with no shadow, then on the ground again. It reads as floating or jumping."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "1924dbb697a1cdb6",
+   "director_round": 6
+  }
+ ]
+}

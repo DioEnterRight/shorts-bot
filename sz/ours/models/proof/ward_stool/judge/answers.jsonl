@@ -1,0 +1,6 @@
+{"key": "8f4c6602049ad280e4dd", "verdict": "fix", "fixes": [{"kind": "judge", "what": "Glare blob on the seat (SZ43)", "where": "door proof at 1.67 s and 2.33 s, and at 1.00 s", "fix": "Move the camera or sun off the glint line, or lower the seat's specular or bloom. Re-render so the seat dish reads at every time."}, {"kind": "judge:blocking", "what": "SZ43 glare blob: the sun's glint on the seat dish washes out the top into a white blob. The seat is the main part of the model, and the viewer reads this as a render fault.", "where": "1.67 s, 2.33 s (also a strong bloom at 1.00 s)", "fix": "Move the camera or sun off the glint line at those times. Alternatively, raise the seat's roughness or clamp its specular so the dish and centre plate stay readable. Then re-render the door-open proof."}]}
+{"key": "c0e3081afa9ce4796b2c", "verdict": "pass", "fixes": []}
+{"key": "b8d5596651e9560b228b", "verdict": "pass", "fixes": []}
+{"key": "16b43f6f3cb780bf8e85", "verdict": "pass", "fixes": []}
+{"key": "321696bb8bf4fe0ef9b9", "verdict": "pass", "fixes": []}
+{"key": "86e3072f1ddb49df2049", "verdict": "pass", "fixes": []}

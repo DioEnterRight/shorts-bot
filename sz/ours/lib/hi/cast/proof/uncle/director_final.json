@@ -1,0 +1,98 @@
+{
+ "id": "uncle",
+ "stage": "final",
+ "round": 8,
+ "sha": "6787fc23fcdec668",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "bfd7588f7eff6ed6",
+  "sight": "8022",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, it holds up beside the pack cast. The line weight and the outline are the same. The half-lidded eyes, blush and glossy head highlight match. The sweater has a ribbed knit, an argyle front and a scarf with stripes, and the keys on the belt read clearly. That is as much detail as the pack's polka-dot dress and quilted vest. It is a little weaker in two places. The sweater and trousers are a flatter, darker value than the pack's saturated colours. In the scene shots the scarf and sweater also go murky under the cool kitchen light. Both are taste, not faults.",
+   "2": "Yes. In the phone strip the bald head with dark sides, the square glasses, the moustache, the green sweater and the maroon scarf all read at once. The keys are tiny at that size, but the bald head, the glasses and the green and maroon colours identify him.",
+   "3": "No fault found. The mid-step frame has soft shoes and legs, which is allowed. The darker patches on the torso and trousers are the sun and the arm's shadow, and the opaque check confirms the figure is solid. The edges are clean, and the box does not clip the figure. The hand in the scene shots hangs over the belt keys and holds nothing. That is plausible for a hanging arm."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene frames 1 and 3",
+    "what": "The hanging hand overlaps the key ring, so at a glance it could read as holding the keys. The facts say the keys are on the belt.",
+    "fix": "Optional: let the idle arm swing a little wider of the hip so the keys show clearly on the belt."
+   },
+   {
+    "severity": "note",
+    "time": "scene frames",
+    "what": "The sweater and scarf look slightly darker and flatter than in the side-by-side.",
+    "fix": "Optional: lift the sweater value a little in the kitchen light."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "d139135369c02a6b",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "d139135369c02a6b",
+   "verdict": "reject",
+   "fixes": [
+    "no judge answered (Claude and the free models failed)"
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "d139135369c02a6b",
+   "verdict": "reject",
+   "fixes": [
+    "no judge answered (Claude and the free models failed)"
+   ]
+  },
+  {
+   "round": 4,
+   "sha": "d139135369c02a6b",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 5,
+   "sha": "304688642a07811f",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 6,
+   "sha": "339563e57fe2a731",
+   "verdict": "fix",
+   "fixes": [
+    "The lower torso and trousers are see-through in the scene render",
+    "The trouser and hem area is semi-transparent. The floor tiles and the leg line show through the body, unlike the opaque grey trousers in the side-by-side. A viewer reads it as a hole or a ghosted body"
+   ]
+  },
+  {
+   "round": 7,
+   "sha": "6787fc23fcdec668",
+   "verdict": "fix",
+   "fixes": [
+    "Legs lost against the floor",
+    "Transparent hips and trousers",
+    "The legs read as missing. Only a boot shows beside or behind the can, so the feet look detached from the body.",
+    "The lower torso and trousers are see-through. Floor tile lines and colours continue inside the outline, in standing frames as well as the mid-step one."
+   ]
+  }
+ ]
+}

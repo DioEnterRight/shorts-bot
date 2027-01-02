@@ -1,0 +1,54 @@
+{
+ "who": "nightie_aunty",
+ "prop": "br_handlamp",
+ "prop_module": "sz/ours/props/br_handlamp.js",
+ "prop_sha": "1f443f825373f1fa",
+ "stagecheck_pass": true,
+ "stagecheck": [
+  "STAGECHECK: pass (no findings)"
+ ],
+ "grips": [
+  {
+   "file": "sz/ours/cast/proof/nightie_aunty/grips/g00_t1.10.jpg",
+   "t": 1.1,
+   "prop": "handlamp",
+   "moment": "take",
+   "hands": "nightie_aunty R"
+  },
+  {
+   "file": "sz/ours/cast/proof/nightie_aunty/grips/g01_t1.50.jpg",
+   "t": 1.5,
+   "prop": "handlamp",
+   "moment": "carry",
+   "hands": "nightie_aunty R"
+  },
+  {
+   "file": "sz/ours/cast/proof/nightie_aunty/grips/g02_t1.90.jpg",
+   "t": 1.9,
+   "prop": "handlamp",
+   "moment": "set down",
+   "hands": "nightie_aunty R"
+  },
+  {
+   "file": "sz/ours/cast/proof/nightie_aunty/grips/g03_t2.80.jpg",
+   "t": 2.8,
+   "prop": "handlamp",
+   "moment": "set down",
+   "hands": "nightie_aunty R"
+  },
+  {
+   "file": "sz/ours/cast/proof/nightie_aunty/grips/g04_t3.80.jpg",
+   "t": 3.8,
+   "prop": "handlamp",
+   "moment": "set down",
+   "hands": "nightie_aunty R"
+  },
+  {
+   "file": "sz/ours/cast/proof/nightie_aunty/grips/g05_t3.90.jpg",
+   "t": 3.9,
+   "prop": "handlamp",
+   "moment": "let go",
+   "hands": "nightie_aunty R"
+  }
+ ]
+}

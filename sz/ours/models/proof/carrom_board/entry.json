@@ -1,0 +1,76 @@
+{
+ "id": "carrom_board",
+ "what": "Full-size carrom board: birch ply with printed lines, rosewood frame, four netted pockets, 9 white, 9 black, the red queen, the striker, each piece its own part (ours, real size)",
+ "module": "sz/ours/lib/hi/props/carrom_board.js",
+ "episode_path": "props/carrom_board.js",
+ "demo": "m=props/carrom_board",
+ "tags": {
+  "kind": "carrom board",
+  "power": "none",
+  "era": [
+   1950,
+   2030
+  ],
+  "region": "India",
+  "scale": 1.0
+ },
+ "type": "tournament-size carrom board",
+ "copy_for": "sz/ours/lib/hi/props/carrom_board.js",
+ "needs": [
+  "sz/ours/lib/hi/props/carrom_board_mesh.js",
+  "sz/ours/lib/carrom_play.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/meshpack.js"
+ ],
+ "replaces": [],
+ "grips": [],
+ "target_m": [
+  0.88,
+  0.0795,
+  0.88
+ ],
+ "size_m": [
+  0.88,
+  0.0795,
+  0.88
+ ],
+ "poly": 78632,
+ "triangles": 78632,
+ "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
+ "licence": "own work (Cons & Coins) on the ORG engine",
+ "proof": "sz/ours/models/proof/carrom_board/",
+ "glb": null,
+ "facts": "All India Carrom Federation page: playing square 73.5 to 74 cm, ply 8 mm or more, frame 6.35 to 7.6 cm wide and 1.9 to 2.54 cm above the ply, pockets 4.45 cm, coins 3.02 to 3.18 cm and 7 to 9 mm, striker 4.13 cm at most. [A] base lines 47 cm long at 10.15 cm, 3.18 cm circles, 26.7 cm arrows, 17 cm middle circle (from memory of the Laws; the PDF could not be read), the rose, the inlay.",
+ "opens": [
+  "queen",
+  "striker",
+  "white 1..9",
+  "black 1..9"
+ ],
+ "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do",
+ "film": {
+  "set": "ward",
+  "at": [
+   -0.5,
+   0.742,
+   -0.9
+  ],
+  "yaw": 0,
+  "beside": {
+   "pack": [
+    [
+     "news_board",
+     "0"
+    ],
+    [
+     "newspaper",
+     "0"
+    ]
+   ],
+   "ours": [
+    "t0.00",
+    "t3.00"
+   ]
+  }
+ }
+}

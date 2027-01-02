@@ -1,0 +1,67 @@
+{
+ "size": [
+  0.1075,
+  0.3353,
+  0.3163
+ ],
+ "min": [
+  -0.0204,
+  -0.3267,
+  -0.1582
+ ],
+ "max": [
+  0.0871,
+  0.0087,
+  0.1582
+ ],
+ "triangles": 7628,
+ "meshes": 17,
+ "names": [
+  "hinge",
+  "slate face"
+ ],
+ "handles": [
+  {
+   "name": "handle",
+   "min": [
+    -0.0007,
+    -0.0237,
+    -0.0645
+   ],
+   "max": [
+    0.0297,
+    0.0087,
+    0.0645
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "kind": "handle",
+   "name": "handle",
+   "part": "handle",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "opens": [
+  {
+   "name": "slate leg",
+   "part": "slate leg",
+   "kind": "turn",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     22.9
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

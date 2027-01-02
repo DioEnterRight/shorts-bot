@@ -1,0 +1,42 @@
+{
+ "right": {
+  "load": [
+   0,
+   3
+  ],
+  "teapot": [
+   3,
+   6
+  ],
+  "jar": [
+   3,
+   6
+  ],
+  "vase shard": [
+   6,
+   8
+  ],
+  "carton bead": [
+   10,
+   12
+  ]
+ },
+ "wrong": {
+  "blue case": [
+   0,
+   3
+  ],
+  "mug": [
+   3,
+   6
+  ],
+  "red ball": [
+   6,
+   9
+  ],
+  "loose bead": [
+   10.7,
+   12
+  ]
+ }
+}

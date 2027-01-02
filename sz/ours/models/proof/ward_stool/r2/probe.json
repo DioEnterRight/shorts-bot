@@ -1,0 +1,65 @@
+{
+ "size": [
+  0.3543,
+  0.45,
+  0.3544
+ ],
+ "min": [
+  -0.1772,
+  0,
+  -0.1772
+ ],
+ "max": [
+  0.1771,
+  0.45,
+  0.1772
+ ],
+ "triangles": 25620,
+ "meshes": 18,
+ "names": [
+  "foot ring",
+  "hub",
+  "leg joints",
+  "legs",
+  "screw 1",
+  "screw 2",
+  "screw 3",
+  "screw 4",
+  "seat pan",
+  "seat plate",
+  "shoes",
+  "spindle"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "seat",
+   "part": "seat swivel",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "seat height",
+   "part": "screw column",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.12
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

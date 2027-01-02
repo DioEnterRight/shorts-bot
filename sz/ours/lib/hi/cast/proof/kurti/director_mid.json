@@ -1,0 +1,80 @@
+{
+ "id": "kurti",
+ "stage": "mid",
+ "round": 5,
+ "sha": "e33098d2a99060cb",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "0fb87b1a394d9a74",
+  "sight": "8207",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light the face, brown skin, long black hair, gold studs, turquoise kurti with the yoke and print, yellow dupatta and dark jeans all read clearly. Nothing is lost against the cream wall or the teal and cream floor. The dupatta is the same yellow as the curtains, but it hangs over the cabinet and floor, so it stays distinct. The sling bag and tan shoes show in the last frame, and the shoes show in the side frames. The bag is out of view while she walks side-on, which the brief allows. The look matches the pack cast: same outline weight, flat shading and face style.",
+   "2": "Yes. The lamp sits on the box in frames 1-2 (about 0-0.4 s). She reaches with the right hand and lifts it by the handle at about 1.1 s. She walks with it hanging at knee height and the shoes alternate in a believable stride. The lamp tilts and swings a little in the side frames. She lowers it onto the second box at about 2-3.9 s and releases it at 3.9 s with no drop. There is no slide or pop, and the lamp passes beside the leg, not through the body. The lamp hangs low, so the arm looks a little stretched, but it reads as a bucket carry.",
+   "3": "Yes. The dupatta stays attached at the neck on every frame, and its loose ends flow back behind her and swing with the walk. The hair stays on the head and does not detach. There is no headwear."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.6-3.8 s",
+    "what": "The lamp hangs low, near the shin, so the arm reaches down a long way. It reads as a bucket carry, not a fault.",
+    "fix": "Optional: raise the carry height a few cm."
+   },
+   {
+    "severity": "note",
+    "time": "whole strip",
+    "what": "The sling bag is visible only in the last frame while she turns front. This is allowed by the brief.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": [
+  {
+   "round": 1,
+   "sha": "1a04267b7eb92c83",
+   "verdict": "fix",
+   "fixes": [
+    "A second light-blue cuff with no visible hand sticks out below the fist, near the lamp's bail. It is probably the far arm half hidden behind the lamp. The gripping right hand itself is fine."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "1a04267b7eb92c83",
+   "verdict": "fix",
+   "fixes": [
+    "A second light-blue cuff with no visible hand sticks out below the fist, near the lamp's bail. It is probably the far arm half hidden behind the lamp. The gripping right hand itself is fine."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "1a04267b7eb92c83",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 4,
+   "sha": "070ed6214d46e2c2",
+   "verdict": "fix",
+   "fixes": [
+    "The facts name the dupatta's loose ends flowing behind as the one strong trait. In the strip it mostly hangs down the front and side like a scarf, with little flow."
+   ]
+  }
+ ]
+}

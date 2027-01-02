@@ -1,0 +1,3112 @@
+{
+ "size": [
+  21.18,
+  3.957,
+  2.9212
+ ],
+ "min": [
+  -10.59,
+  -0.016,
+  -1.4606
+ ],
+ "max": [
+  10.59,
+  3.941,
+  1.4606
+ ],
+ "triangles": 237370,
+ "meshes": 660,
+ "names": [
+  "AWS bell 1",
+  "AWS bell 2",
+  "AWS box 1",
+  "AWS box 2",
+  "AWS isolator lever 1 arm",
+  "AWS isolator lever 2 arm",
+  "AWS reset button 1 cap",
+  "AWS reset button 2 cap",
+  "AWS reset push 1 rim",
+  "AWS reset push 2 rim",
+  "AWS sunflower 1 petals",
+  "AWS sunflower 2 petals",
+  "air compressor",
+  "air reservoir 1",
+  "air reservoir 2",
+  "auxiliary generator",
+  "battery box 1L",
+  "battery box 1R",
+  "battery box 2L",
+  "battery box 2R",
+  "battery cells 1L",
+  "battery cells 1R",
+  "battery cells 2L",
+  "battery cells 2R",
+  "battery door catch 1L",
+  "battery door catch 1R",
+  "battery door catch 2L",
+  "battery door catch 2R",
+  "battery door sheet 1L",
+  "battery door sheet 1R",
+  "battery door sheet 2L",
+  "battery door sheet 2R",
+  "battery straps 1L",
+  "battery straps 1R",
+  "battery straps 2L",
+  "battery straps 2R",
+  "battery terminals 1L",
+  "battery terminals 1R",
+  "battery terminals 2L",
+  "battery terminals 2R",
+  "bench vice",
+  "blower intake 1",
+  "blower intake 2",
+  "bogie bolster 1",
+  "bogie bolster 2",
+  "bogie frame 1",
+  "bogie frame 2",
+  "bogie springs and axleboxes 1",
+  "bogie springs and axleboxes 2",
+  "boiler",
+  "boiler burner door latch",
+  "boiler burner door plate",
+  "boiler coil",
+  "boiler console 1",
+  "boiler console 2",
+  "boiler flue",
+  "boiler gauge 10",
+  "boiler gauge 11",
+  "boiler gauge 20",
+  "boiler gauge 21",
+  "boiler gauge rim 10",
+  "boiler gauge rim 11",
+  "boiler gauge rim 20",
+  "boiler gauge rim 21",
+  "boiler gauges",
+  "boiler stop button 1 cap",
+  "boiler stop button 2 cap",
+  "boiler stop push 1 rim",
+  "boiler stop push 2 rim",
+  "boiler switch 1 cap",
+  "boiler switch 1 mark",
+  "boiler switch 2 cap",
+  "boiler switch 2 mark",
+  "brake drum 1",
+  "brake drum 1 plate",
+  "brake drum 2",
+  "brake drum 2 plate",
+  "brake indicator 1",
+  "brake indicator 2",
+  "brake lever 1 arm",
+  "brake lever 1 grip",
+  "brake lever 2 arm",
+  "brake lever 2 grip",
+  "burner",
+  "burner flame",
+  "bus bars",
+  "button plate 1",
+  "button plate 2",
+  "cab bulkhead 1",
+  "cab bulkhead 2",
+  "cab ceiling 1",
+  "cab ceiling 2",
+  "cab door glass 1L",
+  "cab door glass 1R",
+  "cab door glass 2L",
+  "cab door glass 2R",
+  "cab door handle 1L",
+  "cab door handle 1R",
+  "cab door handle 2L",
+  "cab door handle 2R",
+  "cab door hinges 1L",
+  "cab door hinges 1R",
+  "cab door hinges 2L",
+  "cab door hinges 2R",
+  "cab door inner pull 1L",
+  "cab door inner pull 1R",
+  "cab door inner pull 2L",
+  "cab door inner pull 2R",
+  "cab door lining 1L",
+  "cab door lining 1R",
+  "cab door lining 2L",
+  "cab door lining 2R",
+  "cab door plate 1L",
+  "cab door plate 1R",
+  "cab door plate 2L",
+  "cab door plate 2R",
+  "cab door skin 1L",
+  "cab door skin 1R",
+  "cab door skin 2L",
+  "cab door skin 2R",
+  "cab door trim 1L",
+  "cab door trim 1R",
+  "cab door trim 2L",
+  "cab door trim 2R",
+  "cab floor 1",
+  "cab floor 2",
+  "cab front wall 1",
+  "cab front wall 2",
+  "cab heater flick 1 nut",
+  "cab heater flick 2 nut",
+  "cab heater switch 1 toggle",
+  "cab heater switch 2 toggle",
+  "cab lamp 1",
+  "cab lamp 2",
+  "cab roof 1",
+  "cab roof 2",
+  "cab side light 1L",
+  "cab side light 1R",
+  "cab side light 2L",
+  "cab side light 2R",
+  "cab side window glass 1L",
+  "cab side window glass 1R",
+  "cab side window glass 2L",
+  "cab side window glass 2R",
+  "cab side window stiles 1L",
+  "cab side window stiles 1R",
+  "cab side window stiles 2L",
+  "cab side window stiles 2R",
+  "cab wall 1L",
+  "cab wall 1R",
+  "cab wall 2L",
+  "cab wall 2R",
+  "change-end switch 1 toggle",
+  "change-end switch 2 toggle",
+  "class 40 black",
+  "class 40 black fittings",
+  "class 40 body",
+  "class 40 brass",
+  "class 40 buffer beams",
+  "class 40 buffer heads",
+  "class 40 cab dado",
+  "class 40 cantrail line",
+  "class 40 fuel tank",
+  "class 40 green",
+  "class 40 iron",
+  "class 40 nose 1",
+  "class 40 nose 2",
+  "class 40 parts",
+  "class 40 rubber",
+  "class 40 seams",
+  "cleaning rag",
+  "commutator cover",
+  "conduits 1",
+  "conduits 2",
+  "connecting rods",
+  "contactor tips",
+  "contactors",
+  "control cubicle",
+  "controller 1",
+  "controller 2",
+  "cooling water valve wheel",
+  "crankcase covers",
+  "crankcase door bolts L",
+  "crankcase door bolts R",
+  "crankcase door plate L",
+  "crankcase door plate R",
+  "crankcase door pull L",
+  "crankcase door pull R",
+  "crankcase ends",
+  "crankcase floor",
+  "crankshaft",
+  "cubicle door pull a",
+  "cubicle door pull b",
+  "cubicle door sheet a",
+  "cubicle door sheet b",
+  "cylinder heads",
+  "demister flick 1 nut",
+  "demister flick 2 nut",
+  "demister switch 1 toggle",
+  "demister switch 2 toggle",
+  "dial 10",
+  "dial 11",
+  "dial 12",
+  "dial 13",
+  "dial 14",
+  "dial 20",
+  "dial 21",
+  "dial 22",
+  "dial 23",
+  "dial 24",
+  "dial rim 10",
+  "dial rim 11",
+  "dial rim 12",
+  "dial rim 13",
+  "dial rim 14",
+  "dial rim 20",
+  "dial rim 21",
+  "dial rim 22",
+  "dial rim 23",
+  "dial rim 24",
+  "driver's coat 1",
+  "driver's coat 2",
+  "driver's desk 1",
+  "driver's desk 2",
+  "driver's seat 1",
+  "driver's seat 2",
+  "driver's wiper motor 1",
+  "driver's wiper motor 2",
+  "driver's wiper valve 1 cap",
+  "driver's wiper valve 1 mark",
+  "driver's wiper valve 2 cap",
+  "driver's wiper valve 2 mark",
+  "edge grille mesh L",
+  "edge grille mesh R",
+  "edge grilles L",
+  "edge grilles R",
+  "engine block",
+  "engine hatch leaf L",
+  "engine hatch leaf R",
+  "engine hatch lifting eyes L",
+  "engine hatch lifting eyes R",
+  "engine hatch lining L",
+  "engine hatch lining R",
+  "engine start button 1 cap",
+  "engine start button 2 cap",
+  "engine start push 1 rim",
+  "engine start push 2 rim",
+  "engine stop button 1 cap",
+  "engine stop button 2 cap",
+  "engine stop push 1 rim",
+  "engine stop push 2 rim",
+  "engine-room brass",
+  "engine-room bulkhead 1",
+  "engine-room bulkhead 2",
+  "engine-room ceiling",
+  "engine-room dado",
+  "engine-room door knob 1",
+  "engine-room door knob 2",
+  "engine-room door leaf 1",
+  "engine-room door leaf 2",
+  "engine-room door light 1",
+  "engine-room door light 2",
+  "engine-room door light ring 1",
+  "engine-room door light ring 2",
+  "engine-room doorway 1",
+  "engine-room doorway 2",
+  "engine-room floor",
+  "engine-room ironwork",
+  "engine-room lamp 1",
+  "engine-room lamp 2",
+  "engine-room lamp 3",
+  "engine-room light switch 1 toggle",
+  "engine-room light switch 2 toggle",
+  "engine-room panes",
+  "engine-room pipes",
+  "engine-room ribs",
+  "engine-room roof",
+  "engine-room steelwork",
+  "engine-room wall L",
+  "engine-room wall R",
+  "exhaust manifold",
+  "fan gauze",
+  "fan guard",
+  "fan guard plate",
+  "far horn button 1 cap",
+  "far horn button 2 cap",
+  "far horn push 1 rim",
+  "far horn push 2 rim",
+  "fault bell 1",
+  "fault bell 2",
+  "fire bottles",
+  "fire bucket",
+  "fire extinguisher 1",
+  "fire extinguisher 2",
+  "fire extinguisher cover 1",
+  "fire extinguisher cover 2",
+  "fire mouth",
+  "firebox",
+  "fitter's bench",
+  "flick plate 1",
+  "flick plate 2",
+  "flue damper",
+  "flue port",
+  "flue tray",
+  "foot pedal plate 1",
+  "foot pedal plate 2",
+  "foot plate pin 1",
+  "foot plate pin 2",
+  "footrest 1",
+  "footrest 2",
+  "fuel L",
+  "fuel R",
+  "fuel cap top L",
+  "fuel cap top R",
+  "fuel neck L",
+  "fuel neck R",
+  "fuel pumps",
+  "fuel strainer L",
+  "fuel strainer R",
+  "fuse board",
+  "gangway door hinges 1L",
+  "gangway door hinges 1R",
+  "gangway door hinges 2L",
+  "gangway door hinges 2R",
+  "gangway door lining 1L",
+  "gangway door lining 1R",
+  "gangway door lining 2L",
+  "gangway door lining 2R",
+  "gangway door pull 1L",
+  "gangway door pull 1R",
+  "gangway door pull 2L",
+  "gangway door pull 2R",
+  "gangway door skin 1L",
+  "gangway door skin 1R",
+  "gangway door skin 2L",
+  "gangway door skin 2R",
+  "gangway frame 1",
+  "gangway frame 2",
+  "gangway seal 1",
+  "gangway seal 2",
+  "gauge dimmer 1 cap",
+  "gauge dimmer 1 mark",
+  "gauge dimmer 2 cap",
+  "gauge dimmer 2 mark",
+  "gauge faces",
+  "gauge glass",
+  "generator cables",
+  "handbrake column 1",
+  "handbrake column 2",
+  "handbrake rim 1",
+  "handbrake rim 2",
+  "handle cab1 La",
+  "handle cab1 Lb",
+  "handle cab1 Ra",
+  "handle cab1 Rb",
+  "handle cab2 La",
+  "handle cab2 Lb",
+  "handle cab2 Ra",
+  "handle cab2 Rb",
+  "headcode 1L",
+  "headcode 1R",
+  "headcode 2L",
+  "headcode 2R",
+  "headcode box 1L",
+  "headcode box 1R",
+  "headcode box 2L",
+  "headcode box 2R",
+  "headcode glass 1L",
+  "headcode glass 1R",
+  "headcode glass 2L",
+  "headcode glass 2R",
+  "headcode rubber 1L",
+  "headcode rubber 1R",
+  "headcode rubber 2L",
+  "headcode rubber 2R",
+  "header tank",
+  "hold-over button 1 cap",
+  "hold-over button 2 cap",
+  "hold-over rim 1",
+  "hold-over rim 2",
+  "horn lever 1 arm",
+  "horn lever 1 knob",
+  "horn lever 2 arm",
+  "horn lever 2 knob",
+  "horn pivot 1",
+  "horn pivot 2",
+  "light plate 1",
+  "light plate 2",
+  "main generator",
+  "marker lamp 1L",
+  "marker lamp 1R",
+  "marker lamp 2L",
+  "marker lamp 2R",
+  "master key barrel 1",
+  "master key barrel 2",
+  "master key bow 1",
+  "master key bow 2",
+  "no smoking plate 1",
+  "no smoking plate 2",
+  "nose blower 1",
+  "nose blower 2",
+  "nose bulkhead 1",
+  "nose bulkhead 2",
+  "nose door knob 1",
+  "nose door knob 2",
+  "nose door knob stem 1",
+  "nose door knob stem 2",
+  "nose door sheet 1",
+  "nose door sheet 2",
+  "nose doorway 1",
+  "nose doorway 2",
+  "nose exhauster 1",
+  "nose exhauster 2",
+  "nose floor 1",
+  "nose floor 2",
+  "nose grille 1L",
+  "nose grille 1R",
+  "nose grille 2L",
+  "nose grille 2R",
+  "nose grille mesh 1L",
+  "nose grille mesh 1R",
+  "nose grille mesh 2L",
+  "nose grille mesh 2R",
+  "nose ironwork 1",
+  "nose ironwork 2",
+  "nose lamp 1",
+  "nose lamp 2",
+  "nose light flick 1 nut",
+  "nose light flick 2 nut",
+  "nose light switch 1 toggle",
+  "nose light switch 2 toggle",
+  "nose lining 1",
+  "nose lining 2",
+  "notice 1",
+  "notice 2",
+  "notice board 1",
+  "notice board 2",
+  "number 1L",
+  "number 1R",
+  "number 2L",
+  "number 2R",
+  "oil can",
+  "oil drum",
+  "panel box 1",
+  "panel box 2",
+  "panel face 1",
+  "panel face 2",
+  "power drum 1",
+  "power drum 1 plate",
+  "power drum 2",
+  "power drum 2 plate",
+  "power lever 1 arm",
+  "power lever 1 knob",
+  "power lever 2 arm",
+  "power lever 2 knob",
+  "radiator L",
+  "radiator R",
+  "radiator fan blades",
+  "radiator fan cowl",
+  "radiator fan hub",
+  "radiator fan motor",
+  "radiator grille L",
+  "radiator grille R",
+  "radiator mesh L",
+  "radiator mesh R",
+  "radiator tie rods L",
+  "radiator tie rods R",
+  "relays",
+  "reverser drum 1",
+  "reverser drum 1 plate",
+  "reverser drum 2",
+  "reverser drum 2 plate",
+  "reverser lever 1 arm",
+  "reverser lever 1 knob",
+  "reverser lever 2 arm",
+  "reverser lever 2 knob",
+  "rocker covers",
+  "roof coamings",
+  "roof ribs",
+  "sand 1L",
+  "sand 1R",
+  "sand 2L",
+  "sand 2R",
+  "sand bed 1L",
+  "sand bed 1R",
+  "sand bed 2L",
+  "sand bed 2R",
+  "sand box 1L",
+  "sand box 1R",
+  "sand box 2L",
+  "sand box 2R",
+  "sand box lid handle 1L",
+  "sand box lid handle 1R",
+  "sand box lid handle 2L",
+  "sand box lid handle 2R",
+  "sand box lid top 1L",
+  "sand box lid top 1R",
+  "sand box lid top 2L",
+  "sand box lid top 2R",
+  "sand scoop 1L",
+  "sand scoop 1R",
+  "sand scoop 2L",
+  "sand scoop 2R",
+  "sander button 1 cap",
+  "sander button 2 cap",
+  "sander push 1 rim",
+  "sander push 2 rim",
+  "second man's seat 1",
+  "second man's seat 2",
+  "second man's wiper motor 1",
+  "second man's wiper motor 2",
+  "second man's wiper valve 1 cap",
+  "second man's wiper valve 1 mark",
+  "second man's wiper valve 2 cap",
+  "second man's wiper valve 2 mark",
+  "shutter slat L0a blade",
+  "shutter slat L0b blade",
+  "shutter slat L10a blade",
+  "shutter slat L10b blade",
+  "shutter slat L11a blade",
+  "shutter slat L11b blade",
+  "shutter slat L12a blade",
+  "shutter slat L12b blade",
+  "shutter slat L1a blade",
+  "shutter slat L1b blade",
+  "shutter slat L2a blade",
+  "shutter slat L2b blade",
+  "shutter slat L3a blade",
+  "shutter slat L3b blade",
+  "shutter slat L4a blade",
+  "shutter slat L4b blade",
+  "shutter slat L5a blade",
+  "shutter slat L5b blade",
+  "shutter slat L6a blade",
+  "shutter slat L6b blade",
+  "shutter slat L7a blade",
+  "shutter slat L7b blade",
+  "shutter slat L8a blade",
+  "shutter slat L8b blade",
+  "shutter slat L9a blade",
+  "shutter slat L9b blade",
+  "shutter slat R0a blade",
+  "shutter slat R0b blade",
+  "shutter slat R10a blade",
+  "shutter slat R10b blade",
+  "shutter slat R11a blade",
+  "shutter slat R11b blade",
+  "shutter slat R12a blade",
+  "shutter slat R12b blade",
+  "shutter slat R1a blade",
+  "shutter slat R1b blade",
+  "shutter slat R2a blade",
+  "shutter slat R2b blade",
+  "shutter slat R3a blade",
+  "shutter slat R3b blade",
+  "shutter slat R4a blade",
+  "shutter slat R4b blade",
+  "shutter slat R5a blade",
+  "shutter slat R5b blade",
+  "shutter slat R6a blade",
+  "shutter slat R6b blade",
+  "shutter slat R7a blade",
+  "shutter slat R7b blade",
+  "shutter slat R8a blade",
+  "shutter slat R8b blade",
+  "shutter slat R9a blade",
+  "shutter slat R9b blade",
+  "side door bolt L",
+  "side door bolt R",
+  "side door hinges L",
+  "side door hinges R",
+  "side door leaf L",
+  "side door leaf R",
+  "side door skin L",
+  "side door skin R",
+  "spare hoses",
+  "steam valve wheel",
+  "straight air brake drum 1",
+  "straight air brake drum 1 plate",
+  "straight air brake drum 2",
+  "straight air brake drum 2 plate",
+  "straight air brake lever 1 arm",
+  "straight air brake lever 1 grip",
+  "straight air brake lever 2 arm",
+  "straight air brake lever 2 grip",
+  "sunflower case 1",
+  "sunflower case 2",
+  "sunflower mask 1",
+  "sunflower mask 2",
+  "tank neck",
+  "tank strainer",
+  "tank water",
+  "tea can 1",
+  "tea can 2",
+  "timing case",
+  "tool box",
+  "tool box lid handle",
+  "tool box lid posts",
+  "tool box lid sheet",
+  "tools",
+  "turbocharger 1",
+  "turbocharger 2",
+  "vacuum pipe 1",
+  "vacuum pipe 2",
+  "vacuum pipe end 1",
+  "vacuum pipe end 2",
+  "vacuum release valve 1 tee",
+  "vacuum release valve 2 tee",
+  "warning lamp 10",
+  "warning lamp 11",
+  "warning lamp 20",
+  "warning lamp 21",
+  "warning lamps plate 1",
+  "warning lamps plate 2",
+  "warning paint 1",
+  "warning paint 1L",
+  "warning paint 1R",
+  "warning paint 2",
+  "warning paint 2L",
+  "warning paint 2R",
+  "water filler cap top",
+  "water pipe L",
+  "water pipe R",
+  "water tank",
+  "wheel centres",
+  "wheel discs",
+  "wheel tyres",
+  "windscreen 1",
+  "windscreen 2",
+  "windscreen rubbers 1",
+  "windscreen rubbers 2",
+  "windscreen surround 1",
+  "windscreen surround 2",
+  "wiper arm 1L",
+  "wiper arm 1R",
+  "wiper arm 2L",
+  "wiper arm 2R"
+ ],
+ "handles": [
+  {
+   "name": "tool box lid handle",
+   "min": [
+    -3.92,
+    2.269,
+    -0.96
+   ],
+   "max": [
+    -3.78,
+    2.285,
+    -0.94
+   ]
+  },
+  {
+   "name": "sand box lid handle 1R",
+   "min": [
+    9.42,
+    1.885,
+    0.552
+   ],
+   "max": [
+    9.52,
+    1.911,
+    0.568
+   ]
+  },
+  {
+   "name": "sand box lid handle 1L",
+   "min": [
+    9.42,
+    1.885,
+    -0.568
+   ],
+   "max": [
+    9.52,
+    1.911,
+    -0.552
+   ]
+  },
+  {
+   "name": "cab door handle 1L",
+   "min": [
+    6.82,
+    1.47,
+    -1.3717
+   ],
+   "max": [
+    6.87,
+    1.77,
+    -1.307
+   ]
+  },
+  {
+   "name": "handle cab1 La",
+   "min": [
+    6.1242,
+    0.9442,
+    -1.4606
+   ],
+   "max": [
+    6.1558,
+    2.7658,
+    -1.365
+   ]
+  },
+  {
+   "name": "handle cab1 Lb",
+   "min": [
+    7.0442,
+    0.9442,
+    -1.4606
+   ],
+   "max": [
+    7.0758,
+    2.7658,
+    -1.365
+   ]
+  },
+  {
+   "name": "cab door handle 1R",
+   "min": [
+    6.82,
+    1.47,
+    1.307
+   ],
+   "max": [
+    6.87,
+    1.77,
+    1.3717
+   ]
+  },
+  {
+   "name": "handle cab1 Ra",
+   "min": [
+    6.1242,
+    0.9442,
+    1.365
+   ],
+   "max": [
+    6.1558,
+    2.7658,
+    1.4606
+   ]
+  },
+  {
+   "name": "handle cab1 Rb",
+   "min": [
+    7.0442,
+    0.9442,
+    1.365
+   ],
+   "max": [
+    7.0758,
+    2.7658,
+    1.4606
+   ]
+  },
+  {
+   "name": "sand box lid handle 2R",
+   "min": [
+    -9.52,
+    1.885,
+    0.552
+   ],
+   "max": [
+    -9.42,
+    1.911,
+    0.568
+   ]
+  },
+  {
+   "name": "sand box lid handle 2L",
+   "min": [
+    -9.52,
+    1.885,
+    -0.568
+   ],
+   "max": [
+    -9.42,
+    1.911,
+    -0.552
+   ]
+  },
+  {
+   "name": "cab door handle 2L",
+   "min": [
+    -6.87,
+    1.47,
+    -1.3717
+   ],
+   "max": [
+    -6.82,
+    1.77,
+    -1.307
+   ]
+  },
+  {
+   "name": "handle cab2 La",
+   "min": [
+    -7.0758,
+    0.9442,
+    -1.4606
+   ],
+   "max": [
+    -7.0442,
+    2.7658,
+    -1.365
+   ]
+  },
+  {
+   "name": "handle cab2 Lb",
+   "min": [
+    -6.1558,
+    0.9442,
+    -1.4606
+   ],
+   "max": [
+    -6.1242,
+    2.7658,
+    -1.365
+   ]
+  },
+  {
+   "name": "cab door handle 2R",
+   "min": [
+    -6.87,
+    1.47,
+    1.307
+   ],
+   "max": [
+    -6.82,
+    1.77,
+    1.3717
+   ]
+  },
+  {
+   "name": "handle cab2 Ra",
+   "min": [
+    -7.0758,
+    0.9442,
+    1.365
+   ],
+   "max": [
+    -7.0442,
+    2.7658,
+    1.4606
+   ]
+  },
+  {
+   "name": "handle cab2 Rb",
+   "min": [
+    -6.1558,
+    0.9442,
+    1.365
+   ],
+   "max": [
+    -6.1242,
+    2.7658,
+    1.4606
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "name": "cab door handle 1L",
+   "part": "cab door handle 1L",
+   "kind": "handle",
+   "at": [
+    6.845,
+    1.62,
+    -1.36
+   ],
+   "note": "the door pull, door shut: a hand closes round it and pushes the door in"
+  },
+  {
+   "name": "handle cab1 La",
+   "part": "handle cab1 La",
+   "kind": "handle",
+   "at": [
+    6.14,
+    1.95,
+    -1.4440000000000002
+   ],
+   "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
+  },
+  {
+   "name": "handle cab1 Lb",
+   "part": "handle cab1 Lb",
+   "kind": "handle",
+   "at": [
+    7.06,
+    1.95,
+    -1.4440000000000002
+   ],
+   "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
+  },
+  {
+   "name": "cab door handle 1R",
+   "part": "cab door handle 1R",
+   "kind": "handle",
+   "at": [
+    6.845,
+    1.62,
+    1.36
+   ],
+   "note": "the door pull, door shut: a hand closes round it and pushes the door in"
+  },
+  {
+   "name": "handle cab1 Ra",
+   "part": "handle cab1 Ra",
+   "kind": "handle",
+   "at": [
+    6.14,
+    1.95,
+    1.4440000000000002
+   ],
+   "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
+  },
+  {
+   "name": "handle cab1 Rb",
+   "part": "handle cab1 Rb",
+   "kind": "handle",
+   "at": [
+    7.06,
+    1.95,
+    1.4440000000000002
+   ],
+   "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
+  },
+  {
+   "name": "cab door handle 2L",
+   "part": "cab door handle 2L",
+   "kind": "handle",
+   "at": [
+    -6.845,
+    1.62,
+    -1.36
+   ],
+   "note": "the door pull, door shut: a hand closes round it and pushes the door in"
+  },
+  {
+   "name": "handle cab2 La",
+   "part": "handle cab2 La",
+   "kind": "handle",
+   "at": [
+    -7.06,
+    1.95,
+    -1.4440000000000002
+   ],
+   "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
+  },
+  {
+   "name": "handle cab2 Lb",
+   "part": "handle cab2 Lb",
+   "kind": "handle",
+   "at": [
+    -6.14,
+    1.95,
+    -1.4440000000000002
+   ],
+   "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
+  },
+  {
+   "name": "cab door handle 2R",
+   "part": "cab door handle 2R",
+   "kind": "handle",
+   "at": [
+    -6.845,
+    1.62,
+    1.36
+   ],
+   "note": "the door pull, door shut: a hand closes round it and pushes the door in"
+  },
+  {
+   "name": "handle cab2 Ra",
+   "part": "handle cab2 Ra",
+   "kind": "handle",
+   "at": [
+    -7.06,
+    1.95,
+    1.4440000000000002
+   ],
+   "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
+  },
+  {
+   "name": "handle cab2 Rb",
+   "part": "handle cab2 Rb",
+   "kind": "handle",
+   "at": [
+    -6.14,
+    1.95,
+    1.4440000000000002
+   ],
+   "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
+  }
+ ],
+ "opens": [
+  {
+   "name": "engine hatch R",
+   "part": "engine hatch R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     105
+    ]
+   },
+   "source": "M",
+   "inside": [
+    "cylinder heads",
+    "rocker covers",
+    "exhaust manifold",
+    "engine block",
+    "engine-room floor",
+    "turbocharger 1",
+    "fuel pumps",
+    "engine-room steelwork",
+    "crankcase covers"
+   ]
+  },
+  {
+   "name": "engine hatch L",
+   "part": "engine hatch L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     105
+    ]
+   },
+   "source": "M",
+   "inside": [
+    "cylinder heads",
+    "rocker covers",
+    "exhaust manifold",
+    "engine block",
+    "engine-room floor",
+    "turbocharger 1",
+    "fuel pumps",
+    "engine-room steelwork",
+    "crankcase covers"
+   ]
+  },
+  {
+   "name": "radiator fan",
+   "part": "radiator fan",
+   "kind": "turn",
+   "motion": "rotate",
+   "limits": {
+    "deg": [
+     0,
+     300
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "crankcase door R",
+   "part": "crankcase door R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     112
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "crankshaft",
+    "connecting rods",
+    "crankcase floor",
+    "crankcase ends",
+    "engine block",
+    "crankcase door L"
+   ]
+  },
+  {
+   "name": "crankcase door L",
+   "part": "crankcase door L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     112
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "crankshaft",
+    "connecting rods",
+    "crankcase floor",
+    "crankcase ends",
+    "engine block",
+    "crankcase door R"
+   ]
+  },
+  {
+   "name": "cubicle door a",
+   "part": "cubicle door a",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     112
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "contactors",
+    "contactor tips",
+    "fuse board",
+    "bus bars",
+    "relays",
+    "control cubicle"
+   ]
+  },
+  {
+   "name": "cubicle door b",
+   "part": "cubicle door b",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     112
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "contactors",
+    "contactor tips",
+    "fuse board",
+    "bus bars",
+    "relays",
+    "control cubicle"
+   ]
+  },
+  {
+   "name": "tool box lid",
+   "part": "tool box lid",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     105
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "tools",
+    "cleaning rag",
+    "tool box"
+   ]
+  },
+  {
+   "name": "boiler burner door",
+   "part": "boiler burner door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     118
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "firebox",
+    "boiler coil",
+    "burner",
+    "burner flame",
+    "fire mouth"
+   ]
+  },
+  {
+   "name": "water filler cap",
+   "part": "water filler cap",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     115
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "tank water",
+    "tank neck",
+    "tank strainer"
+   ]
+  },
+  {
+   "name": "cooling water valve",
+   "part": "cooling water valve",
+   "kind": "turn",
+   "motion": "rotate",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "steam valve",
+   "part": "steam valve",
+   "kind": "turn",
+   "motion": "rotate",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "wiper 1L",
+   "part": "wiper 1L",
+   "kind": "turn",
+   "motion": "sweep",
+   "limits": {
+    "deg": [
+     0,
+     45
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "wiper 1R",
+   "part": "wiper 1R",
+   "kind": "turn",
+   "motion": "sweep",
+   "limits": {
+    "deg": [
+     0,
+     45
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "nose door 1",
+   "part": "nose door 1",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "nose lining 1",
+    "nose lining 1R",
+    "nose lining 1L",
+    "nose floor 1",
+    "nose floor 1R",
+    "nose floor 1L",
+    "gangway door 1R",
+    "gangway door 1L",
+    "nose blower 1",
+    "nose blower 1R",
+    "nose blower 1L",
+    "nose exhauster 1",
+    "nose exhauster 1R",
+    "nose exhauster 1L",
+    "sand box 1",
+    "sand box 1R",
+    "sand box 1L",
+    "nose lamp 1",
+    "nose lamp 1R",
+    "nose lamp 1L",
+    "nose ironwork 1",
+    "nose ironwork 1R",
+    "nose ironwork 1L",
+    "nose bulkhead 1",
+    "nose bulkhead 1R",
+    "nose bulkhead 1L"
+   ]
+  },
+  {
+   "name": "gangway door 1R",
+   "part": "gangway door 1R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     108
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "nose lining 1",
+    "nose floor 1",
+    "nose door 1",
+    "nose bulkhead 1",
+    "nose blower 1",
+    "nose exhauster 1",
+    "sand box 1R",
+    "nose lamp 1",
+    "nose ironwork 1",
+    "nose doorway 1"
+   ]
+  },
+  {
+   "name": "gangway door 1L",
+   "part": "gangway door 1L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     108
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "nose lining 1",
+    "nose floor 1",
+    "nose door 1",
+    "nose bulkhead 1",
+    "nose blower 1",
+    "nose exhauster 1",
+    "sand box 1L",
+    "nose lamp 1",
+    "nose ironwork 1",
+    "nose doorway 1"
+   ]
+  },
+  {
+   "name": "sand box lid 1R",
+   "part": "sand box lid 1R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     80
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "sand 1R",
+    "sand bed 1R",
+    "sand scoop 1R",
+    "sand box 1R"
+   ]
+  },
+  {
+   "name": "sand box lid 1L",
+   "part": "sand box lid 1L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     80
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "sand 1L",
+    "sand bed 1L",
+    "sand scoop 1L",
+    "sand box 1L"
+   ]
+  },
+  {
+   "name": "cab side window 1L",
+   "part": "cab side window 1L",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.27
+    ]
+   },
+   "source": "M",
+   "inside": [
+    "driver's seat 1",
+    "second man's seat 1",
+    "driver's desk 1",
+    "instrument panel 1",
+    "handbrake wheel 1",
+    "boiler console 1",
+    "tea can 1",
+    "power lever 1",
+    "reverser lever 1",
+    "brake lever 1",
+    "controller 1",
+    "button plate 1",
+    "sunflower case 1",
+    "air reservoir 1",
+    "AWS box 1",
+    "conduits 1",
+    "engine-room door 1",
+    "nose door 1",
+    "cab bulkhead 1",
+    "cab front wall 1",
+    "fire extinguisher 1",
+    "footrest 1",
+    "driver's coat 1",
+    "cab wall 1R"
+   ]
+  },
+  {
+   "name": "cab side window 1R",
+   "part": "cab side window 1R",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.27
+    ]
+   },
+   "source": "M",
+   "inside": [
+    "driver's seat 1",
+    "second man's seat 1",
+    "driver's desk 1",
+    "instrument panel 1",
+    "handbrake wheel 1",
+    "boiler console 1",
+    "tea can 1",
+    "power lever 1",
+    "reverser lever 1",
+    "brake lever 1",
+    "controller 1",
+    "button plate 1",
+    "sunflower case 1",
+    "air reservoir 1",
+    "AWS box 1",
+    "conduits 1",
+    "engine-room door 1",
+    "nose door 1",
+    "cab bulkhead 1",
+    "cab front wall 1",
+    "fire extinguisher 1",
+    "footrest 1",
+    "driver's coat 1",
+    "cab wall 1L"
+   ]
+  },
+  {
+   "name": "engine-room door 1",
+   "part": "engine-room door 1",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     96
+    ]
+   },
+   "source": "M",
+   "inside": [
+    "engine-room floor",
+    "engine-room wall R",
+    "engine-room wall L",
+    "engine-room lamp 1",
+    "engine-room lamp 2",
+    "engine-room lamp 3",
+    "radiator R",
+    "radiator tie rods R",
+    "water pipe R",
+    "radiator L",
+    "radiator tie rods L",
+    "water pipe L",
+    "header tank",
+    "radiator fan cowl",
+    "radiator fan motor",
+    "air compressor",
+    "oil drum",
+    "engine block",
+    "cylinder heads",
+    "rocker covers",
+    "exhaust manifold",
+    "crankcase covers",
+    "timing case",
+    "fuel pumps",
+    "turbocharger 1",
+    "turbocharger 2",
+    "crankshaft",
+    "connecting rods",
+    "crankcase floor",
+    "crankcase ends",
+    "main generator",
+    "commutator cover",
+    "auxiliary generator",
+    "generator cables",
+    "control cubicle",
+    "contactors",
+    "contactor tips",
+    "fuse board",
+    "bus bars",
+    "relays",
+    "fitter's bench",
+    "bench vice",
+    "oil can",
+    "spare hoses",
+    "tool box",
+    "tools",
+    "cleaning rag",
+    "fire bottles",
+    "boiler",
+    "firebox",
+    "fire mouth",
+    "boiler coil",
+    "burner",
+    "burner flame",
+    "boiler gauges",
+    "gauge faces",
+    "boiler flue",
+    "flue damper",
+    "flue tray",
+    "water tank",
+    "tank neck",
+    "tank water",
+    "tank strainer",
+    "gauge glass",
+    "fire bucket",
+    "cooling water valve wheel",
+    "steam valve wheel",
+    "engine-room ironwork",
+    "engine-room steelwork",
+    "engine-room pipes",
+    "engine-room brass"
+   ]
+  },
+  {
+   "name": "straight air brake lever 1",
+   "part": "straight air brake lever 1",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     62
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "brake lever 1",
+   "part": "brake lever 1",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     72
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "power lever 1",
+   "part": "power lever 1",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     75
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "reverser lever 1",
+   "part": "reverser lever 1",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     72
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "master key 1",
+   "part": "master key 1",
+   "kind": "turn",
+   "motion": "key",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "gauge dimmer 1",
+   "part": "gauge dimmer 1",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "sander button 1",
+   "part": "sander button 1",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "engine start button 1",
+   "part": "engine start button 1",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "engine stop button 1",
+   "part": "engine stop button 1",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "far horn button 1",
+   "part": "far horn button 1",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "AWS reset button 1",
+   "part": "AWS reset button 1",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "AWS sunflower 1",
+   "part": "AWS sunflower 1",
+   "kind": "turn",
+   "motion": "indicator",
+   "limits": {
+    "deg": [
+     0,
+     22.5
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "driver's wiper valve 1",
+   "part": "driver's wiper valve 1",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "second man's wiper valve 1",
+   "part": "second man's wiper valve 1",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "horn lever 1",
+   "part": "horn lever 1",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     24
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "foot pedal 1",
+   "part": "foot pedal 1",
+   "kind": "turn",
+   "motion": "pedal",
+   "limits": {
+    "deg": [
+     0,
+     9
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "nose light switch 1",
+   "part": "nose light switch 1",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     50
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "cab heater switch 1",
+   "part": "cab heater switch 1",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     50
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "demister switch 1",
+   "part": "demister switch 1",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     50
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "boiler switch 1",
+   "part": "boiler switch 1",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     120
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "boiler stop button 1",
+   "part": "boiler stop button 1",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "handbrake wheel 1",
+   "part": "handbrake wheel 1",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     300
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "vacuum release valve 1",
+   "part": "vacuum release valve 1",
+   "kind": "turn",
+   "motion": "valve",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "hold-over button 1",
+   "part": "hold-over button 1",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "AWS isolator lever 1",
+   "part": "AWS isolator lever 1",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     60
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "change-end switch 1",
+   "part": "change-end switch 1",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     50
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "engine-room light switch 1",
+   "part": "engine-room light switch 1",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     50
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "cab door 1L",
+   "part": "cab door 1L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     88
+    ]
+   },
+   "source": "M",
+   "inside": [
+    "driver's seat 1",
+    "second man's seat 1",
+    "driver's desk 1",
+    "instrument panel 1",
+    "handbrake wheel 1",
+    "boiler console 1",
+    "tea can 1",
+    "power lever 1",
+    "reverser lever 1",
+    "brake lever 1",
+    "controller 1",
+    "button plate 1",
+    "sunflower case 1",
+    "air reservoir 1",
+    "AWS box 1",
+    "conduits 1",
+    "engine-room door 1",
+    "nose door 1",
+    "cab bulkhead 1",
+    "cab front wall 1",
+    "fire extinguisher 1",
+    "footrest 1",
+    "driver's coat 1",
+    "cab wall 1R"
+   ]
+  },
+  {
+   "name": "cab door 1R",
+   "part": "cab door 1R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     88
+    ]
+   },
+   "source": "M",
+   "inside": [
+    "driver's seat 1",
+    "second man's seat 1",
+    "driver's desk 1",
+    "instrument panel 1",
+    "handbrake wheel 1",
+    "boiler console 1",
+    "tea can 1",
+    "power lever 1",
+    "reverser lever 1",
+    "brake lever 1",
+    "controller 1",
+    "button plate 1",
+    "sunflower case 1",
+    "air reservoir 1",
+    "AWS box 1",
+    "conduits 1",
+    "engine-room door 1",
+    "nose door 1",
+    "cab bulkhead 1",
+    "cab front wall 1",
+    "fire extinguisher 1",
+    "footrest 1",
+    "driver's coat 1",
+    "cab wall 1L"
+   ]
+  },
+  {
+   "name": "wiper 2L",
+   "part": "wiper 2L",
+   "kind": "turn",
+   "motion": "sweep",
+   "limits": {
+    "deg": [
+     0,
+     45
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "wiper 2R",
+   "part": "wiper 2R",
+   "kind": "turn",
+   "motion": "sweep",
+   "limits": {
+    "deg": [
+     0,
+     45
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "nose door 2",
+   "part": "nose door 2",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "nose lining 2",
+    "nose lining 2R",
+    "nose lining 2L",
+    "nose floor 2",
+    "nose floor 2R",
+    "nose floor 2L",
+    "gangway door 2R",
+    "gangway door 2L",
+    "nose blower 2",
+    "nose blower 2R",
+    "nose blower 2L",
+    "nose exhauster 2",
+    "nose exhauster 2R",
+    "nose exhauster 2L",
+    "sand box 2",
+    "sand box 2R",
+    "sand box 2L",
+    "nose lamp 2",
+    "nose lamp 2R",
+    "nose lamp 2L",
+    "nose ironwork 2",
+    "nose ironwork 2R",
+    "nose ironwork 2L",
+    "nose bulkhead 2",
+    "nose bulkhead 2R",
+    "nose bulkhead 2L"
+   ]
+  },
+  {
+   "name": "gangway door 2R",
+   "part": "gangway door 2R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     108
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "nose lining 2",
+    "nose floor 2",
+    "nose door 2",
+    "nose bulkhead 2",
+    "nose blower 2",
+    "nose exhauster 2",
+    "sand box 2R",
+    "nose lamp 2",
+    "nose ironwork 2",
+    "nose doorway 2"
+   ]
+  },
+  {
+   "name": "gangway door 2L",
+   "part": "gangway door 2L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     108
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "nose lining 2",
+    "nose floor 2",
+    "nose door 2",
+    "nose bulkhead 2",
+    "nose blower 2",
+    "nose exhauster 2",
+    "sand box 2L",
+    "nose lamp 2",
+    "nose ironwork 2",
+    "nose doorway 2"
+   ]
+  },
+  {
+   "name": "sand box lid 2R",
+   "part": "sand box lid 2R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     80
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "sand 2R",
+    "sand bed 2R",
+    "sand scoop 2R",
+    "sand box 2R"
+   ]
+  },
+  {
+   "name": "sand box lid 2L",
+   "part": "sand box lid 2L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     80
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "sand 2L",
+    "sand bed 2L",
+    "sand scoop 2L",
+    "sand box 2L"
+   ]
+  },
+  {
+   "name": "cab side window 2L",
+   "part": "cab side window 2L",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.27
+    ]
+   },
+   "source": "M",
+   "inside": [
+    "driver's seat 2",
+    "second man's seat 2",
+    "driver's desk 2",
+    "instrument panel 2",
+    "handbrake wheel 2",
+    "boiler console 2",
+    "tea can 2",
+    "power lever 2",
+    "reverser lever 2",
+    "brake lever 2",
+    "controller 2",
+    "button plate 2",
+    "sunflower case 2",
+    "air reservoir 2",
+    "AWS box 2",
+    "conduits 2",
+    "engine-room door 2",
+    "nose door 2",
+    "cab bulkhead 2",
+    "cab front wall 2",
+    "fire extinguisher 2",
+    "footrest 2",
+    "driver's coat 2",
+    "cab wall 2R"
+   ]
+  },
+  {
+   "name": "cab side window 2R",
+   "part": "cab side window 2R",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.27
+    ]
+   },
+   "source": "M",
+   "inside": [
+    "driver's seat 2",
+    "second man's seat 2",
+    "driver's desk 2",
+    "instrument panel 2",
+    "handbrake wheel 2",
+    "boiler console 2",
+    "tea can 2",
+    "power lever 2",
+    "reverser lever 2",
+    "brake lever 2",
+    "controller 2",
+    "button plate 2",
+    "sunflower case 2",
+    "air reservoir 2",
+    "AWS box 2",
+    "conduits 2",
+    "engine-room door 2",
+    "nose door 2",
+    "cab bulkhead 2",
+    "cab front wall 2",
+    "fire extinguisher 2",
+    "footrest 2",
+    "driver's coat 2",
+    "cab wall 2L"
+   ]
+  },
+  {
+   "name": "engine-room door 2",
+   "part": "engine-room door 2",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     96
+    ]
+   },
+   "source": "M",
+   "inside": [
+    "engine-room floor",
+    "engine-room wall R",
+    "engine-room wall L",
+    "engine-room lamp 1",
+    "engine-room lamp 2",
+    "engine-room lamp 3",
+    "radiator R",
+    "radiator tie rods R",
+    "water pipe R",
+    "radiator L",
+    "radiator tie rods L",
+    "water pipe L",
+    "header tank",
+    "radiator fan cowl",
+    "radiator fan motor",
+    "air compressor",
+    "oil drum",
+    "engine block",
+    "cylinder heads",
+    "rocker covers",
+    "exhaust manifold",
+    "crankcase covers",
+    "timing case",
+    "fuel pumps",
+    "turbocharger 1",
+    "turbocharger 2",
+    "crankshaft",
+    "connecting rods",
+    "crankcase floor",
+    "crankcase ends",
+    "main generator",
+    "commutator cover",
+    "auxiliary generator",
+    "generator cables",
+    "control cubicle",
+    "contactors",
+    "contactor tips",
+    "fuse board",
+    "bus bars",
+    "relays",
+    "fitter's bench",
+    "bench vice",
+    "oil can",
+    "spare hoses",
+    "tool box",
+    "tools",
+    "cleaning rag",
+    "fire bottles",
+    "boiler",
+    "firebox",
+    "fire mouth",
+    "boiler coil",
+    "burner",
+    "burner flame",
+    "boiler gauges",
+    "gauge faces",
+    "boiler flue",
+    "flue damper",
+    "flue tray",
+    "water tank",
+    "tank neck",
+    "tank water",
+    "tank strainer",
+    "gauge glass",
+    "fire bucket",
+    "cooling water valve wheel",
+    "steam valve wheel",
+    "engine-room ironwork",
+    "engine-room steelwork",
+    "engine-room pipes",
+    "engine-room brass"
+   ]
+  },
+  {
+   "name": "straight air brake lever 2",
+   "part": "straight air brake lever 2",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     62
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "brake lever 2",
+   "part": "brake lever 2",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     72
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "power lever 2",
+   "part": "power lever 2",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     75
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "reverser lever 2",
+   "part": "reverser lever 2",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     72
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "master key 2",
+   "part": "master key 2",
+   "kind": "turn",
+   "motion": "key",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "gauge dimmer 2",
+   "part": "gauge dimmer 2",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "sander button 2",
+   "part": "sander button 2",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "engine start button 2",
+   "part": "engine start button 2",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "engine stop button 2",
+   "part": "engine stop button 2",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "far horn button 2",
+   "part": "far horn button 2",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "AWS reset button 2",
+   "part": "AWS reset button 2",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "AWS sunflower 2",
+   "part": "AWS sunflower 2",
+   "kind": "turn",
+   "motion": "indicator",
+   "limits": {
+    "deg": [
+     0,
+     22.5
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "driver's wiper valve 2",
+   "part": "driver's wiper valve 2",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "second man's wiper valve 2",
+   "part": "second man's wiper valve 2",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "horn lever 2",
+   "part": "horn lever 2",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     24
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "foot pedal 2",
+   "part": "foot pedal 2",
+   "kind": "turn",
+   "motion": "pedal",
+   "limits": {
+    "deg": [
+     0,
+     9
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "nose light switch 2",
+   "part": "nose light switch 2",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     50
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "cab heater switch 2",
+   "part": "cab heater switch 2",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     50
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "demister switch 2",
+   "part": "demister switch 2",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     50
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "boiler switch 2",
+   "part": "boiler switch 2",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     120
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "boiler stop button 2",
+   "part": "boiler stop button 2",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "handbrake wheel 2",
+   "part": "handbrake wheel 2",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     300
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "vacuum release valve 2",
+   "part": "vacuum release valve 2",
+   "kind": "turn",
+   "motion": "valve",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "hold-over button 2",
+   "part": "hold-over button 2",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "AWS isolator lever 2",
+   "part": "AWS isolator lever 2",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     60
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "change-end switch 2",
+   "part": "change-end switch 2",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     50
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "engine-room light switch 2",
+   "part": "engine-room light switch 2",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     50
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "cab door 2L",
+   "part": "cab door 2L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     88
+    ]
+   },
+   "source": "M",
+   "inside": [
+    "driver's seat 2",
+    "second man's seat 2",
+    "driver's desk 2",
+    "instrument panel 2",
+    "handbrake wheel 2",
+    "boiler console 2",
+    "tea can 2",
+    "power lever 2",
+    "reverser lever 2",
+    "brake lever 2",
+    "controller 2",
+    "button plate 2",
+    "sunflower case 2",
+    "air reservoir 2",
+    "AWS box 2",
+    "conduits 2",
+    "engine-room door 2",
+    "nose door 2",
+    "cab bulkhead 2",
+    "cab front wall 2",
+    "fire extinguisher 2",
+    "footrest 2",
+    "driver's coat 2",
+    "cab wall 2R"
+   ]
+  },
+  {
+   "name": "cab door 2R",
+   "part": "cab door 2R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     88
+    ]
+   },
+   "source": "M",
+   "inside": [
+    "driver's seat 2",
+    "second man's seat 2",
+    "driver's desk 2",
+    "instrument panel 2",
+    "handbrake wheel 2",
+    "boiler console 2",
+    "tea can 2",
+    "power lever 2",
+    "reverser lever 2",
+    "brake lever 2",
+    "controller 2",
+    "button plate 2",
+    "sunflower case 2",
+    "air reservoir 2",
+    "AWS box 2",
+    "conduits 2",
+    "engine-room door 2",
+    "nose door 2",
+    "cab bulkhead 2",
+    "cab front wall 2",
+    "fire extinguisher 2",
+    "footrest 2",
+    "driver's coat 2",
+    "cab wall 2L"
+   ]
+  },
+  {
+   "name": "radiator shutters L",
+   "part": "shutter slat L0a",
+   "kind": "turn",
+   "motion": "louvre",
+   "limits": {
+    "deg": [
+     0,
+     60.16056848873644
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "side door L",
+   "part": "side door L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "engine-room floor",
+    "engine-room wall R",
+    "engine-room wall L",
+    "engine-room lamp 1",
+    "engine-room lamp 2",
+    "engine-room lamp 3",
+    "radiator R",
+    "radiator tie rods R",
+    "water pipe R",
+    "radiator L",
+    "radiator tie rods L",
+    "water pipe L",
+    "header tank",
+    "radiator fan cowl",
+    "radiator fan motor",
+    "air compressor",
+    "oil drum",
+    "engine block",
+    "cylinder heads",
+    "rocker covers",
+    "exhaust manifold",
+    "crankcase covers",
+    "timing case",
+    "fuel pumps",
+    "turbocharger 1",
+    "turbocharger 2",
+    "crankshaft",
+    "connecting rods",
+    "crankcase floor",
+    "crankcase ends",
+    "main generator",
+    "commutator cover",
+    "auxiliary generator",
+    "generator cables",
+    "control cubicle",
+    "contactors",
+    "contactor tips",
+    "fuse board",
+    "bus bars",
+    "relays",
+    "fitter's bench",
+    "bench vice",
+    "oil can",
+    "spare hoses",
+    "tool box",
+    "tools",
+    "cleaning rag",
+    "fire bottles",
+    "boiler",
+    "firebox",
+    "fire mouth",
+    "boiler coil",
+    "burner",
+    "burner flame",
+    "boiler gauges",
+    "gauge faces",
+    "boiler flue",
+    "flue damper",
+    "flue tray",
+    "water tank",
+    "tank neck",
+    "tank water",
+    "tank strainer",
+    "gauge glass",
+    "fire bucket",
+    "cooling water valve wheel",
+    "steam valve wheel",
+    "engine-room ironwork",
+    "engine-room steelwork",
+    "engine-room pipes",
+    "engine-room brass"
+   ]
+  },
+  {
+   "name": "radiator shutters R",
+   "part": "shutter slat R0a",
+   "kind": "turn",
+   "motion": "louvre",
+   "limits": {
+    "deg": [
+     0,
+     60.16056848873644
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "side door R",
+   "part": "side door R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "engine-room floor",
+    "engine-room wall R",
+    "engine-room wall L",
+    "engine-room lamp 1",
+    "engine-room lamp 2",
+    "engine-room lamp 3",
+    "radiator R",
+    "radiator tie rods R",
+    "water pipe R",
+    "radiator L",
+    "radiator tie rods L",
+    "water pipe L",
+    "header tank",
+    "radiator fan cowl",
+    "radiator fan motor",
+    "air compressor",
+    "oil drum",
+    "engine block",
+    "cylinder heads",
+    "rocker covers",
+    "exhaust manifold",
+    "crankcase covers",
+    "timing case",
+    "fuel pumps",
+    "turbocharger 1",
+    "turbocharger 2",
+    "crankshaft",
+    "connecting rods",
+    "crankcase floor",
+    "crankcase ends",
+    "main generator",
+    "commutator cover",
+    "auxiliary generator",
+    "generator cables",
+    "control cubicle",
+    "contactors",
+    "contactor tips",
+    "fuse board",
+    "bus bars",
+    "relays",
+    "fitter's bench",
+    "bench vice",
+    "oil can",
+    "spare hoses",
+    "tool box",
+    "tools",
+    "cleaning rag",
+    "fire bottles",
+    "boiler",
+    "firebox",
+    "fire mouth",
+    "boiler coil",
+    "burner",
+    "burner flame",
+    "boiler gauges",
+    "gauge faces",
+    "boiler flue",
+    "flue damper",
+    "flue tray",
+    "water tank",
+    "tank neck",
+    "tank water",
+    "tank strainer",
+    "gauge glass",
+    "fire bucket",
+    "cooling water valve wheel",
+    "steam valve wheel",
+    "engine-room ironwork",
+    "engine-room steelwork",
+    "engine-room pipes",
+    "engine-room brass"
+   ]
+  },
+  {
+   "name": "fuel cap R",
+   "part": "fuel cap R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     125
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "fuel neck R",
+    "fuel strainer R",
+    "fuel R"
+   ]
+  },
+  {
+   "name": "fuel cap L",
+   "part": "fuel cap L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     125
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "fuel neck L",
+    "fuel strainer L",
+    "fuel L"
+   ]
+  },
+  {
+   "name": "battery door 1R",
+   "part": "battery door 1R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     112
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "battery cells 1R",
+    "battery terminals 1R",
+    "battery straps 1R",
+    "battery box 1R"
+   ]
+  },
+  {
+   "name": "battery door 1L",
+   "part": "battery door 1L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     112
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "battery cells 1L",
+    "battery terminals 1L",
+    "battery straps 1L",
+    "battery box 1L"
+   ]
+  },
+  {
+   "name": "battery door 2R",
+   "part": "battery door 2R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     112
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "battery cells 2R",
+    "battery terminals 2R",
+    "battery straps 2R",
+    "battery box 2R"
+   ]
+  },
+  {
+   "name": "battery door 2L",
+   "part": "battery door 2L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     112
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "battery cells 2L",
+    "battery terminals 2L",
+    "battery straps 2L",
+    "battery box 2L"
+   ]
+  },
+  {
+   "name": "bogie 1",
+   "part": "bogie 1",
+   "kind": "turn",
+   "motion": "bogie",
+   "limits": {
+    "deg": [
+     0,
+     3
+    ]
+   },
+   "source": "W"
+  },
+  {
+   "name": "wheels 1",
+   "part": "axle 10",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     180
+    ],
+    "free": true
+   },
+   "source": "W"
+  },
+  {
+   "name": "bogie 2",
+   "part": "bogie 2",
+   "kind": "turn",
+   "motion": "bogie",
+   "limits": {
+    "deg": [
+     0,
+     3
+    ]
+   },
+   "source": "W"
+  },
+  {
+   "name": "wheels 2",
+   "part": "axle 20",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     180
+    ],
+    "free": true
+   },
+   "source": "W"
+  }
+ ],
+ "sections": [
+  "engine room",
+  "nose 1",
+  "cab 1",
+  "nose 2",
+  "cab 2"
+ ],
+ "spec": null
+}

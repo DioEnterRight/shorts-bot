@@ -1,0 +1,33 @@
+{
+ "size": [
+  0.0553,
+  0.085,
+  0.0553
+ ],
+ "min": [
+  -0.0277,
+  0,
+  -0.0277
+ ],
+ "max": [
+  0.0277,
+  0.085,
+  0.0277
+ ],
+ "triangles": 30582,
+ "meshes": 12,
+ "names": [
+  "bubbles",
+  "foam line",
+  "glass",
+  "glass shine",
+  "splash",
+  "tea",
+  "tea surface"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [],
+ "sections": [],
+ "spec": null
+}

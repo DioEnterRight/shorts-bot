@@ -1,0 +1,54 @@
+{
+ "id": "ward_patient",
+ "stage": "final",
+ "round": 2,
+ "sha": "1dbd95a6edaf478a",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "cf2d7f32e26eef90",
+  "sight": "6930",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "He matches the pack cast in line weight, outline, face style and charm. The round pear body is larger than the pack bodies, which suits the 'round neighbour'. The mint check, the collar, the pocket and the buttons on the front view all read clearly. The two crossed plasters, the glasses, the moustache and the dark side hair are crisp. Two small weaknesses, neither blocking. In the kitchen scene the shirt lights to a cool blue-grey rather than pale mint, and the buttons and pocket are not visible from that high front angle. The trouser legs are thin dark-blue lines and hard to see against the dark floor tiles.",
+   "2": "Yes. At phone size (final_phone.jpg) the bald head with dark side hair, the square glasses, the moustache, the plaster X and the round check body all read at once. The shoes and legs read less well, but the face and costume carry him.",
+   "3": "None that I can point at. The soft legs and shoes in the middle frame are mid-step blur, which is allowed. The outlines are closed and no background lines run through the body or head. The key bunch and the hanging hand sit cleanly on the arm cuff. The shoe in the middle frame sits a little away from the leg, but that is the stride and its blur, not a hole."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene frames 1-3",
+    "what": "The shirt lights to blue-grey in the kitchen and reads less mint than on the turnaround sheet.",
+    "fix": "Optional: warm the shirt tint a little in the scene light so it stays pale mint."
+   },
+   {
+    "severity": "note",
+    "time": "scene frames 1 and 3",
+    "what": "The legs and brown shoes are small and half hidden behind the hanging hand and the box. The laces are not readable.",
+    "fix": "Optional: none needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "190bd9ed4504e667",
+   "verdict": "fix",
+   "fixes": [
+    "Torso and legs go see-through or disappear in the scene frames",
+    "The legs vanish against the teal and cream floor. The green trousers are the same hue as the tiles, so the brown shoes seem to float behind the canister.",
+    "The lower torso and its bottom outline are see-through. Floor tile lines continue inside the belly outline, and the trousers are ghosted. Only the swinging leg and shoes may be soft in a mid-step fram"
+   ]
+  }
+ ]
+}

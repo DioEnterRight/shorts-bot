@@ -1,0 +1,46 @@
+{
+ "id": "us_mother",
+ "stage": "rough",
+ "round": 1,
+ "sha": "d9c890995ab5fb70",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "8a2b6559b3f6211a",
+  "sight": "6744",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Same cast. The head, thick black outline, stick arms and legs, flat colour areas with soft shading, cuffed mitten hands and brown boots all match the pack. It is the pack NURSE body and face with a new costume: the same heavy-lidded eyes, blush and smile. The only differences are the intended ones: a mustard kerchief in place of the nurse cap, a teal dotted dress, a cream apron, brown boots in place of white shoes, and no cross or watch.",
+   "2": "Yes, from all three views. Front: a mustard dotted kerchief with two ears on top, a teal dotted dress, a cream bib apron with a pocket, a small collar and brown boots. Side: the bib and apron skirt show as a cream panel. Back: the teal dress, the waist band with a cream bow and the brown hair ball. The back view reads clearly. Small gaps: the collar is tiny and pale, and the hair 'rolled up' shows only as a brown sideburn in front and a plain brown ball at the back, with no bun shape. Both are notes.",
+   "3": "No. The kerchief, its ears and its dots stay put in front, 3/4, side and back, and nothing crosses the outline. The apron bib and skirt stay on the body. In the side and walk views the apron shows as a cream block on one half of the torso, which is how a flat apron looks from that angle, not a tear. The bow sits on the back in both back views.",
+   "4": "Yes. She is an ordinary 1938 mill-village housewife in a kerchief, housedress and apron. There is no caricature, deity look, brand, lettering or emblem. The dots are plain decoration.",
+   "5": "Yes in all eight. Feet land on the ground line with a shadow, and the knees bend forward in the side-on frames. In the passing frames the legs cross as they do for the pack. In the bottom front-facing frames the boots bunch up from foreshortening, but they stay planted. The dress, apron, kerchief and arms stay attached in every phase. The small fist at the hem in top frame 1 is the back hand, not a floating part."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "back and side views",
+    "what": "The 'rolled up' chestnut hair shows only as a plain brown ball at the back. The nurse in the same pack shows a bun in profile.",
+    "fix": "Optional: add a small bun or roll under the kerchief at the back and in profile."
+   },
+   {
+    "severity": "note",
+    "time": "front view",
+    "what": "The small white collar is faint and reads as a pale teal flap at phone size.",
+    "fix": "Optional: make the collar slightly whiter."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

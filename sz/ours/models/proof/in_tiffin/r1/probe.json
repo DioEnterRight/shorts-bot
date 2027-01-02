@@ -1,0 +1,171 @@
+{
+ "size": [
+  0.2114,
+  0.4259,
+  0.2603
+ ],
+ "min": [
+  -0.1057,
+  -0.4259,
+  -0.1301
+ ],
+ "max": [
+  0.1057,
+  0,
+  0.1301
+ ],
+ "triangles": 23180,
+ "meshes": 45,
+ "names": [
+  "clamp",
+  "coriander leaves",
+  "cumin seeds",
+  "gravy",
+  "green chilli",
+  "handle",
+  "lemon wedge",
+  "mango pickle",
+  "onion rings",
+  "paint dab",
+  "peas",
+  "potatoes",
+  "rice",
+  "rotis",
+  "tomato"
+ ],
+ "handles": [
+  {
+   "name": "handle",
+   "min": [
+    -0.0114,
+    -0.1836,
+    -0.1279
+   ],
+   "max": [
+    0.0114,
+    0,
+    0.1279
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "kind": "handle",
+   "name": "handle",
+   "part": "handle",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "note": "one hand closes round the top of the handle (the origin)"
+  }
+ ],
+ "opens": [
+  {
+   "name": "lid",
+   "part": "lid",
+   "kind": "slide",
+   "motion": "lift off and set down",
+   "limits": {
+    "m": [
+     0,
+     0.3611
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "rotis",
+    "onion rings",
+    "green chilli",
+    "mango pickle",
+    "lemon wedge"
+   ]
+  },
+  {
+   "name": "tier 3",
+   "part": "tier 3",
+   "kind": "slide",
+   "motion": "lift off and set down",
+   "limits": {
+    "m": [
+     0,
+     0.3423
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "gravy",
+    "potatoes",
+    "peas",
+    "tomato",
+    "coriander leaves"
+   ]
+  },
+  {
+   "name": "tier 2",
+   "part": "tier 2",
+   "kind": "slide",
+   "motion": "lift off and set down",
+   "limits": {
+    "m": [
+     0,
+     0.302
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "rice",
+    "cumin seeds",
+    "peas",
+    "green chilli",
+    "lemon wedge"
+   ]
+  },
+  {
+   "name": "carry swing",
+   "part": "carry swing",
+   "kind": "turn",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "catch L",
+   "part": "catch L",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "S"
+  },
+  {
+   "name": "catch R",
+   "part": "catch R",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "S"
+  }
+ ],
+ "sections": [
+  "top tier",
+  "middle tier",
+  "bottom tier"
+ ],
+ "spec": null
+}

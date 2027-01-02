@@ -1,0 +1,27 @@
+{
+ "rounds": [
+  {
+   "stage": "mid",
+   "verdict": "fix",
+   "reasons": [
+    "grip g02: inside",
+    "grip: grip g02: the hand clips into the prop",
+    "raw verdict: fix",
+    "finding: The barber's fist clips into the crate. A skin-coloured jagged patch is visible on the crate's front face and top edge below the fist, where the hand has gone through the surface."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "8385e5535d140073",
+   "director_round": 1
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "90841ce0e5cdf459",
+   "director_round": 2
+  }
+ ]
+}

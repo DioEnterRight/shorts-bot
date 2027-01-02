@@ -1,0 +1,56 @@
+{
+ "id": "us_printer",
+ "stage": "mid",
+ "round": 2,
+ "sha": "64fad5ae9324da7b",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "c7ed3df255626544",
+  "sight": "8417",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the room's light the printer still reads at every angle, with no part lost against the cream wall, the yellow curtains or the teal and cream floor. The folded paper hat is clear against the wall. The dark hair, moustache and blue cheek streak show. The rust shirt, the cream apron with red, blue and green ink spots and the dark trousers all read. In the 3/4 and side-on frames the apron shows as a half panel next to the dark trousers. That is normal for the pack's cast, and the last frame shows the full front. The boots are dark but readable against the checker floor.",
+   "2": "Yes. The lamp stands on the left box at about 0-1 s. The right hand reaches down to the handle at 1.1 s with no slide or pop. He lifts it clear of the box and walks it across, with the lamp swinging below the fist like a real hand-lamp. At about 2.0-3.9 s it is lowered onto the right-hand box. Then he lets go and turns to the camera with a free hand and a smile. The lamp doesn't pass through his legs or body. The lamp is in front of his near leg for a few frames but is not clipped by it.",
+   "3": "Yes. The paper hat stays on the head in every frame, including the turn and the walk. The hair stays attached, with the back view showing a full dark cap. The apron and shirt hold their shape. No cloth separates or floats."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "2.0-3.9 s",
+    "what": "Near-side set-down. The lamp handle apex meets the underside of the fist, with the arch passing the fist's sides. It reads as a hook-grip on the handle and is consistent across all six crops.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "whole strip",
+    "what": "The ink stains on the apron are small and the cheek streak is thin at phone size. These match the facts, which name no sizes, and they still read.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": [
+  {
+   "round": 1,
+   "sha": "f666493f577e71ec",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "id": "kurta",
+ "stage": "final",
+ "round": 5,
+ "sha": "4b34a274b686e78d",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "d293011135f668f6",
+  "sight": "2314",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, it holds up next to the pack cast. The line weight, outline, flat colour with a ribbed texture, blush and heavy-lidded eyes all match. Our figure has more detail than the pack engineer: buttons, a welt pocket with a handkerchief, a cross-pattern kurta and a zigzag hem. The almond skin is the one deliberate difference from the pack's white faces, and it follows the facts. The only slightly weaker points are small. The black hair is a heavy, flat helmet, so the side part reads only as a thin strand on the left. The ivory hem is mostly a red zigzag, so the ivory barely shows.",
+   "2": "Yes. At phone size (final_phone.jpg) the almond face, the black hair, the maroon waistcoat over the mustard kurta and the tan shoes read at once. The white handkerchief, the kurta's one strong trait, can't be seen in the scene frames at that size.",
+   "3": "No render fault that I can point at. In the middle frame only the stepping leg and shoes are soft, which is allowed. The hand sits on the tiffin handle in all three frames, with no clip and no gap. The front, 3/4, side and back turnaround views show no holes, no tears and no wrong overlaps. The feet in frame 3 are hidden behind the tiffin and the box, which is normal occlusion."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene frames 1-3",
+    "what": "The buttons, welt pocket and folded white handkerchief show in the turnaround front view but not in the scene frames. The torso there is turned so they are hidden. The handkerchief is the model's one strong trait.",
+    "fix": "Optional. When the character is used in a film, stage a beat where the chest faces the camera so the handkerchief can be seen."
+   },
+   {
+    "severity": "note",
+    "time": "turnaround",
+    "what": "The ivory embroidered hem reads mostly as a red zigzag on a thin ivory band. The hair is a flat black helmet with a faint side part.",
+    "fix": "Optional polish: widen the ivory band and add a slightly stronger part line."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "c1ecea051ee44392",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "c1ecea051ee44392",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 3,
+   "sha": "8be887a6e7bd7168",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 4,
+   "sha": "20231b4dc677f4bb",
+   "verdict": "fix",
+   "fixes": [
+    "Legs lost against the floor",
+    "Ghosted lower body and missing legs in the walking pose",
+    "Dark smudges on the hem",
+    "The dark churidar legs nearly vanish against the dark floor lines and shadow, so the lower figure reads as hem plus floating shoes.",
+    "The lower body is see-through and the legs are missing or invisible between the hem and the shoes. The floor shows through the kurta and the shoes look detached, so the figure reads as ghosted or torn",
+    "Dark smudge or shadow patches sit on the lower hem (right side of the back view, lower right of the side view). They read as a dirty or torn spot."
+   ]
+  }
+ ]
+}

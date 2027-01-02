@@ -1,0 +1,703 @@
+{
+ "from": "hospital_ward",
+ "lang": "hi",
+ "parts": [
+  {
+   "id": "tube_light",
+   "what": "tube light on its batten; it can be lit",
+   "kind": "lamp",
+   "size_m": [
+    1.26,
+    0.072,
+    0.1
+   ],
+   "triangles": 1380,
+   "opens": [],
+   "module": "ward_tube_light"
+  },
+  {
+   "id": "switchboard",
+   "what": "wooden switchboard with three switches and a socket",
+   "kind": "switchboard",
+   "size_m": [
+    0.3,
+    0.22,
+    0.073
+   ],
+   "triangles": 2472,
+   "opens": [
+    "switch 1",
+    "switch 2",
+    "switch 3"
+   ],
+   "module": "ward_switchboard"
+  },
+  {
+   "id": "silence_notice",
+   "what": "framed notice in Hindi and English: silence please",
+   "kind": "notice",
+   "size_m": [
+    0.901,
+    0.635,
+    0.024
+   ],
+   "triangles": 1404,
+   "opens": [],
+   "module": "ward_silence_notice"
+  },
+  {
+   "id": "health_poster",
+   "what": "Hindi health poster: wash your hands",
+   "kind": "poster",
+   "size_m": [
+    0.42,
+    0.58,
+    0.004
+   ],
+   "triangles": 12,
+   "opens": [],
+   "module": "ward_health_poster"
+  },
+  {
+   "id": "bed_number",
+   "what": "bed number plate",
+   "kind": "sign",
+   "size_m": [
+    0.15,
+    0.15,
+    0.004
+   ],
+   "triangles": 12,
+   "opens": [],
+   "module": "ward_bed_number"
+  },
+  {
+   "id": "curtain",
+   "what": "faded cotton curtain, gathered",
+   "kind": "curtain",
+   "size_m": [
+    0.247,
+    1.724,
+    0.087
+   ],
+   "triangles": 7920,
+   "opens": [],
+   "module": "ward_curtain"
+  },
+  {
+   "id": "window",
+   "what": "barred window with two glazed leaves that open",
+   "kind": "window",
+   "size_m": [
+    1.25,
+    1.623,
+    0.263
+   ],
+   "triangles": 10740,
+   "opens": [
+    "window 1 leaf left",
+    "window 1 leaf right"
+   ],
+   "module": "ward_window"
+  },
+  {
+   "id": "swing_door",
+   "what": "double ward door with glazed leaves, steel kick plates and fanlight",
+   "kind": "door",
+   "size_m": [
+    1.69,
+    2.715,
+    0.167
+   ],
+   "triangles": 13956,
+   "opens": [
+    "ward door far leaf",
+    "ward door near leaf"
+   ],
+   "module": "ward_swing_door"
+  },
+  {
+   "id": "kidney_dish",
+   "what": "steel kidney dish with cotton balls",
+   "kind": "kidney dish",
+   "size_m": [
+    0.16,
+    0.039,
+    0.074
+   ],
+   "triangles": 33556,
+   "opens": [],
+   "module": "ward_kidney_dish"
+  },
+  {
+   "id": "glass_syringe",
+   "what": "all-glass syringe, 10 ml; the piston slides",
+   "kind": "syringe",
+   "size_m": [
+    0.122,
+    0.024,
+    0.024
+   ],
+   "triangles": 4312,
+   "opens": [
+    "syringe plunger"
+   ],
+   "module": "ward_glass_syringe"
+  },
+  {
+   "id": "artery_forceps",
+   "what": "steel artery forceps that open",
+   "kind": "forceps",
+   "size_m": [
+    0.15,
+    0.01,
+    0.053
+   ],
+   "triangles": 4468,
+   "opens": [
+    "forceps arm"
+   ],
+   "module": "ward_artery_forceps"
+  },
+  {
+   "id": "lotion_bottle_1",
+   "what": "small brown lotion bottle with a black cap",
+   "kind": "medicine bottle",
+   "size_m": [
+    0.037,
+    0.067,
+    0.037
+   ],
+   "triangles": 2772,
+   "opens": [
+    "bottle cap 1"
+   ],
+   "module": "ward_lotion_bottle_1"
+  },
+  {
+   "id": "lotion_bottle_2",
+   "what": "small brown lotion bottle with a white cap",
+   "kind": "medicine bottle",
+   "size_m": [
+    0.037,
+    0.067,
+    0.037
+   ],
+   "triangles": 2772,
+   "opens": [
+    "bottle cap 2"
+   ],
+   "module": "ward_lotion_bottle_2"
+  },
+  {
+   "id": "folded_towel",
+   "what": "three folded hospital towels",
+   "kind": "towel",
+   "size_m": [
+    0.216,
+    0.03,
+    0.165
+   ],
+   "triangles": 5408,
+   "opens": [],
+   "module": "ward_folded_towel"
+  },
+  {
+   "id": "steel_tumbler",
+   "what": "steel tumbler",
+   "kind": "tumbler",
+   "size_m": [
+    0.068,
+    0.104,
+    0.068
+   ],
+   "triangles": 1824,
+   "opens": [],
+   "module": "ward_steel_tumbler"
+  },
+  {
+   "id": "thermometer",
+   "what": "clinical glass thermometer",
+   "kind": "thermometer",
+   "size_m": [
+    0.137,
+    0.01,
+    0.046
+   ],
+   "triangles": 272,
+   "opens": [],
+   "module": "ward_thermometer"
+  },
+  {
+   "id": "bandage_roll",
+   "what": "roll of bandage",
+   "kind": "bandage",
+   "size_m": [
+    0.053,
+    0.047,
+    0.053
+   ],
+   "triangles": 576,
+   "opens": [],
+   "module": "ward_bandage_roll"
+  },
+  {
+   "id": "ointment_tin",
+   "what": "blue ointment tin",
+   "kind": "tin",
+   "size_m": [
+    0.064,
+    0.029,
+    0.064
+   ],
+   "triangles": 432,
+   "opens": [],
+   "module": "ward_ointment_tin"
+  },
+  {
+   "id": "tablet_strips",
+   "what": "three strips of tablets",
+   "kind": "tablets",
+   "size_m": [
+    0.113,
+    0.016,
+    0.085
+   ],
+   "triangles": 2556,
+   "opens": [],
+   "module": "ward_tablet_strips"
+  },
+  {
+   "id": "carton_paracetamol",
+   "what": "medicine carton: paracetamol tablets",
+   "kind": "medicine carton",
+   "size_m": [
+    0.105,
+    0.15,
+    0.065
+   ],
+   "triangles": 330,
+   "opens": [],
+   "module": "ward_carton_paracetamol"
+  },
+  {
+   "id": "carton_b_complex",
+   "what": "medicine carton: B-complex",
+   "kind": "medicine carton",
+   "size_m": [
+    0.096,
+    0.12,
+    0.063
+   ],
+   "triangles": 314,
+   "opens": [],
+   "module": "ward_carton_b_complex"
+  },
+  {
+   "id": "carton_ors",
+   "what": "medicine carton: rehydration salts",
+   "kind": "medicine carton",
+   "size_m": [
+    0.118,
+    0.045,
+    0.093
+   ],
+   "triangles": 258,
+   "opens": [],
+   "module": "ward_carton_ors"
+  },
+  {
+   "id": "carton_calcium",
+   "what": "medicine carton: calcium tablets",
+   "kind": "medicine carton",
+   "size_m": [
+    0.088,
+    0.035,
+    0.08
+   ],
+   "triangles": 198,
+   "opens": [],
+   "module": "ward_carton_calcium"
+  },
+  {
+   "id": "carton_iron",
+   "what": "medicine carton: iron and folic acid",
+   "kind": "medicine carton",
+   "size_m": [
+    0.109,
+    0.14,
+    0.059
+   ],
+   "triangles": 330,
+   "opens": [],
+   "module": "ward_carton_iron"
+  },
+  {
+   "id": "carton_antacid",
+   "what": "medicine carton: antacid tablets",
+   "kind": "medicine carton",
+   "size_m": [
+    0.08,
+    0.1,
+    0.055
+   ],
+   "triangles": 258,
+   "opens": [],
+   "module": "ward_carton_antacid"
+  },
+  {
+   "id": "carton_cotton",
+   "what": "medicine carton: cotton wool",
+   "kind": "medicine carton",
+   "size_m": [
+    0.099,
+    0.11,
+    0.067
+   ],
+   "triangles": 314,
+   "opens": [],
+   "module": "ward_carton_cotton"
+  },
+  {
+   "id": "carton_gauze",
+   "what": "medicine carton: gauze swabs",
+   "kind": "medicine carton",
+   "size_m": [
+    0.13,
+    0.04,
+    0.094
+   ],
+   "triangles": 254,
+   "opens": [],
+   "module": "ward_carton_gauze"
+  },
+  {
+   "id": "carton_syringes",
+   "what": "medicine carton: syringes",
+   "kind": "medicine carton",
+   "size_m": [
+    0.091,
+    0.038,
+    0.074
+   ],
+   "triangles": 254,
+   "opens": [],
+   "module": "ward_carton_syringes"
+  },
+  {
+   "id": "cough_syrup",
+   "what": "brown medicine bottle: cough syrup",
+   "kind": "medicine bottle",
+   "size_m": [
+    0.061,
+    0.15,
+    0.061
+   ],
+   "triangles": 1436,
+   "opens": [],
+   "module": "ward_cough_syrup"
+  },
+  {
+   "id": "tonic",
+   "what": "brown medicine bottle: tonic",
+   "kind": "medicine bottle",
+   "size_m": [
+    0.061,
+    0.15,
+    0.061
+   ],
+   "triangles": 1436,
+   "opens": [],
+   "module": "ward_tonic"
+  },
+  {
+   "id": "antacid_gel",
+   "what": "brown medicine bottle: antacid gel",
+   "kind": "medicine bottle",
+   "size_m": [
+    0.053,
+    0.122,
+    0.053
+   ],
+   "triangles": 1308,
+   "opens": [],
+   "module": "ward_antacid_gel"
+  },
+  {
+   "id": "paracetamol_syrup",
+   "what": "brown medicine bottle: paracetamol syrup",
+   "kind": "medicine bottle",
+   "size_m": [
+    0.053,
+    0.122,
+    0.053
+   ],
+   "triangles": 1308,
+   "opens": [],
+   "module": "ward_paracetamol_syrup"
+  },
+  {
+   "id": "linctus",
+   "what": "brown medicine bottle: linctus",
+   "kind": "medicine bottle",
+   "size_m": [
+    0.057,
+    0.136,
+    0.057
+   ],
+   "triangles": 1436,
+   "opens": [],
+   "module": "ward_linctus"
+  },
+  {
+   "id": "iodine",
+   "what": "brown medicine bottle: iodine",
+   "kind": "medicine bottle",
+   "size_m": [
+    0.049,
+    0.105,
+    0.049
+   ],
+   "triangles": 1204,
+   "opens": [],
+   "module": "ward_iodine"
+  },
+  {
+   "id": "spirit",
+   "what": "brown medicine bottle: spirit",
+   "kind": "medicine bottle",
+   "size_m": [
+    0.045,
+    0.095,
+    0.045
+   ],
+   "triangles": 1204,
+   "opens": [],
+   "module": "ward_spirit"
+  },
+  {
+   "id": "zinc_syrup",
+   "what": "brown medicine bottle: zinc syrup",
+   "kind": "medicine bottle",
+   "size_m": [
+    0.045,
+    0.1,
+    0.045
+   ],
+   "triangles": 1204,
+   "opens": [],
+   "module": "ward_zinc_syrup"
+  },
+  {
+   "id": "score_book",
+   "what": "blue score book for carrom",
+   "kind": "book",
+   "size_m": [
+    0.134,
+    0.01,
+    0.167
+   ],
+   "triangles": 506,
+   "opens": [],
+   "module": "ward_score_book"
+  },
+  {
+   "id": "pencil",
+   "what": "pencil",
+   "kind": "pencil",
+   "size_m": [
+    0.159,
+    0.009,
+    0.032
+   ],
+   "triangles": 216,
+   "opens": [],
+   "module": "ward_pencil"
+  },
+  {
+   "id": "chalk",
+   "what": "sticks of chalk",
+   "kind": "chalk",
+   "size_m": [
+    0.047,
+    0.012,
+    0.031
+   ],
+   "triangles": 192,
+   "opens": [],
+   "module": "ward_chalk"
+  },
+  {
+   "id": "card_pack",
+   "what": "pack of playing cards",
+   "kind": "playing cards",
+   "size_m": [
+    0.082,
+    0.021,
+    0.101
+   ],
+   "triangles": 378,
+   "opens": [],
+   "module": "ward_card_pack"
+  },
+  {
+   "id": "matchbox",
+   "what": "matchbox",
+   "kind": "matchbox",
+   "size_m": [
+    0.065,
+    0.017,
+    0.056
+   ],
+   "triangles": 190,
+   "opens": [],
+   "module": "ward_matchbox"
+  },
+  {
+   "id": "chalk_box",
+   "what": "yellow chalk box",
+   "kind": "box",
+   "size_m": [
+    0.08,
+    0.04,
+    0.064
+   ],
+   "triangles": 188,
+   "opens": [],
+   "module": "ward_chalk_box"
+  },
+  {
+   "id": "wax_tin",
+   "what": "blue tin of wax",
+   "kind": "tin",
+   "size_m": [
+    0.063,
+    0.043,
+    0.063
+   ],
+   "triangles": 560,
+   "opens": [],
+   "module": "ward_wax_tin"
+  },
+  {
+   "id": "ink_bottle",
+   "what": "ink bottle",
+   "kind": "ink bottle",
+   "size_m": [
+    0.044,
+    0.053,
+    0.044
+   ],
+   "triangles": 956,
+   "opens": [],
+   "module": "ward_ink_bottle"
+  },
+  {
+   "id": "spare_net",
+   "what": "spare cotton net for a carrom pocket",
+   "kind": "net",
+   "size_m": [
+    0.065,
+    0.013,
+    0.055
+   ],
+   "triangles": 2644,
+   "opens": [],
+   "module": "ward_spare_net"
+  },
+  {
+   "id": "pillow",
+   "what": "ward pillow with a blue stripe",
+   "kind": "pillow",
+   "size_m": [
+    0.62,
+    0.123,
+    0.375
+   ],
+   "triangles": 6880,
+   "opens": [],
+   "module": "ward_pillow"
+  },
+  {
+   "id": "blanket",
+   "what": "folded red ward blanket",
+   "kind": "blanket",
+   "size_m": [
+    0.71,
+    0.075,
+    0.415
+   ],
+   "triangles": 7880,
+   "opens": [],
+   "module": "ward_blanket"
+  },
+  {
+   "id": "mattress",
+   "what": "green ward mattress with piping",
+   "kind": "mattress",
+   "size_m": [
+    0.861,
+    0.108,
+    1.926
+   ],
+   "triangles": 4804,
+   "opens": [],
+   "module": "ward_mattress"
+  },
+  {
+   "id": "chart_board",
+   "what": "temperature chart on a clip board with hooks",
+   "kind": "chart",
+   "size_m": [
+    0.232,
+    0.376,
+    0.061
+   ],
+   "triangles": 3028,
+   "opens": [],
+   "module": "ward_chart_board"
+  },
+  {
+   "id": "saline_bottle",
+   "what": "inverted saline bottle on its hanger with the drip chamber",
+   "kind": "saline bottle",
+   "size_m": [
+    0.076,
+    0.355,
+    0.076
+   ],
+   "triangles": 4328,
+   "opens": [],
+   "module": "ward_saline_bottle"
+  },
+  {
+   "id": "clay_pot",
+   "what": "clay water pot with a brass tap, plate and tumbler on top",
+   "kind": "water pot",
+   "size_m": [
+    0.336,
+    0.425,
+    0.394
+   ],
+   "triangles": 12648,
+   "opens": [
+    "pot lid",
+    "tap key"
+   ],
+   "module": "ward_clay_pot"
+  },
+  {
+   "id": "pot_stand",
+   "what": "iron stand for a water pot",
+   "kind": "pot stand",
+   "size_m": [
+    0.34,
+    0.601,
+    0.34
+   ],
+   "triangles": 2704,
+   "opens": [],
+   "module": "ward_pot_stand"
+  }
+ ]
+}

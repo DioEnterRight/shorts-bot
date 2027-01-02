@@ -1,0 +1,13 @@
+{
+ "need": {
+  "what": "the night mail engine, Sears Crossing 1963 (train-robbery)",
+  "kind": "locomotive",
+  "traction": "diesel",
+  "year": 1963,
+  "region": "UK"
+ },
+ "hit": "class40",
+ "hits": [
+  "class40"
+ ]
+}

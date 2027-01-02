@@ -1,0 +1,34 @@
+{
+ "size": [
+  1.5963,
+  1.2877,
+  1.5963
+ ],
+ "min": [
+  -0.8335,
+  0,
+  -0.836
+ ],
+ "max": [
+  0.7628,
+  1.2877,
+  0.7603
+ ],
+ "triangles": 5202,
+ "meshes": 20,
+ "names": [
+  "angle arm 1",
+  "angle arm 2",
+  "angle arm 3",
+  "bolts",
+  "foot plates",
+  "gusset plates",
+  "rivets",
+  "weld beads"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [],
+ "sections": [],
+ "spec": null
+}

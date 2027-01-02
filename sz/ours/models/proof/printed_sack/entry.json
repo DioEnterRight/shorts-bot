@@ -1,0 +1,22 @@
+{
+ "id": "printed_sack",
+ "what": "Cotton flour sack of an invented mill: plain with a big black name, or flowers all over with a small paper label that peels off; also empty and as a dress scrap (ours, real size)",
+ "module": "sz/ours/lib/en/props/printed_sack.js",
+ "episode_path": "props/printed_sack.js",
+ "demo": "m=props/printed_sack",
+ "tags": { "kind": "printed sack", "power": "none", "era": [1920, 1950], "region": "US", "scale": 1.0 },
+ "type": "48 lb cotton flour sack of the 1930s, name print or flower print",
+ "copy_for": "sz/ours/lib/en/props/printed_sack.js",
+ "needs": ["sz/ours/lib/en/props/printed_sack_print.js", "sz/ours/lib/en/props/shop_goods.js", "sz/ours/lib/en/props/shop_goods_mesh.js", "sz/ours/lib/en/props/shop_goods_labels.js", "sz/ours/lib/en/props/shop_goods_fonts.js", "sz/ours/lib/aged.js", "sz/ours/lib/meshpack.js", "sz/ours/lib/stage.js (demo only)"],
+ "replaces": [],
+ "target_m": [0.602, 0.259, 0.418],
+ "source": "built for Cons & Coins on the maker sack_flour of props/shop_goods.js, 2026-12-26",
+ "licence": "own work (Cons & Coins) on the ORG engine",
+ "proof": "sz/ours/models/proof/printed_sack/",
+ "glb": null,
+ "keywords": [
+  { "k": "procedural modeling", "where": "label, empty sack, scrap: bent sheets, not flat cards" },
+  { "k": "PBR materials", "where": "cotton with its weave, label paper, string" },
+  { "k": "shadow mapping", "where": "label on the cloth, sack on the floor" }
+ ]
+}

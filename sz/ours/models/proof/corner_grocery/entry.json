@@ -1,0 +1,81 @@
+{
+ "id": "corner_grocery",
+ "what": "American neighbourhood grocery of the 1930s: brick storefront with awning and recessed entry, sales floor, stock room, all fittings; furnish() puts goods, register, scale and mill in place (ours, real size)",
+ "module": "sz/ours/lib/en/props/corner_grocery.js",
+ "episode_path": "props/corner_grocery.js",
+ "demo": "m=props/corner_grocery",
+ "tags": {
+  "kind": "grocery store",
+  "power": "none",
+  "era": [
+   1930,
+   1942
+  ],
+  "region": "US",
+  "scale": 1.0
+ },
+ "type": "one-storey brick neighbourhood grocery, counter service; the building with its fittings, not yet stocked",
+ "copy_for": "sz/ours/lib/en/props/corner_grocery.js",
+ "replaces": [
+  "grocery_inside",
+  "grocery_front"
+ ],
+ "target_m": [
+  9.19,
+  4.9,
+  13.87
+ ],
+ "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-23",
+ "licence": "own work (Cons & Coins) on the ORG engine",
+ "proof": "sz/ours/models/proof/corner_grocery/",
+ "glb": null,
+ "facts": "See proof/corner_grocery/rounds.md: about 600 sq ft sales floor and counter service (Effting Grocery nomination), 16 ft parapet, recessed entry, mid-1930s refrigerator (Grant Street Grocery nomination), bulkheads, transoms and movable awnings (NPS Preservation Brief 11). [A] plan, ceiling, fittings, all travels.",
+ "film": {
+  "set": "shop_street",
+  "at": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0,
+  "beside": {
+   "pack": [
+    [
+     "guard_post",
+     "0"
+    ],
+    [
+     "vault_door",
+     "0"
+    ]
+   ],
+   "ours": [
+    "t0.00",
+    "t1.00"
+   ]
+  },
+  "fill": [
+   0,
+   0.6
+  ]
+ },
+ "size_m": [
+  9.187,
+  4.9,
+  13.872
+ ],
+ "budget": "150,000 for a building of two rooms: the shop with its fittings. Stocked by furnish() a film draws about 960,000 triangles (goods about 660,000, the three machines 162,000).",
+ "needs": [
+  "sz/ours/lib/en/props/corner_grocery_front.js",
+  "sz/ours/lib/en/props/corner_grocery_front_mesh.js",
+  "sz/ours/lib/en/props/corner_grocery_inside.js",
+  "sz/ours/lib/en/props/corner_grocery_inside_mesh.js",
+  "sz/ours/lib/en/props/corner_grocery_kit.js",
+  "sz/ours/lib/en/props/corner_grocery_dims.js",
+  "sz/ours/lib/en/props/corner_grocery_font.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/meshpack.js",
+  "sz/ours/lib/stage.js",
+  "sz/ours/lib/en/props/corner_grocery_goods.js (furnish: goods and machines; with it shop_goods.js, cash_register.js, counter_scale.js, coffee_mill.js)"
+ ]
+}

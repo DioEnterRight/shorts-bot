@@ -1,0 +1,34 @@
+{
+ "id": "ward_table",
+ "stage": "final",
+ "module_sha": "115b64379a213634",
+ "film_sha": "80581fe9a2c609b0",
+ "opencheck": true,
+ "walkcheck": true,
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.28.jpg",
+  "t00.83.jpg",
+  "t01.39.jpg",
+  "t01.94.jpg",
+  "t02.50.jpg",
+  "t03.06.jpg",
+  "t03.61.jpg",
+  "t04.17.jpg",
+  "t04.72.jpg"
+ ],
+ "holds": [],
+ "film": {
+  "file": "ward_table.mp4",
+  "width": 1080,
+  "height": 1920,
+  "frames": 150,
+  "seconds": 5.0,
+  "expect": 5.0,
+  "quality": "s=2&mb=6&mbmax=32&sh=.7",
+  "bytes": 15869841
+ },
+ "stagecheck": true
+}

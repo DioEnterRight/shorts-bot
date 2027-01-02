@@ -1,0 +1,434 @@
+{
+ "size": [
+  0.5396,
+  0.61,
+  0.4557
+ ],
+ "min": [
+  -0.23,
+  0,
+  -0.215
+ ],
+ "max": [
+  0.3096,
+  0.61,
+  0.2407
+ ],
+ "triangles": 70416,
+ "meshes": 120,
+ "names": [
+  "amount frame",
+  "amount glass",
+  "back panel",
+  "body",
+  "boss",
+  "case floor",
+  "case foot",
+  "case lining",
+  "case planks",
+  "cheeks",
+  "coin bowls",
+  "coins",
+  "dividers",
+  "drawer box",
+  "drawer front",
+  "drawer pull",
+  "lid",
+  "lock ring",
+  "note clips",
+  "notes",
+  "rosette",
+  "screws",
+  "stem collars",
+  "trim line"
+ ],
+ "handles": [],
+ "grips": [
+  {
+   "name": "drawer pull",
+   "part": "register drawer",
+   "kind": "pull",
+   "at": {
+    "x": 0,
+    "y": 0.053,
+    "z": 0.232
+   }
+  },
+  {
+   "name": "crank handle",
+   "part": "register crank",
+   "kind": "bar",
+   "at": {
+    "x": 0.275,
+    "y": 0.241,
+    "z": -0.008
+   }
+  }
+ ],
+ "opens": [
+  {
+   "name": "register drawer",
+   "part": "register drawer",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.29
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "notes",
+    "coins",
+    "coin bowls",
+    "dividers",
+    "drawer box",
+    "note clips",
+    "case lining"
+   ]
+  },
+  {
+   "name": "register key 1",
+   "part": "register key 1",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 2",
+   "part": "register key 2",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 3",
+   "part": "register key 3",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 4",
+   "part": "register key 4",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 5",
+   "part": "register key 5",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 6",
+   "part": "register key 6",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 7",
+   "part": "register key 7",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 8",
+   "part": "register key 8",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 9",
+   "part": "register key 9",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 10",
+   "part": "register key 10",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 11",
+   "part": "register key 11",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 12",
+   "part": "register key 12",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 13",
+   "part": "register key 13",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 14",
+   "part": "register key 14",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 15",
+   "part": "register key 15",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 16",
+   "part": "register key 16",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 17",
+   "part": "register key 17",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 18",
+   "part": "register key 18",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 19",
+   "part": "register key 19",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 20",
+   "part": "register key 20",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "amount tablet 1",
+   "part": "amount tablet 1",
+   "kind": "push",
+   "motion": "rise",
+   "limits": {
+    "m": [
+     0,
+     0.082
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "amount tablet 2",
+   "part": "amount tablet 2",
+   "kind": "push",
+   "motion": "rise",
+   "limits": {
+    "m": [
+     0,
+     0.082
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "amount tablet 3",
+   "part": "amount tablet 3",
+   "kind": "push",
+   "motion": "rise",
+   "limits": {
+    "m": [
+     0,
+     0.082
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "amount tablet 4",
+   "part": "amount tablet 4",
+   "kind": "push",
+   "motion": "rise",
+   "limits": {
+    "m": [
+     0,
+     0.082
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register crank",
+   "part": "register crank",
+   "kind": "turn",
+   "motion": "crank",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register lock",
+   "part": "register lock",
+   "kind": "turn",
+   "motion": "key",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [
+  "drawer case"
+ ],
+ "spec": null
+}

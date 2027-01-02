@@ -1,0 +1,53 @@
+{
+ "size": [
+  0.602,
+  0.2591,
+  0.4193
+ ],
+ "min": [
+  -0.2917,
+  0,
+  -0.2091
+ ],
+ "max": [
+  0.3103,
+  0.2591,
+  0.2102
+ ],
+ "triangles": 5164,
+ "meshes": 4,
+ "names": [
+  "sack cloth"
+ ],
+ "handles": [],
+ "grips": [
+  {
+   "name": "sides",
+   "part": "printed sack",
+   "kind": "round",
+   "at": [
+    -0.29,
+    0.12,
+    0
+   ],
+   "note": "both hands at its two short ends, half way up"
+  }
+ ],
+ "opens": [
+  {
+   "name": "paper label",
+   "part": "paper label",
+   "kind": "push",
+   "motion": "soaked loose at a corner, peeled back, then slides down the sack as the paper lies back",
+   "limits": {
+    "m": [
+     0,
+     0.028
+    ]
+   },
+   "source": "paper labels that soak off: North Dakota State Museum blog; the travel is assumed (A)"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

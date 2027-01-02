@@ -1,0 +1,91 @@
+{
+ "rounds": [
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "02929be1f93a611c",
+   "director_round": 1
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "9e7e86253bbe4eca",
+   "director_round": 1
+  },
+  {
+   "stage": "final",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The hat brim and its shadow cover the eyes at the scene's camera pitch. The face shows only a smile and freckles, and the eyes appear in frame 3 but not in frames 1 and 2."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "9e7e86253bbe4eca",
+   "director_round": 1
+  },
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "2a6124fcca302102",
+   "director_round": 2
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "1b65a43caefb9d5c",
+   "director_round": 2
+  },
+  {
+   "stage": "final",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: Pale grey-white crescent inside the head outline at the right side by the hat brim. It is neither skin nor hair, so the head looks partly unfilled or see-through."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "1b65a43caefb9d5c",
+   "director_round": 2
+  },
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "b6e989595f8fcab5",
+   "director_round": 3
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "bdee3b62ccf57f5d",
+   "director_round": 3
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "bdee3b62ccf57f5d",
+   "director_round": 3
+  }
+ ]
+}

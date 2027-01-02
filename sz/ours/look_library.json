@@ -1,0 +1,2145 @@
+{
+ "about": "The LOOK LIBRARY (1f4): what an ORG film of this channel may look like. Five axes and the staging (who stands where and does what: lib/stagings.js); every option is a choice, none is the default. The numbers are used by sz/ours/lib/look.js as they stand; every option has passed stagecheck --strict in the look film (tests/look_film, `worked` = that run: copy it). Read LOOK_LIBRARY.md. pipeline/look.py plan_look picks one option per axis per film.",
+ "axes": [
+  "camera",
+  "framing",
+  "light",
+  "motion",
+  "pacing"
+ ],
+ "camera": {
+  "push_in": {
+   "what": "pushes in on the hands through the whole film",
+   "from": "pack camera.md: the push-in; Claude's green film",
+   "moods": [
+    "tense",
+    "intimate",
+    "serious"
+   ],
+   "p": {
+    "keys": [
+     [
+      -1,
+      {
+       "d": 1.88
+      }
+     ],
+     [
+      0,
+      {
+       "d": 1.46
+      }
+     ],
+     [
+      1,
+      {
+       "d": 0.85
+      }
+     ]
+    ]
+   },
+   "worked": {
+    "look": {
+     "camera": "push_in",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo camera=push_in"
+   }
+  },
+  "arc_right": {
+   "what": "circles to the right around the two people",
+   "from": "pack camera.md: the slow arc; Claude's green film",
+   "moods": [
+    "curious",
+    "grand",
+    "serious"
+   ],
+   "p": {
+    "keys": [
+     [
+      -1,
+      {
+       "d": 1.98,
+       "az": -14
+      }
+     ],
+     [
+      0,
+      {
+       "d": 1.6,
+       "az": -13
+      }
+     ],
+     [
+      1,
+      {
+       "d": 0.9,
+       "az": 11
+      }
+     ]
+    ]
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo "
+   }
+  },
+  "arc_left": {
+   "what": "circles to the left around the two people",
+   "from": "pack camera.md: the slow arc, the other way round",
+   "moods": [
+    "sly",
+    "curious",
+    "playful"
+   ],
+   "p": {
+    "keys": [
+     [
+      -1,
+      {
+       "d": 1.1,
+       "az": 18,
+       "ty": 0.2
+      }
+     ],
+     [
+      0,
+      {
+       "d": 0.84,
+       "az": 15,
+       "ty": 0.05
+      }
+     ],
+     [
+      0.15,
+      {
+       "d": 0.92,
+       "az": 12,
+       "ty": -0.13
+      }
+     ],
+     [
+      1,
+      {
+       "d": 1.45,
+       "az": -18,
+       "ty": -0.1
+      }
+     ]
+    ]
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_left",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo camera=arc_left"
+   }
+  },
+  "crane_down": {
+   "what": "comes down from above to the eyes",
+   "from": "pack example golden-spike: the opening crane",
+   "moods": [
+    "grand",
+    "serious",
+    "sad"
+   ],
+   "p": {
+    "keys": [
+     [
+      -1,
+      {
+       "d": 1.82,
+       "h": 1.5,
+       "ty": 0
+      }
+     ],
+     [
+      0,
+      {
+       "d": 1.43,
+       "h": 1.3,
+       "ty": 0
+      }
+     ],
+     [
+      1,
+      {
+       "d": 0.885,
+       "h": 0,
+       "ty": 0.02
+      }
+     ]
+    ]
+   },
+   "worked": {
+    "look": {
+     "camera": "crane_down",
+     "framing": "eye_normal",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo camera=crane_down framing=eye_normal"
+   }
+  },
+  "crane_up": {
+   "what": "starts low and rises over the scene",
+   "from": "pack example town-square: the rise over the square",
+   "moods": [
+    "grand",
+    "hopeful",
+    "playful"
+   ],
+   "p": {
+    "keys": [
+     [
+      -1,
+      {
+       "d": 1.12,
+       "h": -0.43,
+       "ty": 0.2
+      }
+     ],
+     [
+      0,
+      {
+       "d": 0.89,
+       "h": -0.27,
+       "ty": 0.1
+      }
+     ],
+     [
+      0.15,
+      {
+       "d": 0.95,
+       "h": -0.02,
+       "ty": -0.1
+      }
+     ],
+     [
+      1,
+      {
+       "d": 1.4,
+       "h": 1.26,
+       "ty": -0.2
+      }
+     ]
+    ]
+   },
+   "worked": {
+    "look": {
+     "camera": "crane_up",
+     "framing": "eye_normal",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo camera=crane_up framing=eye_normal"
+   }
+  },
+  "pull_reveal": {
+   "what": "in on the hands, then back until the whole place shows",
+   "from": "pack camera.md: the pull-back reveal; Claude's train-robbery film",
+   "moods": [
+    "sly",
+    "grand",
+    "funny"
+   ],
+   "p": {
+    "keys": [
+     [
+      -1,
+      {
+       "d": 1.1,
+       "ty": 0.2
+      }
+     ],
+     [
+      0,
+      {
+       "d": 0.86,
+       "ty": 0.05
+      }
+     ],
+     [
+      0.15,
+      {
+       "d": 0.95,
+       "ty": -0.13
+      }
+     ],
+     [
+      1,
+      {
+       "d": 1.7,
+       "h": 0.35,
+       "ty": -0.1
+      }
+     ]
+    ]
+   },
+   "worked": {
+    "look": {
+     "camera": "pull_reveal",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo camera=pull_reveal"
+   }
+  },
+  "track_side": {
+   "what": "slides sideways with the object from one person to the other",
+   "from": "pack camera.md: the tracking shot beside the train",
+   "moods": [
+    "busy",
+    "playful",
+    "curious"
+   ],
+   "p": {
+    "keys": [
+     [
+      -1,
+      {
+       "d": 1.84,
+       "z": -0.3
+      }
+     ],
+     [
+      0,
+      {
+       "d": 1.5,
+       "z": -0.3
+      }
+     ],
+     [
+      1,
+      {
+       "d": 0.88,
+       "z": 0.12
+      }
+     ]
+    ]
+   },
+   "worked": {
+    "look": {
+     "camera": "track_side",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo camera=track_side"
+   }
+  },
+  "dolly_zoom": {
+   "what": "drives back while the lens closes in: the people stay, the place rushes up behind them",
+   "from": "pack camera.md: lens changes on one idea",
+   "moods": [
+    "tense",
+    "shock",
+    "sly"
+   ],
+   "p": {
+    "keys": [
+     [
+      -1,
+      {
+       "d": 0.95,
+       "f": 1.45,
+       "ty": 0.2
+      }
+     ],
+     [
+      0,
+      {
+       "d": 0.86,
+       "f": 1.15,
+       "ty": 0.05
+      }
+     ],
+     [
+      0.15,
+      {
+       "d": 0.95,
+       "f": 1.06,
+       "ty": -0.12
+      }
+     ],
+     [
+      1,
+      {
+       "d": 1.6,
+       "f": 0.68,
+       "ty": -0.1
+      }
+     ]
+    ]
+   },
+   "worked": {
+    "look": {
+     "camera": "dolly_zoom",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo camera=dolly_zoom"
+   }
+  },
+  "sky_fall": {
+   "what": "starts high over the roofs with the evening sky on top and the people small below, falls to them in one curve",
+   "from": "measured on Dio's Hindi reference video of 24 Dec 2026, own numbers",
+   "moods": [
+    "grand",
+    "hopeful",
+    "curious",
+    "playful"
+   ],
+   "p": {
+    "smooth": true,
+    "lands": 0.2,
+    "keys": [
+     [
+      -1,
+      {
+       "d": 3.5,
+       "h": 8.5,
+       "pitch": 22
+      }
+     ],
+     [
+      0,
+      {
+       "d": 2.3,
+       "h": 4.4,
+       "pitch": 7
+      }
+     ],
+     [
+      0.2,
+      {
+       "d": 1.75,
+       "h": 1.0,
+       "pitch": 0
+      }
+     ],
+     [
+      1,
+      {
+       "d": 0.95
+      }
+     ]
+    ]
+   },
+   "worked": {
+    "look": {
+     "camera": "sky_fall",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo camera=sky_fall"
+   }
+  },
+  "whip_land": {
+   "what": "begins in a fast turn with real motion blur, the people at the edge of the first picture, lands on them and pushes in",
+   "from": "measured on Dio's Hindi reference video of 24 Dec 2026, own numbers",
+   "moods": [
+    "funny",
+    "shock",
+    "playful",
+    "tense"
+   ],
+   "p": {
+    "whip": {
+     "deg": 12,
+     "secs": 0.7
+    },
+    "keys": [
+     [
+      -1,
+      {
+       "d": 1.98,
+       "az": -6
+      }
+     ],
+     [
+      0,
+      {
+       "d": 1.45,
+       "az": -5
+      }
+     ],
+     [
+      1,
+      {
+       "d": 0.86,
+       "az": 5
+      }
+     ]
+    ]
+   },
+   "worked": {
+    "look": {
+     "camera": "whip_land",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo camera=whip_land"
+   }
+  },
+  "glide_past": {
+   "what": "slides past a dark object close to the lens, then pushes in",
+   "from": "measured on Dio's Hindi reference video of 24 Dec 2026, own numbers",
+   "moods": [
+    "sly",
+    "intimate",
+    "serious",
+    "curious"
+   ],
+   "p": {
+    "near": {
+     "kind": "post",
+     "side": -1
+    },
+    "keys": [
+     [
+      -1,
+      {
+       "d": 1.85,
+       "az": -9,
+       "z": -0.35
+      }
+     ],
+     [
+      0,
+      {
+       "d": 1.5,
+       "az": -7,
+       "z": -0.25
+      }
+     ],
+     [
+      1,
+      {
+       "d": 0.88,
+       "az": 6,
+       "z": 0.08
+      }
+     ]
+    ]
+   },
+   "worked": {
+    "look": {
+     "camera": "glide_past",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo camera=glide_past"
+   }
+  }
+ },
+ "framing": {
+  "eye_normal": {
+   "what": "eye height, normal lens",
+   "from": "pack camera.md; Claude's green film",
+   "moods": [
+    "calm",
+    "serious",
+    "busy",
+    "curious",
+    "intimate"
+   ],
+   "p": {
+    "dist": 5.0,
+    "h": 1.5,
+    "fov": 44,
+    "ty": 0.95,
+    "az": 3
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "eye_normal",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo framing=eye_normal"
+   }
+  },
+  "high_view": {
+   "what": "from above the heads, looking down on the table and the hands",
+   "from": "stage fixture lamp camera",
+   "moods": [
+    "sly",
+    "serious",
+    "curious",
+    "sad"
+   ],
+   "p": {
+    "dist": 4.1,
+    "h": 2.3,
+    "fov": 52,
+    "ty": 0.75,
+    "az": 3
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo "
+   }
+  },
+  "long_lens": {
+   "what": "far away with a long lens: flat, close background, calm",
+   "from": "pack camera.md: long lens for portraits",
+   "moods": [
+    "grand",
+    "sad",
+    "intimate",
+    "tense"
+   ],
+   "p": {
+    "dist": 7.6,
+    "h": 1.75,
+    "fov": 28,
+    "ty": 0.92,
+    "az": 4
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "long_lens",
+     "light": "country_day",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo framing=long_lens light=country_day"
+   }
+  },
+  "wide_close": {
+   "what": "near with a wide lens: the front grows, lines run",
+   "from": "pack camera.md: the wide lens on the hook",
+   "moods": [
+    "funny",
+    "playful",
+    "busy",
+    "shock"
+   ],
+   "p": {
+    "dist": 3.05,
+    "h": 1.65,
+    "fov": 66,
+    "ty": 0.82,
+    "az": 2
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "wide_close",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo framing=wide_close"
+   }
+  },
+  "low_hero": {
+   "what": "from waist height looking up: people stand tall against the sky or the roof",
+   "from": "pack example town-square: the hero view",
+   "moods": [
+    "grand",
+    "hopeful",
+    "tense",
+    "funny"
+   ],
+   "p": {
+    "dist": 3.95,
+    "h": 0.95,
+    "fov": 50,
+    "ty": 1.1,
+    "az": 4
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "low_hero",
+     "light": "country_day",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo framing=low_hero light=country_day"
+   }
+  }
+ },
+ "light": {
+  "day_kitchen": {
+   "what": "bright clean day through a window",
+   "from": "pack state kitchen (sets/kitchen)",
+   "moods": [
+    "calm",
+    "funny",
+    "playful",
+    "curious"
+   ],
+   "p": {
+    "place": "kitchen",
+    "state": "kitchen"
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo "
+   }
+  },
+  "candle_evening": {
+   "what": "candles in a stone room, dusk in the window",
+   "from": "pack state fort_office (sets/fort_office)",
+   "moods": [
+    "sly",
+    "tense",
+    "serious",
+    "intimate"
+   ],
+   "p": {
+    "place": "stone_office",
+    "state": "fort_office"
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "candle_evening",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=candle_evening"
+   }
+  },
+  "work_lamp": {
+   "what": "one warm work lamp in a wooden hut",
+   "from": "pack state lab (sets/lab)",
+   "moods": [
+    "curious",
+    "serious",
+    "intimate",
+    "tense"
+   ],
+   "p": {
+    "place": "field_lab",
+    "state": "lab",
+    "fill": [
+     "#ffe6c4",
+     "#7a5a40",
+     0.55
+    ]
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "work_lamp",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=work_lamp"
+   }
+  },
+  "country_day": {
+   "what": "blue sky, green yard, clear sun from the side",
+   "from": "pack state fort_barn (sets/barn)",
+   "moods": [
+    "playful",
+    "calm",
+    "hopeful",
+    "funny"
+   ],
+   "p": {
+    "place": "barn_yard",
+    "state": "fort_barn"
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "country_day",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=country_day"
+   }
+  },
+  "low_snow_sun": {
+   "what": "low winter sun against the lens, long blue shadows on snow",
+   "from": "pack state winter_farm (sets/winter_farm)",
+   "moods": [
+    "sad",
+    "grand",
+    "serious",
+    "hopeful"
+   ],
+   "p": {
+    "place": "snow_farm",
+    "state": "winter_farm"
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "low_snow_sun",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=low_snow_sun"
+   }
+  },
+  "spring_yard": {
+   "what": "spring morning in a brick yard, warm side light",
+   "from": "pack state yard_spring (sets/factory_yard)",
+   "moods": [
+    "busy",
+    "hopeful",
+    "calm",
+    "curious"
+   ],
+   "p": {
+    "place": "factory_yard",
+    "state": "yard_spring",
+    "fill": [
+     "#e6efff",
+     "#8a7a66",
+     0.25
+    ]
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "spring_yard",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=spring_yard"
+   }
+  },
+  "sea_morning": {
+   "what": "harbour morning, light water, wide sky",
+   "from": "pack state sea_day (sets/harbour)",
+   "moods": [
+    "grand",
+    "busy",
+    "calm",
+    "hopeful"
+   ],
+   "p": {
+    "place": "jetty",
+    "state": "sea_day"
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "sea_morning",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=sea_morning"
+   }
+  },
+  "grey_harbour": {
+   "what": "flat grey day over the water",
+   "from": "pack state sea_grey (sets/harbour)",
+   "moods": [
+    "serious",
+    "sad",
+    "sly"
+   ],
+   "p": {
+    "place": "jetty",
+    "state": "sea_grey"
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "grey_harbour",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=grey_harbour"
+   }
+  },
+  "desert_dusk": {
+   "what": "purple dusk with an orange edge, one lantern",
+   "from": "pack state desert_cave_dusk (sets/desert_cave)",
+   "moods": [
+    "sly",
+    "grand",
+    "tense",
+    "curious"
+   ],
+   "p": {
+    "place": "desert_pass",
+    "state": "desert_cave_dusk",
+    "fill": [
+     "#b9a2ff",
+     "#8a5a52",
+     0.7
+    ]
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "desert_dusk",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=desert_dusk"
+   }
+  },
+  "gold_square": {
+   "what": "golden late afternoon in a town square",
+   "from": "pack state town_gold (example town-square)",
+   "moods": [
+    "hopeful",
+    "funny",
+    "playful",
+    "grand"
+   ],
+   "p": {
+    "place": "town_square",
+    "state": "town_gold"
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "gold_square",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=gold_square"
+   }
+  },
+  "lantern_night": {
+   "what": "night in the desert, stars, one lantern by the hut",
+   "from": "pack state desert_cave_night (sets/desert_cave)",
+   "moods": [
+    "tense",
+    "sly",
+    "shock",
+    "intimate"
+   ],
+   "p": {
+    "place": "desert_pass",
+    "state": "desert_cave_night",
+    "fill": [
+     "#9fb4ff",
+     "#5d4a52",
+     1.15
+    ]
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "lantern_night",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=lantern_night"
+   }
+  },
+  "amber_dawn": {
+   "what": "first sun over the desert, long shadows, clear air",
+   "from": "pack state desert_cave_dawn (sets/desert_cave)",
+   "moods": [
+    "hopeful",
+    "grand",
+    "calm",
+    "sad"
+   ],
+   "p": {
+    "place": "desert_pass",
+    "state": "desert_cave_dawn"
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "amber_dawn",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=amber_dawn"
+   }
+  },
+  "violet_evening": {
+   "what": "blue-violet evening in a town square, pink horizon, warm lamps, birds",
+   "from": "measured on Dio's Hindi reference video of 24 Dec 2026, own numbers; pack set town_square, sky city_evening",
+   "moods": [
+    "hopeful",
+    "intimate",
+    "playful",
+    "grand"
+   ],
+   "p": {
+    "place": "town_square",
+    "state": "town_violet",
+    "rim": 0.34,
+    "air": {
+     "dust": {
+      "n": 90,
+      "col": "#ffc9a0"
+     },
+     "birds": {
+      "n": 6
+     }
+    }
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "violet_evening",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=violet_evening"
+   }
+  },
+  "sun_shafts": {
+   "what": "kitchen in the morning, sun beams through the window, dust in the light",
+   "from": "measured on Dio's Hindi reference video of 24 Dec 2026, own numbers; pack set kitchen",
+   "moods": [
+    "calm",
+    "intimate",
+    "curious",
+    "hopeful"
+   ],
+   "p": {
+    "place": "kitchen",
+    "state": "kitchen",
+    "rim": 0.26,
+    "air": {
+     "dust": {
+      "n": 130,
+      "col": "#ffe6b8",
+      "size": 0.009
+     },
+     "shafts": [
+      {
+       "from": [
+        3.3,
+        2.25,
+        0.45
+       ],
+       "to": [
+        0.7,
+        0.02,
+        -0.75
+       ],
+       "w": 0.62,
+       "col": "#ffd48a",
+       "k": 0.95
+      },
+      {
+       "from": [
+        3.3,
+        2.2,
+        -0.15
+       ],
+       "to": [
+        0.9,
+        0.02,
+        -1.4
+       ],
+       "w": 0.5,
+       "col": "#ffd48a",
+       "k": 0.8
+      }
+     ]
+    },
+    "matt": true,
+    "dim": 0.66
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "sun_shafts",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=sun_shafts"
+   }
+  }
+ },
+ "motion": {
+  "calm_sure": {
+   "what": "quiet stance, a nod when it is done",
+   "from": "pack acting.md: nod; Claude's green film",
+   "moods": [
+    "calm",
+    "serious",
+    "hopeful",
+    "intimate"
+   ],
+   "p": {
+    "sway": 0.02,
+    "rate": 0.35,
+    "wait": "none",
+    "after": "nod",
+    "face": {
+     "a": [
+      [
+       0,
+       "calm"
+      ],
+      [
+       3.6,
+       "smile"
+      ]
+     ],
+     "b": [
+      [
+       0,
+       "smile"
+      ],
+      [
+       2.2,
+       "calm"
+      ],
+      [
+       4.6,
+       "smile"
+      ]
+     ]
+    }
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo "
+   }
+  },
+  "nervous_sly": {
+   "what": "bent knees, leaning in, eyes around, the free hand in the pocket",
+   "from": "pack acting.md: pocket, worry, gulp",
+   "moods": [
+    "sly",
+    "tense",
+    "shock"
+   ],
+   "p": {
+    "crouch": 0.935,
+    "lean": 0.06,
+    "sway": 0.05,
+    "rate": 0.8,
+    "head": 0.2,
+    "wait": "none",
+    "after": "hips",
+    "face": {
+     "a": [
+      [
+       0,
+       "worry"
+      ],
+      [
+       1.6,
+       "gulp"
+      ],
+      [
+       3.6,
+       "smug"
+      ]
+     ],
+     "b": [
+      [
+       0,
+       "think"
+      ],
+      [
+       2.4,
+       "worry"
+      ],
+      [
+       4.6,
+       "smug"
+      ]
+     ]
+    },
+    "idle": "pocket"
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "nervous_sly",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo motion=nervous_sly"
+   }
+  },
+  "merry_bouncy": {
+   "what": "springs on the knees, points at the thing, holds the belly laughing at the end",
+   "from": "pack acting.md: wave, cheer, laugh",
+   "moods": [
+    "playful",
+    "funny",
+    "hopeful"
+   ],
+   "p": {
+    "crouch": 0.97,
+    "bounce": 0.035,
+    "sway": 0.07,
+    "rate": 0.9,
+    "wait": "point",
+    "after": "belly",
+    "face": {
+     "a": [
+      [
+       0,
+       "grin"
+      ],
+      [
+       3.4,
+       "laugh"
+      ]
+     ],
+     "b": [
+      [
+       0,
+       "grin"
+      ],
+      [
+       2.4,
+       "surprise"
+      ],
+      [
+       3.4,
+       "grin"
+      ]
+     ]
+    },
+    "idle": "lapel"
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "merry_bouncy",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo motion=merry_bouncy"
+   }
+  },
+  "stiff_proud": {
+   "what": "straight back, chin up, hands on the hips, a tip of the hat",
+   "from": "pack acting.md: hips, tipHat, proud",
+   "moods": [
+    "grand",
+    "serious",
+    "funny"
+   ],
+   "p": {
+    "crouch": 0.985,
+    "lean": -0.04,
+    "sway": 0.01,
+    "rate": 0.3,
+    "chin": -0.08,
+    "wait": "hips",
+    "after": "tip_hat",
+    "face": {
+     "a": [
+      [
+       0,
+       "deadpan"
+      ],
+      [
+       3.6,
+       "proud"
+      ]
+     ],
+     "b": [
+      [
+       0,
+       "smug"
+      ],
+      [
+       2.4,
+       "proud"
+      ],
+      [
+       4.6,
+       "smug"
+      ]
+     ]
+    }
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "stiff_proud",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo motion=stiff_proud"
+   }
+  },
+  "weary_heavy": {
+   "what": "low shoulders, slow sway, a tired look, a hand in the pocket, hands on the hips to rest",
+   "from": "pack acting.md: tired, puff, hips",
+   "moods": [
+    "sad",
+    "serious",
+    "busy"
+   ],
+   "p": {
+    "crouch": 0.945,
+    "lean": 0.09,
+    "sway": 0.05,
+    "rate": 0.25,
+    "chin": 0.1,
+    "wait": "none",
+    "after": "hips",
+    "face": {
+     "a": [
+      [
+       0,
+       "tired"
+      ],
+      [
+       1.0,
+       "effort"
+      ],
+      [
+       1.8,
+       "tired"
+      ],
+      [
+       3.6,
+       "puff"
+      ]
+     ],
+     "b": [
+      [
+       0,
+       "tired"
+      ],
+      [
+       3.2,
+       "effort"
+      ],
+      [
+       4.7,
+       "puff"
+      ]
+     ]
+    },
+    "idle": "pocket"
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "weary_heavy",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo motion=weary_heavy"
+   }
+  },
+  "wide_eyed": {
+   "what": "points at the thing, a hand at the chest, gasps at the end",
+   "from": "pack acting.md: point, gasp, armsUp, surprise",
+   "moods": [
+    "shock",
+    "curious",
+    "funny",
+    "busy"
+   ],
+   "p": {
+    "sway": 0.04,
+    "rate": 0.55,
+    "wait": "point",
+    "after": "gasp",
+    "face": {
+     "a": [
+      [
+       0,
+       "think"
+      ],
+      [
+       1.4,
+       "surprise"
+      ],
+      [
+       3.6,
+       "laugh"
+      ]
+     ],
+     "b": [
+      [
+       0,
+       "surprise"
+      ],
+      [
+       3.4,
+       "grin"
+      ],
+      [
+       4.7,
+       "surprise"
+      ]
+     ]
+    },
+    "idle": "lapel"
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "wide_eyed",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo motion=wide_eyed"
+   }
+  }
+ },
+ "pacing": {
+  "steady": {
+   "what": "even beats, the camera at one speed",
+   "from": "Claude's green film",
+   "moods": [
+    "calm",
+    "serious",
+    "curious",
+    "hopeful"
+   ],
+   "p": {
+    "camera": "even",
+    "at": [
+     0,
+     0.06,
+     0.14,
+     0.34,
+     0.41,
+     0.62,
+     0.7,
+     1
+    ]
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo "
+   }
+  },
+  "slow_burn": {
+   "what": "a long look before the first move; the camera gathers speed",
+   "from": "pack story.md: hold before the turn",
+   "moods": [
+    "tense",
+    "sad",
+    "grand",
+    "intimate"
+   ],
+   "p": {
+    "camera": "late",
+    "at": [
+     0,
+     0.11,
+     0.195,
+     0.39,
+     0.465,
+     0.68,
+     0.77,
+     1
+    ]
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "slow_burn"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo pacing=slow_burn"
+   }
+  },
+  "quick_start": {
+   "what": "hands move at once, then time to react",
+   "from": "pack camera.md: the hook in the first second",
+   "moods": [
+    "busy",
+    "funny",
+    "playful",
+    "shock"
+   ],
+   "p": {
+    "camera": "early",
+    "at": [
+     0,
+     0.02,
+     0.09,
+     0.29,
+     0.36,
+     0.55,
+     0.63,
+     1
+    ]
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "quick_start"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo pacing=quick_start"
+   }
+  },
+  "hold_then_go": {
+   "what": "the object stays in the hand too long, then everything at once",
+   "from": "Claude's train-robbery film: the pause before the handover",
+   "moods": [
+    "sly",
+    "shock",
+    "funny",
+    "tense"
+   ],
+   "p": {
+    "camera": "even",
+    "at": [
+     0,
+     0.05,
+     0.13,
+     0.42,
+     0.49,
+     0.7,
+     0.76,
+     1
+    ]
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "hold_then_go"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo pacing=hold_then_go"
+   }
+  }
+ },
+ "staging": {
+  "handover": {
+   "what": "two people, two crates, one thing by its handle from one to the other",
+   "from": "stage fixture lamp; the look film",
+   "moods": [
+    "calm",
+    "busy",
+    "serious",
+    "sly"
+   ],
+   "needs": [],
+   "words": "hand hands pass passes gives give deal pay sells sell swap trade",
+   "p": {
+    "people": 2
+   },
+   "at": [],
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady",
+     "staging": "handover"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo staging=handover"
+   }
+  },
+  "climb": {
+   "off": "look passed, rough not (syrup, 26 Dec 2026)",
+   "what": "one person climbs a ladder up a wall of barrels; the top one is empty and rocks",
+   "from": "the count of the maple syrup reserve, July 2012 (Borrell)",
+   "moods": [
+    "tense",
+    "shock",
+    "curious"
+   ],
+   "needs": [
+    "climb climbs climbed",
+    "barrel barrels"
+   ],
+   "words": "climb climbs ladder stack stacks barrel barrels top roof tower count counting",
+   "p": {
+    "people": 1
+   },
+   "at": [
+    "spring_yard",
+    "country_day"
+   ],
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "country_day",
+     "motion": "calm_sure",
+     "pacing": "steady",
+     "staging": "climb"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=country_day staging=climb"
+   }
+  },
+  "alone": {
+   "off": "look passed, rough not (microwave, 26 Dec 2026)",
+   "what": "one person at a running machine; a hand goes into the pocket and comes out with a melted sweet",
+   "from": "the candy bar beside the radar set (Spencer, as his grandson tells it)",
+   "moods": [
+    "curious",
+    "intimate",
+    "funny",
+    "playful"
+   ],
+   "needs": [
+    "pocket pockets"
+   ],
+   "words": "pocket machine radar tube engineer inventor notice melts alone",
+   "p": {
+    "people": 1
+   },
+   "at": [
+    "work_lamp"
+   ],
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "work_lamp",
+     "motion": "calm_sure",
+     "pacing": "steady",
+     "staging": "alone"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=work_lamp staging=alone"
+   }
+  },
+  "file": {
+   "what": "one leader sends a file of people through a doorway; they march up the way in step and in",
+   "from": "the town hall of Koepenick, October 1906",
+   "moods": [
+    "grand",
+    "serious",
+    "sly",
+    "funny"
+   ],
+   "needs": [
+    "soldier soldiers guards policemen troops workers crew",
+    "march marches marched enter hall door gate"
+   ],
+   "words": "march marches soldiers orders captain command hall door exits",
+   "p": {
+    "people": 4
+   },
+   "at": [
+    "gold_square",
+    "grey_harbour"
+   ],
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "gold_square",
+     "motion": "calm_sure",
+     "pacing": "steady",
+     "staging": "file"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=gold_square staging=file"
+   }
+  },
+  "chain": {
+   "off": "look passed, rough not (tea-bag, 26 Dec 2026)",
+   "what": "three people in a row, each nearer to the lens; one small thing on a string goes from hand to hand and into a pot",
+   "from": "the merchant's sample, the buyer's pot (the tea bag legend)",
+   "moods": [
+    "playful",
+    "busy",
+    "hopeful",
+    "curious"
+   ],
+   "needs": [
+    "customer customers buyer buyers",
+    "tea coffee pot teapot cup"
+   ],
+   "words": "customer customers buyer buyers merchant sample samples shop tea pot",
+   "p": {
+    "people": 3
+   },
+   "at": [
+    "day_kitchen",
+    "country_day"
+   ],
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady",
+     "staging": "chain"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo staging=chain"
+   }
+  },
+  "finds_first": {
+   "off": "look passed, rough not (world-cup, 26 Dec 2026)",
+   "what": "an animal finds the thing on the ground first; its owner comes after",
+   "from": "Pickles the dog and the World Cup, March 1966",
+   "moods": [
+    "playful",
+    "funny",
+    "curious",
+    "shock"
+   ],
+   "needs": [
+    "dog dogs"
+   ],
+   "words": "dog dogs sniff sniffs finds found package parcel ground owner",
+   "p": {
+    "people": 1
+   },
+   "at": [
+    "gold_square",
+    "spring_yard"
+   ],
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "gold_square",
+     "motion": "calm_sure",
+     "pacing": "steady",
+     "staging": "finds_first"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=gold_square staging=finds_first"
+   }
+  }
+ },
+ "categories": {
+  "heist": {
+   "camera": [
+    "push_in",
+    "dolly_zoom",
+    "arc_left",
+    "track_side",
+    "pull_reveal",
+    "crane_down",
+    "glide_past",
+    "whip_land"
+   ],
+   "framing": [
+    "eye_normal",
+    "high_view",
+    "long_lens",
+    "low_hero"
+   ],
+   "light": [
+    "candle_evening",
+    "lantern_night",
+    "grey_harbour",
+    "work_lamp",
+    "desert_dusk",
+    "low_snow_sun",
+    "gold_square",
+    "spring_yard",
+    "violet_evening"
+   ],
+   "motion": [
+    "nervous_sly",
+    "calm_sure",
+    "stiff_proud",
+    "wide_eyed",
+    "weary_heavy"
+   ],
+   "pacing": [
+    "slow_burn",
+    "hold_then_go",
+    "quick_start",
+    "steady"
+   ]
+  },
+  "scam": {
+   "camera": [
+    "arc_left",
+    "pull_reveal",
+    "push_in",
+    "dolly_zoom",
+    "track_side",
+    "crane_up",
+    "glide_past",
+    "whip_land"
+   ],
+   "framing": [
+    "eye_normal",
+    "high_view",
+    "wide_close",
+    "long_lens"
+   ],
+   "light": [
+    "candle_evening",
+    "gold_square",
+    "desert_dusk",
+    "grey_harbour",
+    "day_kitchen",
+    "lantern_night",
+    "spring_yard",
+    "violet_evening"
+   ],
+   "motion": [
+    "nervous_sly",
+    "stiff_proud",
+    "merry_bouncy",
+    "calm_sure",
+    "wide_eyed"
+   ],
+   "pacing": [
+    "hold_then_go",
+    "steady",
+    "quick_start",
+    "slow_burn"
+   ]
+  },
+  "loophole": {
+   "camera": [
+    "arc_right",
+    "track_side",
+    "push_in",
+    "arc_left",
+    "crane_up",
+    "pull_reveal",
+    "sky_fall"
+   ],
+   "framing": [
+    "eye_normal",
+    "wide_close",
+    "high_view",
+    "low_hero"
+   ],
+   "light": [
+    "day_kitchen",
+    "work_lamp",
+    "spring_yard",
+    "country_day",
+    "gold_square",
+    "sea_morning",
+    "amber_dawn",
+    "sun_shafts"
+   ],
+   "motion": [
+    "wide_eyed",
+    "nervous_sly",
+    "merry_bouncy",
+    "calm_sure",
+    "weary_heavy"
+   ],
+   "pacing": [
+    "quick_start",
+    "steady",
+    "hold_then_go",
+    "slow_burn"
+   ]
+  },
+  "business": {
+   "camera": [
+    "track_side",
+    "arc_right",
+    "push_in",
+    "crane_down",
+    "crane_up",
+    "pull_reveal",
+    "sky_fall"
+   ],
+   "framing": [
+    "eye_normal",
+    "wide_close",
+    "low_hero",
+    "long_lens"
+   ],
+   "light": [
+    "spring_yard",
+    "day_kitchen",
+    "sea_morning",
+    "gold_square",
+    "work_lamp",
+    "low_snow_sun",
+    "grey_harbour",
+    "sun_shafts",
+    "violet_evening"
+   ],
+   "motion": [
+    "weary_heavy",
+    "calm_sure",
+    "stiff_proud",
+    "wide_eyed",
+    "merry_bouncy"
+   ],
+   "pacing": [
+    "quick_start",
+    "steady",
+    "slow_burn",
+    "hold_then_go"
+   ]
+  },
+  "invention": {
+   "camera": [
+    "arc_right",
+    "push_in",
+    "crane_up",
+    "arc_left",
+    "dolly_zoom",
+    "track_side",
+    "glide_past"
+   ],
+   "framing": [
+    "eye_normal",
+    "low_hero",
+    "wide_close",
+    "high_view"
+   ],
+   "light": [
+    "work_lamp",
+    "country_day",
+    "amber_dawn",
+    "spring_yard",
+    "day_kitchen",
+    "low_snow_sun",
+    "sea_morning",
+    "sun_shafts"
+   ],
+   "motion": [
+    "wide_eyed",
+    "calm_sure",
+    "merry_bouncy",
+    "weary_heavy",
+    "stiff_proud"
+   ],
+   "pacing": [
+    "steady",
+    "quick_start",
+    "slow_burn",
+    "hold_then_go"
+   ]
+  },
+  "trick": {
+   "camera": [
+    "arc_left",
+    "crane_up",
+    "pull_reveal",
+    "track_side",
+    "arc_right",
+    "crane_down",
+    "whip_land",
+    "sky_fall"
+   ],
+   "framing": [
+    "wide_close",
+    "low_hero",
+    "eye_normal",
+    "high_view"
+   ],
+   "light": [
+    "country_day",
+    "gold_square",
+    "day_kitchen",
+    "desert_dusk",
+    "amber_dawn",
+    "lantern_night",
+    "sea_morning",
+    "violet_evening"
+   ],
+   "motion": [
+    "merry_bouncy",
+    "wide_eyed",
+    "nervous_sly",
+    "stiff_proud",
+    "calm_sure"
+   ],
+   "pacing": [
+    "quick_start",
+    "hold_then_go",
+    "steady",
+    "slow_burn"
+   ]
+  }
+ },
+ "never": [
+  {
+   "framing": [
+    "long_lens",
+    "low_hero"
+   ],
+   "light": [
+    "day_kitchen",
+    "candle_evening",
+    "work_lamp",
+    "sun_shafts"
+   ]
+  },
+  {
+   "camera": [
+    "crane_up",
+    "crane_down"
+   ],
+   "framing": [
+    "low_hero"
+   ]
+  },
+  {
+   "framing": [
+    "eye_normal",
+    "long_lens",
+    "low_hero"
+   ],
+   "light": [
+    "grey_harbour"
+   ]
+  },
+  {
+   "framing": [
+    "low_hero"
+   ],
+   "light": [
+    "desert_dusk",
+    "lantern_night"
+   ]
+  },
+  {
+   "staging": [
+    "climb",
+    "file"
+   ],
+   "light": [
+    "day_kitchen",
+    "candle_evening",
+    "work_lamp",
+    "desert_dusk",
+    "lantern_night",
+    "amber_dawn",
+    "sun_shafts"
+   ]
+  },
+  {
+   "staging": [
+    "finds_first"
+   ],
+   "light": [
+    "day_kitchen",
+    "candle_evening",
+    "work_lamp",
+    "desert_dusk",
+    "lantern_night",
+    "amber_dawn",
+    "low_snow_sun",
+    "sea_morning",
+    "grey_harbour",
+    "sun_shafts"
+   ]
+  }
+ ]
+}

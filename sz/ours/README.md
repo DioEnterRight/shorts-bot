@@ -1,8 +1,8 @@
-# sz/ours — our work on the Segment Zero engine
+# sz/ours — our work on the ORG engine
 
 Everything Cons & Coins builds on the pack lives here; `sz/pack/` stays as shipped (see `sz/SOURCE.md`).
 
-- `setup_ws.sh` — builds the channel workspace `sz/ws/` from `sz/pack/` the way `sz-setup` does (npm deps,
+- `setup_ws.sh` — builds the channel workspace `sz/ws/` from `sz/pack/` the way `org-setup` does (npm deps,
   `install-engine.mjs --font`); used on the PC and in CI.
 - `ci/` — CI helpers (the headless Chrome wrapper for GPU-less runners).
 

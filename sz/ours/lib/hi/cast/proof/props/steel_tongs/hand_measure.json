@@ -1,0 +1,102 @@
+{
+ "who": "halwai",
+ "prop": "steel_tongs",
+ "sha": "0c39b17b63807920",
+ "times": [
+  1.1,
+  2.1,
+  3.1,
+  3.7
+ ],
+ "page": "episodes/ex-cast-grip",
+ "q": "s=.25&who=halwai&prop=steel_tongs",
+ "part": "handle",
+ "plant": null,
+ "grips": [
+  {
+   "t": 1.1,
+   "who": "halwai",
+   "hand": "R",
+   "part": "steel tongs handle",
+   "kind": "fist",
+   "hold": "shaft",
+   "gap_mm": 15.6,
+   "body_mm": 68.6,
+   "thick_mm": 52.5,
+   "wrap_deg": 360,
+   "axis_deg": 5.2,
+   "wrist_deg": 7.5,
+   "along": 0.62,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.286,
+    0.641
+   ]
+  },
+  {
+   "t": 2.1,
+   "who": "halwai",
+   "hand": "R",
+   "part": "steel tongs handle",
+   "kind": "fist",
+   "hold": "shaft",
+   "gap_mm": 15.3,
+   "body_mm": 67.2,
+   "thick_mm": 53,
+   "wrap_deg": 360,
+   "axis_deg": 9.5,
+   "wrist_deg": 29.1,
+   "along": 0.63,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.389,
+    0.624
+   ]
+  },
+  {
+   "t": 3.1,
+   "who": "halwai",
+   "hand": "R",
+   "part": "steel tongs handle",
+   "kind": "fist",
+   "hold": "shaft",
+   "gap_mm": 15.6,
+   "body_mm": 69.1,
+   "thick_mm": 51.9,
+   "wrap_deg": 360,
+   "axis_deg": 3.8,
+   "wrist_deg": 29.1,
+   "along": 0.62,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.718,
+    0.63
+   ]
+  },
+  {
+   "t": 3.7,
+   "who": "halwai",
+   "hand": "R",
+   "part": "steel tongs handle",
+   "kind": "fist",
+   "hold": "shaft",
+   "gap_mm": 15.4,
+   "body_mm": 68.5,
+   "thick_mm": 52.6,
+   "wrap_deg": 360,
+   "axis_deg": 4.8,
+   "wrist_deg": 24.6,
+   "along": 0.62,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.728,
+    0.63
+   ]
+  }
+ ],
+ "missing": []
+}

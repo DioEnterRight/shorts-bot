@@ -1,0 +1,77 @@
+{
+ "id": "banian_uncle",
+ "stage": "rough",
+ "round": 3,
+ "sha": "8bdcb81fa714883a",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "8573ebae9a49910c",
+  "sight": "9914",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Same cast. The head is the same round shape with the same thick ink outline, the stick limbs match, the body is the same wide pear as WORKER_BIG with flat colour, and the half-lidded eyes are the pack's. Three small differences. The face is a little busier than most of the pack: cheek whisker ticks, grey brow lines and blush. The hands are larger tan mitts with no coloured cuff, where the pack hands are small and cuffed. The shoes are ankle boots with a heel, like the pack's, not slip-ons.",
+   "2": "Yes, from all three views. Front: grey hair with the temples swept back, glasses pushed up on the forehead, stubble, a warm smile, a green towel with both ends hanging on the chest, a ribbed white vest and a blue check lungi with a knot at the waist. Side: the towel ends hang on the chest and the vest and lungi read clearly. Back: grey hair, the towel at the neck, the vest and the check lungi. In the back views the towel is only a thin green band at the neck, which is acceptable.",
+   "3": "Nothing floats, tears or crosses the outline. The only oddity is a dark rectangular flap at the lower back of the lungi in the back views. It reads as a cloth fold or patch, not a hole, and it is consistent between the two back views. The lungi knot and the towel stay on the body in the front, side and walk views. The glasses stay on the forehead and the hair stays in place in every view.",
+   "4": "Yes. He is an ordinary older man in everyday home clothes, with a warm face, no caricature, no deity look, no brand, no lettering and no emblem.",
+   "5": "All eight walk frames keep the costume on the body: towel, vest, lungi knot and glasses do not move. Feet are on the ground line in the side-view frames, and the passing frames show the back foot lifted and the legs crossing. The legs are plain stick lines, so knee bend is only suggested, but there is a clear forward step. In the front-facing frames (bottom row) the hands cross over the lungi in frames 1 and 4. They overlap each other but do not clip into the body."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "back views",
+    "what": "The dark rectangular flap on the lower back of the lungi could read as a patch. It is likely the folded cloth.",
+    "fix": "Optional: make it a clearer fold with a lighter edge, or remove it."
+   },
+   {
+    "severity": "note",
+    "time": "side view and walk",
+    "what": "The hands are big, uncuffed tan mitts. In the side view the hand hanging at the thigh looks like an oven mitt next to the pack's small cuffed hands.",
+    "fix": "Optional: shrink the hands slightly, to match the pack."
+   },
+   {
+    "severity": "note",
+    "time": "all views",
+    "what": "The shoes look like ankle boots, not slip-ons. The facts do not mark this as a requirement.",
+    "fix": "Optional: lower the shoe cuff."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "ef590942df6b6668",
+   "verdict": "fix",
+   "fixes": [
+    "Towel on the wrong shoulder in one back view",
+    "Towel drawn as a black slab in the side walk",
+    "The towel is on the viewer's right, which is his right shoulder. In the front, 3/4 and back-3/4 views it is on his left. The towel jumps shoulder between views.",
+    "In the side walk the towel renders as a solid black slab behind the shoulder, with no green fill. It reads as a render fault."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "5df6ec09cfb50d10",
+   "verdict": "fix",
+   "fixes": [
+    "Skin patch on the back of the head",
+    "Towel is a stiff slab off the shoulder",
+    "Towel missing in profile and side walk",
+    "A large skin-coloured oval sits on the crown, with skin below the hair at the nape. It reads as a bald patch or a hole in the hair. The facts say short grey hair going back at the temples, with no bal",
+    "The towel is a stiff rectangle standing up beside the neck, outside the body outline. It reads as a backpack or cape, not a towel draped over a shoulder.",
+    "The green towel, the one strong trait, is missing in profile and in the side walk. The cast reads as having no towel from the side."
+   ]
+  }
+ ]
+}

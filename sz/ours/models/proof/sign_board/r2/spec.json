@@ -1,0 +1,37 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "4 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'sign board', 'power': 'none', 'era': [1880, 1920], 'region': 'US', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [0.9, 0.6, 0.0493] m vs target [0.9, 0.6, 0.0492] (worst 0.2%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "3468 triangles (budget 25000)"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "1 grip points ['sides']"
+  }
+ ],
+ "angles": 4,
+ "size": [
+  0.9,
+  0.6,
+  0.0493
+ ],
+ "triangles": 3468
+}

@@ -1,0 +1,163 @@
+{
+ "size": [
+  0.2176,
+  0.4589,
+  0.1898
+ ],
+ "min": [
+  -0.0954,
+  -0.4511,
+  -0.0949
+ ],
+ "max": [
+  0.1222,
+  0.0078,
+  0.0949
+ ],
+ "triangles": 12756,
+ "meshes": 98,
+ "names": [
+  "aspect knob body",
+  "aspect knob milling",
+  "aspect pointer",
+  "chimney",
+  "chimney baffle",
+  "chimney cap",
+  "clear pane",
+  "door catch",
+  "door hinge",
+  "door leaf",
+  "door panel",
+  "filler cap hinge",
+  "filler cap pip",
+  "filler cap top",
+  "filler neck",
+  "flame",
+  "green pane",
+  "hand lamp lens",
+  "handle",
+  "lamp oil",
+  "lens tube",
+  "oil reservoir",
+  "red pane",
+  "spindle collar",
+  "wick",
+  "wick tube",
+  "winder mark",
+  "winder milling",
+  "winder spindle",
+  "winder wheel"
+ ],
+ "handles": [
+  {
+   "name": "handle",
+   "min": [
+    -0.0074,
+    -0.1716,
+    -0.0897
+   ],
+   "max": [
+    0.0074,
+    0.0078,
+    0.0897
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "kind": "handle",
+   "name": "handle",
+   "part": "handle",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "note": "one hand closes round the top of the handle (the origin)"
+  }
+ ],
+ "opens": [
+  {
+   "name": "back door",
+   "part": "hand lamp door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     111.7
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "oil reservoir",
+    "wick tube",
+    "wick winder",
+    "wick",
+    "flame",
+    "hand lamp shade",
+    "filler cap"
+   ]
+  },
+  {
+   "name": "filler cap",
+   "part": "filler cap",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     111.7
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "lamp oil",
+    "filler neck"
+   ]
+  },
+  {
+   "name": "wick winder",
+   "part": "wick winder",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "aspect knob",
+   "part": "aspect knob",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     180
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "shade",
+   "part": "hand lamp shade",
+   "kind": "turn",
+   "motion": "rotate",
+   "limits": {
+    "deg": [
+     0,
+     180
+    ]
+   },
+   "source": "S"
+  }
+ ],
+ "sections": [
+  "drum"
+ ],
+ "spec": null
+}

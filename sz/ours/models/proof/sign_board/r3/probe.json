@@ -1,0 +1,41 @@
+{
+ "size": [
+  0.9,
+  0.6,
+  0.0493
+ ],
+ "min": [
+  -0.45,
+  0,
+  -0.0343
+ ],
+ "max": [
+  0.45,
+  0.6,
+  0.015
+ ],
+ "triangles": 3468,
+ "meshes": 6,
+ "names": [
+  "board batten",
+  "board body",
+  "board face",
+  "board screw slots",
+  "board screws"
+ ],
+ "handles": [],
+ "grips": [
+  {
+   "kind": "sides",
+   "name": "side edges",
+   "at": [
+    0,
+    0.03,
+    0
+   ]
+  }
+ ],
+ "opens": [],
+ "sections": [],
+ "spec": null
+}

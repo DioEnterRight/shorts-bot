@@ -1,0 +1,348 @@
+{
+ "about": "RECORDED. notes = 57 findings real judges marked \"note\" in the qc and proof records up to 22 December 2026, all of them turned into blocking findings by the old word list (HANDY). repair = Claude's real answer (23 December 2026, one text-only call) to judge_rules.repair_prompt for them.",
+ "notes": [
+  {
+   "severity": "note",
+   "time": "3.3-4.1",
+   "what": "During the nurse's carry only her right mitten is ever visible (lower-right corner); her left hand stays hidden behind the box, so the parcel reads as held one-handed by a corner with its left half unsupported.",
+   "fix": "Turn her or the camera a few degrees, or place her left mitten on the box's visible left side as at 4.8, so both hands read."
+  },
+  {
+   "severity": "note",
+   "time": "1.39",
+   "what": "The lumberjack's left hand goes behind the parcel (arm enters at its top-left corner) although at 0.9 and 2.0 it is on the box's left side; the box sticks out left of his body with no visible hand.",
+   "fix": "Keep his left mitten on the box's left lower side through the whole lift."
+  },
+  {
+   "severity": "note",
+   "time": "6.0-6.1",
+   "what": "The nurse's right hand comes back to only graze the box's top-right back corner a full second after the set-down, while she moves to the stool - a stray brush.",
+   "fix": "Clear her hand from the box after 5.0 or give the last touch a deliberate flat-palm pat on the lid."
+  },
+  {
+   "severity": "note",
+   "time": "0.0-7.5",
+   "what": "The parcel is a plain pale-yellow cube with no tape, string or label; in a kitchen it can read as a block of butter or cheese. The caption names it, so l1 still holds.",
+   "fix": "Add brown tape, string or a shipping label."
+  },
+  {
+   "severity": "note",
+   "time": "0.0-7.5",
+   "what": "The crates are plain brown blocks with two bands and no slats, reading as boxes or plinths; the lumberjack reads by plaid, toque and boots but carries no axe.",
+   "fix": "Give the crates slats/planks; add an axe on his back or suspenders."
+  },
+  {
+   "severity": "note",
+   "time": "4.99, 6.69",
+   "what": "The lumberjack's hanging right mitten overlaps crate 2's top-left corner and reads as resting on it; from about 3.5 to the end he stands idle with hands down.",
+   "fix": "Move his hand clear of the crate and give him a small reaction (nod, glance at the nurse as she sits)."
+  },
+  {
+   "severity": "note",
+   "time": "turnaround front",
+   "what": "The gamcha ends are not fully readable as two separate ends hanging down the chest. One end shows and the other is hidden by the arm.",
+   "fix": "Optional: separate the two ends a little more so both show in the front view."
+  },
+  {
+   "severity": "note",
+   "time": "3.1-3.7 s",
+   "what": "The lamp's base hangs slightly over the front edge of the box while it is lowered. This is cosmetic and it ends up fully on the top.",
+   "fix": "Optional: set the lamp's target a few cm further onto the box top."
+  },
+  {
+   "severity": "note",
+   "time": "4.0-4.4 s (last strip frame)",
+   "what": "After the let-go the near hand hangs beside the leg and the lamp's handle is not clearly in view.",
+   "fix": "None required. Optionally give the let-go more time so the open hand clearly leaves the handle."
+  },
+  {
+   "severity": "note",
+   "time": "scene stills",
+   "what": "The indigo shawl named in the facts is not visible in the scene views, only in the turnaround. The cream dhoti with its red border and pleat fan is weakly readable at phone size.",
+   "fix": "Optional: make the shawl cross the chest or hang lower on the camera side, and make the pleat fan and red border bolder. These are polish, not blocking."
+  },
+  {
+   "severity": "note",
+   "time": "front view",
+   "what": "The fan of pleats in front of the dhoti is faint. It reads as thin lines and a small red edge, not a pleat fan.",
+   "fix": "Optional: make the pleat lines a little darker or wider and carry the red border further down the pleats."
+  },
+  {
+   "severity": "note",
+   "time": "2.1-3.7 s",
+   "what": "The facts name the dupatta's loose ends flowing behind as the one strong trait. In the strip it mostly hangs down the front and side like a scarf, with little flow.",
+   "fix": "Optional: add a trailing sway to the dupatta ends while she walks."
+  },
+  {
+   "severity": "note",
+   "time": "whole strip",
+   "what": "The sling bag is barely visible while she carries the lamp, and the tan slip-ons read as short boots, like the pack's own shoes.",
+   "fix": "Optional: keep the bag on the camera side in one still. Neither point blocks."
+  },
+  {
+   "severity": "note",
+   "time": "walk top row, frame 1",
+   "what": "The far arm looks stretched, with the cuff and hand well away from the body.",
+   "fix": "Optional: shorten the swing so the hand stays near the hip."
+  },
+  {
+   "severity": "note",
+   "time": "walk phase 1 (top-left)",
+   "what": "The far hand peeks out at the lower back corner of the torso. The thin near-arm also looks slightly detached from its fist in phases 1 and 3.",
+   "fix": "Optional: keep the far hand hidden behind the torso, and shorten the forearm line so the fist sits on its end."
+  },
+  {
+   "severity": "note",
+   "time": "scene frame 3 (can on box)",
+   "what": "The fist sits just above the can handle with a very slight gap. No grip crops were supplied, so I could not check it closely. It reads as resting on the handle at phone size.",
+   "fix": "If a grip crop shows daylight between fist and handle, lower the hand about 1 cm onto the handle."
+  },
+  {
+   "severity": "note",
+   "time": "1.1-4.0 s",
+   "what": "The grip is a closed fist resting on the apex of the handle arch with the wire running into the fist. It reads as holding the handle. A real hand would wrap fingers around the wire.",
+   "fix": "Optional polish only: tuck the wire slightly further into the fist so it reads as a wrap."
+  },
+  {
+   "severity": "note",
+   "time": "all",
+   "what": "The lamp is the grey test prop and her own hand prop is proved separately. The jasmine and the back pleats show only in the side and back views.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "note",
+   "time": "walk frames 1 and 5",
+   "what": "The hands are small mitten fists, and in the side and walk views the near hand hangs well in front of the hem. This matches the pack, but the hand colours are skin tone with a gold cuff, so they are less readable than the pack's dark gloves.",
+   "fix": "Optional: none required."
+  },
+  {
+   "severity": "note",
+   "time": "views",
+   "what": "His hands are skin-tone fists with white cuffs, where the pack hands are dark or white mitts with coloured cuffs. This follows the facts (white shirt, wheat skin).",
+   "fix": "None needed. If a stricter match to the pack is wanted, make the fist outline weight the same as the pack's."
+  },
+  {
+   "severity": "note",
+   "time": "4.5-5.5 s",
+   "what": "A hand-and-fist at the hip at 4.5 s, with the leg lifted, reads a little stiff. It is not on a held part, so it is not a hand finding.",
+   "fix": "Optional: let the arms swing more naturally while stepping in."
+  },
+  {
+   "severity": "note",
+   "time": "3.9-4.2 s",
+   "what": "The fists sit right at the rail edges, and the rail seems to pass close to the fist front. The grip reads as holding.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "note",
+   "time": "0.2 s, g00 1.3 s",
+   "what": "A bright green oval shows through the gap under the body above the bogie. It reads like a hole in the side frame.",
+   "fix": "Optional: darken or close the gap behind the bogie or sole bar, or dim the grass behind it."
+  },
+  {
+   "severity": "note",
+   "time": "all",
+   "what": "No MISTAKES-list item applies. This is a model step with no film, voice, captions or hands. The bag is a GPO mail sack with the GPO marking, the gathered neck, the label on a cord and the lead seal, as the facts list. There is no era or region mismatch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "time": "1.3-4.1 s",
+   "what": "The rail grips (g00, g01, g03-g06) show the fist on the rail with no clipping or gap. In some crops the rail passes behind the fist, which is a normal grip.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "time": "4.2-4.4 s",
+   "what": "The left fist stays on or near the rail at hip height at 4.2 s, then drops. The right fist is already off the rail at 4.2 s. The hands leave one after the other, so it reads as natural.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "time": "4.3 s",
+   "what": "The left fist has left the rail and passes over the edge of the open blue door leaf. From this angle I cannot tell a graze from occlusion.",
+   "fix": "Optional: let go of the rail 0.1 s earlier, or drop the hand about 5 cm further from the leaf."
+  },
+  {
+   "severity": "note",
+   "time": "4.2-4.4 s",
+   "what": "The release reads as natural. The hands leave the rails near hip height and drop past the thighs. The right hand leaves the rail first (hold ends 4.07 s) and the left follows (4.25 s).",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "time": "review limits",
+   "what": "I judged the grips from the grip sheet. I did not open the two look_pack style frames separately.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "time": "t0.00-t3.00",
+   "what": "The body is one flat grey with little surface detail, and the thin bail gets faint at small size in the carry views.",
+   "fix": "Optional polish: slight tonal variation and a marginally thicker or darker bail."
+  },
+  {
+   "severity": "note",
+   "time": "g03, g04 (2.8-3.1 s)",
+   "what": "Only one fist per holder or fewer is visible, with the others hidden behind the bag. The bag still reads as held, including while the hero's mitt drops away at 3.1 s.",
+   "fix": "No change required."
+  },
+  {
+   "severity": "note",
+   "time": "t2.25-t2.75, t3.50-t4.50",
+   "what": "Both carries are one-handed: a single stick arm pressed on one side face of the parcel, the other hand dangling.",
+   "fix": "Carry with two hands on opposite faces or under the parcel."
+  },
+  {
+   "severity": "note",
+   "time": "t6.00-t7.75",
+   "what": "The seated nurse's gloves hover curled in front of her apron with nothing to hold.",
+   "fix": "Rest the hands on her lap or knees, or on the stool edge."
+  },
+  {
+   "severity": "note",
+   "time": "t4.50-t7.75",
+   "what": "The lumberjack only turns his head while the nurse sets the parcel down and sits.",
+   "fix": "Give him a small reaction: a nod, a glance at the stool, hands to hips."
+  },
+  {
+   "severity": "note",
+   "time": "1.25-2.00 s",
+   "what": "The lift grip is weak. At 1.25 the parcel is still on crate 1 with no visible reach, and at 1.50 it is already 220 px higher at his chest. At 1.50-1.75 only one stick arm touches the parcel's top edge, and the mitten is hidden behind the box. His other mitten hangs free. It is held, but only just, and the parcel could read as hovering beside his hip (t1.39).",
+   "fix": "Show the reach 0.2-0.3 s before the lift (about 1.0-1.25), then both mittens visibly on the parcel's two sides, with palms on the faces. Carry it in front of the body centre."
+  },
+  {
+   "severity": "note",
+   "time": "3.00-4.50 s",
+   "what": "On the hand-off and the carry, hands never show on the parcel. Stick arms end at its faces (3.00-3.75) or behind it (4.25-4.50), and at 3.50-3.75 a single nurse arm holds it by one face only.",
+   "fix": "Put both gloves visibly on the parcel's sides during the transfer and the carry. Use a two-hand carry for the nurse."
+  },
+  {
+   "severity": "note",
+   "time": "6.00-6.25 s",
+   "what": "The nurse's clasped gloves hover in mid-air about 40 px above and left of the parcel's top-left corner while she bends, before they land on its top at 6.50. The second touch of an already placed parcel is unmotivated.",
+   "fix": "Either rest her hands on her knees or skirt as she sits, or make the touch a clear pat with the palms landing on the parcel top. No hovering frames."
+  },
+  {
+   "severity": "note",
+   "time": "3.50-7.75 s",
+   "what": "The clerk only idles with arms hanging for the last 4 s and does not react to the parcel being set down or to the nurse sitting.",
+   "fix": "Give him a reaction on l3 and l4: a look to the parcel, a nod or a weight shift."
+  },
+  {
+   "severity": "note",
+   "time": "0.00-7.75 s (key frames 1.39, 3.34, 4.99, 6.69)",
+   "what": "The world is thin at the edges. The top-left grid cell is bare ceiling and wall at 1.39 and 3.34. The flat cream ceiling spans the whole top row. The bottom 35-40 % of every frame is empty checker floor. The window shows plain white with no outside scenery.",
+   "fix": "Tilt or lower the camera so less floor shows. Add shapes in the empty cells (a shelf, hanging pots, a clock, a ceiling lamp, a mat or sack on the floor). Put a sky with clouds or a street outside the window."
+  },
+  {
+   "severity": "note",
+   "time": "all",
+   "what": "Not checked: the packet lists no 6 fps strip, mute strip or look frame, and its grip crops stop at 13.8 s, so later carries (farm sacks, the 24.3 s hand-gap) were judged only from the 4 fps strip and stills.",
+   "fix": "Include the missing strips, the look frame and crops for every later grip in the next packet."
+  },
+  {
+   "severity": "note",
+   "time": "19.5-24 s",
+   "what": "Nobody plays the game; fists hover in mid-air.",
+   "fix": "Have hands roll dice, move pawns and deal notes."
+  },
+  {
+   "severity": "note",
+   "time": "31.95-38 s",
+   "what": "The policeman is reduced to a cropped arm, hand and legs at the frame edge.",
+   "fix": "Frame him fully or move him out of shot on screen."
+  },
+  {
+   "severity": "note",
+   "time": "review inputs",
+   "what": "No 6 fps strip, mute strip or look frame was in the file list. The grip crops come from a different worktree (zen-driscoll) than the stills.",
+   "fix": "Include those images and render the grip crops from the same film hash."
+  },
+  {
+   "severity": "note",
+   "time": "all key stills",
+   "what": "The top row is mostly plain ceiling and wall and the bottom row is bare floor, so the characters and parcel could be larger in frame.",
+   "fix": "Frame a little tighter or lower the ceiling share, or add a shaped element such as a shelf or hanging pans in the upper wall."
+  },
+  {
+   "severity": "note",
+   "time": "whole film",
+   "what": "The crates read as solid wooden plinths, with no slats or gaps.",
+   "fix": "Build them as slatted crates."
+  },
+  {
+   "severity": "note",
+   "time": "6.69 s",
+   "what": "The nurse's hand on the screen-left side touches the parcel's right edge on screen and can read as still holding it.",
+   "fix": "Separate the hand from the parcel's outline."
+  },
+  {
+   "severity": "note",
+   "time": "whole film",
+   "what": "Large bare ceiling and wall at the top and plain checker floor at the bottom leave the action in a narrow middle band.",
+   "fix": "Tilt or tighten a little, or add a hanging lamp or shelf and a soft foreground object."
+  },
+  {
+   "severity": "note",
+   "time": "about 4.5 s to the end",
+   "what": "The lumberjack stands almost motionless with arms hanging while the nurse sets the parcel down and sits.",
+   "fix": "Add a delayed head turn, weight shift and small arm reaction on lines 3 and 4."
+  },
+  {
+   "severity": "note",
+   "time": "6.69 s",
+   "what": "The nurse's fists are held up in front of the apron, one right beside the parcel, and can read as still gripping something.",
+   "fix": "Rest both hands on the lap."
+  },
+  {
+   "severity": "note",
+   "time": "all",
+   "what": "The top-centre area is plain ceiling and the bottom third is largely bare floor.",
+   "fix": "Tilt or tighten the framing, or add a hanging lamp and a foreground element."
+  },
+  {
+   "severity": "note",
+   "time": "1.39-4.99 s",
+   "what": "The hero's pose reads as floating: one leg stretches to a boot on the floor and the body hovers at crate-top height with the other leg missing.",
+   "fix": "Plant both feet on the floor behind crate 1 with normal leg length, or move the crates so the legs are not hidden."
+  },
+  {
+   "severity": "note",
+   "time": "1.39 s",
+   "what": "The hero's head is about 20 % of the frame height, the nurse's bun is clipped at the right edge, and the crates are cropped at the left edge.",
+   "fix": "Pull the camera back a little and shift it so both figures sit inside 10-90 % of the width."
+  },
+  {
+   "severity": "note",
+   "time": "all",
+   "what": "The top third of the frame is bare wall and the lower half is checkered floor, so the 3x3 test is weak.",
+   "fix": "Add set dressing (a shelf, a picture, a clock, a hanging pan) on the wall. Make the foreground crates smaller or move them to the sides."
+  },
+  {
+   "severity": "note",
+   "time": "4.8-4.9 s (g06, g07)",
+   "what": "The hands do not visibly release the parcel. They stay in the same place from the set-down to the let-go, and the nurse's body is hidden behind the box.",
+   "fix": "After the set-down, ease the hands away from the box sides over 0.3 s so the let-go reads."
+  },
+  {
+   "severity": "note",
+   "time": "6.69 s",
+   "what": "The nurse's fists hover in front of her hips on nothing while she sits, so the hands look floating. The hero stands almost frozen with arms hanging for the last 3 s.",
+   "fix": "Rest her hands on her lap or the stool seat. Keep a breath, a weight shift and a glance in the hero."
+  },
+  {
+   "severity": "note",
+   "time": "1.39 s, 3.34 s",
+   "what": "Crate 1 is cut off at the left edge and crate 2 touches the right edge. The nurse's bun is clipped at the right edge at 1.39 s. The captions cover the crates and the hero's leg in the caption band.",
+   "fix": "Pull the camera back about 8 % or move the crates inward so everything important sits inside 10-90 % of the width."
+  },
+  {
+   "severity": "note",
+   "time": "unknown",
+   "what": "Ambience has a 1.2 s dead stretch even though the listed beds overlap.",
+   "fix": "Find the gap, extend the bed fades over it, and widen the crossfades at 14.55-14.95 s and 17.85-18.2 s."
+  }
+ ],
+ "repair": "{\"1\":{\"about\":\"hand\"},\"2\":{\"about\":\"hand\"},\"3\":{\"about\":\"hand\"},\"4\":{\"about\":\"model\"},\"5\":{\"about\":\"model\"},\"6\":{\"about\":\"hand\"},\"7\":{\"about\":\"model\"},\"8\":{\"about\":\"other\"},\"9\":{\"about\":\"hand\"},\"10\":{\"about\":\"model\"},\"11\":{\"about\":\"model\"},\"12\":{\"about\":\"model\"},\"13\":{\"about\":\"model\"},\"14\":{\"about\":\"model\"},\"15\":{\"about\":\"model\"},\"16\":{\"about\":\"hand\"},\"17\":{\"about\":\"hand\"},\"18\":{\"about\":\"other\"},\"19\":{\"about\":\"other\"},\"20\":{\"about\":\"other\"},\"21\":{\"about\":\"other\"},\"22\":{\"about\":\"hand\"},\"23\":{\"about\":\"gap\"},\"24\":{\"about\":\"other\"},\"25\":{\"about\":\"hand\"},\"26\":{\"about\":\"hand\"},\"27\":{\"about\":\"hand\"},\"28\":{\"about\":\"hand\"},\"29\":{\"about\":\"other\"},\"30\":{\"about\":\"model\"},\"31\":{\"about\":\"hand\"},\"32\":{\"about\":\"hand\"},\"33\":{\"about\":\"hand\"},\"34\":{\"about\":\"story\"},\"35\":{\"about\":\"hand\"},\"36\":{\"about\":\"hand\"},\"37\":{\"about\":\"hand\"},\"38\":{\"about\":\"story\"},\"39\":{\"about\":\"camera\"},\"40\":{\"about\":\"other\"},\"41\":{\"about\":\"hand\"},\"42\":{\"about\":\"camera\"},\"43\":{\"about\":\"other\"},\"44\":{\"about\":\"camera\"},\"45\":{\"about\":\"model\"},\"46\":{\"about\":\"hand\"},\"47\":{\"about\":\"camera\"},\"48\":{\"about\":\"story\"},\"49\":{\"about\":\"hand\"},\"50\":{\"about\":\"camera\"},\"51\":{\"about\":\"model\"},\"52\":{\"about\":\"camera\"},\"53\":{\"about\":\"camera\"},\"54\":{\"about\":\"hand\"},\"55\":{\"about\":\"hand\"},\"56\":{\"about\":\"camera\"},\"57\":{\"about\":\"sound\"}}"
+}

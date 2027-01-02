@@ -1,0 +1,47 @@
+{
+ "id": "jugaadu",
+ "stage": "final",
+ "round": 2,
+ "sha": "cf3e6007ca0f86f0",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "8cba78e46aa4b8bb",
+  "sight": "8442",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, it matches the pack in line, colour and charm. The outline weight, flat shading with a soft gradient, cream-ribbed hem and cuffs, stick limbs and mitten fists all match the pack cast. It is slightly richer than the pack: the curly hair has a dark base with tan highlight curls, there are big round eyes, blush cheeks and a smile, and the jacket has a pocket slash and a silver zip. Two things are slightly weaker. (a) The curl cloud only leans a little to the right, so the 'leans to one side' trait is mild. (b) The red laces show on the sneakers in the turnaround but not in the scene frames, where the shoes read as plain white. Neither is a fault.",
+   "2": "Yes. At phone size the big dark curly hair, brown face with wide eyes and smile, leaf-green jacket and white sneakers read at once. In the 3/4 scene view the yellow tee with red stripes shrinks to a thin sliver at the zip. The green jacket still carries the costume, and the front turnaround shows the tee and stripes clearly.",
+   "3": "No render fault found. In the mid-step frame only the legs and shoes are soft, which is allowed. The hair, jacket and face edges are clean, and nothing lets the background through the torso or head. The card at the fist sits in front of the box top with no clipping, and the hem outline is clean."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene frames 1-3",
+    "what": "The curl cloud leans to one side only slightly, so the one strong trait is weak. The shoes show no red laces in the 3/4 view.",
+    "fix": "Optional: push the curl mass 10-15% further to one side, and show the laces in the 3/4 view."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "7c3af86f10f0d7bf",
+   "verdict": "fix",
+   "fixes": [
+    "Legs missing or detached from the shoes in the scene poses",
+    "The legs are missing or hidden between the jacket hem and the shoes. A white sneaker floats beside or behind the jug with no leg attached. The right frame shows a dark stub under the hem at about x=16"
+   ]
+  }
+ ]
+}

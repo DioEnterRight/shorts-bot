@@ -1,0 +1,91 @@
+name: SZ staging check
+
+# The staging / continuity check (sz/ours/tools/stagecheck.mjs) on a free runner: the staging fixture
+# (sz/ours/tests/stage_fixture) must pass clean and fail every planted mistake with its own rule
+# (pop, cut-pop, reveal, sit-on-air, float, self-moving, floating, through, teleport, hidden-hand, hand-in-prop, grip-place, hand-gap,
+# hand-jump; round sacks on their mesh), and the green test episode
+# (sz/ours/tests/green_episode) must pass every machine rule of sz_rules.py through the animatic stage: only the independent
+# checker row (a separate Claude reader, not run in CI) may fail; then the director (pipeline/director.py, numbers first) must pass its
+# rough step in both modes (Claude's and the strict free judge's). Read-only: no video, queue or data/.
+on:
+  pull_request:
+    paths:
+      - "sz/**"
+      - "pipeline/director.py"
+      - "pipeline/sz_gate.py"
+      - ".github/workflows/sz-stagecheck.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sz-stagecheck-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pillow   # pipeline/look.py, read by the director step below
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Chrome (software WebGL on a GPU-less runner)
+        run: |
+          chmod +x sz/ours/ci/chrome.sh
+          echo "CHROME_PATH=$GITHUB_WORKSPACE/sz/ours/ci/chrome.sh" >> "$GITHUB_ENV"
+      - name: Workspace from sz/pack
+        run: bash sz/ours/setup_ws.sh
+      - name: Staging fixture (clean + every planted mistake)
+        run: |
+          set -o pipefail
+          bash sz/ours/tests/stage_fixture.sh | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Green episode (every machine rule through the animatic stage)
+        run: |
+          set -o pipefail
+          bash sz/ours/tests/green_episode.sh | tee -a "$GITHUB_STEP_SUMMARY" || true
+          python - <<'PY'
+          import json, sys
+          rows = json.load(open("sz/ws/qc/green-test/rules.json"))["rows"]
+          bad = [r for r in rows if not r["ok"] and r["rule"] != "independent checker"]
+          for r in bad:
+              print("FAIL", r["stage"], r["rule"], r["detail"])
+          ok_rows = sum(r["ok"] for r in rows)
+          print(f"{ok_rows} machine rules ok, {len(bad)} failed (the checker row is outside CI)")
+          sys.exit(1 if bad or ok_rows < 20 else 0)
+          PY
+      - name: Director on the green rough step (numbers first, both judges' modes)
+        run: |
+          python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          sys.path.insert(0, ".")
+          from pipeline import director
+          ep = Path("sz/ws/episodes/green-test")
+          director.start_video(ep)
+          ev = director.evidence(ep, "rough", json.load(open("sz/ws/qc/green-test/rules.json", encoding="utf-8"))["rows"])
+          ev["done_steps"] = ["script", "look"]   # CI runs the steps' machine rules, not their judged records
+          bad = 0
+          for strict in (False, True):
+              m = director.machine_verdict(ev, strict=strict)
+              print("free-strict" if strict else "claude", m["verdict"], [f["kind"] for f in m["fixes"]])
+              bad |= m["verdict"] != "pass"
+          sys.exit(bad)
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: sz-stagecheck-${{ github.run_id }}
+          path: |
+            sz/ws/qc/stage-fixture/
+            sz/ws/qc/green-test/*.log
+            sz/ws/qc/green-test/rules.json
+          retention-days: 14

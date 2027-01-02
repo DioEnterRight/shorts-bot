@@ -1,0 +1,793 @@
+{
+ "about": "Whole Hindi scripts for the structure desi_jugaad (many very short lines, own numbers). story true = every fact from the sources, the spoken lines are dramatised; own = invented by us and said so in the description. variety.brief shows ONE of them: for the form, never for its story.",
+ "examples": [
+  {
+   "id": "thaili-thali",
+   "niche": "business",
+   "story": "true",
+   "sources": "Yahoo News quoting the BBC (August 2025) and The Better India (19 July 2019) on the Garbage Cafe in Ambikapur, Chhattisgarh. The spoken lines are dramatised.",
+   "why": "the plastic bag of l2 comes back as the money nobody can pack food in (l35)",
+   "script": {
+    "lang": "hi",
+    "niche": "business",
+    "story": "true",
+    "mood": [
+     "playful",
+     "curious"
+    ],
+    "facts": [
+     "The municipal corporation of Ambikapur opened a cafe in 2019 that takes plastic waste as payment.",
+     "One kilo of plastic buys a full meal (rice, two vegetable curries, dal, roti, salad, pickle); half a kilo buys breakfast, usually samosas or vada pav.",
+     "The commissioner gave two reasons: more and more plastic, above all carry bags, and about 100 homeless families who needed food.",
+     "A woman who collects plastic used to get pennies from scrap dealers; now the cafe feeds her family.",
+     "Plastic going to the city's dump fell from 5.4 tonnes a year in 2019 to 2 tonnes in 2024."
+    ],
+    "lines": [
+     {
+      "id": "l1",
+      "text": "उसने थाली के बदले कचरा दिया।",
+      "roman": "Usne thaali ke badle kachra diya.",
+      "shows": [
+       "customer",
+       "steel_thali",
+       "plastic_bag"
+      ]
+     },
+     {
+      "id": "l2",
+      "text": "थैलियाँ, बोतलें, टूटी बाल्टी।",
+      "roman": "Thailiyan, botalein, tooti baalti.",
+      "shows": [
+       "plastic_bag",
+       "bottles",
+       "bucket"
+      ]
+     },
+     {
+      "id": "l3",
+      "text": "कैफ़े वाले ने कचरा तौला।",
+      "roman": "Cafe waale ne kachra taula.",
+      "shows": [
+       "cook",
+       "weighing_scale"
+      ]
+     },
+     {
+      "id": "l4",
+      "text": "पूरा एक किलो!",
+      "roman": "Poora ek kilo!",
+      "shows": [
+       "weighing_scale"
+      ]
+     },
+     {
+      "id": "l5",
+      "text": "और गरम थाली पकड़ा दी।",
+      "roman": "Aur garam thaali pakda di.",
+      "shows": [
+       "cook",
+       "steel_thali",
+       "customer"
+      ]
+     },
+     {
+      "id": "l6",
+      "text": "पीछे वाला चिल्लाया।",
+      "roman": "Peechhe waala chillaaya.",
+      "shows": [
+       "man_in_queue"
+      ]
+     },
+     {
+      "id": "l7",
+      "text": "“अरे, पैसे तो लो!”",
+      "roman": "“Arre, paise toh lo!”",
+      "shows": [
+       "man_in_queue",
+       "rupee_note"
+      ]
+     },
+     {
+      "id": "l8",
+      "text": "“पैसे? यहाँ कचरा चलता है।”",
+      "roman": "“Paise? Yahan kachra chalta hai.”",
+      "shows": [
+       "cook",
+       "plastic_bag"
+      ]
+     },
+     {
+      "id": "l9",
+      "text": "कुछ साल पहले शहर परेशान था।",
+      "roman": "Kuch saal pehle sheher pareshaan tha.",
+      "shows": [
+       "street",
+       "plastic_heap"
+      ]
+     },
+     {
+      "id": "l10",
+      "text": "हर मोड़ पर थैलियाँ, थैलियाँ, थैलियाँ।",
+      "roman": "Har mod par thailiyan, thailiyan, thailiyan.",
+      "shows": [
+       "street",
+       "plastic_bag"
+      ]
+     },
+     {
+      "id": "l11",
+      "text": "और कई घरों में चूल्हा ठंडा।",
+      "roman": "Aur kai gharon mein choolha thanda.",
+      "shows": [
+       "family",
+       "cold_stove"
+      ]
+     },
+     {
+      "id": "l12",
+      "text": "कुछ लोग दिन भर प्लास्टिक बीनते थे।",
+      "roman": "Kuch log din bhar plastic beente the.",
+      "shows": [
+       "plastic_picker",
+       "sack"
+      ]
+     },
+     {
+      "id": "l13",
+      "text": "कबाड़ी दो चार सिक्के देता था।",
+      "roman": "Kabaadi do chaar sikke deta tha.",
+      "shows": [
+       "scrap_dealer",
+       "coins"
+      ]
+     },
+     {
+      "id": "l14",
+      "text": "निगम के साहब ने दोनों देखे।",
+      "roman": "Nigam ke saahab ne dono dekhe.",
+      "shows": [
+       "officer",
+       "plastic_heap",
+       "family"
+      ]
+     },
+     {
+      "id": "l15",
+      "text": "एक तरफ़ कचरा,",
+      "roman": "Ek taraf kachra,",
+      "shows": [
+       "officer",
+       "plastic_heap"
+      ]
+     },
+     {
+      "id": "l16",
+      "text": "एक तरफ़ भूख।",
+      "roman": "Ek taraf bhookh.",
+      "shows": [
+       "family",
+       "empty_plate"
+      ]
+     },
+     {
+      "id": "l17",
+      "text": "बस, तराज़ू बीच में रख दिया!",
+      "roman": "Bas, taraazu beech mein rakh diya!",
+      "shows": [
+       "officer",
+       "weighing_scale"
+      ]
+     },
+     {
+      "id": "l18",
+      "text": "“एक किलो लाओ, थाली खाओ।”",
+      "roman": "“Ek kilo laao, thaali khaao.”",
+      "shows": [
+       "officer",
+       "steel_thali"
+      ]
+     },
+     {
+      "id": "l19",
+      "text": "“आधा किलो?”",
+      "roman": "“Aadha kilo?”",
+      "shows": [
+       "boy",
+       "plastic_bag"
+      ]
+     },
+     {
+      "id": "l20",
+      "text": "“तो समोसा!”",
+      "roman": "“Toh samosa!”",
+      "shows": [
+       "cook",
+       "samosa"
+      ]
+     },
+     {
+      "id": "l21",
+      "text": "एक दीदी बोरा भरकर लाई।",
+      "roman": "Ek didi bora bharkar laayi.",
+      "shows": [
+       "plastic_picker",
+       "sack"
+      ]
+     },
+     {
+      "id": "l22",
+      "text": "सुई घूमी…",
+      "roman": "Sui ghoomi…",
+      "shows": [
+       "weighing_scale"
+      ]
+     },
+     {
+      "id": "l23",
+      "text": "चावल, दाल, रोटी, दो सब्ज़ी!",
+      "roman": "Chaawal, daal, roti, do sabzi!",
+      "shows": [
+       "steel_thali",
+       "plastic_picker"
+      ]
+     },
+     {
+      "id": "l24",
+      "text": "गल्ले में नोट नहीं, थैलियाँ भरी थीं।",
+      "roman": "Galle mein note nahin, thailiyan bhari thin.",
+      "shows": [
+       "plastic_bag",
+       "cash_box"
+      ]
+     },
+     {
+      "id": "l25",
+      "text": "अब उसका पूरा घर यहीं खाता है।",
+      "roman": "Ab uska poora ghar yahin khaata hai.",
+      "shows": [
+       "plastic_picker",
+       "family",
+       "steel_thali"
+      ]
+     },
+     {
+      "id": "l26",
+      "text": "शहर ने भी हिसाब लगाया।",
+      "roman": "Sheher ne bhi hisaab lagaaya.",
+      "shows": [
+       "officer",
+       "notebook"
+      ]
+     },
+     {
+      "id": "l27",
+      "text": "पहले साल भर में फेंकते थे,",
+      "roman": "Pehle saal bhar mein phenkte the,",
+      "shows": [
+       "notebook",
+       "plastic_heap"
+      ]
+     },
+     {
+      "id": "l28",
+      "text": "पाँच टन से ज़्यादा प्लास्टिक।",
+      "roman": "Paanch ton se zyaada plastic.",
+      "shows": [
+       "notebook",
+       "plastic_heap"
+      ]
+     },
+     {
+      "id": "l29",
+      "text": "अब साल भर में सिर्फ़ दो।",
+      "roman": "Ab saal bhar mein sirf do.",
+      "shows": [
+       "notebook"
+      ]
+     },
+     {
+      "id": "l30",
+      "text": "तीन टन गायब!",
+      "roman": "Teen ton gaayab!",
+      "shows": [
+       "notebook",
+       "officer"
+      ]
+     },
+     {
+      "id": "l31",
+      "text": "तभी एक भैया जल्दी में आए।",
+      "roman": "Tabhi ek bhaiya jaldi mein aaye.",
+      "shows": [
+       "man_in_hurry",
+       "cafe"
+      ]
+     },
+     {
+      "id": "l32",
+      "text": "“खाना थैली में पैक कर दो!”",
+      "roman": "“Khaana thaili mein pack kar do!”",
+      "shows": [
+       "man_in_hurry",
+       "cook"
+      ]
+     },
+     {
+      "id": "l33",
+      "text": "रसोइया हँस पड़ा।",
+      "roman": "Rasoiya hans pada.",
+      "shows": [
+       "cook"
+      ]
+     },
+     {
+      "id": "l34",
+      "text": "“थैली?”",
+      "roman": "“Thaili?”",
+      "shows": [
+       "cook",
+       "plastic_bag"
+      ]
+     },
+     {
+      "id": "l35",
+      "text": "“वो तो यहाँ नोट है!”",
+      "roman": "“Woh toh yahan note hai!”",
+      "shows": [
+       "cook",
+       "plastic_bag",
+       "cash_box"
+      ]
+     }
+    ],
+    "plant": {
+     "line": "l2",
+     "object": "plastic_bag"
+    },
+    "twist": "l24",
+    "payoff": {
+     "line": "l35",
+     "object": "plastic_bag"
+    },
+    "pauses": {
+     "l6": 0.9,
+     "l9": 2.4,
+     "l14": 0.8,
+     "l23": 1.2,
+     "l26": 1.0,
+     "l35": 0.8
+    },
+    "sums": {
+     "unit": "tonnes of plastic a year in the dump",
+     "rows": [
+      {
+       "what": "2019",
+       "n": 1,
+       "each": 5.4,
+       "sign": "+"
+      },
+      {
+       "what": "2024",
+       "n": 1,
+       "each": 2,
+       "sign": "-"
+      }
+     ],
+     "left": 3.4
+    },
+    "cast": [
+     "cook",
+     "customer",
+     "man_in_queue",
+     "plastic_picker",
+     "officer",
+     "man_in_hurry"
+    ],
+    "models": [
+     {
+      "what": "the cafe with its counter",
+      "kind": "cafe",
+      "traction": "none",
+      "year": 2019,
+      "region": "India",
+      "module": "build"
+     },
+     {
+      "what": "a shop scale with a round dial",
+      "kind": "scale",
+      "traction": "none",
+      "year": 2019,
+      "region": "India",
+      "module": "build"
+     }
+    ]
+   }
+  },
+  {
+   "id": "akele-joote",
+   "niche": "trick",
+   "story": "own",
+   "sources": "Our own story: no real person, place or firm. The description says so.",
+   "why": "the lone shoe of l1 comes back in the thief's hand, and he wants to buy its partner (l35)",
+   "script": {
+    "lang": "hi",
+    "niche": "trick",
+    "story": "own",
+    "mood": [
+     "playful",
+     "sly"
+    ],
+    "facts": [],
+    "lines": [
+     {
+      "id": "l1",
+      "text": "मंदिर के बाहर हर जूता अकेला था।",
+      "roman": "Mandir ke baahar har joota akela tha.",
+      "shows": [
+       "temple_steps",
+       "single_shoe"
+      ]
+     },
+     {
+      "id": "l2",
+      "text": "बाएँ वाले इधर,",
+      "roman": "Baayen waale idhar,",
+      "shows": [
+       "shoe_rack",
+       "single_shoe"
+      ]
+     },
+     {
+      "id": "l3",
+      "text": "दाएँ वाले सड़क पार।",
+      "roman": "Daayen waale sadak paar.",
+      "shows": [
+       "shoe_rack_two",
+       "street"
+      ]
+     },
+     {
+      "id": "l4",
+      "text": "एक चाचा भड़क गए।",
+      "roman": "Ek chacha bhadak gaye.",
+      "shows": [
+       "uncle"
+      ]
+     },
+     {
+      "id": "l5",
+      "text": "“अरे, मेरा दूसरा जूता?”",
+      "roman": "“Arre, mera doosra joota?”",
+      "shows": [
+       "uncle",
+       "single_shoe"
+      ]
+     },
+     {
+      "id": "l6",
+      "text": "छोटी हँस पड़ी।",
+      "roman": "Chhoti hans padi.",
+      "shows": [
+       "girl"
+      ]
+     },
+     {
+      "id": "l7",
+      "text": "“उधर है चाचा, आराम से जाओ!”",
+      "roman": "“Udhar hai chacha, aaraam se jaao!”",
+      "shows": [
+       "girl",
+       "shoe_rack_two"
+      ]
+     },
+     {
+      "id": "l8",
+      "text": "एक हफ़्ता पहले यहाँ रोना मचा था।",
+      "roman": "Ek hafta pehle yahan rona macha tha.",
+      "shows": [
+       "temple_steps",
+       "crowd"
+      ]
+     },
+     {
+      "id": "l9",
+      "text": "लोग पूजा करके बाहर आते,",
+      "roman": "Log pooja karke baahar aate,",
+      "shows": [
+       "crowd",
+       "temple_steps"
+      ]
+     },
+     {
+      "id": "l10",
+      "text": "और चप्पल गायब!",
+      "roman": "Aur chappal gaayab!",
+      "shows": [
+       "bare_feet"
+      ]
+     },
+     {
+      "id": "l11",
+      "text": "छोटी माँ के साथ फूल बेचती थी।",
+      "roman": "Chhoti maa ke saath phool bechti thi.",
+      "shows": [
+       "girl",
+       "mother",
+       "flower_basket"
+      ]
+     },
+     {
+      "id": "l12",
+      "text": "नाली में उसे एक जूता दिखा।",
+      "roman": "Naali mein use ek joota dikha.",
+      "shows": [
+       "girl",
+       "single_shoe",
+       "drain"
+      ]
+     },
+     {
+      "id": "l13",
+      "text": "बिल्कुल नया, पर अकेला।",
+      "roman": "Bilkul naya, par akela.",
+      "shows": [
+       "single_shoe"
+      ]
+     },
+     {
+      "id": "l14",
+      "text": "चोर उसे फेंक गया था।",
+      "roman": "Chor use phenk gaya tha.",
+      "shows": [
+       "single_shoe",
+       "drain"
+      ]
+     },
+     {
+      "id": "l15",
+      "text": "“एक जूता कौन पहनेगा?”",
+      "roman": "“Ek joota kaun pehnega?”",
+      "shows": [
+       "girl",
+       "single_shoe"
+      ]
+     },
+     {
+      "id": "l16",
+      "text": "“तो जोड़ी ही तोड़ दो!”",
+      "roman": "“Toh jodi hi tod do!”",
+      "shows": [
+       "girl",
+       "single_shoe"
+      ]
+     },
+     {
+      "id": "l17",
+      "text": "दो पुरानी अलमारियाँ आईं।",
+      "roman": "Do puraani almaariyan aayin.",
+      "shows": [
+       "shoe_rack",
+       "shoe_rack_two"
+      ]
+     },
+     {
+      "id": "l18",
+      "text": "एक इधर, एक सड़क पार।",
+      "roman": "Ek idhar, ek sadak paar.",
+      "shows": [
+       "shoe_rack",
+       "shoe_rack_two",
+       "street"
+      ]
+     },
+     {
+      "id": "l19",
+      "text": "“जोड़ी के पाँच रुपये!”",
+      "roman": "“Jodi ke paanch rupaye!”",
+      "shows": [
+       "girl",
+       "coins"
+      ]
+     },
+     {
+      "id": "l20",
+      "text": "माली चाचा हँसे।",
+      "roman": "Maali chacha hanse.",
+      "shows": [
+       "gardener"
+      ]
+     },
+     {
+      "id": "l21",
+      "text": "“जूतों की भी चौकीदारी?”",
+      "roman": "“Jooton ki bhi chaukidaari?”",
+      "shows": [
+       "gardener",
+       "shoe_rack"
+      ]
+     },
+     {
+      "id": "l22",
+      "text": "उसी शाम चोर आया।",
+      "roman": "Usi shaam chor aaya.",
+      "shows": [
+       "thief",
+       "temple_steps"
+      ]
+     },
+     {
+      "id": "l23",
+      "text": "सबसे चमकता जूता उठाया, और भागा।",
+      "roman": "Sabse chamakta joota uthaaya, aur bhaaga.",
+      "shows": [
+       "thief",
+       "single_shoe"
+      ]
+     },
+     {
+      "id": "l24",
+      "text": "घर जाकर देखा…",
+      "roman": "Ghar jaakar dekha…",
+      "shows": [
+       "thief",
+       "lamp"
+      ]
+     },
+     {
+      "id": "l25",
+      "text": "सिर्फ़ बायाँ!",
+      "roman": "Sirf baayan!",
+      "shows": [
+       "single_shoe",
+       "thief"
+      ]
+     },
+     {
+      "id": "l26",
+      "text": "अगले दिन लाइन लग गई।",
+      "roman": "Agle din line lag gayi.",
+      "shows": [
+       "crowd",
+       "shoe_rack"
+      ]
+     },
+     {
+      "id": "l27",
+      "text": "सौ जोड़ी, पाँच सौ रुपये।",
+      "roman": "Sau jodi, paanch sau rupaye.",
+      "shows": [
+       "notebook",
+       "coins"
+      ]
+     },
+     {
+      "id": "l28",
+      "text": "अलमारी का भाड़ा, डेढ़ सौ।",
+      "roman": "Almaari ka bhaada, dedh sau.",
+      "shows": [
+       "notebook",
+       "shoe_rack"
+      ]
+     },
+     {
+      "id": "l29",
+      "text": "बचे साढ़े तीन सौ।",
+      "roman": "Bache saadhe teen sau.",
+      "shows": [
+       "notebook",
+       "rupee_note"
+      ]
+     },
+     {
+      "id": "l30",
+      "text": "रात को छोटी दुकान बढ़ाने लगी।",
+      "roman": "Raat ko chhoti dukaan badhaane lagi.",
+      "shows": [
+       "girl",
+       "shoe_rack",
+       "lamp"
+      ]
+     },
+     {
+      "id": "l31",
+      "text": "सामने कोई आकर रुका।",
+      "roman": "Saamne koi aakar ruka.",
+      "shows": [
+       "thief",
+       "girl"
+      ]
+     },
+     {
+      "id": "l32",
+      "text": "वही चोर।",
+      "roman": "Wahi chor.",
+      "shows": [
+       "thief"
+      ]
+     },
+     {
+      "id": "l33",
+      "text": "हाथ में वही एक जूता।",
+      "roman": "Haath mein wahi ek joota.",
+      "shows": [
+       "thief",
+       "single_shoe"
+      ]
+     },
+     {
+      "id": "l34",
+      "text": "“दीदी…”",
+      "roman": "“Didi…”",
+      "shows": [
+       "thief",
+       "girl"
+      ]
+     },
+     {
+      "id": "l35",
+      "text": "“दूसरा वाला कितने का दोगी?”",
+      "roman": "“Doosra waala kitne ka dogi?”",
+      "shows": [
+       "thief",
+       "single_shoe",
+       "girl"
+      ]
+     }
+    ],
+    "plant": {
+     "line": "l1",
+     "object": "single_shoe"
+    },
+    "twist": "l25",
+    "payoff": {
+     "line": "l35",
+     "object": "single_shoe"
+    },
+    "pauses": {
+     "l4": 0.8,
+     "l8": 2.4,
+     "l12": 1.0,
+     "l17": 1.2,
+     "l25": 1.0,
+     "l31": 1.2,
+     "l35": 0.9
+    },
+    "sums": {
+     "unit": "rupees on the first day",
+     "rows": [
+      {
+       "what": "pairs of shoes",
+       "n": 100,
+       "each": 5,
+       "sign": "+"
+      },
+      {
+       "what": "rent for the two racks",
+       "n": 1,
+       "each": 150,
+       "sign": "-"
+      }
+     ],
+     "left": 350
+    },
+    "cast": [
+     "girl",
+     "uncle",
+     "mother",
+     "gardener",
+     "thief"
+    ],
+    "models": [
+     {
+      "what": "a small temple with steps",
+      "kind": "temple",
+      "traction": "none",
+      "year": 2020,
+      "region": "India",
+      "module": "build"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+[
+ [
+  "window 1 leaf left",
+  "window 1 leaf left",
+  1.45
+ ],
+ [
+  "window 1 leaf right",
+  "window 1 leaf right",
+  2.45
+ ],
+ [
+  "window 2 leaf left",
+  "window 2 leaf left",
+  3.75
+ ],
+ [
+  "window 2 leaf right",
+  "window 2 leaf right",
+  4.65
+ ],
+ [
+  "ward door far leaf",
+  "ward door far leaf",
+  7.05
+ ],
+ [
+  "ward door near leaf",
+  "ward door near leaf",
+  8.25
+ ],
+ [
+  "switch",
+  "switch 2",
+  12.25
+ ]
+]

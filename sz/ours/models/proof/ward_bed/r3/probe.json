@@ -1,0 +1,110 @@
+{
+ "size": [
+  1.0176,
+  1.0989,
+  2.1952
+ ],
+ "min": [
+  -0.5088,
+  0,
+  -1.044
+ ],
+ "max": [
+  0.5088,
+  1.0989,
+  1.1512
+ ],
+ "triangles": 97362,
+ "meshes": 60,
+ "names": [
+  "back fabric",
+  "back frame",
+  "bag hook",
+  "base springs",
+  "bearings",
+  "blanket",
+  "castor fork",
+  "chart backing",
+  "chart clip",
+  "chart hooks",
+  "chart paper",
+  "cross members",
+  "foot frame",
+  "head frame",
+  "joint collars",
+  "lift link",
+  "lift nut",
+  "lift screw",
+  "lug pin",
+  "mattress",
+  "mattress piping",
+  "mesh side bars",
+  "pillow",
+  "pillow seam",
+  "rail fittings",
+  "seat fabric",
+  "sheet",
+  "sheet drape",
+  "sheet hem",
+  "side rails",
+  "spring eyes"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "back rest",
+   "part": "back rest",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     65
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "crank",
+   "part": "crank",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     2160
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "chart board",
+   "part": "chart board",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     35
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "castors",
+   "part": "castor wheel 1",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

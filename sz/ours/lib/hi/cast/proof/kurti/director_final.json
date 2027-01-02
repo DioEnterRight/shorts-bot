@@ -1,0 +1,78 @@
+{
+ "id": "kurti",
+ "stage": "final",
+ "round": 6,
+ "sha": "e33098d2a99060cb",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "7928f25b5c500a0a",
+  "sight": "7313",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Ours matches the pack in line weight, face, colour and charm, and has more detail: studs, printed kurti, yellow dupatta with red-and-white borders, sling bag, tan shoes, dark hair with strand lines. The face is as strong as the pack's. Two small things are weaker. First, the yoke the facts name is hard to pick out, because the dupatta covers the neck area and the dotted print starts right under it. Second, in the kitchen scene the kurti is lit toward blue-teal and sits close to the teal floor tiles, so it separates a little less than the pack's costumes do on their plain beige ground. Both are notes.",
+   "2": "Yes. At phone size (final_phone.jpg) the face reads at once: long black hair, heavy-lidded eyes, smile, gold stud. The costume reads too: a teal dotted kurti with a bright yellow dupatta whose red-and-white ends flow behind. The yellow stands out against the teal floor and the curtains are the same yellow. The bag is not visible in the scene, which is fine since it is on the far side.",
+   "3": "No blocking fault. In the middle frame (mid-step) the shoe and swinging leg are drawn sharp rather than soft, and the background does not show through the body. The kurti, dupatta and hair are opaque with clean outlines in all three frames. In the first and third frames the can hides most of the legs and only a sliver of shoe shows behind it. It reads as standing behind the can and the box, and the legs are hidden by the pose, not torn."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene, all frames",
+    "what": "The yoke is not distinct from the print. The dupatta covers the neck and the dotted pattern starts straight below it. In the scene the kurti is lit blue-teal and sits near the teal floor tiles.",
+    "fix": "Optional: give the yoke a contrasting trim or panel colour or a stitched edge so it shows below the dupatta, and lift the kurti's turquoise a little against the floor."
+   },
+   {
+    "severity": "note",
+    "time": "scene frames 1 and 3",
+    "what": "Only a sliver of one shoe shows behind the can and the legs are mostly hidden.",
+    "fix": "Optional: stage the can slightly to the side so both legs show."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "1a04267b7eb92c83",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "1a04267b7eb92c83",
+   "verdict": "reject",
+   "fixes": [
+    "no judge answered (Claude and the free models failed)"
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "1a04267b7eb92c83",
+   "verdict": "reject",
+   "fixes": [
+    "no judge answered (Claude and the free models failed)"
+   ]
+  },
+  {
+   "round": 4,
+   "sha": "1a04267b7eb92c83",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 5,
+   "sha": "070ed6214d46e2c2",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

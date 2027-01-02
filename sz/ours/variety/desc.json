@@ -1,0 +1,908 @@
+{
+ "step": "desc",
+ "about": "The description under the video: the order of its six paragraphs, how it opens, how long the story part is. Under 600 characters.",
+ "options": {
+  "act_first_classic": {
+   "what": "Opens on the strange act itself, then names, source, what is staged, channel and hashtags",
+   "how": "Six paragraphs in this order: story, names with year and place, 'Source:' line, 'Dramatised:' line, Cons & Coins line, 3 hashtags. Start with the person's job and the strange act: 'A handyman walked out...'. Two story sentences, no twist. No year, 'fact' or 'source' in the story part. Under 600 characters.",
+   "not": "The first sentence says what the video is about and not what happened.",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; packaging Description order 1-5",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "curious",
+    "sly",
+    "serious"
+   ],
+   "p": {
+    "order": [
+     "story",
+     "names",
+     "facts",
+     "dramatised",
+     "channel",
+     "hashtags"
+    ],
+    "opener": "The person's job and the strange act: 'A handyman walked out...'",
+    "sentences": [
+     2,
+     2
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "A museum handyman walked out of the Louvre with the Mona Lisa under his smock. He had built the glass cases there, so he knew every door.\nThe Mona Lisa, the Louvre, Paris, 1911.\nSource: Louvre; Smithsonian Magazine on the theft.\nDramatised: the rooms, faces and talk are our own staging.\nCons & Coins: cons, heists and money stories in 3D cartoon.\n#heist #monalisa #shorts",
+      "bad": "In this video we tell you the amazing story of the Mona Lisa theft. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "the act comes before any label"
+     },
+     {
+      "src": "examples/en.json sticky-note",
+      "good": "A chemist set out to make the strongest glue and made a very weak one. For years nobody could think what it was for.\n3M, USA, 1974.\nSource: 3M, The History of Post-it Notes.\nDramatised: the choir, the lab and the talk are our staging.\nCons & Coins: the money story behind everyday things, in 3D.\n#invention #postit #shorts",
+      "bad": "In this video we tell you the amazing story of the sticky note. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "a plain act, nothing promised"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa",
+      "good": "ek mazdoor Mona Lisa ko coat ke neeche chhipakar museum se nikal gaya. wahan ke kaanch ke dibbe usi ne banaaye the.\nMona Lisa, Louvre, Paris, 1911.\nsrot: Louvre; Smithsonian Magazine.\ndramatised: kamre, chehre aur baatein humne apne hisaab se banaayi hain.\nCons & Coins: thagi, chori aur paise ke kisse, 3D cartoon mein.\n#chori #monalisa #shorts",
+      "bad": "is video mein hum aapko the Mona Lisa theft ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "pehli line mein hi kaand"
+     },
+     {
+      "src": "examples/hi.json burr-hook",
+      "good": "ek engineer apne kutte ke saath pahaadon se lauta, dono kaanton se bhare hue. gussa karne ki jagah usne ek kaanta dhyaan se dekha.\nde Mestral, Swiss engineer; Lyon ka kargha, 1950 ke aas paas.\nsrot: Swiss National Museum; US patent 2,717,437.\ndramatised: kutta, ghar aur baatcheet hamari apni banaayi hui hai.\nCons & Coins: roz ki cheezon ke peeche ka paisa aur dimaag.\n#aavishkaar #velcro #shorts",
+      "bad": "is video mein hum aapko the invention of Velcro ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "seedha kaam, koi bhoomika nahi"
+     }
+    ]
+   }
+  },
+  "place_and_year_stamp": {
+   "what": "Opens like a film title card: the place and the year, then the story",
+   "how": "Six paragraphs: first the stamp with place, year and real names ('Paris, 1925. ...'), then the story, the 'Source:' line, the 'Dramatised:' line, the Cons & Coins line, 3 hashtags. The stamp is one sentence: it goes on with a few words of this story. Two story sentences, no twist. No year, 'fact' or 'source' in the story part.",
+   "not": "The stamp grows into a second story, or the year is repeated in the story.",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; packaging Description point 2 (real names, year, place)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "serious",
+    "grand",
+    "calm",
+    "curious"
+   ],
+   "p": {
+    "order": [
+     "names",
+     "story",
+     "facts",
+     "dramatised",
+     "channel",
+     "hashtags"
+    ],
+    "opener": "The place, then the year, as a title card: 'Paris, 1925.'",
+    "sentences": [
+     2,
+     2
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json eiffel-tower",
+      "good": "Paris, 1925, and a man with a tower to sell: Victor Lustig.\nA con man offered the Eiffel Tower to five scrap dealers. The tower was rusting, so the sale sounded possible.\nSource: Smithsonian Magazine, 2016.\nDramatised: the hotel talk and faces are our own staging.\nCons & Coins: true cons, acted out in 3D cartoon.\n#scam #eiffeltower #shorts",
+      "bad": "In this video we tell you the amazing story of the man who sold the Eiffel Tower. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "place and year set the stage at once"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "Antwerp: the Belgian city where, in 2003, a vault lost its diamonds.\nFour thieves emptied a diamond vault guarded by ten layers of locks and sensors. Their leader had rented an office upstairs.\nSource: Wired, the story of the diamond heist.\nDramatised: the guards, the talk and the rooms are staged by us.\nCons & Coins: heists and money stories with a toy-like 3D world.\n#heist #diamonds #shorts",
+      "bad": "In this video we tell you the amazing story of the Antwerp diamond heist. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "the stamp is four words"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "Paris, 1925. bechne wala: Victor Lustig.\nek thag ne paanch kabaadiyon ko Eiffel Tower bechne ka sauda dikhaya. tower par zang lagi thi, isliye baat sach lagti thi.\nsrot: Smithsonian Magazine, 2016.\ndramatised: hotel ki baatein aur chehre hamare banaaye hue hain.\nCons & Coins: asli thagi ke kisse, 3D cartoon mein.\n#thagi #eiffeltower #shorts",
+      "bad": "is video mein hum aapko the man who sold the Eiffel Tower ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "jagah aur saal sabse pehle"
+     },
+     {
+      "src": "examples/hi.json red-guide",
+      "good": "France, 1900, where the Michelin bhai wanted more cars on the road.\ndo bhai tyre banaate the, par log door tak gaadi chalaate hi nahi the. to unhone ek chhoti laal kitaab muft baant di.\nsrot: Michelin Guide, History of the MICHELIN Guide.\ndramatised: dukaan aur baatcheet hamari apni soch hai.\nCons & Coins: dhande ke dimaag wale kisse.\n#business #michelin #shorts",
+      "bad": "is video mein hum aapko the Michelin Guide ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "chhota sa title card"
+     }
+    ]
+   }
+  },
+  "source_first": {
+   "what": "Puts the proof on top: the first words are the source, then the story",
+   "how": "Six paragraphs: first 'Source first:' with the publisher and one checked detail that gives nothing away, then the story, the names with year and place, the 'Dramatised:' line, the Cons & Coins line, 3 hashtags. One or two story sentences. No year, 'fact' or 'source' in the story part.",
+   "not": "The source line gives away the twist, or names a source the script never used.",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; policies.md Facts (keep sources in the description)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "serious",
+    "curious",
+    "calm",
+    "shock"
+   ],
+   "p": {
+    "order": [
+     "facts",
+     "story",
+     "names",
+     "dramatised",
+     "channel",
+     "hashtags"
+    ],
+    "opener": "'Source first:' and the publisher's name",
+    "sentences": [
+     1,
+     2
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "Source first: Wall Street Journal, 24 January 2000. Ten labels earned 1,000 airline miles.\nAn engineer noticed that a tiny pudding cup carried a label worth more than the pudding. So he went shopping.\nUSA, 1999: an engineer and a supermarket offer.\nDramatised: the shop, the staff and the talk are our staging.\nCons & Coins: small print, big money, in 3D cartoon.\n#loophole #airmiles #shorts",
+      "bad": "In this video we tell you the amazing story of the pudding air miles. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "the proof is read before the story"
+     },
+     {
+      "src": "examples/en.json rubber-tanks",
+      "good": "Source first: The National WWII Museum, Ghost Army. A pump filled each rubber tank in 20 minutes.\nFour soldiers lifted a tank and carried it across a road, while two cyclists stared.\nThe Ghost Army of the US Army, 1944.\nDramatised: the soldiers' faces and words are staged.\nCons & Coins: the cleverest tricks ever pulled, in 3D.\n#ghostarmy #history #shorts",
+      "bad": "In this video we tell you the amazing story of the rubber tanks. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "a strange claim backed at once"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "pehle srot: Wall Street Journal, 24 January 2000. das label par hazaar hawaai meel.\nek engineer ne dekha ki pudding ke nanhe cup ka label pudding se zyaada keemti hai. phir shuru hui kharidaari.\nAmerica, 1999: ek engineer aur supermarket ka offer.\ndramatised: dukaan aur baatein hamari banaayi hui hain.\nCons & Coins: chhoti likhaawat, bada paisa.\n#jugaad #airmiles #shorts",
+      "bad": "is video mein hum aapko the pudding air miles ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "saboot sabse upar"
+     },
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "pehle srot: Smithsonian Magazine, How the Potato Changed the World. log ise sooar ka khaana kehte the.\nlog aaloo khaane ko tayyar nahi the. ek aadmi ne khet ke bahar sipaahi khade karwa diye.\nFrance, 1787 ke aas paas.\ndramatised: gaanv waalon ki baatein humne likhi hain.\nCons & Coins: dimaag se jeeti baaziyan, 3D cartoon mein.\n#itihaas #aaloo #shorts",
+      "bad": "is video mein hum aapko the potato guards ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "anokhi baat ka turant saboot"
+     }
+    ]
+   }
+  },
+  "channel_doorway": {
+   "what": "The channel opens the door: it says what kind of case this is, then tells it",
+   "how": "Six paragraphs: first 'On Cons & Coins:' and what kind of case it is in a few words, then the story, the names with year and place, the 'Source:' line, the 'Dramatised:' line, 3 hashtags. Two story sentences, no twist. No year, 'fact' or 'source' in the story part.",
+   "not": "The channel line becomes an advert or asks to subscribe.",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; packaging Description point 4 (channel line)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "playful",
+    "funny",
+    "sly",
+    "busy"
+   ],
+   "p": {
+    "order": [
+     "channel",
+     "story",
+     "names",
+     "facts",
+     "dramatised",
+     "hashtags"
+    ],
+    "opener": "'On Cons & Coins:' then the kind of case",
+    "sentences": [
+     2,
+     2
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json potato-guards",
+      "good": "On Cons & Coins: a trick played with guards and potatoes.\nPeople would not eat potatoes. So a chemist planted a field and asked the king for armed guards.\nFrance, around 1787.\nSource: Smithsonian Magazine on how the potato changed the world.\nDramatised: the villagers' talk and faces are ours.\n#history #potato #shorts",
+      "bad": "In this video we tell you the amazing story of the potato guards. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "the viewer knows the shelf it sits on"
+     },
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "On Cons & Coins: one small bag and a very big appetite.\nTwo dusty cousins walked into a bank with a leather bag. By evening the richest men in the city wanted a share.\nSan Francisco, 1872.\nSource: Smithsonian Magazine, 2004.\nDramatised: the bank, the hill and the talk are staged.\n#scam #diamonds #shorts",
+      "bad": "In this video we tell you the amazing story of the fake diamond field. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "a kind of case, then the case"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "Cons & Coins par aaj: pehredaaron wali chaal.\nlog aaloo ko haath lagaane ko tayyar nahi the. to ek aadmi ne khet bo diya aur raaja se pehredaar maange.\nFrance, 1787 ke aas paas.\nsrot: Smithsonian Magazine, 2013.\ndramatised: gaanv waalon ke chehre aur bol hamare hain.\n#itihaas #aaloo #shorts",
+      "bad": "is video mein hum aapko the potato guards ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "channel batata hai kis tarah ka kissa"
+     },
+     {
+      "src": "examples/hi.json mona-lisa",
+      "good": "Cons & Coins par aaj: coat ke neeche chhupi ek chori.\nmuseum ka ek mazdoor raat bhar kothri mein chhipa raha. subah woh Mona Lisa ko deewar se utaar raha tha.\nLouvre, Paris, 1911.\nsrot: Louvre; Smithsonian Magazine.\ndramatised: raat ka scene hamari kalpana se bana hai.\n#chori #monalisa #shorts",
+      "bad": "is video mein hum aapko the Mona Lisa theft ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "pehle darwaza, phir kahani"
+     }
+    ]
+   }
+  },
+  "honest_label_first": {
+   "what": "Says up front what is staged, then tells the true story",
+   "how": "Six paragraphs: first 'Dramatised' and in the same line what is staged and that the events are real, then the story, the names with year and place, the 'Source:' line, the Cons & Coins line, 3 hashtags. No word fact or source in the first line. One or two story sentences, with no year, 'fact' or 'source'.",
+   "not": "The first line apologises, or calls real events made up.",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; packaging Description point 3 (what is dramatised); policies.md Altered content",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "serious",
+    "calm",
+    "intimate",
+    "curious"
+   ],
+   "p": {
+    "order": [
+     "dramatised",
+     "story",
+     "names",
+     "facts",
+     "channel",
+     "hashtags"
+    ],
+    "opener": "'Dramatised scenes, real events:' then what is staged",
+    "sentences": [
+     1,
+     2
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "Dramatised scenes, real events, so the talk at the kitchen table is ours.\nA retired shopkeeper read the rules of a lottery and saw that they were broken. Then he tested it with his own money.\nJerry and Marge, a small US town, from 2003.\nSource: HuffPost Highline, Jerry and Marge Go Large.\nCons & Coins: legal tricks and dirty ones, in 3D cartoon.\n#loophole #lottery #shorts",
+      "bad": "In this video we tell you the amazing story of the lottery loophole. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "honesty is the first thing read"
+     },
+     {
+      "src": "examples/en.json burr-hook",
+      "good": "Dramatised: how the dog and its owner walk and talk is our staging of real events.\nA Swiss engineer came home with his dog covered in burrs, and he put one under a microscope.\nde Mestral; his loom in Lyon, around 1950.\nSource: Swiss National Museum; US patent 2,717,437.\nCons & Coins: how small ideas turn into big money.\n#invention #velcro #shorts",
+      "bad": "In this video we tell you the amazing story of the invention of Velcro. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "the label is one short line"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "dramatised drishya, asli ghatna: chehre aur samvaad hamare likhe hain.\nek thag ne akhbaar mein tower ki zang ki khabar padhi aur sarkaari mohar waale kaagaz chhapwa liye.\nVictor Lustig, Paris, 1925.\nsrot: Smithsonian Magazine.\nCons & Coins: thagi ke tareeke, taaki aap na phansein.\n#thagi #paris #shorts",
+      "bad": "is video mein hum aapko the man who sold the Eiffel Tower ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "imaandaari pehli line mein"
+     },
+     {
+      "src": "examples/hi.json red-guide",
+      "good": "dramatised drishya, asli ghatna: bhaiyon ki baatcheet hamari banaayi hai.\ntyre banaane waale do bhaiyon ne driveron ke liye ek muft laal kitaab chhaapi.\nMichelin bhai, France, 1900.\nsrot: Michelin Guide ka apna itihaas.\nCons & Coins: company ke dimaag ke andar ki kahani.\n#business #tyre #shorts",
+      "bad": "is video mein hum aapko the Michelin Guide ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "ek saaf label, phir kissa"
+     }
+    ]
+   }
+  },
+  "one_line_teaser": {
+   "what": "One very short story line about an object, then the source, with the channel line last",
+   "how": "Six paragraphs: one story sentence of at most 12 words that starts with the object, then the 'Source:' line, the names with year and place, the 'Dramatised:' line, 3 hashtags, and the Cons & Coins line last. No year, 'fact' or 'source' in the story part.",
+   "not": "The one sentence explains everything, or hides what the object is.",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; packaging Title angle 'the object', used for the description",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "sly",
+    "playful",
+    "funny",
+    "tense"
+   ],
+   "p": {
+    "order": [
+     "story",
+     "facts",
+     "names",
+     "dramatised",
+     "hashtags",
+     "channel"
+    ],
+    "opener": "The object, in one sentence of at most 12 words",
+    "sentences": [
+     1,
+     1
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json one-olive",
+      "good": "One black olive kept coming back to the kitchen uneaten.\nSource: New York Times, on Robert Crandall's olive saving.\nRobert Crandall, American Airlines, 1987.\nDramatised: the flight and the kitchen talk are staged.\n#business #airline #shorts\nCons & Coins: where the money hides.",
+      "bad": "In this video we tell you the amazing story of the airline olive. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "one picture, then the proof"
+     },
+     {
+      "src": "examples/en.json sticky-note",
+      "good": "A very weak glue sat in a laboratory with nothing to do.\nSource: 3M's history of Post-it Notes.\n3M, USA, 1974.\nDramatised: the church and the singer's face are our staging.\n#invention #office #shorts\nCons & Coins: mistakes that paid.",
+      "bad": "In this video we tell you the amazing story of the sticky note. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "short enough to read at a glance"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "pudding ka ek chhota cup, aur uske label par nazar.\nsrot: Wall Street Journal, January 2000.\nAmerica ka ek engineer, 1999.\ndramatised: supermarket ka scene hamara banaaya hai.\n#jugaad #pudding #shorts\nCons & Coins: paisa kahan chhipa hai.",
+      "bad": "is video mein hum aapko the pudding air miles ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "ek cheez, ek line"
+     },
+     {
+      "src": "examples/hi.json red-guide",
+      "good": "ek chhoti laal kitaab, jo driveron ko muft di gayi.\nsrot: Michelin Guide ka itihaas.\nMichelin, France, 1900.\ndramatised: kirdaaron ke chehre aur bol hamare hain.\n#business #kitaab #shorts\nCons & Coins: dhande ki chaalein.",
+      "bad": "is video mein hum aapko the Michelin Guide ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "cheez dikhti hai, raaz nahi khulta"
+     }
+    ]
+   }
+  },
+  "object_biography": {
+   "what": "Tells it as the object's own story: 'This is about one olive'",
+   "how": "Six paragraphs: story, 'Source:' line, names with year and place, the Cons & Coins line, the 'Dramatised:' line, 3 hashtags. Start 'This is about one', the object, and where it was ('yeh kahani hai ek ...'). Two or three story sentences follow the object. No year, 'fact' or 'source' in the story part.",
+   "not": "The object is named once and then the text forgets it.",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; kit variant english perspective (the object angle); packaging Title angle 'the object'",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "intimate",
+    "calm",
+    "playful"
+   ],
+   "p": {
+    "order": [
+     "story",
+     "facts",
+     "names",
+     "channel",
+     "dramatised",
+     "hashtags"
+    ],
+    "opener": "'This is about one' plus the object",
+    "sentences": [
+     2,
+     3
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json one-olive",
+      "good": "This is about one olive that kept coming back to the kitchen. It sat on every salad.\nSource: Robert Crandall's olive saving, New York Times.\nAmerican Airlines, 1987.\nCons & Coins: tiny things, real money.\nDramatised: the cooks and the boss's words are staged.\n#business #olive #shorts",
+      "bad": "In this video we tell you the amazing story of the airline olive. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "the object is the hero"
+     },
+     {
+      "src": "examples/en.json burr-hook",
+      "good": "This is about one burr, and what a man saw in it after a walk in the hills with his dog. He looked closely.\nSource: Swiss National Museum; US patent 2,717,437.\nde Mestral and a loom in Lyon, 1950.\nCons & Coins: small things that changed who got paid.\nDramatised: the walk and the talk are our own.\n#invention #nature #shorts",
+      "bad": "In this video we tell you the amazing story of the invention of Velcro. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "we follow the burr"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa",
+      "good": "yeh kahani hai ek tasveer ki. woh chaar lohe ki khoontiyon par tangi thi. phir ek subah koi use utaar le gaya.\nsrot: Louvre; Smithsonian Magazine.\nMona Lisa, Paris, 1911.\nCons & Coins: har chori ke peeche ek kahani.\ndramatised: museum ke log aur unki baatein hamari hain.\n#monalisa #chori #shorts",
+      "bad": "is video mein hum aapko the Mona Lisa theft ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "tasveer hi kirdaar hai"
+     },
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "yeh kahani hai ek aaloo ki. log kehte the ise sooar khaate hain, aur ek aadmi ko yeh manzoor nahi tha.\nsrot: Smithsonian Magazine, 2013.\nFrance, 1787.\nCons & Coins: akal ke khel.\ndramatised: khet ke scene humne sajaaye hain.\n#aaloo #itihaas #shorts",
+      "bad": "is video mein hum aapko the potato guards ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "aaloo ke peeche chalti kahani"
+     }
+    ]
+   }
+  },
+  "rule_card_on_top": {
+   "what": "Opens on the rule or offer everyone could read, in plain words",
+   "how": "Six paragraphs: story, names with year and place, the Cons & Coins line, 'Source:' line, 'Dramatised:' line, 3 hashtags. The first sentence starts 'The offer said:' or 'The rule said:' (Hindi 'niyam tha:') and repeats it in plain words. The second says who read it. No year, 'fact' or 'source' in the story part.",
+   "not": "The rule is copied in legal words, or one is invented.",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; kit variant english why_mechanism; channels/hindi aap_ki_jagah (everyday rules)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "loophole",
+    "scam",
+    "trick",
+    "business"
+   ],
+   "moods": [
+    "sly",
+    "curious",
+    "serious",
+    "funny"
+   ],
+   "p": {
+    "order": [
+     "story",
+     "names",
+     "channel",
+     "facts",
+     "dramatised",
+     "hashtags"
+    ],
+    "opener": "'The rule said:' or 'The offer said:' and the rule in plain words",
+    "sentences": [
+     2,
+     2
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "The offer said: mail ten labels and get 1,000 airline miles. One engineer read it in a supermarket.\nUSA, 1999.\nCons & Coins: the small print that paid.\nSource: Wall Street Journal, 24 January 2000.\nDramatised: the shop talk is our staging.\n#loophole #smallprint #shorts",
+      "bad": "In this video we tell you the amazing story of the pudding air miles. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "the viewer can test the rule himself"
+     },
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "The rule said: if nobody wins the big prize, the money rolls down. A retired shopkeeper did the sums.\nJerry and Marge, USA, 2003.\nCons & Coins: school maths against big games.\nSource: HuffPost Highline, 2018.\nDramatised: the kitchen table scene is staged.\n#lottery #maths #shorts",
+      "bad": "In this video we tell you the amazing story of the lottery loophole. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "the whole puzzle is in one line"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "niyam tha: das label bhejo, aur hazaar hawaai meel le jao. ek engineer ne ise dhyaan se padh liya.\nAmerica, 1999.\nCons & Coins: offer ki chhoti likhaawat ke kisse.\nsrot: Wall Street Journal, 2000.\ndramatised: dukaan ki baatcheet hamari hai.\n#jugaad #offer #shorts",
+      "bad": "is video mein hum aapko the pudding air miles ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "niyam padhte hi dimaag chalta hai"
+     },
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "niyam tha: khet par pehra, koi paas na aaye. gaanv waale baad ke bahar se ghoorte rahe.\nFrance, 1787 ke aas paas.\nCons & Coins: ulti chaalein jo chal gayin.\nsrot: Smithsonian Magazine.\ndramatised: pehredaaron ke chehre aur bol hamare hain.\n#chaal #aaloo #shorts",
+      "bad": "is video mein hum aapko the potato guards ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "hukm saaf, sawaal mann mein"
+     }
+    ]
+   }
+  },
+  "numbers_as_a_bill": {
+   "what": "Opens like a bill: the small numbers first, then the story, channel line last",
+   "how": "Six paragraphs: story, names with year and place, 'Source:' line, 3 hashtags, 'Dramatised:' line, and the Cons & Coins line last. Start with two short number fragments from your script: '25 cents a cup. 1,000 miles for ten labels.' Then one sentence on who noticed. No twist numbers, and no year, 'fact' or 'source' in the story part.",
+   "not": "Numbers that the source does not give, or the final total that is the twist.",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; channels/hindi/profiles/style.md language (every number exact)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "sly",
+    "curious",
+    "shock"
+   ],
+   "p": {
+    "order": [
+     "story",
+     "names",
+     "facts",
+     "hashtags",
+     "dramatised",
+     "channel"
+    ],
+    "opener": "Two short number fragments, as on a bill",
+    "sentences": [
+     2,
+     3
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "25 cents a cup. 1,000 miles for every ten labels. An engineer did the sum in a shop aisle.\nUSA, 1999.\nSource: Wall Street Journal, 24 January 2000.\n#airmiles #loophole #shorts\nDramatised: aisle, staff and words are staged.\nCons & Coins: follow the coins.",
+      "bad": "In this video we tell you the amazing story of the pudding air miles. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "two numbers do the hooking"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "Ten layers of security. More than 100 steel boxes opened. Four thieves did it in one night.\nAntwerp, Belgium, 2003.\nSource: Wired, 2009.\n#heist #vault #shorts\nDramatised: the thieves' faces and talk are our own.\nCons & Coins: heists, counted box by box.",
+      "bad": "In this video we tell you the amazing story of the Antwerp diamond heist. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "the scale is felt in numbers"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "paanch kabaadi. ek tower. ek thag ne sabko ek hi hotel mein bulaya.\nVictor Lustig, Paris, 1925.\nsrot: Smithsonian Magazine, 2016.\n#thagi #tower #shorts\ndramatised: hotel ka kamra aur samvaad hamare hain.\nCons & Coins: sikke ka doosra pehlu.",
+      "bad": "is video mein hum aapko the man who sold the Eiffel Tower ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "ginti se kahani khulti hai"
+     },
+     {
+      "src": "examples/hi.json red-guide",
+      "good": "do bhai. gine chune gaadi waale. to unhone ek kitaab chhaapne ki sochi.\nMichelin, France, 1900.\nsrot: Michelin Guide ka itihaas.\n#business #tyre #shorts\ndramatised: daftar ki baatein hamari kalpana hain.\nCons & Coins: paisa banane ke anokhe raaste.",
+      "bad": "is video mein hum aapko the Michelin Guide ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "hisaab wali shuruaat"
+     }
+    ]
+   }
+  },
+  "who_where_when_card": {
+   "what": "A quick card first: who, where, when, like a case sheet",
+   "how": "Six paragraphs: first 'Who: ... Where: ... When: year.' (Hindi 'kaun: ... kahan: ... kab: ...'), then the 'Source:' line, the story, the 'Dramatised:' line, the Cons & Coins line, 3 hashtags. Go on after the name with a few words about them. Only names your sources give, else the job. No year, 'fact' or 'source' in the story part.",
+   "not": "A made-up name fills an empty slot.",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; policies.md Real people (names in the description with sources)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "serious",
+    "tense",
+    "busy",
+    "shock"
+   ],
+   "p": {
+    "order": [
+     "names",
+     "facts",
+     "story",
+     "dramatised",
+     "channel",
+     "hashtags"
+    ],
+    "opener": "'Who:' then 'Where:' and 'When:'",
+    "sentences": [
+     1,
+     2
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json one-olive",
+      "good": "Who: Robert Crandall, a boss with salads on his mind. Where: American Airlines. When: 1987.\nSource: New York Times, on the olive saving.\nAn airline boss stopped reading his papers on a flight and watched people eat.\nDramatised: the flight scene is our staging.\nCons & Coins: boardroom money stories in 3D.\n#business #flight #shorts",
+      "bad": "In this video we tell you the amazing story of the airline olive. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "read in three seconds"
+     },
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "Who: the handyman of a museum, never short of a way in. Where: the Louvre, Paris. When: 1911.\nSource: Louvre; Smithsonian Magazine.\nA handyman who knew every door hid in a storeroom until the museum was shut.\nDramatised: the night in the storeroom is staged.\nCons & Coins: every heist has a price tag.\n#louvre #heist #shorts",
+      "bad": "In this video we tell you the amazing story of the Mona Lisa theft. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "no name in the source, so the job is written"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "kaun: Victor Lustig. kahan: Paris. kab: 1925.\nsrot: Smithsonian Magazine.\nkabaadiyon ko ek sarkaari sauda dikhaya gaya, aur woh tower dekhne gaadi mein baith gaye.\ndramatised: gaadi ka safar hamari kalpana se bana hai.\nCons & Coins: thagi ki poori file.\n#thagi #scrap #shorts",
+      "bad": "is video mein hum aapko the man who sold the Eiffel Tower ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "case file jaisa saaf card"
+     },
+     {
+      "src": "examples/hi.json burr-hook",
+      "good": "kaun: de Mestral. kahan: kargha Lyon mein. kab: 1950 ke aas paas.\nsrot: Swiss National Museum.\npahaadon ki sair se lautkar ek engineer ne apni pant se chipka kaanta microscope mein rakha.\ndramatised: ghar aur lab ke scene hamare hain.\nCons & Coins: ek idea se bana bazaar.\n#velcro #idea #shorts",
+      "bad": "is video mein hum aapko the invention of Velcro ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "teen jawaab, phir kissa"
+     }
+    ]
+   }
+  },
+  "you_are_in_the_room": {
+   "what": "Puts the reader inside one scene first: 'Picture a bank counter'",
+   "how": "Six paragraphs: story, the Cons & Coins line, names with year and place, 'Source:' line, 'Dramatised:' line, 3 hashtags. The first sentence starts 'Picture' (Hindi 'zara sochiye,') and shows one scene with one object. The second says what happens there. No twist. No year, 'fact' or 'source' in the story part.",
+   "not": "It asks a question, or the scene is one the video never shows.",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; kit variant english you_are_there",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "intimate",
+    "tense",
+    "playful",
+    "hopeful"
+   ],
+   "p": {
+    "order": [
+     "story",
+     "channel",
+     "names",
+     "facts",
+     "dramatised",
+     "hashtags"
+    ],
+    "opener": "'Picture' and one scene (Hindi: 'zara sochiye,')",
+    "sentences": [
+     2,
+     2
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "Picture a bank counter and a tired man with a leather bag. The clerk peeks inside, and a rough diamond rolls out.\nCons & Coins: stand next to the con while it happens.\nSan Francisco, 1872.\nSource: Smithsonian Magazine, 2004.\nDramatised: clerk and counter are our staging.\n#con #goldrush #shorts",
+      "bad": "In this video we tell you the amazing story of the fake diamond field. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "the reader is at the counter"
+     },
+     {
+      "src": "examples/en.json rubber-tanks",
+      "good": "Picture a tank rising into the air on four pairs of hands. The men carry it across the road like a sofa.\nCons & Coins: tricks you have to see.\nThe Ghost Army, US Army, 1944.\nSource: The National WWII Museum, Ghost Army.\nDramatised: the road and the faces are staged.\n#ghostarmy #trick #shorts",
+      "bad": "In this video we tell you the amazing story of the rubber tanks. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "a picture before any history"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa",
+      "good": "zara sochiye, ek band museum aur andheri kothri. andar ek mazdoor subah ka intezaar kar raha hai.\nCons & Coins: chori ko andar se dekhiye.\nLouvre, Paris, 1911.\nsrot: Louvre; Smithsonian Magazine.\ndramatised: kothri ka scene hamara banaaya hai.\n#museum #chori #shorts",
+      "bad": "is video mein hum aapko the Mona Lisa theft ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "padhne wala kothri mein"
+     },
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "zara sochiye, ek banjar khet aur chaaron taraf bandookdaar pehredaar. baad ke bahar gaanv waale gardan uthaaye khade hain.\nCons & Coins: dimaag ka khel, aankhon ke saamne.\nFrance, 1787 ke aas paas.\nsrot: Smithsonian Magazine, 2013.\ndramatised: gaanv aur khet hamari kalpana hain.\n#khet #chaal #shorts",
+      "bad": "is video mein hum aapko the potato guards ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "scene pehle, itihaas baad mein"
+     }
+    ]
+   }
+  },
+  "quoted_words_first": {
+   "what": "The first thing read is a few words in quotes that someone in the story said or ordered",
+   "how": "Six paragraphs: story, 'Dramatised:' line, names with year and place, 'Source:' line, Cons & Coins line, 3 hashtags. The first sentence is a short line in quotes that your script reports as said or ordered. The second tells who and why. The 'Dramatised:' line says the wording is ours. No year, 'fact' or 'source' in the story part.",
+   "not": "A famous person gets words nobody reported.",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; style.md language (quoted speech short and punchy)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "funny",
+    "sly",
+    "shock",
+    "playful"
+   ],
+   "p": {
+    "order": [
+     "story",
+     "dramatised",
+     "names",
+     "facts",
+     "channel",
+     "hashtags"
+    ],
+    "opener": "A short line in quotes that the story reports",
+    "sentences": [
+     2,
+     2
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json one-olive",
+      "good": "\"Leave it out.\" With that, an airline boss took one olive off the salad.\nDramatised: the wording and the kitchen are ours.\nRobert Crandall, American Airlines, 1987.\nSource: New York Times.\nCons & Coins: orders that saved fortunes.\n#business #boss #shorts",
+      "bad": "In this video we tell you the amazing story of the airline olive. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "a spoken order stops the thumb"
+     },
+     {
+      "src": "examples/en.json eiffel-tower",
+      "good": "\"Tell nobody.\" That was the one condition for the men invited to buy the Eiffel Tower.\nDramatised: the exact words and faces are ours.\nVictor Lustig, Paris, 1925.\nSource: Smithsonian Magazine, 2016.\nCons & Coins: the lines con men use.\n#scam #paris #shorts",
+      "bad": "In this video we tell you the amazing story of the man who sold the Eiffel Tower. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "the secret is in the first two words"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "\"kisi ko batana mat.\" paanch kabaadiyon ko hotel mein bas yahi shart sunaayi gayi.\ndramatised: shabd aur chehre hamare hain.\nVictor Lustig, Paris, 1925.\nsrot: Smithsonian Magazine.\nCons & Coins: thagon ke dialogue aur chaalein.\n#thagi #raaz #shorts",
+      "bad": "is video mein hum aapko the man who sold the Eiffel Tower ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "shart sunte hi kaan khade"
+     },
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "\"duniya khatm hone waali hai.\" dher saari pudding khareedte engineer ne dukaan waalon se yahi kaha.\ndramatised: dukaan aur bolne ka andaaz hamara hai.\nAmerica, 1999.\nsrot: Wall Street Journal, 2000.\nCons & Coins: ajeeb bahaane, asli paisa.\n#pudding #jugaad #shorts",
+      "bad": "is video mein hum aapko the pudding air miles ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "bahaana hi hook hai"
+     }
+    ]
+   }
+  },
+  "case_name_on_top": {
+   "what": "Gives the story a case name first, like a detective's folder",
+   "how": "Six paragraphs: first 'Case:' with a case name about an object, the place and the year in one sentence (Hindi 'mamla:'), then the Cons & Coins line, the story, the 'Source:' line, the 'Dramatised:' line, 3 hashtags. Two story sentences, no twist. No year, 'fact' or 'source' in the story part.",
+   "not": "The case name gives the ending away.",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; kit variant english true_crime fit",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "heist",
+    "scam",
+    "loophole",
+    "trick"
+   ],
+   "moods": [
+    "tense",
+    "serious",
+    "sly",
+    "curious"
+   ],
+   "p": {
+    "order": [
+     "names",
+     "channel",
+     "story",
+     "facts",
+     "dramatised",
+     "hashtags"
+    ],
+    "opener": "'Case:' and a short case name after an object, then place and year",
+    "sentences": [
+     2,
+     2
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "Case: a pen that filmed a vault, Antwerp, 2003.\nCons & Coins opens the folder.\nA man posing as a diamond trader drank coffee with the guards. He filmed their vault with a pen.\nSource: Wired, 2009.\nDramatised: the coffee talk and faces are staged.\n#heist #casefile #shorts",
+      "bad": "In this video we tell you the amazing story of the Antwerp diamond heist. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "the folder has a name you remember"
+     },
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "Case: the leather bag with no explanation, in San Francisco, 1872.\nCons & Coins case files, in 3D cartoon.\nTwo cousins asked a bank to lock up a bag and would not say why. Naturally, the clerk looked.\nSource: Smithsonian Magazine, 2004.\nDramatised: the counter scene is our own.\n#con #casefile #shorts",
+      "bad": "In this video we tell you the amazing story of the fake diamond field. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "an object names the case"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa",
+      "good": "mamla: lohe ki chaar khoontiyaan. Paris, 1911.\nCons & Coins ki case file.\nmuseum band tha aur ek mazdoor andar chhipa tha. subah woh tasveer utaar chuka tha.\nsrot: Louvre; Smithsonian Magazine.\ndramatised: andar ke scene hamare banaaye hain.\n#casefile #monalisa #shorts",
+      "bad": "is video mein hum aapko the Mona Lisa theft ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "naam se hi jigyaasa"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "mamla: mohar waala kaagaz. Paris, 1925.\nCons & Coins ki thagi diary.\nek aadmi ne sarkaari dikhne waale kaagaz chhapwaaye. phir kabaadiyon ko hotel bulaaya.\nsrot: Smithsonian Magazine, 2016.\ndramatised: hotel ki baatein hamari hain.\n#thagi #casefile #shorts",
+      "bad": "is video mein hum aapko the man who sold the Eiffel Tower ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "ek cheez se case ka naam"
+     }
+    ]
+   }
+  },
+  "it_started_with": {
+   "what": "Opens with the tiny thing that started it all",
+   "how": "Six paragraphs: story, 'Source:' line, 'Dramatised:' line, names with year and place, the Cons & Coins line, 3 hashtags. The first sentence starts 'It started with' (Hindi 'shuruaat hui') and names one small thing and what was wrong with it. Two or three story sentences, no twist. No year, 'fact' or 'source' in the story part.",
+   "not": "It starts with a big claim, or says how it ended.",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; packaging Description point 1 (story without the twist)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "hopeful",
+    "curious",
+    "calm",
+    "funny"
+   ],
+   "p": {
+    "order": [
+     "story",
+     "facts",
+     "dramatised",
+     "names",
+     "channel",
+     "hashtags"
+    ],
+    "opener": "'It started with' and one small thing (Hindi: 'shuruaat hui')",
+    "sentences": [
+     2,
+     3
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json sticky-note",
+      "good": "It started with a glue so weak that a child could peel it off. Its maker kept showing it to everyone at work.\nSource: 3M, The History of Post-it Notes.\nDramatised: the lab and the chats are staged.\n3M, USA, 1974.\nCons & Coins: flops, tricks and fortunes.\n#invention #postit #shorts",
+      "bad": "In this video we tell you the amazing story of the sticky note. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "small beginning, open ending"
+     },
+     {
+      "src": "examples/en.json red-guide",
+      "good": "It started with tyres, and the trouble was that nobody wore them out. So two brothers printed a little red book.\nSource: Michelin Guide, History of the MICHELIN Guide.\nDramatised: the brothers' talk is our own.\nThe Michelin brothers, France, 1900.\nCons & Coins: business moves you did not see.\n#business #michelin #shorts",
+      "bad": "In this video we tell you the amazing story of the Michelin Guide. You won't believe it! Watch till the end and subscribe. #shorts #viral #trending",
+      "why": "a problem anyone understands"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json burr-hook",
+      "good": "shuruaat hui ek chubhne waale kaante se. ek engineer ne use phenka nahi, ghar ke microscope mein rakha.\nsrot: Swiss National Museum; US patent 2,717,437.\ndramatised: ghar ki baatein hamari likhi hain.\nde Mestral; Lyon ka kargha, 1950.\nCons & Coins: chhoti cheez, badi kamaai.\n#khoj #velcro #shorts",
+      "bad": "is video mein hum aapko the invention of Velcro ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "roz ki cheez se raasta"
+     },
+     {
+      "src": "examples/hi.json red-guide",
+      "good": "shuruaat hui tyre ki kam bikri se. log gaadi lekar door jaate hi nahi the. to do bhaiyon ne ek kitaab chhaapi.\nsrot: Michelin Guide ka itihaas.\ndramatised: dono bhaiyon ki baatcheet hamari hai.\nFrance, 1900, Michelin.\nCons & Coins: dhande ke andar ki baat.\n#michelin #dhanda #shorts",
+      "bad": "is video mein hum aapko the Michelin Guide ki gazab kahani batayenge! end tak dekhiye aur subscribe kijiye. #shorts #viral #trending",
+      "why": "dikkat se kahani shuru"
+     }
+    ]
+   }
+  }
+ }
+}

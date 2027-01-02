@@ -1,4 +1,4 @@
-# 14 — The REEL look (2026-12 reference: 15 "3D story" reels, segmentzerostories)
+# 14 — The REEL look (2026-12 reference: 15 "3D story" reels, reference_channel)
 Measured from 15 reels (53-71 s, 720x1280, 30 fps) the owner gave on 2026-12-05. Copy the LOOK and the GRAMMAR, never the
 channel's name, watermark, "COMMENT ZERO" end card or its stories. Build it with: plan `"style": "reel"`
 (`look/style.ts`), the Blender library (`library/assets/LIBRARY.md`, `blender/`), the light rigs and FX below.

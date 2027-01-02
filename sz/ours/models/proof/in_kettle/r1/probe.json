@@ -1,0 +1,96 @@
+{
+ "size": [
+  0.3986,
+  0.4029,
+  0.2758
+ ],
+ "min": [
+  -0.1379,
+  -0.399,
+  -0.1379
+ ],
+ "max": [
+  0.2607,
+  0.0039,
+  0.1379
+ ],
+ "triangles": 16614,
+ "meshes": 29,
+ "names": [
+  "cardamom",
+  "froth",
+  "ginger",
+  "lug",
+  "milk skin",
+  "tea",
+  "tea leaves"
+ ],
+ "handles": [
+  {
+   "name": "handle",
+   "min": [
+    -0.0151,
+    -0.1977,
+    -0.1243
+   ],
+   "max": [
+    0.0151,
+    0.0039,
+    0.1243
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "kind": "handle",
+   "name": "handle",
+   "part": "handle",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "note": "one hand closes round the top of the handle (the origin)"
+  }
+ ],
+ "opens": [
+  {
+   "name": "lid",
+   "part": "lid",
+   "kind": "slide",
+   "motion": "lift off and set down",
+   "limits": {
+    "m": [
+     0,
+     0.3086
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "tea",
+    "milk skin",
+    "froth",
+    "ginger",
+    "cardamom",
+    "tea leaves"
+   ]
+  },
+  {
+   "name": "carry swing",
+   "part": "carry swing",
+   "kind": "turn",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     105
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [
+  "inside the kettle"
+ ],
+ "spec": null
+}

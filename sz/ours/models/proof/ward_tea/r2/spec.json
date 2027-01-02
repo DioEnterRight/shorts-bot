@@ -1,0 +1,37 @@
+{
+ "ok": false,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "3 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'tea glass', 'power': 'none', 'era': [1970, 2030], 'region': 'India', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": false,
+   "detail": "measured [2, 3.1, 2] m vs target [0.055, 0.085, 0.055] (worst 3547.1%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "31758 triangles (budget 150000)"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "0 grip points (not hand-held)"
+  }
+ ],
+ "angles": 3,
+ "size": [
+  2,
+  3.1,
+  2
+ ],
+ "triangles": 31758
+}

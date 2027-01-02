@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Which Chrome flag set gives WebGL on the NVIDIA GPU of this host? Runs the sz-setup GPU test page (tools/test-render)
+# Which Chrome flag set gives WebGL on the NVIDIA GPU of this host? Runs the org-setup GPU test page (tools/test-render)
 # once per flag set and prints the WebGL renderer string + s/frame. Usage: bash probe.sh <sz/ws dir>
 # Prints "BEST_FLAGS=<flags>" for the first set whose renderer names NVIDIA (none: BEST_FLAGS= empty).
 cd "$1" || exit 2

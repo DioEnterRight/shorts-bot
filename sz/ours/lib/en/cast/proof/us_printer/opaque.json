@@ -1,0 +1,54 @@
+{
+ "sha": "64fad5ae9324da7b",
+ "prop": "br_handlamp",
+ "q": "s=1&nocap=1&who=us_printer&prop=br_handlamp",
+ "ok": true,
+ "rows": [
+  {
+   "t": 1.7,
+   "inFront": [],
+   "inside": 185865,
+   "changed": 13,
+   "share": 0.0001,
+   "box": [
+    361,
+    1108,
+    416,
+    1118
+   ],
+   "size": [
+    1080,
+    1920
+   ]
+  },
+  {
+   "t": 2.5,
+   "inFront": [],
+   "inside": 191066,
+   "changed": 0,
+   "share": 0,
+   "box": null,
+   "size": [
+    1080,
+    1920
+   ]
+  },
+  {
+   "t": 3.95,
+   "inFront": [],
+   "inside": 191661,
+   "changed": 71,
+   "share": 0.0004,
+   "box": [
+    722,
+    1053,
+    750,
+    1145
+   ],
+   "size": [
+    1080,
+    1920
+   ]
+  }
+ ]
+}

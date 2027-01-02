@@ -1,0 +1,54 @@
+{
+ "id": "gpo_mailbag",
+ "stage": "final",
+ "module_sha": "61f65b55839906d9",
+ "film_sha": "1047a85ae6ed0fac",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "61f65b55839906d9+1047a85ae6ed0fac+final",
+  "sight": "9626",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. From 2.0 s to 4.25 s the gathered neck widens as cloth. The pleated funnel flares, the rim folds back with visible stitching, and the mouth becomes a wide round opening. The cord loop stays tied and stretches around the rim. It neither slides, shrinks nor vanishes. The brass label also swings on its cord ring. It goes edge-on at about 2.0 s and is flat again by 3.5 s.",
+   "2": "Yes. Inside there are six tied parcels at different depths: three white ones at the back and three brown ones in front, with red wax seals and cross strings. There is a lined inner wall and a pale base under them. It is not a black hole and not a flat picture.",
+   "3": "No gap or hole found. The jagged neck rim at 3.25-3.40 s is a cloth edge, not a see-through wall. The inner wall is closed all the way round. The cord and the lead seal stay attached to the neck at every frame. Nothing passes through anything.",
+   "4": "Yes. From 3.75 s to 7.25 s the opening and the parcels are lit and in focus, and the camera looks down into the bag. The brass label drops into the lower foreground at the end but does not cover the parcels. The orange post in the background at 2.4-4.0 s is set dressing, not part of the model.",
+   "5": "The motion pairs read right. The mouth goes from a tied, gathered neck to a wide opening, which is how a drawstring-style mailbag opens. The brass label flaps about its cord ring, from hanging on the bag to lifted away. That fits a tag on a cord. It does not slide or shrink. The lead seal is crimped, so it correctly does not move.",
+   "6": "No gap, hole, flat stand-in, floating part or pass-through found. The parcels look slightly raised over the pale base disc in the 5-7 s frames. That is a note, not blocking.",
+   "7": "Ours is comparable to the PACK money_bag. It has a pleated neck, a double-wrapped cord with a knot, stitched seams, cloth weave, a lettered stencil and a real, filled inside, and PACK's bag is no more detailed than that. The one thing clearly worse is that the parcels sit on a small pale disc that does not meet the wall, so the bag's base reads less solid than PACK's overflowing coins. It is a polish note only."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "5.0-7.25 s",
+    "what": "The parcels sit on a small pale base disc that does not reach the inner wall, so the pile looks slightly raised.",
+    "fix": "Optional: widen the base to the wall or add a shadow ring. Not required."
+   },
+   {
+    "severity": "note",
+    "time": "0-7 s",
+    "what": "The 'GPO' stencil, the brass label and the cord colours are not marked as sourced in the facts apart from the [A] label and neck.",
+    "fix": "None needed. Mark them as assumed in the facts."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.20.jpg",
+  "t01.80.jpg",
+  "t02.40.jpg",
+  "t03.40.jpg",
+  "t04.00.jpg",
+  "t05.00.jpg",
+  "t06.00.jpg",
+  "t07.20.jpg",
+  "side_by_side.jpg"
+ ]
+}

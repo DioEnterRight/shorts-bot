@@ -1,0 +1,67 @@
+{
+ "who": "cricket_batter",
+ "prop": "cricket_bat",
+ "stagecheck_pass": true,
+ "stagecheck": [
+  "STAGECHECK: pass (no findings)"
+ ],
+ "sha": "a510b3fe0f892773",
+ "grips": [
+  {
+   "file": "sz/ours/cast/proof/props/cricket_bat/grips/g00.jpg",
+   "t": 1.8,
+   "prop": "cricket bat",
+   "moment": "carried at the side while walking",
+   "hands": "cricket_batter right hand"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/cricket_bat/grips/g01.jpg",
+   "t": 2.4,
+   "prop": "cricket bat",
+   "moment": "both hands taking their stance grip",
+   "hands": "cricket_batter both hands"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/cricket_bat/grips/g02.jpg",
+   "t": 2.73,
+   "prop": "cricket bat",
+   "moment": "stance",
+   "hands": "cricket_batter both hands"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/cricket_bat/grips/g03.jpg",
+   "t": 3.23,
+   "prop": "cricket bat",
+   "moment": "tap",
+   "hands": "cricket_batter both hands"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/cricket_bat/grips/g04.jpg",
+   "t": 4.3,
+   "prop": "cricket bat",
+   "moment": "top of the backlift",
+   "hands": "cricket_batter both hands"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/cricket_bat/grips/g05.jpg",
+   "t": 4.73,
+   "prop": "cricket bat",
+   "moment": "contact",
+   "hands": "cricket_batter both hands"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/cricket_bat/grips/g06.jpg",
+   "t": 4.83,
+   "prop": "cricket bat",
+   "moment": "just after the contact",
+   "hands": "cricket_batter both hands"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/cricket_bat/grips/g07.jpg",
+   "t": 5.33,
+   "prop": "cricket bat",
+   "moment": "follow-through",
+   "hands": "cricket_batter both hands"
+  }
+ ]
+}

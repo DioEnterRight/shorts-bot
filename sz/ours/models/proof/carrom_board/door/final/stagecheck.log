@@ -1,0 +1,43 @@
+ P130@13.00s P131@13.10s P132@13.20s P133@13.30s P134@13.40s P135@13.50s P136@13.60s P137@13.70s P138@13.80s P139@13.90s P140@14.00s P141@14.10s P142@14.20s P143@14.30s P144@14.40s · shots: 1 · cuts listed: 0 (0 jump in time)
+declared exceptions:
+  free: /^carrom board$/ 1–1.8 · the full-model test works 'queen' by itself
+  free: /^queen \(in carrom board\)$/ 1–1.8 · the full-model test works 'queen' by itself
+  free: /^carrom board$/ 1.62–2.42 · the full-model test works 'white 1' by itself
+  free: /^white 1 \(in carrom board\)$/ 1.62–2.42 · the full-model test works 'white 1' by itself
+  free: /^carrom board$/ 2.24–3.04 · the full-model test works 'black 1' by itself
+  free: /^black 1 \(in carrom board\)$/ 2.24–3.04 · the full-model test works 'black 1' by itself
+  free: /^carrom board$/ 2.86–3.66 · the full-model test works 'white 2' by itself
+  free: /^white 2 \(in carrom board\)$/ 2.86–3.66 · the full-model test works 'white 2' by itself
+  free: /^carrom board$/ 3.48–4.28 · the full-model test works 'black 2' by itself
+  free: /^black 2 \(in carrom board\)$/ 3.48–4.28 · the full-model test works 'black 2' by itself
+  free: /^carrom board$/ 4.1–4.8999999999999995 · the full-model test works 'white 3' by itself
+  free: /^white 3 \(in carrom board\)$/ 4.1–4.8999999999999995 · the full-model test works 'white 3' by itself
+  free: /^carrom board$/ 4.72–5.52 · the full-model test works 'black 3' by itself
+  free: /^black 3 \(in carrom board\)$/ 4.72–5.52 · the full-model test works 'black 3' by itself
+  free: /^carrom board$/ 5.34–6.14 · the full-model test works 'white 4' by itself
+  free: /^white 4 \(in carrom board\)$/ 5.34–6.14 · the full-model test works 'white 4' by itself
+  free: /^carrom board$/ 5.96–6.76 · the full-model test works 'black 4' by itself
+  free: /^black 4 \(in carrom board\)$/ 5.96–6.76 · the full-model test works 'black 4' by itself
+  free: /^carrom board$/ 6.58–7.38 · the full-model test works 'black 5' by itself
+  free: /^black 5 \(in carrom board\)$/ 6.58–7.38 · the full-model test works 'black 5' by itself
+  free: /^carrom board$/ 7.2–8 · the full-model test works 'white 5' by itself
+  free: /^white 5 \(in carrom board\)$/ 7.2–8 · the full-model test works 'white 5' by itself
+  free: /^carrom board$/ 7.82–8.620000000000001 · the full-model test works 'white 6' by itself
+  free: /^white 6 \(in carrom board\)$/ 7.82–8.620000000000001 · the full-model test works 'white 6' by itself
+  free: /^carrom board$/ 8.44–9.24 · the full-model test works 'black 6' by itself
+  free: /^black 6 \(in carrom board\)$/ 8.44–9.24 · the full-model test works 'black 6' by itself
+  free: /^carrom board$/ 9.06–9.860000000000001 · the full-model test works 'black 7' by itself
+  free: /^black 7 \(in carrom board\)$/ 9.06–9.860000000000001 · the full-model test works 'black 7' by itself
+  free: /^carrom board$/ 9.68–10.48 · the full-model test works 'white 7' by itself
+  free: /^white 7 \(in carrom board\)$/ 9.68–10.48 · the full-model test works 'white 7' by itself
+  free: /^carrom board$/ 10.3–11.100000000000001 · the full-model test works 'white 8' by itself
+  free: /^white 8 \(in carrom board\)$/ 10.3–11.100000000000001 · the full-model test works 'white 8' by itself
+  free: /^carrom board$/ 10.92–11.72 · the full-model test works 'black 8' by itself
+  free: /^black 8 \(in carrom board\)$/ 10.92–11.72 · the full-model test works 'black 8' by itself
+  free: /^carrom board$/ 11.54–12.34 · the full-model test works 'black 9' by itself
+  free: /^black 9 \(in carrom board\)$/ 11.54–12.34 · the full-model test works 'black 9' by itself
+  free: /^carrom board$/ 12.16–12.96 · the full-model test works 'white 9' by itself
+  free: /^white 9 \(in carrom board\)$/ 12.16–12.96 · the full-model test works 'white 9' by itself
+  free: /^carrom board$/ 12.78–13.58 · the full-model test works 'striker' by itself
+  free: /^striker \(in carrom board\)$/ 12.78–13.58 · the full-model test works 'striker' by itself
+STAGECHECK: pass (no findings)

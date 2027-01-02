@@ -1,0 +1,53 @@
+{
+ "id": "ward_tea",
+ "stage": "mid",
+ "module_sha": "072e4c6953cb7937",
+ "film_sha": "0fb2f75a49e0b268",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "072e4c6953cb7937+0fb2f75a49e0b268+mid",
+  "sight": "1465",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Not applicable: a tea glass has no door, lid or hinge, and PACKET motions is empty. The strip (t0.00-4.00 s) shows only the camera orbiting a closed glass. Nothing slides, shrinks or vanishes.",
+   "2": "There is a real inside. The glass is clear and thick-walled with a heavy 9.6 mm base. Inside it are the milky-brown chai, a lighter meniscus ring at the liquid edge, a foam surface with bubbles of different sizes, and the twelve flutes seen through the liquid. The glass is not an empty shell, a flat picture or a black hole.",
+   "3": "No holes, torn faces or parts passing through each other at any frame from 0.22 s to 3.78 s. The glass above the tea line is see-through. That is correct for the design: the table and the light shadows show through it and its edges are clean. The base ring is solid. The faint double outline on the lower-left of the glass in some strip frames reads as glass refraction, not a tear.",
+   "4": "Yes. The tea surface, the foam and the flutes are lit and sharp. The sun stripes and the rim glints (t0.22, t1.56) help the glass read. Nothing hides the glass.",
+   "5": "No motion pairs apply because the model has no moving parts. Nothing is wrong for the real type.",
+   "6": "No holes, no missing faces, no flat stand-in picture, and no floating part. The liquid sits inside the glass with a thin gap at the wall, which is how real tea sits in glass. The glass stands on the table and the base shows its thickness.",
+   "7": "Ours looks at least as well made as the PACK coffee_pot. It has a bevelled rim, flutes, believable glass and liquid, foam detail, and the splash in side_by_side.jpg. Nothing is clearly worse. In the house look it is more realistic than the cartoon characters, but the pack's 3D props such as the locomotive are rendered the same way, so it fits."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.22-3.78 s",
+    "what": "The tea colour shifts between darker brown and paler milky tan as the camera and the sun stripes move. The glass wall is a little hazy and ghosted in some frames.",
+    "fix": "None required. This is light and refraction. The facts are marked [A], so the colour and emblem are taste, not a defect."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The facts name twelve flutes, wall 2.8 mm and base 9.6 mm. The flutes read as faint vertical facets and the base is thick. All are present.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "t00.22.jpg",
+  "t00.67.jpg",
+  "t01.11.jpg",
+  "t01.56.jpg",
+  "t02.00.jpg",
+  "t02.44.jpg",
+  "t02.89.jpg",
+  "t03.33.jpg",
+  "t03.78.jpg",
+  "side_by_side.jpg"
+ ]
+}

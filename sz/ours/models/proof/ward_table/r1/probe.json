@@ -1,0 +1,100 @@
+{
+ "size": [
+  1.02,
+  0.7424,
+  1.1
+ ],
+ "min": [
+  -0.51,
+  0,
+  -0.55
+ ],
+ "max": [
+  0.51,
+  0.7424,
+  0.55
+ ],
+ "triangles": 66922,
+ "meshes": 41,
+ "names": [
+  "apron",
+  "apron bead",
+  "apron rivets",
+  "card pack",
+  "chalk",
+  "chalk box",
+  "drawer box",
+  "drawer front",
+  "drawer handle",
+  "dust board",
+  "gussets",
+  "ink bottle",
+  "leg shoes",
+  "legs",
+  "matchbox",
+  "pencil",
+  "printed label",
+  "runners",
+  "score book",
+  "spare coins",
+  "spare net",
+  "stencil",
+  "stretcher collars",
+  "stretchers",
+  "table edge",
+  "table top",
+  "trim screws",
+  "wax tin",
+  "welds"
+ ],
+ "handles": [
+  {
+   "name": "drawer handle",
+   "min": [
+    -0.0674,
+    0.654,
+    0.518
+   ],
+   "max": [
+    0.0674,
+    0.672,
+    0.5453
+   ]
+  }
+ ],
+ "grips": [],
+ "opens": [
+  {
+   "name": "table drawer",
+   "part": "table drawer",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.3
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "drawer box",
+    "pencil",
+    "chalk",
+    "card pack",
+    "spare coins",
+    "matchbox",
+    "score book",
+    "chalk box",
+    "wax tin",
+    "ink bottle",
+    "spare net",
+    "dust board",
+    "apron",
+    "runners",
+    "table top"
+   ]
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

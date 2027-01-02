@@ -1,5 +1,10 @@
 # Ricks Clips camera grammar: measured
 
+**Owner's wish, 26 Dec 2026, for every video: the camera goes with the action.** A goal, not a quota, and nothing compulsory: every film invents its own camera, staging, light and rhythm from its
+story, bold where something happens, quiet where that is stronger; people stand where they would really be. A moment the owner loves, as an example and no pattern: first the hand, then along with the
+struck striker to where it goes. Measured on the film that note was about: it moved as fast as the
+15 reference reels, but its views lay within 37 degrees and it changed the kind of move 0.8 times a second against 1.2 in the reels.
+
 Study only. The frames in this folder are contact sheets made for analysis. None of them go into the project.
 (1080x1920, 30 fps). Deep study of **01 (Ancient Jar, 64.9 s), 02 (Perfect Railroads, 65.2 s), 04 (Storm Oil, 64.6 s)**.
 For 03, 05 and 06 there are only automatic counts (see the end).

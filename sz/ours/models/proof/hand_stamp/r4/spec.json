@@ -1,0 +1,37 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "4 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'hand stamp', 'power': 'none', 'era': [1870, 1900], 'region': 'US', 'scale': 1.4}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [0.0868, 0.133, 0.056] m vs target [0.0868, 0.133, 0.056] (worst 0.0%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "15056 triangles (budget 25000)"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "1 grip points ['handle'], part named handle present"
+  }
+ ],
+ "angles": 4,
+ "size": [
+  0.0868,
+  0.133,
+  0.056
+ ],
+ "triangles": 15056
+}

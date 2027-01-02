@@ -1,0 +1,37 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "4 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'top hat', 'power': 'none', 'era': [1880, 1910], 'region': 'US', 'scale': 2.0}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [0.5456, 0.26, 0.5456] m vs target [0.5456, 0.26, 0.5456] (worst 0.0%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "21464 triangles (budget 25000)"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "1 grip points ['handle'], part named handle present"
+  }
+ ],
+ "angles": 4,
+ "size": [
+  0.5456,
+  0.26,
+  0.5456
+ ],
+ "triangles": 21464
+}

@@ -1,0 +1,43 @@
+{
+ "id": "us_girl",
+ "stage": "final",
+ "round": 1,
+ "sha": "0345a8b859efe783",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "f47042b60865644a",
+  "sight": "6208",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Ours holds up next to the pack character. The line weight, the black outline, the mitten hands and the flat cel colours all match. The charm is as good or better: the braids have visible weave, the ribbons are bow-shaped, and there are freckles and pink cheeks. The dress print is tidy and the red waistband, collar and brown boots are all there. Slightly weaker points, all small. (a) The round white collar is tiny and low-contrast against the cream dress, so it nearly vanishes at phone size. (b) The face in the kitchen scene takes a lilac-grey cast and looks less white than in the sheet. The pack's own scene faces are not shown, so this is probably just the scene lighting. (c) The fringe patch at the top left of the face is a blotchy brown shape rather than a clean hair edge. The pack boy's rectangular fringe patch has the same quirk.",
+   "2": "Yes. The face reads at once: braids, red bows, heavy-lidded eyes, a smile and pink cheeks. The costume reads too: a flowery cream dress with a red belt. Only the white collar is lost, and it is a minor detail.",
+   "3": "No blocking fault. In the mid-step frame the legs and shoes are soft from motion blur, which is allowed. The arm line crosses the dress front in the walking and carrying frames, but it is an opaque outline, the same as the pack's profile pose. The can handle sits in the mitten without clipping. No holes, flicker or background showing through the outline. In frame 3 a faint lighter band across the lower head looks like a window reflection or sun on the face, not a hole."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene frame 1-3",
+    "what": "The round white collar is barely visible at phone size.",
+    "fix": "Optional: make the collar a bit larger or add a slightly darker edge line."
+   },
+   {
+    "severity": "note",
+    "time": "scene frames",
+    "what": "The face is tinted lilac-grey in the kitchen light, whiter in the sheet.",
+    "fix": "Optional: warm the face shading a little if the pack's scene faces look whiter."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

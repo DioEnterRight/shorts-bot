@@ -1,0 +1,473 @@
+{
+ "step": "slot",
+ "about": "The upload time in India time. A wish, never a gate: a video does not wait for its slot.",
+ "options": {
+  "ist_0000": {
+   "what": "Arrives in the US lunch break: a light story for a quick look",
+   "how": "Set the upload time to 00:00 India time. It suits a curious or playful story that is fun to tell a colleague. This time is a wish: if the film is not ready or the time has passed, upload it when it is ready. Never hold or rush a film for it.",
+   "not": "Putting a long, heavy story into a lunch break.",
+   "from": "12:30 US Central (Dec). data/audience.json 1 Dec: US 85%, IN 3%. Hour activity = typical curve in pipeline/audience.py, not measured. Mood fit is a GUESS.",
+   "langs": [
+    "en"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "playful",
+    "hopeful"
+   ],
+   "p": {
+    "ist": "00:00"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json sticky-note",
+      "good": "sticky-note (curious, playful) at 00:00 IST, 12:30 lunch in US Central: a light office invention for a break at the desk.",
+      "bad": "sticky-note at 14:24 IST: 02:54 in US Central, the main audience is asleep.",
+      "why": "office story at office lunch"
+     },
+     {
+      "src": "examples/en.json burr-hook",
+      "good": "burr-hook (curious, hopeful) at 00:00 IST: a dog walk that ends on the Moon, easy to enjoy over lunch.",
+      "bad": "burr-hook at 12:00 IST: 00:30 in US Central, a hopeful story into the night.",
+      "why": "awake viewers, easy story"
+     },
+     {
+      "src": "examples/en.json potato-guards",
+      "good": "potato-guards (playful, sly) at 00:00 IST: a food trick while US viewers eat.",
+      "bad": "potato-guards at 16:48 IST: 05:18 in US Central, before anyone eats lunch.",
+      "why": "food story at food time"
+     }
+    ]
+   }
+  },
+  "ist_0224": {
+   "what": "Arrives in the US mid-afternoon dip: a brisk story about work and money",
+   "how": "Set the upload time to 02:24 India time. It suits a busy or curious story about business or an office. This time is a wish: if the film is not ready or the time has passed, upload it when it is ready. Never hold or rush a film for it.",
+   "not": "A slow, sad story when viewers only have a minute.",
+   "from": "14:54 US Central (Dec). data/audience.json 1 Dec: US 85%, IN 3%. Hour activity = typical curve in pipeline/audience.py, not measured. Mood fit is a GUESS.",
+   "langs": [
+    "en"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "curious",
+    "calm"
+   ],
+   "p": {
+    "ist": "02:24"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json one-olive",
+      "good": "one-olive (busy, curious) at 02:24 IST, 14:54 in US Central: a cost-cutting story for people still at work.",
+      "bad": "one-olive at 16:48 IST: 05:18 in US Central, nobody is thinking about office costs.",
+      "why": "work story in work hours"
+     },
+     {
+      "src": "examples/en.json red-guide",
+      "good": "red-guide (busy, funny) at 02:24 IST: a business trick for the afternoon break.",
+      "bad": "red-guide at 14:24 IST: 02:54 in US Central, a restaurant story to a sleeping audience.",
+      "why": "short break, clear trick"
+     },
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "salted-diamonds (sly, curious) at 02:24 IST: a fraud puzzle that wakes a slow afternoon.",
+      "bad": "salted-diamonds at 12:00 IST: 00:30 in US Central, a twist few are awake to see.",
+      "why": "a puzzle against the dip"
+     }
+    ]
+   }
+  },
+  "ist_0448": {
+   "what": "Arrives on the US way home: a funny story that needs no quiet room",
+   "how": "Set the upload time to 04:48 India time. It suits a funny or playful story. This time is a wish: if the film is not ready or the time has passed, upload it when it is ready. Never hold or rush a film for it.",
+   "not": "A story that needs close listening during a commute.",
+   "from": "17:18 US Central (Dec). data/audience.json 1 Dec: US 85%, IN 3%. Hour activity = typical curve in pipeline/audience.py, not measured. Mood fit is a GUESS.",
+   "langs": [
+    "en"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "funny",
+    "playful",
+    "busy"
+   ],
+   "p": {
+    "ist": "04:48"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "pudding-miles (curious, funny) at 04:48 IST, 17:18 in US Central: a grin on the way home.",
+      "bad": "pudding-miles at 16:48 IST: 05:18 in US Central, a joke before breakfast.",
+      "why": "funny fits the end of work"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "antwerp-sandwich (tense, funny) at 04:48 IST: the sandwich joke carries on a noisy ride.",
+      "bad": "antwerp-sandwich at 14:24 IST: 02:54 in US Central, the punchline reaches few.",
+      "why": "one clear joke"
+     },
+     {
+      "src": "examples/en.json rubber-tanks",
+      "good": "rubber-tanks (playful, tense) at 04:48 IST: four men lifting a tank reads even with the sound low.",
+      "bad": "rubber-tanks at 12:00 IST: 00:30 in US Central, a playful army for a sleeping audience.",
+      "why": "a picture that reads anywhere"
+     }
+    ]
+   }
+  },
+  "ist_0712": {
+   "what": "Arrives in the US evening: the biggest, tensest story of the day",
+   "how": "Set the upload time to 07:12 India time. It suits a heist or con with real tension. This time is a wish: if the film is not ready or the time has passed, upload it when it is ready. Never hold or rush a film for it.",
+   "not": "Spending the busiest US hour on a small or quiet story.",
+   "from": "19:42 US Central (Dec). data/audience.json 1 Dec: US 85%, IN 3%. Hour activity = typical curve in pipeline/audience.py, not measured. Highest US activity of the ten (6.4). Mood fit is a GUESS.",
+   "langs": [
+    "en"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "sly",
+    "shock",
+    "grand"
+   ],
+   "p": {
+    "ist": "07:12"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "mona-lisa (tense, sly) at 07:12 IST, 19:42 in US Central: the best known heist at the busiest US hour.",
+      "bad": "mona-lisa at 14:24 IST: 02:54 in US Central, the strongest story goes to the emptiest hour.",
+      "why": "best story, busiest hour"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "antwerp-sandwich (tense, funny) at 07:12 IST: a full vault job for an evening viewer with time.",
+      "bad": "antwerp-sandwich at 16:48 IST: 05:18 in US Central, tension before the alarm clock.",
+      "why": "evening suits a heist"
+     },
+     {
+      "src": "examples/en.json eiffel-tower",
+      "good": "eiffel-tower (sly, funny) at 07:12 IST: a famous landmark sold, told in the evening.",
+      "bad": "eiffel-tower at 12:00 IST: 00:30 in US Central, after most viewers stop.",
+      "why": "famous name in the peak"
+     }
+    ]
+   }
+  },
+  "ist_0936": {
+   "what": "Arrives late at night in the US and on the Indian morning commute",
+   "how": "Set the upload time to 09:36 India time. It suits a hopeful or gentle story with a warm ending. This time is a wish: if the film is not ready or the time has passed, upload it when it is ready. Never hold or rush a film for it.",
+   "not": "A loud shock story that fits neither a bedtime nor a morning.",
+   "from": "22:06 US Central (Dec). data/audience.json 1 Dec: US 85%, IN 3%. Hour activity = typical curve in pipeline/audience.py, not measured. Mood fit is a GUESS.",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "intimate",
+    "hopeful",
+    "sad",
+    "calm"
+   ],
+   "p": {
+    "ist": "09:36"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "losing-tickets (curious, hopeful) at 09:36 IST, 22:06 in US Central: a kind, patient win before sleep.",
+      "bad": "losing-tickets at 16:48 IST: 05:18 in US Central, a slow story to a sleeping country.",
+      "why": "gentle story at bedtime"
+     },
+     {
+      "src": "examples/en.json burr-hook",
+      "good": "burr-hook (curious, hopeful) at 09:36 IST: years of failure and then the Moon, for the last scroll of the day.",
+      "bad": "burr-hook at 14:24 IST: 02:54 in US Central, hardly anyone is still up.",
+      "why": "hope closes the day"
+     },
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "mona-lisa (tense, sly) at 09:36 IST: a quiet night at the museum for a quiet hour.",
+      "bad": "mona-lisa at 12:00 IST: 00:30 in US Central, the English crowd has mostly gone.",
+      "why": "night story at night"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json burr-hook",
+      "good": "burr-hook (curious, hopeful) 09:36 IST par: safar mein baithe darshak ko umeed wali khoj.",
+      "bad": "burr-hook 04:48 IST par: India mein zyadatar log so rahe hain.",
+      "why": "subah, umeed wali kahani"
+     },
+     {
+      "src": "examples/hi.json red-guide",
+      "good": "red-guide (busy, funny) 09:36 IST par: office jaate hue ek business ki chaal.",
+      "bad": "red-guide 02:24 IST par: aadhi raat ke baad business ki baat kaun sune.",
+      "why": "kaam ki kahani kaam ke waqt"
+     },
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "pudding-miles (curious, funny) 09:36 IST par: din ki shuruaat ek muskaan se.",
+      "bad": "pudding-miles 00:00 IST par: aadhi raat ko India ki activity kam hai.",
+      "why": "halki kahani, halka safar"
+     }
+    ]
+   }
+  },
+  "ist_1200": {
+   "what": "Arrives in the Indian lunch break: a funny Hindi story to share at the table",
+   "how": "Set the upload time to 12:00 India time. It suits a funny or playful story. This time is a wish: if the film is not ready or the time has passed, upload it when it is ready. Never hold or rush a film for it.",
+   "not": "A dark or slow story over food.",
+   "from": "00:30 US Central (Dec). data/audience.json 1 Dec: US 85%, IN 3%. Hour activity = typical curve in pipeline/audience.py, not measured. US asleep, India awake (4.8). Mood fit is a GUESS.",
+   "langs": [
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "funny",
+    "playful",
+    "curious"
+   ],
+   "p": {
+    "ist": "12:00"
+   },
+   "worked": {
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "pudding-miles (curious, funny) 12:00 IST par: tiffin ke saath pudding wala jugaad.",
+      "bad": "pudding-miles 04:48 IST par: subah se pehle jugaad sunne wala koi nahi.",
+      "why": "khaane ke waqt khaane ka jugaad"
+     },
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "potato-guards (playful, sly) 12:00 IST par: aaloo ki chaal, jab thali saamne hai.",
+      "bad": "potato-guards 02:24 IST par: raat ke sannate mein aaloo ka mazaak gum ho jaata hai.",
+      "why": "aaloo aur lunch ka mel"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "eiffel-tower (sly, funny) 12:00 IST par: dosto ko sunane layak thagi.",
+      "bad": "eiffel-tower 00:00 IST par: sunane wale dost so chuke hain.",
+      "why": "lunch par kisse chalte hain"
+     }
+    ]
+   }
+  },
+  "ist_1424": {
+   "what": "Arrives in the Indian afternoon while the US sleeps: a curious Hindi discovery",
+   "how": "Set the upload time to 14:24 India time. It suits a curious or calm story about an idea or a discovery. This time is a wish: if the film is not ready or the time has passed, upload it when it is ready. Never hold or rush a film for it.",
+   "not": "An English film here: the main English audience is asleep.",
+   "from": "02:54 US Central (Dec). data/audience.json 1 Dec: US 85%, IN 3%. Hour activity = typical curve in pipeline/audience.py, not measured. Code would pick this hour for Hindi. Mood: GUESS.",
+   "langs": [
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "calm",
+    "serious"
+   ],
+   "p": {
+    "ist": "14:24"
+   },
+   "worked": {
+    "hi": [
+     {
+      "src": "examples/hi.json burr-hook",
+      "good": "burr-hook (curious, hopeful) 14:24 IST par: dopahar ki susti mein ek chhoti khoj.",
+      "bad": "burr-hook 02:24 IST par: khoj wali kahani neend mein kho jaati hai.",
+      "why": "susti todne wali jigyasa"
+     },
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "potato-guards (playful, sly) 14:24 IST par: khaane ke baad ek ajeeb itihaas.",
+      "bad": "potato-guards 04:48 IST par: subah se pehle kissa sunne wale bahut kam.",
+      "why": "dopahar mein kissa"
+     },
+     {
+      "src": "examples/hi.json red-guide",
+      "good": "red-guide (busy, funny) 14:24 IST par: kaam ke beech ek dimaagi business chaal.",
+      "bad": "red-guide 00:00 IST par: business ka sabak sote waqt.",
+      "why": "kaam ke beech chhota break"
+     }
+    ]
+   }
+  },
+  "ist_1648": {
+   "what": "Arrives at Indian chai time: a clever Hindi story of a trick or a business move",
+   "how": "Set the upload time to 16:48 India time. It suits a busy or sly story that people can argue about over tea. This time is a wish: if the film is not ready or the time has passed, upload it when it is ready. Never hold or rush a film for it.",
+   "not": "A story with no point to talk about.",
+   "from": "05:18 US Central (Dec). data/audience.json 1 Dec: US 85%, IN 3%. Hour activity = typical curve in pipeline/audience.py, not measured. US barely awake, India 4.6. Mood fit is a GUESS.",
+   "langs": [
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "sly",
+    "hopeful"
+   ],
+   "p": {
+    "ist": "16:48"
+   },
+   "worked": {
+    "hi": [
+     {
+      "src": "examples/hi.json red-guide",
+      "good": "red-guide (busy, funny) 16:48 IST par: chai ke saath tyre walon ki chaalaki.",
+      "bad": "red-guide 04:48 IST par: chai ka waqt nahi, neend ka hai.",
+      "why": "chai par business ki baat"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "eiffel-tower (sly, funny) 16:48 IST par: chai par bahas, thag tez tha ya kabadi bhola.",
+      "bad": "eiffel-tower 02:24 IST par: bahas karne wala koi jaaga nahi.",
+      "why": "bahas wali kahani"
+     },
+     {
+      "src": "examples/hi.json burr-hook",
+      "good": "burr-hook (curious, hopeful) 16:48 IST par: thake din mein haar na maanne wali khoj.",
+      "bad": "burr-hook 00:00 IST par: hausla dene wali baat der raat dab jaati hai.",
+      "why": "shaam se pehle hausla"
+     }
+    ]
+   }
+  },
+  "ist_1912": {
+   "what": "Arrives in Indian prime time: the biggest Hindi story of the day",
+   "how": "Set the upload time to 19:12 India time. It suits a famous name, a heist or a large con. This time is a wish: if the film is not ready or the time has passed, upload it when it is ready. Never hold or rush a film for it.",
+   "not": "Spending prime time on a small story, or posting English here.",
+   "from": "07:42 US Central (Dec). data/audience.json 1 Dec: US 85%, IN 3%. Hour activity = typical curve in pipeline/audience.py, not measured. config.yaml makes 19:12 the Hindi slot. Mood fit is a GUESS.",
+   "langs": [
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "grand",
+    "shock",
+    "tense",
+    "sly"
+   ],
+   "p": {
+    "ist": "19:12"
+   },
+   "worked": {
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa",
+      "good": "mona-lisa (tense, sly) 19:12 IST par: sabse mashhoor chori, sabse bhare waqt mein.",
+      "bad": "mona-lisa 04:48 IST par: sabse badi kahani khaali ghante mein.",
+      "why": "badi kahani, bada waqt"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "eiffel-tower (sly, funny) 19:12 IST par: poore parivar ke saamne tower bechne wala thag.",
+      "bad": "eiffel-tower 14:24 IST par: prime time wala naam dopahar mein kharch ho gaya.",
+      "why": "jaana naam prime time mein"
+     },
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "potato-guards (playful, sly) 19:12 IST par: rasoi ke waqt poore desh ko aaloo khilane ki chaal.",
+      "bad": "potato-guards 02:24 IST par: rasoi band, darshak so chuke.",
+      "why": "khaane se pehle aaloo"
+     }
+    ]
+   }
+  },
+  "ist_2136": {
+   "what": "Arrives after dinner in India: a serious or tense story to finish the day",
+   "how": "Set the upload time to 21:36 India time. It suits a tense or serious story whose last line stays in the head. This time is a wish: if the film is not ready or the time has passed, upload it when it is ready. Never hold or rush a film for it.",
+   "not": "A throwaway joke where the story needs a strong last line.",
+   "from": "10:06 US Central (Dec). data/audience.json 1 Dec: US 85%, IN 3%. Hour activity = typical curve in pipeline/audience.py, not measured. Highest India activity of the ten (7.2). Mood fit is a GUESS.",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "serious",
+    "intimate",
+    "sad",
+    "sly"
+   ],
+   "p": {
+    "ist": "21:36"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "salted-diamonds (sly, curious) at 21:36 IST, 10:06 in US Central: a slow-burning fraud for India's night and the US morning.",
+      "bad": "salted-diamonds at 14:24 IST: 02:54 in US Central, a long con with no listeners.",
+      "why": "both audiences are awake"
+     },
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "mona-lisa (tense, sly) at 21:36 IST: a museum after dark for viewers after dinner.",
+      "bad": "mona-lisa at 16:48 IST: 05:18 in US Central, a tense story before breakfast.",
+      "why": "tension suits the night"
+     },
+     {
+      "src": "examples/en.json eiffel-tower",
+      "good": "eiffel-tower (sly, funny) at 21:36 IST: the last line about shame lands when viewers have time.",
+      "bad": "eiffel-tower at 14:24 IST: 02:54 in US Central, the closing line is lost.",
+      "why": "a last line to think about"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa",
+      "good": "mona-lisa (tense, sly) 21:36 IST par: khaane ke baad andheri kothri wala chor.",
+      "bad": "mona-lisa 12:00 IST par: tanaav wali kahani tiffin ke shor mein.",
+      "why": "raat mein tanaav asar karta hai"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "eiffel-tower (sly, funny) 21:36 IST par: sharm wali aakhri line sone se pehle.",
+      "bad": "eiffel-tower 02:24 IST par: aakhri line sunne wala so raha hai.",
+      "why": "aakhri line yaad rehti hai"
+     },
+     {
+      "src": "examples/hi.json burr-hook",
+      "good": "burr-hook (curious, hopeful) 21:36 IST par: kutte se chaand tak, sukoon wala ant.",
+      "bad": "burr-hook 04:48 IST par: sukoon wali kahani tab jab sab so rahe hain.",
+      "why": "din ka achha ant"
+     }
+    ]
+   }
+  }
+ }
+}

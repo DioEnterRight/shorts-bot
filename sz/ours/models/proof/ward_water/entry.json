@@ -1,0 +1,49 @@
+{
+ "id": "ward_water",
+ "what": "Clay water pot (matka) with a brass tap on an iron stand, steel plate and tumbler on top (ours, real size)",
+ "module": "sz/ours/lib/hi/props/ward_water.js",
+ "episode_path": "props/ward_water.js",
+ "demo": "m=props/ward_water",
+ "tags": {
+  "kind": "water pot",
+  "power": "none",
+  "era": [
+   1970,
+   2030
+  ],
+  "region": "India",
+  "scale": 1.0
+ },
+ "type": "matka with tap",
+ "copy_for": "sz/ours/lib/hi/props/ward_water.js",
+ "needs": [
+  "sz/ours/lib/hi/props/ward_water_mesh.js",
+  "sz/ours/lib/ward_thing.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/meshpack.js"
+ ],
+ "replaces": [],
+ "grips": [],
+ "target_m": [
+  0.36,
+  0.86,
+  0.4
+ ],
+ "size_m": [
+  0.36,
+  0.86,
+  0.4
+ ],
+ "poly": 15400,
+ "triangles": 15400,
+ "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
+ "licence": "own work (Cons & Coins) on the ORG engine",
+ "proof": "sz/ours/models/proof/ward_water/",
+ "glb": null,
+ "facts": "[A] sizes and details: common things of Indian wards. [A] in use to today: old furniture of this kind still stands in government wards.",
+ "opens": [
+  "pot lid",
+  "tap key"
+ ],
+ "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+}

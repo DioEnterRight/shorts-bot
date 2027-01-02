@@ -1,0 +1,55 @@
+{
+ "id": "hoodie_girl",
+ "stage": "final",
+ "round": 2,
+ "sha": "93ab0aa6adc64e39",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "9e7c0f58542f2869",
+  "sight": "1510",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "She holds up next to the pack cast. The line weight and outline match. The mustard hoodie has the knit hem, drawstrings, pocket and flat hood, and these read as clearly as the pack's jacket details. The olive cargo trousers, teal sneakers with white laces, the bottle at the hip and the gold studs all show. The braids with teal ties are a stronger trait than anything on the pack figures. The only weaker spots are small: in the back view a sliver of skin shows under the hair at the collar, and in the side view the hood and collar corner at the top of the torso is a bit boxy. The pack faces have a little more charm in the blush and eyes, but hers has the same heavy-lidded look.",
+   "2": "Yes. On the phone strip the mustard hoodie, the dark braid over the shoulder, the teal tie and the brown face with heavy lids all read in under half a second. Mustard against the teal floor gives strong contrast.",
+   "3": "No fault found. The only soft parts are the swinging leg and shoes in the middle scene frame, which is allowed for mid-step motion. The braid sits in front of the torso without clipping. The hoodie is solid, with no background showing through. The black hair wedge on the cheek in the 3/4 views matches the pack's own treatment. The hand and keys rest on the box in the scene frames. There are no grip crops, so no per-grip words."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "side_by_side back view",
+    "what": "A thin strip of skin shows under the back of the head at the collar, with the ears and studs visible behind the hair.",
+    "fix": "Optional: close the gap with the hair or hood so the back reads as solid."
+   },
+   {
+    "severity": "note",
+    "time": "side_by_side side view",
+    "what": "The hood and collar corner at the top of the torso is slightly boxy.",
+    "fix": "Optional: soften the corner."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "c8302d0d41003cf6",
+   "verdict": "fix",
+   "fixes": [
+    "Web pattern and pale rim on the back of the head",
+    "Hood visible through the torso in the 3/4 view and the scene",
+    "The hood lying on her back is drawn through the hoodie front. A lighter hood-shaped polygon with an outline shows on the upper-left torso and shoulder, so the torso looks see-through.",
+    "The back of the head shows a web or diamond line pattern and a pale rim around the skull, which reads as a mesh artifact."
+   ]
+  }
+ ]
+}

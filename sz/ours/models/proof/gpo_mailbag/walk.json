@@ -1,0 +1,86 @@
+{
+ "id": "gpo_mailbag",
+ "module_sha": "61f65b55839906d9",
+ "tool_sha": "e3c02eb1551391ef",
+ "ok": true,
+ "seconds": 7.4,
+ "worked": "2 of 2",
+ "starts": {
+  "mouth": 3,
+  "brass label": 1.2
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "7.4 s, never within 2.5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "inside the bag",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "looked into, 8 of 9 named parts in the picture"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 5130 rays meet the back of a face"
+  },
+  {
+   "what": "mouth",
+   "rule": "works",
+   "ok": true,
+   "detail": "3.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    3,
+    4.2
+   ],
+   "box": [
+    [
+     -0.76,
+     -0.958,
+     0.431,
+     0.852
+    ],
+    [
+     -0.992,
+     -0.993,
+     0.966,
+     0.664
+    ]
+   ]
+  },
+  {
+   "what": "brass label",
+   "rule": "works",
+   "ok": true,
+   "detail": "1.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    1.2,
+    2.4
+   ],
+   "box": [
+    [
+     -0.651,
+     -0.434,
+     -0.064,
+     -0.086
+    ],
+    [
+     -0.628,
+     -0.153,
+     -0.041,
+     0.005
+    ]
+   ]
+  }
+ ]
+}

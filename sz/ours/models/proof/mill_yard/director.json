@@ -1,0 +1,110 @@
+{
+ "id": "mill_yard",
+ "quality": {
+  "ok": false,
+  "ours": 3.62,
+  "refs": 2.33,
+  "pictures": {
+   "t5.00.jpg": 2.25,
+   "t4.00.jpg": 3.33,
+   "t0.00.jpg": 3.58,
+   "t1.00.jpg": 3.83,
+   "t2.00.jpg": 4.33,
+   "t3.00.jpg": 4.42
+  },
+  "below": [
+   "shape",
+   "design",
+   "life"
+  ],
+  "weakest": [
+   "t5.00.jpg: sack stacks: identical copied bags in perfectly straight columns -> vary the bag shapes, tilt and slump the stacks, add spilled flour and pallets"
+  ]
+ },
+ "advice": [
+  {
+   "kind": "quality:level",
+   "about": "model",
+   "where": "t5.00.jpg",
+   "fix": "build it at the level of sz/ours/models/quality_refs: first shape, design, life",
+   "what": "built below the pack's own models: t5.00.jpg has 2.25 of 5, every picture needs 2.6 (this model 3.62, the pack 2.33); weakest in shape, design, life"
+  },
+  {
+   "kind": "quality:weakest",
+   "about": "model",
+   "what": "t5.00.jpg: sack stacks: identical copied bags in perfectly straight columns -> vary the bag shapes, tilt and slump the stacks, add spilled flour and pallets",
+   "where": "t5.00.jpg",
+   "fix": "vary the bag shapes, tilt and slump the stacks, add spilled flour and pallets"
+  }
+ ],
+ "module_sha": "0442acbc104c9697",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "0442acbc104c9697",
+  "sight": "6562",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. It reads as a four-storey red-brick roller flour mill with a loading yard, in a 1920-1950 US setting. Features: arched window heads, a parapet with a roof penthouse, a painted TALLGRASS FLOUR name board, a hoist beam and sling, and a tin-roofed raised timber loading dock with a plank sliding door. A concrete silo with a ladder, a tarred telegraph pole, a board fence, a hand truck and cobbles complete the yard. Nothing here belongs to another type, era or region. The silos are concrete, not the sourced steel, but the facts mark that [A].",
+   "2": "Nothing floats, clips, shows a hole or looks unfinished. The see-through places are real openings: the arched windows have glazing bars and sit in the brick with sills, and the open plank door shows a lit stock room. The fence gaps and the dock's open timber under-frame are normal for the design. The sack stacks on the left in t5 overlap each other slightly. That is a note, not a failure.",
+   "3": "The size is right. The dock is about 1.2 m high, the sacks, hand truck and doors are in scale with it, and each storey is about 4-5 m. A viewer reads it as a believable mill.",
+   "4": "Yes. The brick is textured with mortar lines, stains and lighter arch heads. The sills and cornice bevels catch the light, and the shapes read clearly. It matches the clean-PBR, saturated look of the look_pack.",
+   "5": "Yes. The brick walls have real recessed window openings with glazing. The ground floor opens through a sliding door into a lit stock room with stacked sacks, a plank wall, beams and a floor. It is not a painted box.",
+   "6": "Yes. The brick has streaks and dirty patches under the sills. The dock boards and posts are grey and worn, the doors are weathered, and the ground is dusty. The fence is a little clean and new, which is a minor note.",
+   "7": "Yes. The sacks, cobbles, windows and fence boards vary in size, turn and tone. The two sack stacks in t5 are a little regular.",
+   "8": "Yes. The ground has ruts, puddles, a grass verge, hills and a lane curving away (t3). The foreground yard in t0 is a flat, soft texture, which is acceptable.",
+   "9": "Yes. Brick, timber, corrugated tin, enamel lamp, cloth sacks and the iron hand truck each react to light differently.",
+   "10": "No. I found no added part, motion or surface effect that such a mill never has.",
+   "11": "None. Every loose thing I see is a listed model: the sacks, the sling, the barrels, the crate, the pallet, the hand truck, the lamp, the fence, the pole and the silo.",
+   "12": "The PACK model is a tank, a different type, so I compared only craft. Ours is at least as well made: it has detailed brick, bevelled trim, readable signage and a real interior. Nothing is clearly worse."
+  },
+  "gaps": {
+   "v01": "none",
+   "v02": "open",
+   "v03": "open",
+   "v04": "none",
+   "v05": "none",
+   "v06": "open",
+   "v07": "none"
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t5.00.jpg",
+    "where": "left pallet stack, lower rows, 5 s",
+    "what": "The two left sack columns overlap and interpenetrate a little, and the lower label text is partly hidden. The stack looks jumbled next to the neat right-hand stacks.",
+    "viewer": "A small messiness in the stock room that few would notice.",
+    "fix": "Space the two left columns apart, or align their sacks, so they do not overlap."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t4.00.jpg",
+    "where": "board fence, 4 s",
+    "what": "The fence is pale and clean beside the weathered dock and brick.",
+    "viewer": "The fence looks newer than the rest of the yard.",
+    "fix": "Darken and grey the fence boards a little, with some stain at the post bases."
+   }
+  ],
+  "right": [
+   "Name board, canopy sign and the four-storey brick facade with arched windows read clearly and match the US mill brief.",
+   "Hoist beam, rope and sling of three sacks are in place and read correctly.",
+   "The loading dock has a lamp, an open plank door and a closed teal sliding door. The stock room inside is lit and has real depth.",
+   "The aerial view shows the yard well: the silo with its ladder, the telegraph pole, the ruts, the puddles and the grass.",
+   "Light, colour and finish fit the look_pack house style."
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "t4.00.jpg",
+  "t5.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

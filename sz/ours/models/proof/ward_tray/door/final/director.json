@@ -1,0 +1,62 @@
+{
+ "id": "ward_tray",
+ "stage": "final",
+ "module_sha": "48107097f5e0f6e9",
+ "film_sha": "0fb2f75a49e0b268",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "48107097f5e0f6e9+0fb2f75a49e0b268+final",
+  "sight": "8545",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. Nothing hinges on this tray, so the test is about lifting and sliding parts. The kidney dish lifts straight off the tray (strip2 5.5-6.75 s, t06.11, t07.22) and its underside is solid with the cotton riding along. The syringe plunger draws out of the barrel (strip2 4.5-5.5 s, t05.00). The forceps arm swings open on the screw joint (strip1 3.75-4.75 s, t03.89). Both bottle caps lift and are laid down beside their bottles (strip2 7.5-8.75 s, strip3 9.25-9.75 s). Nothing shrinks or vanishes. The bottle caps travel without turning, so they are not unscrewed. That is a note, because the travel is [A].",
+   "2": "The tray has real depth inside. Open, you can see: the cotton swabs with fibres in the kidney dish; the clear barrel with its graduation ticks and the finger flange, with a blue plunger rod and thumb disc; the forceps with ring handles, a screw joint and serrated jaws; and the open bottle necks with threaded glass and the labelled bottles. The tray has a recessed floor panel and raised rim. No empty shell, no black hole.",
+   "3": "No hole, tear or back face found. The see-through parts are the clear syringe barrel (t05.00 shows the plunger inside it) and the open forceps jaws. Both are real open parts of the design with clean edges. The dish lifted over the tray (t06.11) has a solid underside. No part passes through another that I can point at. The white cap at 9.50 s (strip3) passes in front of the violet bottle's label in perspective and I cannot see it clip. That is a note.",
+   "4": "Yes. The opening and inside are lit by the sun, in focus and not hidden. The bottle labels and caps are readable. The clear barrel is faint at t01.67 and t02.78, but its ticks read as printed on the barrel and the plunger shaft reads correctly. t05.00 shows the barrel clearly.",
+   "5": "The motion_pairs sheets are right for the real type. The kidney dish lifts off the tray. The syringe plunger draws out along the barrel axis. The forceps arm opens by scissoring on its joint, with the ring handle swinging out and the jaws opening. Each bottle cap lifts off and is laid beside its bottle on the tray floor. Nothing slides that should hinge. One mismatch: t09.44 still shows the white cap seated on the violet bottle, while strip3 and the pairs sheet show it already lifted or laid down by 9.25-9.75 s. This is a frame-timing mismatch in the proof set, not a model fault, so it is a note.",
+   "6": "No floating or flat stand-in part. The unaided motion of the dish and caps is the test design. The black cap lies flat on the tray floor beside the iodine bottle (t08.33, strip2 8.25-8.75 s) with a contact shadow. The kidney dish at rest sits in contact with the tray. No missing faces seen.",
+   "7": "Ours holds up well against the PACK coffee pot. The metal has real specular highlights and bevelled rims. The bottles have glass shoulders, threaded necks, and aged paper labels with print. The syringe is transparent with ticks and the forceps have a screw joint. Nothing is clearly worse. The PACK pot is a plainer painted prop."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t09.44 vs strip3 9.25-9.75 s",
+    "what": "t09.44 shows the white cap still seated on the violet bottle, but strip3 and the pairs sheet show it lifted or laid down at that time. This is a timing mismatch between proof frames.",
+    "fix": "Re-render t09.44 so it matches the strip clock. No model change."
+   },
+   {
+    "severity": "note",
+    "time": "7.5-9.75 s",
+    "what": "The caps lift straight up and over without turning, so they are not unscrewed. The travel is [A].",
+    "fix": "Optional: add a small spin about the cap axis as it lifts."
+   },
+   {
+    "severity": "note",
+    "time": "9.50 s",
+    "what": "The white cap passes in front of the violet bottle's label in perspective. I cannot confirm a clip.",
+    "fix": "Optional: arc the cap path a little further toward the camera."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "t00.56.jpg",
+  "t01.67.jpg",
+  "t02.78.jpg",
+  "t03.89.jpg",
+  "t05.00.jpg",
+  "t06.11.jpg",
+  "t07.22.jpg",
+  "t08.33.jpg",
+  "t09.44.jpg",
+  "side_by_side.jpg"
+ ]
+}

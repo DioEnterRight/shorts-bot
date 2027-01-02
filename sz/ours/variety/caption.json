@@ -1,0 +1,800 @@
+{
+ "step": "caption",
+ "about": "How the word captions are drawn: same words, same moments, another hand. Drawn by sz/ours/lib/caption_style.js.",
+ "options": {
+  "pack_white": {
+   "what": "Plain white words at 70 % of the height that swell for two frames: nothing competes with the picture.",
+   "how": "Put this plan's numbers into variety/caption.json. End build(ctx) with: return captionStyle(ctx, L, { … }); (lib/caption_style.js). Leave every word white. Let the picture and the acting carry the surprise.",
+   "not": "Colouring one word anyway, or a second text layer on top.",
+   "from": "brand-kit.md 4 (1-2 words, white, dark outline, centred, band 62-76 %); core/captions.js",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "serious",
+    "tense",
+    "grand",
+    "calm"
+   ],
+   "p": {
+    "size": 74,
+    "y": 0.7,
+    "weight": 800,
+    "pop": "scale",
+    "key": "none",
+    "accent": null
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa l4",
+      "good": "At dawn | he lifted | the painting | off | its four | iron pegs.",
+      "bad": "AT DAWN HE LIFTED THE PAINTING OFF in three rows of capitals",
+      "why": "two quiet words leave the pegs to the picture"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich l8",
+      "good": "One man | panicked, | and threw | their | rubbish into | a patch | of woods | beside | the road.",
+      "bad": "'panicked' in red and shaking",
+      "why": "the thrown bag is the joke, not the letters"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa l3",
+      "good": "Raat bhar | woh ek | chhoti | kothri mein | chhipa raha.",
+      "bad": "poori line ek saath, do row mein",
+      "why": "aankh kothri par rehti hai, text par nahin"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower l3",
+      "good": "Usne yeh | khabar hotel | mein padhi, | aur | muskuraaya.",
+      "bad": "'muskuraaya' ke saath ek emoji",
+      "why": "muskaan chehre par dikhni chahiye"
+     }
+    ]
+   }
+  },
+  "gold_key": {
+   "what": "Heavy white words, and one word of every sentence lands in gold.",
+   "how": "Put this plan's numbers into variety/caption.json. End build(ctx) with: return captionStyle(ctx, L, { … }); (lib/caption_style.js). The code finds the key word: a big number, else the last word that carries meaning. Only that word is gold. Keep big gold things out of the band behind the words.",
+   "not": "Two or three gold words in one sentence: then none of them is the key.",
+   "from": "brand-kit.md 5 (one word in the accent colour) used on the captions",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "sly",
+    "grand",
+    "tense",
+    "busy"
+   ],
+   "p": {
+    "size": 78,
+    "y": 0.69,
+    "weight": 900,
+    "pop": "scale",
+    "key": "accent",
+    "accent": "#FFC93C"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json pudding-miles l3",
+      "good": "For every | ten labels | that you | mailed | in, | the company | gave you | a [thousand] | airline | miles.  ([ ] = gold)",
+      "bad": "all three numbers and 'miles' coloured",
+      "why": "one gold number is the deal"
+     },
+     {
+      "src": "examples/en.json salted-diamonds l9",
+      "good": "The cousins | took more | than half | a [million] | dollars, | and went | home | to Kentucky.  ([ ] = gold)",
+      "bad": "'cousins', 'million' and 'Kentucky' all in gold",
+      "why": "the eye gets one stop: the money"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles l3",
+      "good": "Das label | bhejo, | aur hawaai | safar ke | [hazaar] meel | paao.  ([ ] = gold)",
+      "bad": "'das', 'hazaar' aur 'meel' teenon sunehre",
+      "why": "ek hi sunehra number yaad rehta hai"
+     },
+     {
+      "src": "examples/hi.json pudding-miles l11",
+      "good": "Unhein | pudding ke | cup mile, | aur use | das [laakh] | se zyaada | meel.  ([ ] = gold)",
+      "bad": "poora 'das laakh se zyaada meel' sunehra",
+      "why": "sirf laakh chamakta hai"
+     }
+    ]
+   }
+  },
+  "quiet_fade": {
+   "what": "Smaller, lighter words that breathe in softly, low in the band: the film whispers.",
+   "how": "Put this plan's numbers into variety/caption.json. End build(ctx) with: return captionStyle(ctx, L, { … }); (lib/caption_style.js). Give the voice pauses, so a word can fade in alone. Keep the ground behind the band calm and one tone.",
+   "not": "Using it over a busy, light floor: light letters get lost there.",
+   "from": "brand-kit.md 4 (1-2 words, white, dark outline, centred, band 62-76 %); softest pop",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "sad",
+    "intimate",
+    "calm",
+    "serious"
+   ],
+   "p": {
+    "size": 66,
+    "y": 0.73,
+    "weight": 600,
+    "pop": "fade",
+    "key": "none",
+    "accent": null
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa l7",
+      "good": "For a | whole day, | nobody | noticed | the empty | wall.",
+      "bad": "the words slam in with a shake while the wall stands empty",
+      "why": "an empty wall needs a quiet word"
+     },
+     {
+      "src": "examples/en.json rubber-tanks l12",
+      "good": "They were | told | to keep | quiet about | it, | and they | did, | for fifty | years.",
+      "bad": "a bold 'FIFTY YEARS!!!' at the end",
+      "why": "they kept quiet, so do the words"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa l6",
+      "good": "Poore ek | din tak | kisi ne | khaali | deewar par | dhyaan nahin | diya.",
+      "bad": "bade mote akshar jo jhatke se aate hain",
+      "why": "khaali deewar ke saath dheeme shabd"
+     },
+     {
+      "src": "examples/hi.json red-guide l3",
+      "good": "Koi door | nahin jaata | tha, | to tyre | ghiste hi | nahin | the.",
+      "bad": "har shabd uchhal kar aata hai",
+      "why": "sadak khaali hai, text bhi shaant"
+     }
+    ]
+   }
+  },
+  "big_punch": {
+   "what": "Very big, very heavy words; the key word is a size bigger again, still white.",
+   "how": "Put this plan's numbers into variety/caption.json. End build(ctx) with: return captionStyle(ctx, L, { … }); (lib/caption_style.js). The code finds the key word: a big number, else the last word that carries meaning. It is drawn 1.22 times bigger. Write short words into the script's line ends.",
+   "not": "Ending sentences on small words ('of it', 'for them'): then the big word sits early and the end falls flat.",
+   "from": "brand-kit.md 4 (1-2 words, white, dark outline, centred, band 62-76 %); size at the top of the limit",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "shock",
+    "busy",
+    "funny",
+    "tense"
+   ],
+   "p": {
+    "size": 84,
+    "y": 0.7,
+    "weight": 900,
+    "pop": "scale",
+    "key": "bigger",
+    "accent": null
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json rubber-tanks l1",
+      "good": "Four | soldiers | picked up | a tank, | and they | carried | it across | the [road.]  ([ ] = bigger)",
+      "bad": "every word the same size, the tank gets no weight",
+      "why": "the size jump falls on the end of the sentence"
+     },
+     {
+      "src": "examples/en.json eiffel-tower l4",
+      "good": "He had | a forger | print | a stack | of letter | paper | with the | stamp | of a | [ministry.]  ([ ] = bigger)",
+      "bad": "'He had' as big as 'ministry'",
+      "why": "small words stay small, the lie is big"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json red-guide l4",
+      "good": "To bhaaiyon | ne ek | chhoti laal | kitaab | chhaapi, | bilkul [muft.]  ([ ] = bigger)",
+      "bad": "sab shabd ek hi size ke",
+      "why": "'muft' bada hai, wahi khabar hai"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower l12",
+      "good": "Thage gaye | aadmi ki | sharm hi | thag ka | sabse pakka | [taala] hai.  ([ ] = bigger)",
+      "bad": "'aadmi ki' bhi bada, 'taala' bhi",
+      "why": "aakhiri shabd par hi wazan"
+     }
+    ]
+   }
+  },
+  "sky_rise": {
+   "what": "White words float up into place, the key word in sky blue.",
+   "how": "Put this plan's numbers into variety/caption.json. End build(ctx) with: return captionStyle(ctx, L, { … }); (lib/caption_style.js). The code finds the key word: a big number, else the last word that carries meaning. It is sky blue. Choose this for warm, dark or brown places: blue stands out there.",
+   "not": "Sea, snow or a blue wall behind the words: the blue word sinks into it.",
+   "from": "brand-kit.md 4 (1-2 words, white, dark outline, centred, band 62-76 %); kit profile accent word",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "hopeful",
+    "calm"
+   ],
+   "p": {
+    "size": 72,
+    "y": 0.71,
+    "weight": 800,
+    "pop": "rise",
+    "key": "accent",
+    "accent": "#6EC6FF"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json burr-hook l4",
+      "good": "He pulled | off | a single | burr, | and instead | of swearing, | he [looked] | at it.  ([ ] = sky blue)",
+      "bad": "'burr', 'swearing' and 'looked' all blue",
+      "why": "the blue word is the turn: he looked"
+     },
+     {
+      "src": "examples/en.json sticky-note l4",
+      "good": "The lab | next door | was full | of yellow | paper | scraps, | and they | lay | in a | [drawer.]  ([ ] = sky blue)",
+      "bad": "a blue box behind the whole sentence",
+      "why": "only the drawer is marked, the paper stays white"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json burr-hook l2",
+      "good": "Ek engineer | apne kutte | ke saath | pahaadon se | ghar [lauta.]  ([ ] = sky blue)",
+      "bad": "poori line neeli",
+      "why": "ek neela shabd, baaki safed"
+     },
+     {
+      "src": "examples/hi.json burr-hook l4",
+      "good": "Usne ek | kaanta | nikaala, | aur gusse | ki jagah | use dhyaan | se [dekha.]  ([ ] = sky blue)",
+      "bad": "'gusse' aur 'dhyaan' dono neele",
+      "why": "ek hi shabd par rang"
+     }
+    ]
+   }
+  },
+  "stamp_drop": {
+   "what": "Heavy words fall into place like a rubber stamp; the key word is bigger.",
+   "how": "Put this plan's numbers into variety/caption.json. End build(ctx) with: return captionStyle(ctx, L, { … }); (lib/caption_style.js). The code finds the key word: a big number, else the last word that carries meaning. Every word drops 40 px in three frames and stands dead still. Put a dry thud on two or three of them, not on all.",
+   "not": "A bounce after the landing: a stamp does not wobble.",
+   "from": "camera.md (a hit on the word); brand-kit.md 4 (1-2 words, white, dark outline, centred, band 62-76 %)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "serious",
+    "sly",
+    "busy",
+    "funny"
+   ],
+   "p": {
+    "size": 80,
+    "y": 0.68,
+    "weight": 900,
+    "pop": "drop",
+    "key": "bigger",
+    "accent": null
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json eiffel-tower l8",
+      "good": "That man | paid | for seven | [thousand] | tons | of iron, | and he | even added | a bribe.  ([ ] = bigger)",
+      "bad": "the words slide in from the left and wobble",
+      "why": "a stamp comes from above and stands"
+     },
+     {
+      "src": "examples/en.json red-guide l11",
+      "good": "People only | respect what | they pay | for, | he said, | and he | put | a price | on the | red [book.]  ([ ] = bigger)",
+      "bad": "'People only respect' lands hardest",
+      "why": "the weight falls on the object he prices"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json eiffel-tower l4",
+      "good": "Usne | sarkaari | mohar waale | nakli kaagaz | [chhapwa] | liye.  ([ ] = bigger)",
+      "bad": "shabd hilte rehte hain",
+      "why": "mohar ek baar lagti hai, phir sthir"
+     },
+     {
+      "src": "examples/hi.json potato-guards l4",
+      "good": "Raaja ne | use banjar | khet diya, | aur usne | saath mein | pahredaar | [maange.]  ([ ] = bigger)",
+      "bad": "'Raaja' sabse bada",
+      "why": "jo maanga gaya, wahi bhaari"
+     }
+    ]
+   }
+  },
+  "coral_line": {
+   "what": "Calm white words without any motion, and a coral line drawn under the key word.",
+   "how": "Put this plan's numbers into variety/caption.json. End build(ctx) with: return captionStyle(ctx, L, { … }); (lib/caption_style.js). The code finds the key word: a big number, else the last word that carries meaning. A coral line lies under it. The words cut in hard, so let the voice set the rhythm.",
+   "not": "A line under every word: then it is only decoration.",
+   "from": "brand-kit.md 5 (one accent mark); core/captions.js groups",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "serious",
+    "intimate"
+   ],
+   "p": {
+    "size": 74,
+    "y": 0.69,
+    "weight": 700,
+    "pop": "none",
+    "key": "underline",
+    "accent": "#FF7A66"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json red-guide l5",
+      "good": "It showed | drivers | where | to find | petrol, | how | to change | a wheel, | and where | to [sleep.]  ([ ] = coral line under it)",
+      "bad": "petrol, wheel and sleep all underlined",
+      "why": "one line under the last errand"
+     },
+     {
+      "src": "examples/en.json losing-tickets l3",
+      "good": "But when | the big | prize | was not | won, | the money | rolled down | to the | small | [winners.]  ([ ] = coral line under it)",
+      "bad": "the whole sentence underlined from end to end",
+      "why": "the small winners are the trick"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json red-guide l10",
+      "good": "Uski laal | kitaabein ek | tooti mez | ko [sahaara] | de rahi | thin.  ([ ] = coral line under it)",
+      "bad": "mez, kitaab aur sahaara teenon ke neeche line",
+      "why": "ek line, ek shabd: kitaab bas sahaara hai"
+     },
+     {
+      "src": "examples/hi.json red-guide l11",
+      "good": "Muft cheez | ki koi | izzat nahin, | usne kaha, | aur laal | kitaab par | [daam] laga | diya.  ([ ] = coral line under it)",
+      "bad": "line poore vaakya ke neeche",
+      "why": "daam par line, wahi mod hai"
+     }
+    ]
+   }
+  },
+  "mint_line_rise": {
+   "what": "Small light words rise softly, a mint line under the key word, like notes in a workbook.",
+   "how": "Put this plan's numbers into variety/caption.json. End build(ctx) with: return captionStyle(ctx, L, { … }); (lib/caption_style.js). The code finds the key word: a big number, else the last word that carries meaning. A mint line lies under it. Good for a film that explains a clever step: keep one step per sentence.",
+   "not": "Green ground behind the words (grass, a green wall): the line disappears.",
+   "from": "kit education look; brand-kit.md 4 (1-2 words, white, dark outline, centred, band 62-76 %)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "hopeful",
+    "playful",
+    "calm"
+   ],
+   "p": {
+    "size": 68,
+    "y": 0.71,
+    "weight": 700,
+    "pop": "rise",
+    "key": "underline",
+    "accent": "#5FE3B0"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json sticky-note l8",
+      "good": "He brushed | it on | one edge | of a | slip, | and it | stayed, | and it | came off | [clean.]  ([ ] = mint line under it)",
+      "bad": "'brushed', 'stayed' and 'clean' all marked",
+      "why": "the result gets the line, not the steps"
+     },
+     {
+      "src": "examples/en.json one-olive l4",
+      "good": "On every | salad there | were leaves, | some tomato, | and exactly | one black | [olive.]  ([ ] = mint line under it)",
+      "bad": "a mint circle round every vegetable",
+      "why": "one line: the olive"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json burr-hook l5",
+      "good": "Microscope | mein us | par [saikdon] | chhote hook | dikhe.  ([ ] = mint line under it)",
+      "bad": "'microscope' aur 'hook' par bhi line",
+      "why": "ginti hi khoj hai"
+     },
+     {
+      "src": "examples/hi.json burr-hook l7",
+      "good": "Usne socha, | ek taraf | hook, | doosri taraf | phande, | bas yahi | [chaahiye.]  ([ ] = mint line under it)",
+      "bad": "'hook' aur 'phande' dono par line",
+      "why": "soch ka ant hi note hota hai"
+     }
+    ]
+   }
+  },
+  "orange_drop": {
+   "what": "White words drop in low in the band, the key word glows orange.",
+   "how": "Put this plan's numbers into variety/caption.json. End build(ctx) with: return captionStyle(ctx, L, { … }); (lib/caption_style.js). The code finds the key word: a big number, else the last word that carries meaning. It is orange. Choose it for night, blue or green places.",
+   "not": "Bricks, sunset or wood behind the words: orange on orange.",
+   "from": "brand-kit.md 4 (1-2 words, white, dark outline, centred, band 62-76 %); kit profile accent word",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "shock",
+    "busy"
+   ],
+   "p": {
+    "size": 76,
+    "y": 0.73,
+    "weight": 800,
+    "pop": "drop",
+    "key": "accent",
+    "accent": "#FF9A3D"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json potato-guards l10",
+      "good": "So at | night | the | villagers | climbed | the fence, | and they | stole as | many as | they could | [carry.]  ([ ] = orange)",
+      "bad": "'night', 'fence' and 'stole' all orange",
+      "why": "one warm word in the night"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich l4",
+      "good": "On the | night, | a can | of hairspray | blinded | the heat | sensor | on the | [wall.]  ([ ] = orange)",
+      "bad": "a flame picture beside the word",
+      "why": "the colour alone is enough"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json potato-guards l10",
+      "good": "Raat ko | gaanv waale | baad koode, | aur aaloo | [chura] le | gaye.  ([ ] = orange)",
+      "bad": "'raat', 'baad' aur 'aaloo' teenon narangi",
+      "why": "chori hi asli baat hai"
+     },
+     {
+      "src": "examples/hi.json potato-guards l9",
+      "good": "Par har | shaam | pahredaar | chupchaap | ghar chale | jaate, | yahi uska | [hukm] tha.  ([ ] = orange)",
+      "bad": "har shabd ka alag rang",
+      "why": "ek garam shabd shaam mein"
+     }
+    ]
+   }
+  },
+  "hard_cut": {
+   "what": "The biggest words, plain white, no motion at all: they cut in on the syllable.",
+   "how": "Put this plan's numbers into variety/caption.json. End build(ctx) with: return captionStyle(ctx, L, { … }); (lib/caption_style.js). The words appear on the exact frame of the voice and stand still. Use it with a fast voice and short sentences.",
+   "not": "Adding a pop or a slide 'to make it livelier': the hard cut is the style.",
+   "from": "brand-kit.md 4 (1-2 words, white, dark outline, centred, band 62-76 %); pop switched off",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "shock",
+    "funny",
+    "tense"
+   ],
+   "p": {
+    "size": 84,
+    "y": 0.72,
+    "weight": 700,
+    "pop": "none",
+    "key": "none",
+    "accent": null
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json antwerp-sandwich l6",
+      "good": "They broke | open more | than | a hundred | steel boxes, | and poured | the stones | into bags.",
+      "bad": "each word zooms and spins",
+      "why": "the cut is faster than any effect"
+     },
+     {
+      "src": "examples/en.json losing-tickets l6",
+      "good": "He and | his wife | stood | at two | machines, | printing | tickets | for ten | hours | a day.",
+      "bad": "letters typed one by one",
+      "why": "whole words, right on the voice"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles l6",
+      "good": "Woh dukaan | dukaan | ghooma, | aur har | shelf khaali | kar di.",
+      "bad": "har shabd ghoom kar aata hai",
+      "why": "tez kahaani, seedhe shabd"
+     },
+     {
+      "src": "examples/hi.json red-guide l7",
+      "good": "Log khaane | nikle, | sadkein bhar | gayin, | aur tyre | ghisne lage.",
+      "bad": "akshar ek ek karke type hote hain",
+      "why": "poora shabd, awaaz ke saath"
+     }
+    ]
+   }
+  },
+  "pink_fade": {
+   "what": "Soft heavy words fade in high in the band, the key word in pink.",
+   "how": "Put this plan's numbers into variety/caption.json. End build(ctx) with: return captionStyle(ctx, L, { … }); (lib/caption_style.js). The code finds the key word: a big number, else the last word that carries meaning. It is pink. Choose it for a warm or funny story about people.",
+   "not": "A hard crime scene: pink makes the danger harmless.",
+   "from": "brand-kit.md 4 (1-2 words, white, dark outline, centred, band 62-76 %); kit profile accent word",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "playful",
+    "funny",
+    "intimate"
+   ],
+   "p": {
+    "size": 70,
+    "y": 0.67,
+    "weight": 900,
+    "pop": "fade",
+    "key": "accent",
+    "accent": "#FF8FC7"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json potato-guards l7",
+      "good": "The queen | wore | the purple | potato | flowers | in her | hair, | and the | court went | [mad] | for them.  ([ ] = pink)",
+      "bad": "flowers drawn round the caption",
+      "why": "she wears it, the court goes mad: that is the news"
+     },
+     {
+      "src": "examples/en.json sticky-note l5",
+      "good": "One of | his | colleagues | sang | in a | church | choir, | and he | marked | the songs | with slips | of [paper.]  ([ ] = pink)",
+      "bad": "'colleagues', 'choir' and 'songs' pink",
+      "why": "only the paper matters later"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json potato-guards l12",
+      "good": "Zabardasti | aaloo koi | nahin | khaata, | par chori | ka aaloo | sabko [meetha] | lagta hai.  ([ ] = pink)",
+      "bad": "'aaloo' teen baar gulaabi",
+      "why": "ek meetha shabd, ek rang"
+     },
+     {
+      "src": "examples/hi.json burr-hook l10",
+      "good": "Fashion | waalon ne | use | badsoorat | kaha, | phir ek | anokha | [graahak] | aaya.  ([ ] = pink)",
+      "bad": "'fashion', 'badsoorat', 'graahak' sab gulaabi",
+      "why": "jo aaya, wahi khaas"
+     }
+    ]
+   }
+  },
+  "lilac_line_drop": {
+   "what": "Big words drop in, a lilac line catches the key word from below.",
+   "how": "Put this plan's numbers into variety/caption.json. End build(ctx) with: return captionStyle(ctx, L, { … }); (lib/caption_style.js). The code finds the key word: a big number, else the last word that carries meaning. A lilac line lies under it. The word falls onto its line, so hold the camera calm at that moment.",
+   "not": "The line arriving before the word: word and line come together.",
+   "from": "brand-kit.md 5 (one accent mark); brand-kit.md 4 (1-2 words, white, dark outline, centred, band 62-76 %)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "sly",
+    "playful",
+    "curious",
+    "grand"
+   ],
+   "p": {
+    "size": 82,
+    "y": 0.68,
+    "weight": 800,
+    "pop": "drop",
+    "key": "underline",
+    "accent": "#C4A6FF"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json salted-diamonds l4",
+      "good": "The clerk | peeked | inside, | and a | rough | diamond | rolled out | into | his [palm.]  ([ ] = lilac line under it)",
+      "bad": "a sparkle on every word",
+      "why": "the stone lands in the palm, the word on its line"
+     },
+     {
+      "src": "examples/en.json mona-lisa l3",
+      "good": "On Sunday | night | he hid | in a | storeroom, | and waited | for Monday, | when | the museum | was [shut.]  ([ ] = lilac line under it)",
+      "bad": "'Sunday', 'storeroom', 'Monday' all with a line",
+      "why": "one line: the museum is shut"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa l5",
+      "good": "Bhaari frame | usne peeche | ki [seedhiyon] | par chhod | diya.  ([ ] = lilac line under it)",
+      "bad": "frame aur seedhiyan dono par line",
+      "why": "girna bhi ek, line bhi ek"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower l9",
+      "good": "Ek ghante | baad thag | suitcase | lekar [train] | mein tha.  ([ ] = lilac line under it)",
+      "bad": "'suitcase' aur 'train' dono ke neeche line",
+      "why": "bhaagne ka saadhan hi khabar hai"
+     }
+    ]
+   }
+  },
+  "whisper_bigger": {
+   "what": "Small soft words fade in at the bottom of the band; only the key word grows.",
+   "how": "Put this plan's numbers into variety/caption.json. End build(ctx) with: return captionStyle(ctx, L, { … }); (lib/caption_style.js). The code finds the key word: a big number, else the last word that carries meaning. It is drawn 1.22 times bigger, the rest stays small. Give the key word a short pause in the voice.",
+   "not": "Turning the key word into a shout: bigger, not louder.",
+   "from": "brand-kit.md 4 (1-2 words, white, dark outline, centred, band 62-76 %); smallest size with one bigger word",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "sad",
+    "intimate",
+    "tense",
+    "serious"
+   ],
+   "p": {
+    "size": 66,
+    "y": 0.74,
+    "weight": 700,
+    "pop": "fade",
+    "key": "bigger",
+    "accent": null
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json eiffel-tower l10",
+      "good": "He waited | for the | police, | but the | dealer | was too | ashamed | to tell | [anyone.]  ([ ] = bigger)",
+      "bad": "'police' as big as 'ashamed'",
+      "why": "the small words make the big one"
+     },
+     {
+      "src": "examples/en.json mona-lisa l8",
+      "good": "Police | searched | for two | years, | while | she lay | in a | trunk | in his | rented room, | under | a false | [bottom.]  ([ ] = bigger)",
+      "bad": "TWO YEARS in capitals across the frame",
+      "why": "the hiding place is told softly"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json eiffel-tower l10",
+      "good": "Woh police | ka intezaar | karta raha, | par sharm | ke maare | kabaadi [chup] | raha.  ([ ] = bigger)",
+      "bad": "sab kuch bada bada",
+      "why": "chup shabd hi bada hota hai"
+     },
+     {
+      "src": "examples/hi.json mona-lisa l7",
+      "good": "Do saal | police | dhoondhti | rahi, | tasveer uske | [sandook] mein | padi rahi.  ([ ] = bigger)",
+      "bad": "'do saal' poori screen par",
+      "why": "sandook dheere se kholo"
+     }
+    ]
+   }
+  },
+  "lime_cut": {
+   "what": "Very heavy words cut in with no motion, the key word in sharp lime.",
+   "how": "Put this plan's numbers into variety/caption.json. End build(ctx) with: return captionStyle(ctx, L, { … }); (lib/caption_style.js). The code finds the key word: a big number, else the last word that carries meaning. It is lime and stands on the exact frame of the voice. Choose it for money, numbers and clever rules.",
+   "not": "Grass or yellow light behind the words: lime needs a dark or cool ground.",
+   "from": "brand-kit.md 4 (1-2 words, white, dark outline, centred, band 62-76 %); kit profile accent word",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "sly",
+    "playful",
+    "hopeful"
+   ],
+   "p": {
+    "size": 80,
+    "y": 0.71,
+    "weight": 900,
+    "pop": "none",
+    "key": "accent",
+    "accent": "#C6F24E"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json losing-tickets l12",
+      "good": "It was | all legal. | They had | won twenty | six [million] | dollars | with school | maths.  ([ ] = lime)",
+      "bad": "'legal', 'million' and 'maths' all lime",
+      "why": "the number is the proof"
+     },
+     {
+      "src": "examples/en.json one-olive l10",
+      "good": "But the | airline | served | millions | of salads, | and that | one olive | came | to forty | [thousand] | dollars | a year.  ([ ] = lime)",
+      "bad": "the sum counts up like a slot machine",
+      "why": "the word stands, the voice does the work"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles l1",
+      "good": "Ek engineer | ne baarah | [hazaar] cup | pudding | khareedi, | aur duniya | muft ghoom | li.  ([ ] = lime)",
+      "bad": "'engineer', 'hazaar', 'muft' sab hare",
+      "why": "ek number, ek rang"
+     },
+     {
+      "src": "examples/hi.json pudding-miles l5",
+      "good": "Cup ke | daam se | zyaada | keemat uske | [label] ki | thi.  ([ ] = lime)",
+      "bad": "'daam' aur 'keemat' dono hare",
+      "why": "asli maal label hai"
+     }
+    ]
+   }
+  }
+ }
+}

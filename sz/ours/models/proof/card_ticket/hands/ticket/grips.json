@@ -1,0 +1,43 @@
+{
+ "mode": "ticket",
+ "stagecheck_pass": true,
+ "module_sha": "9ad189210467c7c3",
+ "fixture": "ok   ticket (expects pass) \u00b7 findings: none",
+ "grips": [
+  {
+   "file": "sz/ours/models/proof/card_ticket/hands/ticket/g00_t1.10.jpg",
+   "t": 1.1,
+   "prop": "rail ticket",
+   "moment": "take",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/card_ticket/hands/ticket/g01_t2.10.jpg",
+   "t": 2.1,
+   "prop": "rail ticket",
+   "moment": "carry",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/card_ticket/hands/ticket/g02_t3.00.jpg",
+   "t": 3.0,
+   "prop": "rail ticket",
+   "moment": "hands change",
+   "hands": "fireman L"
+  },
+  {
+   "file": "sz/ours/models/proof/card_ticket/hands/ticket/g03_t3.70.jpg",
+   "t": 3.7,
+   "prop": "rail ticket",
+   "moment": "carry",
+   "hands": "fireman L"
+  },
+  {
+   "file": "sz/ours/models/proof/card_ticket/hands/ticket/g04_t4.40.jpg",
+   "t": 4.4,
+   "prop": "rail ticket",
+   "moment": "let go",
+   "hands": "fireman L"
+  }
+ ]
+}

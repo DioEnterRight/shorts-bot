@@ -1,0 +1,1650 @@
+{
+ "about": "Worked script examples for free-model work (pipeline/director.py step_brief shows ONE per call, another one each time: look.py example_for). Each passes sz_rules stage_story and director.template_check (tests/test_look.py).",
+ "examples": [
+  {
+   "id": "mona-lisa",
+   "niche": "heist",
+   "sources": "Louvre; Smithsonian Magazine on the 1911 theft",
+   "why": "the iron pegs (l4) come back as the thing the crowd queues for (l11): the theft made the painting",
+   "script": {
+    "lang": "en",
+    "niche": "heist",
+    "mood": [
+     "tense",
+     "sly"
+    ],
+    "lines": [
+     {
+      "id": "l1",
+      "text": "A museum handyman walked out of the Louvre with the Mona Lisa under his smock.",
+      "shows": [
+       "handyman",
+       "mona_lisa",
+       "smock"
+      ]
+     },
+     {
+      "id": "l2",
+      "text": "He had built the glass cases that guarded the paintings, so he knew every door.",
+      "shows": [
+       "handyman",
+       "glass_case"
+      ]
+     },
+     {
+      "id": "l3",
+      "text": "On Sunday night he hid in a storeroom, and waited for Monday, when the museum was shut.",
+      "shows": [
+       "handyman",
+       "storeroom_door"
+      ]
+     },
+     {
+      "id": "l4",
+      "text": "At dawn he lifted the painting off its four iron pegs.",
+      "shows": [
+       "mona_lisa",
+       "iron_pegs"
+      ]
+     },
+     {
+      "id": "l5",
+      "text": "He stripped off the heavy frame and left it lying on the back stairs.",
+      "shows": [
+       "frame",
+       "stairs"
+      ]
+     },
+     {
+      "id": "l6",
+      "text": "A plumber even opened a locked door for him.",
+      "shows": [
+       "plumber",
+       "door"
+      ]
+     },
+     {
+      "id": "l7",
+      "text": "For a whole day, nobody noticed the empty wall.",
+      "shows": [
+       "iron_pegs",
+       "guard"
+      ]
+     },
+     {
+      "id": "l8",
+      "text": "Police searched for two years, while she lay in a trunk in his rented room, under a false bottom.",
+      "shows": [
+       "trunk",
+       "mona_lisa"
+      ]
+     },
+     {
+      "id": "l9",
+      "text": "Then he offered her to an art dealer in Florence, and the dealer called the police to his hotel.",
+      "shows": [
+       "handyman",
+       "dealer",
+       "police"
+      ]
+     },
+     {
+      "id": "l10",
+      "text": "But the theft had done something strange, because every newspaper on Earth had printed her face.",
+      "shows": [
+       "newspaper"
+      ]
+     },
+     {
+      "id": "l11",
+      "text": "Huge crowds had queued at the Louvre just to stare at four empty iron pegs.",
+      "shows": [
+       "crowd",
+       "iron_pegs"
+      ]
+     },
+     {
+      "id": "l12",
+      "text": "Before it was stolen, it was just one painting among thousands. After, it was the most famous one in the world.",
+      "shows": [
+       "mona_lisa",
+       "crowd"
+      ]
+     }
+    ],
+    "plant": {
+     "line": "l4",
+     "object": "iron_pegs"
+    },
+    "twist": "l9",
+    "payoff": {
+     "line": "l11",
+     "object": "iron_pegs"
+    },
+    "models": [
+     {
+      "what": "Louvre gallery, 1911",
+      "kind": "museum",
+      "traction": "none",
+      "year": 1911,
+      "region": "France",
+      "module": "build"
+     },
+     {
+      "what": "a steamer trunk with a false bottom",
+      "kind": "trunk",
+      "traction": "none",
+      "year": 1911,
+      "region": "France",
+      "module": "build"
+     }
+    ]
+   }
+  },
+  {
+   "id": "antwerp-sandwich",
+   "niche": "heist",
+   "sources": "Wired 2009, 'The Untold Story of the World's Biggest Diamond Heist'",
+   "why": "a half-eaten sandwich (l5) beats ten locks: the smallest object carries the fall (l11)",
+   "script": {
+    "lang": "en",
+    "niche": "heist",
+    "mood": [
+     "tense",
+     "funny"
+    ],
+    "lines": [
+     {
+      "id": "l1",
+      "text": "Four thieves emptied a diamond vault that had ten layers of locks and sensors.",
+      "shows": [
+       "thieves",
+       "vault_door"
+      ]
+     },
+     {
+      "id": "l2",
+      "text": "Their leader had rented an office upstairs for two years, posing as a friendly diamond trader.",
+      "shows": [
+       "leader",
+       "office_desk"
+      ]
+     },
+     {
+      "id": "l3",
+      "text": "He drank his coffee with the guards, and he filmed the vault with a camera in a pen.",
+      "shows": [
+       "leader",
+       "guard",
+       "pen"
+      ]
+     },
+     {
+      "id": "l4",
+      "text": "On the night, a can of hairspray blinded the heat sensor on the wall.",
+      "shows": [
+       "hairspray",
+       "sensor"
+      ]
+     },
+     {
+      "id": "l5",
+      "text": "They worked in the dark for hours, and one of them packed a salami sandwich for the job.",
+      "shows": [
+       "thief",
+       "sandwich"
+      ]
+     },
+     {
+      "id": "l6",
+      "text": "They broke open more than a hundred steel boxes, and poured the stones into bags.",
+      "shows": [
+       "thieves",
+       "steel_boxes",
+       "bags"
+      ]
+     },
+     {
+      "id": "l7",
+      "text": "By sunrise they were on the motorway with a hundred million dollars in diamonds.",
+      "shows": [
+       "car",
+       "bags"
+      ]
+     },
+     {
+      "id": "l8",
+      "text": "One man panicked, and threw their rubbish into a patch of woods beside the road.",
+      "shows": [
+       "thief",
+       "rubbish_bag",
+       "trees"
+      ]
+     },
+     {
+      "id": "l9",
+      "text": "But the land belonged to a grumpy old man who hated litter, and he called the police.",
+      "shows": [
+       "old_man",
+       "rubbish_bag"
+      ]
+     },
+     {
+      "id": "l10",
+      "text": "Inside the bag they found torn vault envelopes, and the receipt of a grocery shop.",
+      "shows": [
+       "envelopes",
+       "receipt"
+      ]
+     },
+     {
+      "id": "l11",
+      "text": "And beside them lay the half eaten salami sandwich, with the thief's own teeth marks in it.",
+      "shows": [
+       "sandwich"
+      ]
+     },
+     {
+      "id": "l12",
+      "text": "The perfect robbery fell to one lunch. Most of the diamonds were never found.",
+      "shows": [
+       "sandwich",
+       "diamonds"
+      ]
+     }
+    ],
+    "plant": {
+     "line": "l5",
+     "object": "sandwich"
+    },
+    "twist": "l9",
+    "payoff": {
+     "line": "l11",
+     "object": "sandwich"
+    },
+    "models": [
+     {
+      "what": "diamond vault with a round steel door, Antwerp",
+      "kind": "vault",
+      "traction": "none",
+      "year": 2003,
+      "region": "Belgium",
+      "module": "build"
+     }
+    ]
+   }
+  },
+  {
+   "id": "eiffel-tower",
+   "niche": "scam",
+   "sources": "Smithsonian Magazine 2016, 'The Man Who Sold the Eiffel Tower. Twice.'",
+   "why": "the fake letter paper (l4) is the whole con, and it is what he uses again in the last line",
+   "script": {
+    "lang": "en",
+    "niche": "scam",
+    "mood": [
+     "sly",
+     "funny"
+    ],
+    "lines": [
+     {
+      "id": "l1",
+      "text": "A con man sold the Eiffel Tower for scrap metal, and then he did it again.",
+      "shows": [
+       "con_man",
+       "eiffel_tower"
+      ]
+     },
+     {
+      "id": "l2",
+      "text": "The tower was rusting, and the newspapers said that Paris could not pay for the paint.",
+      "shows": [
+       "eiffel_tower",
+       "newspaper"
+      ]
+     },
+     {
+      "id": "l3",
+      "text": "So he read that story in his hotel, and he smiled.",
+      "shows": [
+       "con_man",
+       "newspaper"
+      ]
+     },
+     {
+      "id": "l4",
+      "text": "He had a forger print a stack of letter paper with the stamp of a ministry.",
+      "shows": [
+       "forger",
+       "letter"
+      ]
+     },
+     {
+      "id": "l5",
+      "text": "Then he invited five scrap dealers to a grand hotel, and swore them all to secrecy.",
+      "shows": [
+       "con_man",
+       "dealers",
+       "letter"
+      ]
+     },
+     {
+      "id": "l6",
+      "text": "He drove them to the tower in a hired limousine, and waved them past the queue.",
+      "shows": [
+       "dealers",
+       "limousine",
+       "eiffel_tower"
+      ]
+     },
+     {
+      "id": "l7",
+      "text": "He watched their faces, and he picked the one who looked most unsure of himself.",
+      "shows": [
+       "con_man",
+       "dealer"
+      ]
+     },
+     {
+      "id": "l8",
+      "text": "That man paid for seven thousand tons of iron, and he even added a bribe.",
+      "shows": [
+       "dealer",
+       "suitcase"
+      ]
+     },
+     {
+      "id": "l9",
+      "text": "An hour later, the con man was on a train with the suitcase on his knees.",
+      "shows": [
+       "con_man",
+       "train",
+       "suitcase"
+      ]
+     },
+     {
+      "id": "l10",
+      "text": "He waited for the police, but the dealer was too ashamed to tell anyone.",
+      "shows": [
+       "dealer",
+       "door"
+      ]
+     },
+     {
+      "id": "l11",
+      "text": "So he came back to Paris, took out the same letter paper, and invited five more dealers.",
+      "shows": [
+       "con_man",
+       "letter",
+       "dealers"
+      ]
+     },
+     {
+      "id": "l12",
+      "text": "The best lock on a secret is the shame of the man who was fooled.",
+      "shows": [
+       "letter",
+       "dealer"
+      ]
+     }
+    ],
+    "plant": {
+     "line": "l4",
+     "object": "letter"
+    },
+    "twist": "l10",
+    "payoff": {
+     "line": "l11",
+     "object": "letter"
+    },
+    "models": [
+     {
+      "what": "Eiffel Tower, Paris",
+      "kind": "tower",
+      "traction": "none",
+      "year": 1925,
+      "region": "France",
+      "module": "build"
+     },
+     {
+      "what": "hotel salon with a round table",
+      "kind": "room",
+      "traction": "none",
+      "year": 1925,
+      "region": "France",
+      "module": "build"
+     }
+    ]
+   }
+  },
+  {
+   "id": "salted-diamonds",
+   "niche": "scam",
+   "sources": "Smithsonian Magazine 2004, 'The Great Diamond Hoax of 1872'",
+   "why": "the one stone already cut (l4 shows the bag, l10 the cut stone) turns the whole field into a fraud",
+   "script": {
+    "lang": "en",
+    "niche": "scam",
+    "mood": [
+     "sly",
+     "curious"
+    ],
+    "lines": [
+     {
+      "id": "l1",
+      "text": "Two dusty cousins sold a field full of diamonds that they had planted themselves.",
+      "shows": [
+       "cousins",
+       "field",
+       "diamond"
+      ]
+     },
+     {
+      "id": "l2",
+      "text": "They walked into a bank in San Francisco, looking tired, scared and very poor.",
+      "shows": [
+       "cousins",
+       "bank_counter"
+      ]
+     },
+     {
+      "id": "l3",
+      "text": "They asked the clerk to lock up a leather bag, and they would not say what was in it.",
+      "shows": [
+       "clerk",
+       "leather_bag"
+      ]
+     },
+     {
+      "id": "l4",
+      "text": "The clerk peeked inside, and a rough diamond rolled out into his palm.",
+      "shows": [
+       "clerk",
+       "diamond"
+      ]
+     },
+     {
+      "id": "l5",
+      "text": "By evening the richest men in the city had heard, and they all wanted in.",
+      "shows": [
+       "bankers",
+       "leather_bag"
+      ]
+     },
+     {
+      "id": "l6",
+      "text": "The cousins led them blindfolded for days, up to a lonely hill in the west.",
+      "shows": [
+       "cousins",
+       "bankers",
+       "horses"
+      ]
+     },
+     {
+      "id": "l7",
+      "text": "There, the bankers dug with their knives, and found rubies and diamonds between the rocks.",
+      "shows": [
+       "bankers",
+       "ruby",
+       "diamond"
+      ]
+     },
+     {
+      "id": "l8",
+      "text": "A famous jeweller checked the stones, and he called them worth a fortune.",
+      "shows": [
+       "jeweller",
+       "diamond"
+      ]
+     },
+     {
+      "id": "l9",
+      "text": "The cousins took more than half a million dollars, and went home to Kentucky.",
+      "shows": [
+       "cousins",
+       "money_bag"
+      ]
+     },
+     {
+      "id": "l10",
+      "text": "Then a young geologist climbed the hill, and wondered why the gems lay only where the ground was scratched.",
+      "shows": [
+       "geologist",
+       "field"
+      ]
+     },
+     {
+      "id": "l11",
+      "text": "He turned over one last diamond, and it had already been cut by a jeweller.",
+      "shows": [
+       "geologist",
+       "diamond"
+      ]
+     },
+     {
+      "id": "l12",
+      "text": "The field was worthless. The stones were cheap scraps, bought by the bag in London.",
+      "shows": [
+       "field",
+       "leather_bag"
+      ]
+     }
+    ],
+    "plant": {
+     "line": "l4",
+     "object": "diamond"
+    },
+    "twist": "l10",
+    "payoff": {
+     "line": "l11",
+     "object": "diamond"
+    },
+    "models": [
+     {
+      "what": "assay office counter with a scale",
+      "kind": "office",
+      "traction": "none",
+      "year": 1872,
+      "region": "US",
+      "module": "build"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pudding-miles",
+   "niche": "loophole",
+   "sources": "Wall Street Journal, 24 January 2000",
+   "why": "the pudding cup (l4) is the cheap key and, in the last lines, the mountain the church eats",
+   "script": {
+    "lang": "en",
+    "niche": "loophole",
+    "mood": [
+     "curious",
+     "funny"
+    ],
+    "lines": [
+     {
+      "id": "l1",
+      "text": "An engineer bought twelve thousand cups of pudding, and flew around the world for free.",
+      "shows": [
+       "engineer",
+       "pudding_cup",
+       "plane"
+      ]
+     },
+     {
+      "id": "l2",
+      "text": "He was in a supermarket, reading the small print on a frozen dinner.",
+      "shows": [
+       "engineer",
+       "frozen_dinner"
+      ]
+     },
+     {
+      "id": "l3",
+      "text": "For every ten labels that you mailed in, the company gave you a thousand airline miles.",
+      "shows": [
+       "label",
+       "poster"
+      ]
+     },
+     {
+      "id": "l4",
+      "text": "Then he found the cheapest thing in the whole offer, a single cup of chocolate pudding.",
+      "shows": [
+       "engineer",
+       "pudding_cup"
+      ]
+     },
+     {
+      "id": "l5",
+      "text": "It cost twenty five cents, and the miles on its label were worth far more.",
+      "shows": [
+       "pudding_cup",
+       "label"
+      ]
+     },
+     {
+      "id": "l6",
+      "text": "So he drove from shop to shop, and cleared out every shelf.",
+      "shows": [
+       "engineer",
+       "van",
+       "shop_shelf"
+      ]
+     },
+     {
+      "id": "l7",
+      "text": "He told the staff that he was getting ready for the end of the world.",
+      "shows": [
+       "engineer",
+       "shop_clerk"
+      ]
+     },
+     {
+      "id": "l8",
+      "text": "His garage filled up, his living room filled up, and the deadline was getting close.",
+      "shows": [
+       "garage",
+       "pudding_cup"
+      ]
+     },
+     {
+      "id": "l9",
+      "text": "He could never peel twelve thousand labels in time, not even with his whole family.",
+      "shows": [
+       "family",
+       "label"
+      ]
+     },
+     {
+      "id": "l10",
+      "text": "So he gave all the pudding to a charity kitchen, and the volunteers peeled the labels for him.",
+      "shows": [
+       "volunteers",
+       "pudding_cup",
+       "label"
+      ]
+     },
+     {
+      "id": "l11",
+      "text": "They got a mountain of pudding cups, and he got more than a million miles.",
+      "shows": [
+       "pudding_cup",
+       "plane_tickets"
+      ]
+     },
+     {
+      "id": "l12",
+      "text": "He paid three thousand dollars. And the pudding was a gift, so he even got a tax break.",
+      "shows": [
+       "engineer",
+       "receipt"
+      ]
+     }
+    ],
+    "plant": {
+     "line": "l4",
+     "object": "pudding_cup"
+    },
+    "twist": "l10",
+    "payoff": {
+     "line": "l11",
+     "object": "pudding_cup"
+    },
+    "models": [
+     {
+      "what": "supermarket shelf, 1999",
+      "kind": "shop",
+      "traction": "none",
+      "year": 1999,
+      "region": "US",
+      "module": "build"
+     }
+    ]
+   }
+  },
+  {
+   "id": "losing-tickets",
+   "niche": "loophole",
+   "sources": "HuffPost Highline 2018, 'Jerry and Marge Go Large'",
+   "why": "the losing tickets (l4) look like waste and end as the proof that keeps them out of trouble (l11)",
+   "script": {
+    "lang": "en",
+    "niche": "loophole",
+    "mood": [
+     "curious",
+     "hopeful"
+    ],
+    "lines": [
+     {
+      "id": "l1",
+      "text": "A retired shopkeeper read the rules of a lottery, and saw that it was broken.",
+      "shows": [
+       "shopkeeper",
+       "leaflet"
+      ]
+     },
+     {
+      "id": "l2",
+      "text": "On most days the game was hopeless, just like every other lottery.",
+      "shows": [
+       "lottery_machine"
+      ]
+     },
+     {
+      "id": "l3",
+      "text": "But when the big prize was not won, the money rolled down to the small winners.",
+      "shows": [
+       "leaflet",
+       "coins"
+      ]
+     },
+     {
+      "id": "l4",
+      "text": "He bought two thousand dollars of tickets as a test, and sorted the losing tickets on his kitchen table.",
+      "shows": [
+       "shopkeeper",
+       "losing_tickets"
+      ]
+     },
+     {
+      "id": "l5",
+      "text": "He had made a small profit, so he did it again with far more.",
+      "shows": [
+       "shopkeeper",
+       "coins"
+      ]
+     },
+     {
+      "id": "l6",
+      "text": "He and his wife stood at two machines, printing tickets for ten hours a day.",
+      "shows": [
+       "shopkeeper",
+       "wife",
+       "lottery_machine"
+      ]
+     },
+     {
+      "id": "l7",
+      "text": "Then they told their neighbours, and half of the little town put money in.",
+      "shows": [
+       "neighbours",
+       "coins"
+      ]
+     },
+     {
+      "id": "l8",
+      "text": "For nine years they won and won, and paid for schools and for new roofs.",
+      "shows": [
+       "neighbours",
+       "roof"
+      ]
+     },
+     {
+      "id": "l9",
+      "text": "They never cheated, and they never hid, but a reporter smelled a fraud.",
+      "shows": [
+       "reporter",
+       "shopkeeper"
+      ]
+     },
+     {
+      "id": "l10",
+      "text": "The investigators came, and they asked him to prove every single dollar.",
+      "shows": [
+       "investigators",
+       "shopkeeper"
+      ]
+     },
+     {
+      "id": "l11",
+      "text": "So he opened his barn, and there stood nine years of losing tickets, in box after box.",
+      "shows": [
+       "barn",
+       "losing_tickets"
+      ]
+     },
+     {
+      "id": "l12",
+      "text": "It was all legal. They had won twenty six million dollars with school maths.",
+      "shows": [
+       "shopkeeper",
+       "wife"
+      ]
+     }
+    ],
+    "plant": {
+     "line": "l4",
+     "object": "losing_tickets"
+    },
+    "twist": "l10",
+    "payoff": {
+     "line": "l11",
+     "object": "losing_tickets"
+    },
+    "models": [
+     {
+      "what": "small-town corner shop",
+      "kind": "shop",
+      "traction": "none",
+      "year": 2003,
+      "region": "US",
+      "module": "build"
+     },
+     {
+      "what": "farm barn",
+      "kind": "barn",
+      "traction": "none",
+      "year": 2011,
+      "region": "US",
+      "module": "build"
+     }
+    ]
+   }
+  },
+  {
+   "id": "red-guide",
+   "niche": "business",
+   "sources": "Michelin Guide, 'History of the MICHELIN Guide'",
+   "why": "the free red book (l4) props up a workbench (l10), and that shame makes it the book chefs fear",
+   "script": {
+    "lang": "en",
+    "niche": "business",
+    "mood": [
+     "busy",
+     "funny"
+    ],
+    "lines": [
+     {
+      "id": "l1",
+      "text": "A tyre company became the most feared judge of restaurants on Earth.",
+      "shows": [
+       "tyre",
+       "chef"
+      ]
+     },
+     {
+      "id": "l2",
+      "text": "Two brothers made tyres in France, when the whole country had fewer than three thousand cars.",
+      "shows": [
+       "brothers",
+       "tyre",
+       "car"
+      ]
+     },
+     {
+      "id": "l3",
+      "text": "Nobody drove far, so nobody wore out a tyre, and nobody came back for another.",
+      "shows": [
+       "car",
+       "garage"
+      ]
+     },
+     {
+      "id": "l4",
+      "text": "So the brothers printed a little red book, and they gave it away for free.",
+      "shows": [
+       "brothers",
+       "red_book"
+      ]
+     },
+     {
+      "id": "l5",
+      "text": "It showed drivers where to find petrol, how to change a wheel, and where to sleep.",
+      "shows": [
+       "driver",
+       "red_book",
+       "wheel"
+      ]
+     },
+     {
+      "id": "l6",
+      "text": "And it named good places to eat, always a long drive away.",
+      "shows": [
+       "restaurant",
+       "road"
+      ]
+     },
+     {
+      "id": "l7",
+      "text": "People drove out for lunch, the roads filled up, and the tyres wore down.",
+      "shows": [
+       "cars",
+       "road",
+       "tyre"
+      ]
+     },
+     {
+      "id": "l8",
+      "text": "The trick worked so well that they printed it for twenty years.",
+      "shows": [
+       "red_book",
+       "printing_press"
+      ]
+     },
+     {
+      "id": "l9",
+      "text": "Then one of the brothers walked into a tyre shop, and he stopped at the door.",
+      "shows": [
+       "brother",
+       "workshop"
+      ]
+     },
+     {
+      "id": "l10",
+      "text": "His precious red books were holding up a wobbly workbench.",
+      "shows": [
+       "red_book",
+       "workbench"
+      ]
+     },
+     {
+      "id": "l11",
+      "text": "People only respect what they pay for, he said, and he put a price on the red book.",
+      "shows": [
+       "brother",
+       "red_book"
+      ]
+     },
+     {
+      "id": "l12",
+      "text": "Soon it had secret tasters and stars, and today one lost star can close a restaurant.",
+      "shows": [
+       "taster",
+       "stars",
+       "chef"
+      ]
+     }
+    ],
+    "plant": {
+     "line": "l4",
+     "object": "red_book"
+    },
+    "twist": "l10",
+    "payoff": {
+     "line": "l11",
+     "object": "red_book"
+    },
+    "models": [
+     {
+      "what": "French motor car, about 1900",
+      "kind": "car",
+      "traction": "none",
+      "year": 1900,
+      "region": "France",
+      "module": "build"
+     },
+     {
+      "what": "tyre workshop",
+      "kind": "workshop",
+      "traction": "none",
+      "year": 1920,
+      "region": "France",
+      "module": "build"
+     }
+    ]
+   }
+  },
+  {
+   "id": "one-olive",
+   "niche": "business",
+   "sources": "Robert Crandall on American Airlines' 1987 olive saving (New York Times)",
+   "why": "one olive (l4) is nothing on a plate and a fortune on a fleet (l11)",
+   "script": {
+    "lang": "en",
+    "niche": "business",
+    "mood": [
+     "busy",
+     "curious"
+    ],
+    "lines": [
+     {
+      "id": "l1",
+      "text": "An airline boss saved a fortune by stealing one olive from every passenger.",
+      "shows": [
+       "boss",
+       "olive",
+       "passenger"
+      ]
+     },
+     {
+      "id": "l2",
+      "text": "He ran one of the biggest airlines in the world, and fuel was eating all his profit.",
+      "shows": [
+       "boss",
+       "plane"
+      ]
+     },
+     {
+      "id": "l3",
+      "text": "So on one flight he did not read his papers. He watched the people eat.",
+      "shows": [
+       "boss",
+       "passengers"
+      ]
+     },
+     {
+      "id": "l4",
+      "text": "On every salad there were leaves, some tomato, and exactly one black olive.",
+      "shows": [
+       "salad",
+       "olive"
+      ]
+     },
+     {
+      "id": "l5",
+      "text": "And he saw that most of the trays came back with the olive still on them.",
+      "shows": [
+       "tray",
+       "olive"
+      ]
+     },
+     {
+      "id": "l6",
+      "text": "He walked into the kitchen, and he asked the cooks what a salad costs.",
+      "shows": [
+       "boss",
+       "cook",
+       "salad"
+      ]
+     },
+     {
+      "id": "l7",
+      "text": "The price went up with the number of things on the plate, and the olive was number five.",
+      "shows": [
+       "cook",
+       "olive",
+       "price_list"
+      ]
+     },
+     {
+      "id": "l8",
+      "text": "So he picked up one olive, and he told them to leave it out.",
+      "shows": [
+       "boss",
+       "olive"
+      ]
+     },
+     {
+      "id": "l9",
+      "text": "No passenger wrote a letter, and nobody even noticed that it was gone.",
+      "shows": [
+       "passengers",
+       "salad"
+      ]
+     },
+     {
+      "id": "l10",
+      "text": "But the airline served millions of salads, and that one olive came to forty thousand dollars a year.",
+      "shows": [
+       "salads",
+       "money_stack"
+      ]
+     },
+     {
+      "id": "l11",
+      "text": "Then every other airline started to count its own olives, its lemons and its magazines.",
+      "shows": [
+       "bosses",
+       "olive",
+       "magazine"
+      ]
+     },
+     {
+      "id": "l12",
+      "text": "Next time your seat has no pocket and no pillow, remember the olive.",
+      "shows": [
+       "passenger",
+       "olive"
+      ]
+     }
+    ],
+    "plant": {
+     "line": "l4",
+     "object": "olive"
+    },
+    "twist": "l10",
+    "payoff": {
+     "line": "l11",
+     "object": "olive"
+    },
+    "models": [
+     {
+      "what": "airliner cabin galley",
+      "kind": "plane cabin",
+      "traction": "none",
+      "year": 1987,
+      "region": "US",
+      "module": "build"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sticky-note",
+   "niche": "invention",
+   "sources": "3M, 'The History of Post-it Notes'",
+   "why": "the yellow scrap (l4) is only the paper lying next door, and it becomes the product (l11)",
+   "script": {
+    "lang": "en",
+    "niche": "invention",
+    "mood": [
+     "curious",
+     "playful"
+    ],
+    "lines": [
+     {
+      "id": "l1",
+      "text": "A chemist tried to make the strongest glue in the world, and made the weakest.",
+      "shows": [
+       "chemist",
+       "glue_jar"
+      ]
+     },
+     {
+      "id": "l2",
+      "text": "It held a sheet of paper, but a child could peel it off again.",
+      "shows": [
+       "glue_jar",
+       "paper"
+      ]
+     },
+     {
+      "id": "l3",
+      "text": "For years he showed it to everyone at work, and nobody could think of a use for it.",
+      "shows": [
+       "chemist",
+       "colleagues",
+       "glue_jar"
+      ]
+     },
+     {
+      "id": "l4",
+      "text": "The lab next door was full of yellow paper scraps, and they lay in a drawer.",
+      "shows": [
+       "yellow_paper",
+       "drawer"
+      ]
+     },
+     {
+      "id": "l5",
+      "text": "One of his colleagues sang in a church choir, and he marked the songs with slips of paper.",
+      "shows": [
+       "singer",
+       "song_book"
+      ]
+     },
+     {
+      "id": "l6",
+      "text": "Every Sunday he stood up to sing, and all the slips fell out on the floor.",
+      "shows": [
+       "singer",
+       "paper_slips"
+      ]
+     },
+     {
+      "id": "l7",
+      "text": "Then, in the middle of a sermon, he remembered the useless glue.",
+      "shows": [
+       "singer",
+       "glue_jar"
+      ]
+     },
+     {
+      "id": "l8",
+      "text": "He brushed it on one edge of a slip, and it stayed, and it came off clean.",
+      "shows": [
+       "singer",
+       "song_book",
+       "glue_jar"
+      ]
+     },
+     {
+      "id": "l9",
+      "text": "His bosses did not believe in it, and the first shops could not sell it.",
+      "shows": [
+       "bosses",
+       "shop_shelf"
+      ]
+     },
+     {
+      "id": "l10",
+      "text": "So he gave the pads to the secretaries, and within days they were begging for more.",
+      "shows": [
+       "secretaries",
+       "yellow_paper"
+      ]
+     },
+     {
+      "id": "l11",
+      "text": "The failed glue on the scrap yellow paper was now on every desk in the world.",
+      "shows": [
+       "yellow_paper",
+       "desk"
+      ]
+     },
+     {
+      "id": "l12",
+      "text": "They are yellow for one reason only. It was the paper that lay next door.",
+      "shows": [
+       "yellow_paper",
+       "drawer"
+      ]
+     }
+    ],
+    "plant": {
+     "line": "l4",
+     "object": "yellow_paper"
+    },
+    "twist": "l9",
+    "payoff": {
+     "line": "l11",
+     "object": "yellow_paper"
+    },
+    "models": [
+     {
+      "what": "laboratory bench, 1970s",
+      "kind": "laboratory",
+      "traction": "none",
+      "year": 1974,
+      "region": "US",
+      "module": "build"
+     }
+    ]
+   }
+  },
+  {
+   "id": "burr-hook",
+   "niche": "invention",
+   "sources": "Swiss National Museum; US patent 2,717,437 (de Mestral)",
+   "why": "the burr (l4) that annoyed him is under the microscope, in the weaving mill and, at the end, on the Moon",
+   "script": {
+    "lang": "en",
+    "niche": "invention",
+    "mood": [
+     "curious",
+     "hopeful"
+    ],
+    "lines": [
+     {
+      "id": "l1",
+      "text": "An annoying walk with a dog gave us the thing that closes space suits.",
+      "shows": [
+       "engineer",
+       "dog"
+      ]
+     },
+     {
+      "id": "l2",
+      "text": "A Swiss engineer came home from a hunt in the hills with his dog.",
+      "shows": [
+       "engineer",
+       "dog",
+       "hills"
+      ]
+     },
+     {
+      "id": "l3",
+      "text": "The dog was covered from its nose to its tail, and so were his trousers.",
+      "shows": [
+       "dog",
+       "trousers"
+      ]
+     },
+     {
+      "id": "l4",
+      "text": "He pulled off a single burr, and instead of swearing, he looked at it.",
+      "shows": [
+       "engineer",
+       "burr"
+      ]
+     },
+     {
+      "id": "l5",
+      "text": "Under his microscope, he saw that it was covered in hundreds of tiny hooks.",
+      "shows": [
+       "microscope",
+       "burr"
+      ]
+     },
+     {
+      "id": "l6",
+      "text": "And the hooks had grabbed the little loops in the cloth of his trousers.",
+      "shows": [
+       "burr",
+       "cloth_loops"
+      ]
+     },
+     {
+      "id": "l7",
+      "text": "He wanted to build it, one side with hooks, and one side with loops.",
+      "shows": [
+       "engineer",
+       "drawing"
+      ]
+     },
+     {
+      "id": "l8",
+      "text": "The weavers laughed at him, but one of them in Lyon gave him a small loom.",
+      "shows": [
+       "weavers",
+       "loom"
+      ]
+     },
+     {
+      "id": "l9",
+      "text": "He failed for years, until he cut the loops of nylon at just the right angle.",
+      "shows": [
+       "engineer",
+       "nylon_strip",
+       "scissors"
+      ]
+     },
+     {
+      "id": "l10",
+      "text": "Fashion designers found it ugly, but then a customer called who did not care about beauty.",
+      "shows": [
+       "designers",
+       "telephone"
+      ]
+     },
+     {
+      "id": "l11",
+      "text": "Astronauts used the copy of that burr to hold their tools and their food on the Moon.",
+      "shows": [
+       "astronaut",
+       "burr",
+       "moon"
+      ]
+     },
+     {
+      "id": "l12",
+      "text": "Nature had held the patent all along, and the dog had just delivered it.",
+      "shows": [
+       "dog",
+       "burr"
+      ]
+     }
+    ],
+    "plant": {
+     "line": "l4",
+     "object": "burr"
+    },
+    "twist": "l10",
+    "payoff": {
+     "line": "l11",
+     "object": "burr"
+    },
+    "models": [
+     {
+      "what": "weaving loom, Lyon",
+      "kind": "loom",
+      "traction": "none",
+      "year": 1950,
+      "region": "France",
+      "module": "build"
+     },
+     {
+      "what": "Apollo space suit",
+      "kind": "space suit",
+      "traction": "none",
+      "year": 1969,
+      "region": "US",
+      "module": "build"
+     }
+    ]
+   }
+  },
+  {
+   "id": "potato-guards",
+   "niche": "trick",
+   "sources": "Smithsonian Magazine 2013, 'How the Potato Changed the World'",
+   "why": "the guard (l4) stands there to be robbed: his leaving at night is the trick (l9)",
+   "script": {
+    "lang": "en",
+    "niche": "trick",
+    "mood": [
+     "playful",
+     "sly"
+    ],
+    "lines": [
+     {
+      "id": "l1",
+      "text": "A chemist got all of France to eat potatoes by putting soldiers around them.",
+      "shows": [
+       "chemist",
+       "potato",
+       "guard"
+      ]
+     },
+     {
+      "id": "l2",
+      "text": "People were starving, but they said that the potato was food for pigs.",
+      "shows": [
+       "villagers",
+       "potato",
+       "pig"
+      ]
+     },
+     {
+      "id": "l3",
+      "text": "Some even swore that it gave you leprosy, and one town had banned it.",
+      "shows": [
+       "villagers",
+       "notice"
+      ]
+     },
+     {
+      "id": "l4",
+      "text": "The king gave him a poor, sandy field, and he asked for armed guards as well.",
+      "shows": [
+       "king",
+       "field",
+       "guard"
+      ]
+     },
+     {
+      "id": "l5",
+      "text": "All day long they marched up and down, and nobody was allowed to come near.",
+      "shows": [
+       "guard",
+       "field"
+      ]
+     },
+     {
+      "id": "l6",
+      "text": "The villagers stood at the fence, and wondered what could be so precious.",
+      "shows": [
+       "villagers",
+       "fence"
+      ]
+     },
+     {
+      "id": "l7",
+      "text": "The queen wore the purple potato flowers in her hair, and the court went mad for them.",
+      "shows": [
+       "queen",
+       "potato_flower"
+      ]
+     },
+     {
+      "id": "l8",
+      "text": "He served rich guests twenty dishes, and every one of them was potato.",
+      "shows": [
+       "chemist",
+       "guests",
+       "potato"
+      ]
+     },
+     {
+      "id": "l9",
+      "text": "But every evening, the guards packed up and went home, exactly as he had ordered.",
+      "shows": [
+       "guard",
+       "moon"
+      ]
+     },
+     {
+      "id": "l10",
+      "text": "So at night the villagers climbed the fence, and they stole as many as they could carry.",
+      "shows": [
+       "villagers",
+       "fence",
+       "potato"
+      ]
+     },
+     {
+      "id": "l11",
+      "text": "They planted them in their own gardens, and the guards had orders to see nothing.",
+      "shows": [
+       "villagers",
+       "garden",
+       "guard"
+      ]
+     },
+     {
+      "id": "l12",
+      "text": "You cannot force people to eat a potato. But you can let them steal one.",
+      "shows": [
+       "potato",
+       "chemist"
+      ]
+     }
+    ],
+    "plant": {
+     "line": "l4",
+     "object": "guard"
+    },
+    "twist": "l9",
+    "payoff": {
+     "line": "l11",
+     "object": "guard"
+    },
+    "models": [
+     {
+      "what": "French field outside Paris, 18th century",
+      "kind": "field",
+      "traction": "none",
+      "year": 1787,
+      "region": "France",
+      "module": "build"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rubber-tanks",
+   "niche": "trick",
+   "sources": "The National WWII Museum, 'Ghost Army'",
+   "why": "the rubber tank (l4) that four men lift is the joke and the shield (l11)",
+   "script": {
+    "lang": "en",
+    "niche": "trick",
+    "mood": [
+     "playful",
+     "tense"
+    ],
+    "lines": [
+     {
+      "id": "l1",
+      "text": "Four soldiers picked up a tank, and they carried it across the road.",
+      "shows": [
+       "soldiers",
+       "rubber_tank"
+      ]
+     },
+     {
+      "id": "l2",
+      "text": "Two Frenchmen on bicycles saw it, and they nearly fell off.",
+      "shows": [
+       "cyclists",
+       "rubber_tank"
+      ]
+     },
+     {
+      "id": "l3",
+      "text": "The men belonged to a secret unit of painters, actors and sound engineers.",
+      "shows": [
+       "soldiers",
+       "paint_brush"
+      ]
+     },
+     {
+      "id": "l4",
+      "text": "Each rubber tank came out of a bag, and a pump filled it in twenty minutes.",
+      "shows": [
+       "rubber_tank",
+       "pump"
+      ]
+     },
+     {
+      "id": "l5",
+      "text": "From a plane it looked like steel, with a shadow, and with tracks in the mud.",
+      "shows": [
+       "rubber_tank",
+       "mud_tracks",
+       "plane"
+      ]
+     },
+     {
+      "id": "l6",
+      "text": "At night, giant speakers played the noise of an army that did not exist.",
+      "shows": [
+       "speakers",
+       "truck"
+      ]
+     },
+     {
+      "id": "l7",
+      "text": "And in the bars, the actors dressed up as generals, and they talked much too loudly.",
+      "shows": [
+       "actors",
+       "bar_table"
+      ]
+     },
+     {
+      "id": "l8",
+      "text": "Their job was to draw the enemy's guns, with nothing to shoot back with.",
+      "shows": [
+       "soldiers",
+       "rubber_tank"
+      ]
+     },
+     {
+      "id": "l9",
+      "text": "Then, at the river Rhine, a thousand of them pretended to be thirty thousand men.",
+      "shows": [
+       "soldiers",
+       "river",
+       "rubber_tank"
+      ]
+     },
+     {
+      "id": "l10",
+      "text": "The enemy moved his army to face them, and the real crossing happened miles away.",
+      "shows": [
+       "enemy_soldiers",
+       "boats"
+      ]
+     },
+     {
+      "id": "l11",
+      "text": "Hundreds of rubber tanks had saved thousands of lives, and one of them had a leak.",
+      "shows": [
+       "rubber_tank"
+      ]
+     },
+     {
+      "id": "l12",
+      "text": "They were told to keep quiet about it, and they did, for fifty years.",
+      "shows": [
+       "soldiers",
+       "folder"
+      ]
+     }
+    ],
+    "plant": {
+     "line": "l4",
+     "object": "rubber_tank"
+    },
+    "twist": "l9",
+    "payoff": {
+     "line": "l11",
+     "object": "rubber_tank"
+    },
+    "models": [
+     {
+      "what": "inflatable M4 Sherman tank dummy",
+      "kind": "dummy tank",
+      "traction": "none",
+      "year": 1944,
+      "region": "US",
+      "module": "build"
+     }
+    ]
+   }
+  }
+ ]
+}

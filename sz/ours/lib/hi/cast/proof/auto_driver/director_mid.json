@@ -1,0 +1,91 @@
+{
+ "id": "auto_driver",
+ "stage": "mid",
+ "round": 6,
+ "sha": "ed2daeeab4eaf811",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "ab18e6fdb51a4836",
+  "sight": "2495",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the room's light the face, brown skin, moustache, swept-back black hair and sunglasses on top all read clearly against the cream wall and yellow curtains. The khaki shirt, blue neckerchief, belt keyring and dark jeans stay distinct from the teal and white floor. The black shoes are the darkest part and still show against the tiles. The red tee shows only in the last (front) frame, which the brief allows while he walks side-on. The badge and shirt pockets are visible. Nothing is lost against the background.",
+   "2": "Yes. In the strip the right hand reaches down to the lamp's top handle and takes it, with no pop. He carries it low at his side, with the lamp swinging a little and his legs and feet stepping around it. In the carry frames the lamp stays level and nothing passes through his body, apart from the near leg overlapping the lamp for a frame or two, which reads as ordinary depth. He sets it on the far box and lets go. In the last frames the lamp sits flat on the box top and both hands hang free at his sides. No slide and no pop.",
+   "3": "Yes. The hair stays attached and keeps its shape on every angle and every step. The sunglasses stay pushed up on the hair. The open shirt front, hem and neckerchief stay on the body and don't detach. He wears no hat or loose cloth that could drift."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.1-3.9 s",
+    "what": "The lamp hangs by its wire handle, held low at about knee height, with the fist resting on top of the handle arc. It reads as a normal one-handed lantern carry, and there is no clipping, gap or jump across the six crops.",
+    "fix": "none needed"
+   },
+   {
+    "severity": "note",
+    "time": "1.6-3.8 s",
+    "what": "The leg and foot overlap the lamp body briefly while he walks. That is depth overlap, not clipping.",
+    "fix": "none needed"
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": [
+  {
+   "round": 1,
+   "sha": "97878bb611c2f29e",
+   "verdict": "fix",
+   "fixes": [
+    "grip g04: a grip no real person would use",
+    "Red tee missing under the open khaki shirt",
+    "Odd open-hand release",
+    "At let-go the right hand opens into a V-fingers, peace-sign shape and floats just above the lamp handle. No person releases a handle that way.",
+    "The red tee that the facts name under the open khaki shirt is missing. The torso is fully khaki with no open front and no red."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "97878bb611c2f29e",
+   "verdict": "fix",
+   "fixes": [
+    "The fist stays at the handle apex after the lamp rests on the box. This is the let-go moment, so it reads as a person about to release."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "97878bb611c2f29e",
+   "verdict": "fix",
+   "fixes": [
+    "At the let-go the fist stays above the handle apex and the lamp stands on the box. This is acceptable. The hand sits slightly above the handle and not around it, which is stylised, but it is consisten",
+    "The fist stays at the handle apex after the lamp rests on the box. This is the let-go moment, so it reads as a person about to release."
+   ]
+  },
+  {
+   "round": 4,
+   "sha": "97878bb611c2f29e",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 5,
+   "sha": "ef89ae9608d3c834",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

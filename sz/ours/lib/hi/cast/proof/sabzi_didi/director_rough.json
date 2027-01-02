@@ -1,0 +1,58 @@
+{
+ "id": "sabzi_didi",
+ "stage": "rough",
+ "round": 1,
+ "sha": "2bf4d3edaf2063ae",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "08dcf9f5896c9a40",
+  "sight": "5926",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Same cast. The head is a round circle with a heavy ink outline. The eyes are lidded with a small smile and cheek blush, as on the pack characters. The limbs are thin black sticks, the body is a flat-colour flared cone like the polka-dot girl's dress, and the hands are small fists with cuffs (green bangles instead of mitten cuffs). The shoes are dark boots. Small differences, none blocking: the legs read dark purple where the pack legs are black, and her skin is a bit lighter than the 'deep skin' in the facts.",
+   "2": "Readable as a vegetable seller from every side. Front: the red and cream ring on her head, bindi, gold earrings, an indigo blouse, a marigold saree with an indigo border and a pleat fan at the hip, the indigo petticoat showing at the hem, and green bangles. The red pouch is clear on the first front view. Side: the bun sits behind the head, the pallu runs down the back of the blouse, and the petticoat edge shows. Back: the spiral bun with a red cord, the earrings, and the saree back panel. The pouch is visible on only one front view and hidden on the 3/4 and side views. Add it to the side view as a note.",
+   "3": "Nothing floats or tears. The ring sits on the hair in every view, and the hair and bun stay inside the outline. The pallu and pleat fan keep their position across the front, 3/4, side and back views. The back-view bun sits around mid-head height, higher than the low bun in the side view. That is minor and not a jump.",
+   "4": "Respectful. She is an ordinary working woman with no caricature, no deity look, no brand, no lettering and no real emblem. The face is a plain friendly one and the expressions (surprise, worry, laugh, anger) are in the pack's register.",
+   "5": "In all eight phases the feet touch the ground line, the costume stays on the body, and the saree, pleat fan and petticoat keep their place. The knees bend forward on the stick legs. In top-row frame 4 the legs cross in an X, which reads as a natural step. The arm swing is small and the hands stay near the hips."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "rough_views",
+    "what": "The head ring reads a little like a flat striped disc or plate, not a thick twisted cloth ring. It is the one strong trait in the facts.",
+    "fix": "Optional: make the ring taller or more torus-shaped, with a visible twist, and sit it slightly lower into the hair."
+   },
+   {
+    "severity": "note",
+    "time": "side and 3/4 views",
+    "what": "The red money pouch shows only on the first front view.",
+    "fix": "Optional: also show it on the 3/4 and side views, on the hip at the waist."
+   },
+   {
+    "severity": "note",
+    "time": "rough_views",
+    "what": "Her skin is a medium brown and the facts say 'deep skin'. Her legs are dark purple where the pack legs are black.",
+    "fix": "Optional: darken the skin a step and set the legs to the pack black."
+   },
+   {
+    "severity": "note",
+    "time": "back view",
+    "what": "The back bun sits mid-head, not low.",
+    "fix": "Optional: lower it toward the nape to match the side view."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

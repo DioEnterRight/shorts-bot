@@ -1,0 +1,7 @@
+ok   clear  -: 62.3 s, never within 5 cm of a part
+ok   blank  -: no picture filled by one part (over 80 %) for half a second
+ok   rooms  sales floor: 50.8 s inside, 18 of 18 named parts in the picture
+ok   rooms  stock room: 4.2 s inside, 9 of 14 named parts in the picture
+ok   backs  -: 20 of 42120 rays meet the back of a face (sweets ×20)
+47 of 47 parts worked in the picture in 62.3 s
+WALKCHECK: pass

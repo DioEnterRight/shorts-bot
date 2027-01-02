@@ -1,0 +1,77 @@
+{
+ "id": "wash_place",
+ "module_sha": "99732321c1ef7df8",
+ "tool_sha": "cd00c385fa855c3b",
+ "ok": true,
+ "opens": [
+  {
+   "name": "paper label",
+   "part": "paper label",
+   "kind": "push",
+   "motion": "soaked loose, slides down the wet cloth into the water",
+   "limits": {
+    "m": [
+     0,
+     0.16
+    ]
+   },
+   "source": "paper labels that soak off: North Dakota State Museum blog; the travel is assumed (A)"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "1 openings: paper label"
+  },
+  {
+   "opening": "paper label",
+   "rule": "part",
+   "ok": true,
+   "detail": "'paper label' is a group of its own"
+  },
+  {
+   "opening": "paper label",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "paper label",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 160.0 mm"
+  },
+  {
+   "opening": "paper label",
+   "rule": "limits",
+   "ok": true,
+   "detail": "soaked loose, slides down the wet cloth into the water: moves 16.0 cm, the real part 16.0 cm (source paper labels that soak off: North Dakota State Museum blog; the travel is assumed (A))"
+  },
+  {
+   "opening": "paper label",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "368 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "an open place in a yard: no rooms"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 3 fixed, 5 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

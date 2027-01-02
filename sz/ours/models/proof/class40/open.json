@@ -1,0 +1,5204 @@
+{
+ "id": "class40",
+ "module_sha": "4a63023059e58fff",
+ "tool_sha": "59e4d0c195b646e6",
+ "ok": true,
+ "opens": [
+  {
+   "name": "engine hatch R",
+   "part": "engine hatch R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     105
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "engine hatch L",
+   "part": "engine hatch L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     105
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "radiator fan",
+   "part": "radiator fan",
+   "kind": "turn",
+   "motion": "rotate",
+   "limits": {
+    "deg": [
+     0,
+     300
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "crankcase door R",
+   "part": "crankcase door R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     112
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "crankcase door L",
+   "part": "crankcase door L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     112
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "cubicle door a",
+   "part": "cubicle door a",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     112
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "cubicle door b",
+   "part": "cubicle door b",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     112
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "tool box lid",
+   "part": "tool box lid",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     105
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "boiler burner door",
+   "part": "boiler burner door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     118
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "water filler cap",
+   "part": "water filler cap",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     115
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "cooling water valve",
+   "part": "cooling water valve",
+   "kind": "turn",
+   "motion": "rotate",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "steam valve",
+   "part": "steam valve",
+   "kind": "turn",
+   "motion": "rotate",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "wiper 1L",
+   "part": "wiper 1L",
+   "kind": "turn",
+   "motion": "sweep",
+   "limits": {
+    "deg": [
+     0,
+     45
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "wiper 1R",
+   "part": "wiper 1R",
+   "kind": "turn",
+   "motion": "sweep",
+   "limits": {
+    "deg": [
+     0,
+     45
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "nose door 1",
+   "part": "nose door 1",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "gangway door 1R",
+   "part": "gangway door 1R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     108
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "gangway door 1L",
+   "part": "gangway door 1L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     108
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "sand box lid 1R",
+   "part": "sand box lid 1R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     80
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "sand box lid 1L",
+   "part": "sand box lid 1L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     80
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "cab side window 1L",
+   "part": "cab side window 1L",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.27
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "cab side window 1R",
+   "part": "cab side window 1R",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.27
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "engine-room door 1",
+   "part": "engine-room door 1",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     96
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "straight air brake lever 1",
+   "part": "straight air brake lever 1",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     62
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "brake lever 1",
+   "part": "brake lever 1",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     72
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "power lever 1",
+   "part": "power lever 1",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     75
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "reverser lever 1",
+   "part": "reverser lever 1",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     72
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "master key 1",
+   "part": "master key 1",
+   "kind": "turn",
+   "motion": "key",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "gauge dimmer 1",
+   "part": "gauge dimmer 1",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "sander button 1",
+   "part": "sander button 1",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "engine start button 1",
+   "part": "engine start button 1",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "engine stop button 1",
+   "part": "engine stop button 1",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "far horn button 1",
+   "part": "far horn button 1",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "AWS reset button 1",
+   "part": "AWS reset button 1",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "AWS sunflower 1",
+   "part": "AWS sunflower 1",
+   "kind": "turn",
+   "motion": "indicator",
+   "limits": {
+    "deg": [
+     0,
+     22.5
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "driver's wiper valve 1",
+   "part": "driver's wiper valve 1",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "second man's wiper valve 1",
+   "part": "second man's wiper valve 1",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "horn lever 1",
+   "part": "horn lever 1",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     24
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "foot pedal 1",
+   "part": "foot pedal 1",
+   "kind": "turn",
+   "motion": "pedal",
+   "limits": {
+    "deg": [
+     0,
+     9
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "nose light switch 1",
+   "part": "nose light switch 1",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     50
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "cab heater switch 1",
+   "part": "cab heater switch 1",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     50
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "demister switch 1",
+   "part": "demister switch 1",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     50
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "boiler switch 1",
+   "part": "boiler switch 1",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     120
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "boiler stop button 1",
+   "part": "boiler stop button 1",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "handbrake wheel 1",
+   "part": "handbrake wheel 1",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     300
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "vacuum release valve 1",
+   "part": "vacuum release valve 1",
+   "kind": "turn",
+   "motion": "valve",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "hold-over button 1",
+   "part": "hold-over button 1",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "AWS isolator lever 1",
+   "part": "AWS isolator lever 1",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     60
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "change-end switch 1",
+   "part": "change-end switch 1",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     50
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "engine-room light switch 1",
+   "part": "engine-room light switch 1",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     50
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "cab door 1L",
+   "part": "cab door 1L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     88
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "cab door 1R",
+   "part": "cab door 1R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     88
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "wiper 2L",
+   "part": "wiper 2L",
+   "kind": "turn",
+   "motion": "sweep",
+   "limits": {
+    "deg": [
+     0,
+     45
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "wiper 2R",
+   "part": "wiper 2R",
+   "kind": "turn",
+   "motion": "sweep",
+   "limits": {
+    "deg": [
+     0,
+     45
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "nose door 2",
+   "part": "nose door 2",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "gangway door 2R",
+   "part": "gangway door 2R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     108
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "gangway door 2L",
+   "part": "gangway door 2L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     108
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "sand box lid 2R",
+   "part": "sand box lid 2R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     80
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "sand box lid 2L",
+   "part": "sand box lid 2L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     80
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "cab side window 2L",
+   "part": "cab side window 2L",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.27
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "cab side window 2R",
+   "part": "cab side window 2R",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.27
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "engine-room door 2",
+   "part": "engine-room door 2",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     96
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "straight air brake lever 2",
+   "part": "straight air brake lever 2",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     62
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "brake lever 2",
+   "part": "brake lever 2",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     72
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "power lever 2",
+   "part": "power lever 2",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     75
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "reverser lever 2",
+   "part": "reverser lever 2",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     72
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "master key 2",
+   "part": "master key 2",
+   "kind": "turn",
+   "motion": "key",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "gauge dimmer 2",
+   "part": "gauge dimmer 2",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "sander button 2",
+   "part": "sander button 2",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "engine start button 2",
+   "part": "engine start button 2",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "engine stop button 2",
+   "part": "engine stop button 2",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "far horn button 2",
+   "part": "far horn button 2",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "AWS reset button 2",
+   "part": "AWS reset button 2",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "AWS sunflower 2",
+   "part": "AWS sunflower 2",
+   "kind": "turn",
+   "motion": "indicator",
+   "limits": {
+    "deg": [
+     0,
+     22.5
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "driver's wiper valve 2",
+   "part": "driver's wiper valve 2",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "second man's wiper valve 2",
+   "part": "second man's wiper valve 2",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "horn lever 2",
+   "part": "horn lever 2",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     24
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "foot pedal 2",
+   "part": "foot pedal 2",
+   "kind": "turn",
+   "motion": "pedal",
+   "limits": {
+    "deg": [
+     0,
+     9
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "nose light switch 2",
+   "part": "nose light switch 2",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     50
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "cab heater switch 2",
+   "part": "cab heater switch 2",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     50
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "demister switch 2",
+   "part": "demister switch 2",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     50
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "boiler switch 2",
+   "part": "boiler switch 2",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     120
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "boiler stop button 2",
+   "part": "boiler stop button 2",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "handbrake wheel 2",
+   "part": "handbrake wheel 2",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     300
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "vacuum release valve 2",
+   "part": "vacuum release valve 2",
+   "kind": "turn",
+   "motion": "valve",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "hold-over button 2",
+   "part": "hold-over button 2",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.008
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "AWS isolator lever 2",
+   "part": "AWS isolator lever 2",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     60
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "change-end switch 2",
+   "part": "change-end switch 2",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     50
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "engine-room light switch 2",
+   "part": "engine-room light switch 2",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     50
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "cab door 2L",
+   "part": "cab door 2L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     88
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "cab door 2R",
+   "part": "cab door 2R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     88
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "radiator shutters L",
+   "part": "shutter slat L0a",
+   "kind": "turn",
+   "motion": "louvre",
+   "limits": {
+    "deg": [
+     0,
+     60.16056848873644
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "side door L",
+   "part": "side door L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "radiator shutters R",
+   "part": "shutter slat R0a",
+   "kind": "turn",
+   "motion": "louvre",
+   "limits": {
+    "deg": [
+     0,
+     60.16056848873644
+    ]
+   },
+   "source": "M"
+  },
+  {
+   "name": "side door R",
+   "part": "side door R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "fuel cap R",
+   "part": "fuel cap R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     125
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "fuel cap L",
+   "part": "fuel cap L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     125
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "battery door 1R",
+   "part": "battery door 1R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     112
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "battery door 1L",
+   "part": "battery door 1L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     112
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "battery door 2R",
+   "part": "battery door 2R",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     112
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "battery door 2L",
+   "part": "battery door 2L",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     112
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "bogie 1",
+   "part": "bogie 1",
+   "kind": "turn",
+   "motion": "bogie",
+   "limits": {
+    "deg": [
+     0,
+     3
+    ]
+   },
+   "source": "W"
+  },
+  {
+   "name": "wheels 1",
+   "part": "axle 10",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     180
+    ],
+    "free": true
+   },
+   "source": "W"
+  },
+  {
+   "name": "bogie 2",
+   "part": "bogie 2",
+   "kind": "turn",
+   "motion": "bogie",
+   "limits": {
+    "deg": [
+     0,
+     3
+    ]
+   },
+   "source": "W"
+  },
+  {
+   "name": "wheels 2",
+   "part": "axle 20",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     180
+    ],
+    "free": true
+   },
+   "source": "W"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "104 openings: engine hatch R, engine hatch L, radiator fan, crankcase door R, crankcase door L, cubicle door a, cubicle door b, tool box lid, boiler burner door, water filler cap, cooling water valve, steam valve, wiper 1L, wiper 1R, nose door 1, gangway door 1R, gangway door 1L, sand box lid 1R, sand box lid 1L, cab side window 1L, cab side window 1R, engine-room door 1, straight air brake lever 1, brake lever 1, power lever 1, reverser lever 1, master key 1, gauge dimmer 1, sander button 1, engine start button 1, engine stop button 1, far horn button 1, AWS reset button 1, AWS sunflower 1, driver's wiper valve 1, second man's wiper valve 1, horn lever 1, foot pedal 1, nose light switch 1, cab heater switch 1, demister switch 1, boiler switch 1, boiler stop button 1, handbrake wheel 1, vacuum release valve 1, hold-over button 1, AWS isolator lever 1, change-end switch 1, engine-room light switch 1, cab door 1L, cab door 1R, wiper 2L, wiper 2R, nose door 2, gangway door 2R, gangway door 2L, sand box lid 2R, sand box lid 2L, cab side window 2L, cab side window 2R, engine-room door 2, straight air brake lever 2, brake lever 2, power lever 2, reverser lever 2, master key 2, gauge dimmer 2, sander button 2, engine start button 2, engine stop button 2, far horn button 2, AWS reset button 2, AWS sunflower 2, driver's wiper valve 2, second man's wiper valve 2, horn lever 2, foot pedal 2, nose light switch 2, cab heater switch 2, demister switch 2, boiler switch 2, boiler stop button 2, handbrake wheel 2, vacuum release valve 2, hold-over button 2, AWS isolator lever 2, change-end switch 2, engine-room light switch 2, cab door 2L, cab door 2R, radiator shutters L, side door L, radiator shutters R, side door R, fuel cap R, fuel cap L, battery door 1R, battery door 1L, battery door 2R, battery door 2L, bogie 1, wheels 1, bogie 2, wheels 2"
+  },
+  {
+   "opening": "engine hatch R",
+   "rule": "part",
+   "ok": true,
+   "detail": "'engine hatch R' is a group of its own"
+  },
+  {
+   "opening": "engine hatch R",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.2 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "engine hatch R",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 105\u00b0 (60 at least)"
+  },
+  {
+   "opening": "engine hatch R",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 105.0\u00b0, the real part 105.0\u00b0 (source M)"
+  },
+  {
+   "opening": "engine hatch R",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "engine hatch R",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 97 % of the rays land on 6 inside parts (cylinder heads, rocker covers, fuel pumps, engine-room floor, engine block, engine-room steelwork), 9 depths"
+  },
+  {
+   "opening": "engine hatch R",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "engine hatch R",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "630 points move clear of every fixed part"
+  },
+  {
+   "opening": "engine hatch L",
+   "rule": "part",
+   "ok": true,
+   "detail": "'engine hatch L' is a group of its own"
+  },
+  {
+   "opening": "engine hatch L",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.2 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "engine hatch L",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 105\u00b0 (60 at least)"
+  },
+  {
+   "opening": "engine hatch L",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 105.0\u00b0, the real part 105.0\u00b0 (source M)"
+  },
+  {
+   "opening": "engine hatch L",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "engine hatch L",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 97 % of the rays land on 6 inside parts (cylinder heads, rocker covers, fuel pumps, engine-room floor, engine block, engine-room steelwork), 9 depths"
+  },
+  {
+   "opening": "engine hatch L",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "engine hatch L",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "630 points move clear of every fixed part"
+  },
+  {
+   "opening": "radiator fan",
+   "rule": "part",
+   "ok": true,
+   "detail": "'radiator fan' is a group of its own"
+  },
+  {
+   "opening": "radiator fan",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 43.5 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "radiator fan",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 300\u00b0 (120 at least)"
+  },
+  {
+   "opening": "radiator fan",
+   "rule": "limits",
+   "ok": true,
+   "detail": "rotate: moves 300.0\u00b0, the real part 300.0\u00b0 (source A)"
+  },
+  {
+   "opening": "radiator fan",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "391 points move clear of every fixed part"
+  },
+  {
+   "opening": "crankcase door R",
+   "rule": "part",
+   "ok": true,
+   "detail": "'crankcase door R' is a group of its own"
+  },
+  {
+   "opening": "crankcase door R",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "crankcase door R",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 112\u00b0 (60 at least)"
+  },
+  {
+   "opening": "crankcase door R",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 112.0\u00b0, the real part 112.0\u00b0 (source A)"
+  },
+  {
+   "opening": "crankcase door R",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "crankcase door R",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 4 inside parts (crankcase floor, crankcase ends, crankshaft, connecting rods), 8 depths"
+  },
+  {
+   "opening": "crankcase door R",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "crankcase door R",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "558 points move clear of every fixed part"
+  },
+  {
+   "opening": "crankcase door L",
+   "rule": "part",
+   "ok": true,
+   "detail": "'crankcase door L' is a group of its own"
+  },
+  {
+   "opening": "crankcase door L",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "crankcase door L",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 112\u00b0 (60 at least)"
+  },
+  {
+   "opening": "crankcase door L",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 112.0\u00b0, the real part 112.0\u00b0 (source A)"
+  },
+  {
+   "opening": "crankcase door L",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "crankcase door L",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 4 inside parts (crankcase floor, crankcase ends, crankshaft, connecting rods), 8 depths"
+  },
+  {
+   "opening": "crankcase door L",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "crankcase door L",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "558 points move clear of every fixed part"
+  },
+  {
+   "opening": "cubicle door a",
+   "rule": "part",
+   "ok": true,
+   "detail": "'cubicle door a' is a group of its own"
+  },
+  {
+   "opening": "cubicle door a",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.3 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "cubicle door a",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 112\u00b0 (60 at least)"
+  },
+  {
+   "opening": "cubicle door a",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 112.0\u00b0, the real part 112.0\u00b0 (source A)"
+  },
+  {
+   "opening": "cubicle door a",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "cubicle door a",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 6 inside parts (control cubicle, bus bars, contactors, contactor tips, fuse board, relays), 8 depths"
+  },
+  {
+   "opening": "cubicle door a",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "cubicle door a",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "594 points move clear of every fixed part"
+  },
+  {
+   "opening": "cubicle door b",
+   "rule": "part",
+   "ok": true,
+   "detail": "'cubicle door b' is a group of its own"
+  },
+  {
+   "opening": "cubicle door b",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.3 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "cubicle door b",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 112\u00b0 (60 at least)"
+  },
+  {
+   "opening": "cubicle door b",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 112.0\u00b0, the real part 112.0\u00b0 (source A)"
+  },
+  {
+   "opening": "cubicle door b",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "cubicle door b",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 5 inside parts (control cubicle, bus bars, relays, fuse board, contactors), 8 depths"
+  },
+  {
+   "opening": "cubicle door b",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "cubicle door b",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "594 points move clear of every fixed part"
+  },
+  {
+   "opening": "tool box lid",
+   "rule": "part",
+   "ok": true,
+   "detail": "'tool box lid' is a group of its own"
+  },
+  {
+   "opening": "tool box lid",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.5 cm from the part's edge (3.5 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "tool box lid",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 105\u00b0 (60 at least)"
+  },
+  {
+   "opening": "tool box lid",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 105.0\u00b0, the real part 105.0\u00b0 (source A)"
+  },
+  {
+   "opening": "tool box lid",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "tool box lid",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 3 inside parts (tool box, cleaning rag, tools), 3 depths"
+  },
+  {
+   "opening": "tool box lid",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "tool box lid",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "396 points move clear of every fixed part"
+  },
+  {
+   "opening": "boiler burner door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'boiler burner door' is a group of its own"
+  },
+  {
+   "opening": "boiler burner door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.6 cm from the part's edge (5.8 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "boiler burner door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 118\u00b0 (60 at least)"
+  },
+  {
+   "opening": "boiler burner door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 118.0\u00b0, the real part 118.0\u00b0 (source A)"
+  },
+  {
+   "opening": "boiler burner door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "boiler burner door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 5 inside parts (fire mouth, firebox, boiler coil, burner, burner flame), 9 depths"
+  },
+  {
+   "opening": "boiler burner door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "boiler burner door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "336 points move clear of every fixed part"
+  },
+  {
+   "opening": "water filler cap",
+   "rule": "part",
+   "ok": true,
+   "detail": "'water filler cap' is a group of its own"
+  },
+  {
+   "opening": "water filler cap",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.3 cm from the part's edge (2.9 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "water filler cap",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 115\u00b0 (60 at least)"
+  },
+  {
+   "opening": "water filler cap",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 115.0\u00b0, the real part 115.0\u00b0 (source A)"
+  },
+  {
+   "opening": "water filler cap",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "water filler cap",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 3 inside parts (tank strainer, tank neck, tank water), 6 depths"
+  },
+  {
+   "opening": "water filler cap",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "water filler cap",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "204 points move clear of every fixed part"
+  },
+  {
+   "opening": "cooling water valve",
+   "rule": "part",
+   "ok": true,
+   "detail": "'cooling water valve' is a group of its own"
+  },
+  {
+   "opening": "cooling water valve",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 8.6 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "cooling water valve",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 270\u00b0 (180 at least)"
+  },
+  {
+   "opening": "cooling water valve",
+   "rule": "limits",
+   "ok": true,
+   "detail": "rotate: moves 270.0\u00b0, the real part 270.0\u00b0 (source A)"
+  },
+  {
+   "opening": "cooling water valve",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "170 points move clear of every fixed part"
+  },
+  {
+   "opening": "steam valve",
+   "rule": "part",
+   "ok": true,
+   "detail": "'steam valve' is a group of its own"
+  },
+  {
+   "opening": "steam valve",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 8.6 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "steam valve",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 270\u00b0 (180 at least)"
+  },
+  {
+   "opening": "steam valve",
+   "rule": "limits",
+   "ok": true,
+   "detail": "rotate: moves 270.0\u00b0, the real part 270.0\u00b0 (source A)"
+  },
+  {
+   "opening": "steam valve",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "170 points move clear of every fixed part"
+  },
+  {
+   "opening": "wiper 1L",
+   "rule": "part",
+   "ok": true,
+   "detail": "'wiper 1L' is a group of its own"
+  },
+  {
+   "opening": "wiper 1L",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 24.7 cm from the part's middle (half its size 23.1 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "wiper 1L",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 45\u00b0 (40 at least)"
+  },
+  {
+   "opening": "wiper 1L",
+   "rule": "limits",
+   "ok": true,
+   "detail": "sweep: moves 45.0\u00b0, the real part 45.0\u00b0 (source M)"
+  },
+  {
+   "opening": "wiper 1L",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "198 points move clear of every fixed part"
+  },
+  {
+   "opening": "wiper 1R",
+   "rule": "part",
+   "ok": true,
+   "detail": "'wiper 1R' is a group of its own"
+  },
+  {
+   "opening": "wiper 1R",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 24.7 cm from the part's middle (half its size 23.1 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "wiper 1R",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 45\u00b0 (40 at least)"
+  },
+  {
+   "opening": "wiper 1R",
+   "rule": "limits",
+   "ok": true,
+   "detail": "sweep: moves 45.0\u00b0, the real part 45.0\u00b0 (source M)"
+  },
+  {
+   "opening": "wiper 1R",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "198 points move clear of every fixed part"
+  },
+  {
+   "opening": "nose door 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'nose door 1' is a group of its own"
+  },
+  {
+   "opening": "nose door 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.4 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "nose door 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 92\u00b0 (60 at least)"
+  },
+  {
+   "opening": "nose door 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 92.0\u00b0, the real part 92.0\u00b0 (source A)"
+  },
+  {
+   "opening": "nose door 1",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "nose door 1",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 70 % of the rays land on 6 inside parts (nose floor 1, nose lining 1, gangway door 1L, gangway door 1R, sand box 1R, nose blower 1), 22 depths"
+  },
+  {
+   "opening": "nose door 1",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "nose door 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "662 points move clear of every fixed part"
+  },
+  {
+   "opening": "gangway door 1R",
+   "rule": "part",
+   "ok": true,
+   "detail": "'gangway door 1R' is a group of its own"
+  },
+  {
+   "opening": "gangway door 1R",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.3 cm from the part's edge (4.9 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "gangway door 1R",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 108\u00b0 (60 at least)"
+  },
+  {
+   "opening": "gangway door 1R",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 108.0\u00b0, the real part 108.0\u00b0 (source A)"
+  },
+  {
+   "opening": "gangway door 1R",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "gangway door 1R",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 75 % of the rays land on 3 inside parts (nose floor 1, nose bulkhead 1, nose door 1), 17 depths"
+  },
+  {
+   "opening": "gangway door 1R",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "gangway door 1R",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "618 points move clear of every fixed part"
+  },
+  {
+   "opening": "gangway door 1L",
+   "rule": "part",
+   "ok": true,
+   "detail": "'gangway door 1L' is a group of its own"
+  },
+  {
+   "opening": "gangway door 1L",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.3 cm from the part's edge (4.9 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "gangway door 1L",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 108\u00b0 (60 at least)"
+  },
+  {
+   "opening": "gangway door 1L",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 108.0\u00b0, the real part 108.0\u00b0 (source A)"
+  },
+  {
+   "opening": "gangway door 1L",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "gangway door 1L",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 68 % of the rays land on 3 inside parts (nose floor 1, nose door 1, nose bulkhead 1), 17 depths"
+  },
+  {
+   "opening": "gangway door 1L",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "gangway door 1L",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "618 points move clear of every fixed part"
+  },
+  {
+   "opening": "sand box lid 1R",
+   "rule": "part",
+   "ok": true,
+   "detail": "'sand box lid 1R' is a group of its own"
+  },
+  {
+   "opening": "sand box lid 1R",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "sand box lid 1R",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 80\u00b0 (60 at least)"
+  },
+  {
+   "opening": "sand box lid 1R",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 80.0\u00b0, the real part 80.0\u00b0 (source A)"
+  },
+  {
+   "opening": "sand box lid 1R",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "sand box lid 1R",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 97 % of the rays land on 4 inside parts (sand 1R, sand bed 1R, sand box 1R, sand scoop 1R), 3 depths"
+  },
+  {
+   "opening": "sand box lid 1R",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "sand box lid 1R",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "324 points move clear of every fixed part"
+  },
+  {
+   "opening": "sand box lid 1L",
+   "rule": "part",
+   "ok": true,
+   "detail": "'sand box lid 1L' is a group of its own"
+  },
+  {
+   "opening": "sand box lid 1L",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "sand box lid 1L",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 80\u00b0 (60 at least)"
+  },
+  {
+   "opening": "sand box lid 1L",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 80.0\u00b0, the real part 80.0\u00b0 (source A)"
+  },
+  {
+   "opening": "sand box lid 1L",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "sand box lid 1L",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 97 % of the rays land on 4 inside parts (sand box 1L, sand bed 1L, sand 1L, sand scoop 1L), 3 depths"
+  },
+  {
+   "opening": "sand box lid 1L",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "sand box lid 1L",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "324 points move clear of every fixed part"
+  },
+  {
+   "opening": "cab side window 1L",
+   "rule": "part",
+   "ok": true,
+   "detail": "'cab side window 1L' is a group of its own"
+  },
+  {
+   "opening": "cab side window 1L",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "a slide does not turn (0.0\u00b0)"
+  },
+  {
+   "opening": "cab side window 1L",
+   "rule": "moves",
+   "ok": true,
+   "detail": "travels 0.27 m of a 0.25 m opening"
+  },
+  {
+   "opening": "cab side window 1L",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 27.0 cm, the real part 27.0 cm (source M)"
+  },
+  {
+   "opening": "cab side window 1L",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 0 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "cab side window 1L",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 46 % of the rays land on 4 inside parts (cab wall 1R, handbrake wheel 1, boiler console 1, cab front wall 1), 9 depths"
+  },
+  {
+   "opening": "cab side window 1L",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "cab side window 1L",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "202 points move clear of every fixed part"
+  },
+  {
+   "opening": "cab side window 1R",
+   "rule": "part",
+   "ok": true,
+   "detail": "'cab side window 1R' is a group of its own"
+  },
+  {
+   "opening": "cab side window 1R",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "a slide does not turn (0.0\u00b0)"
+  },
+  {
+   "opening": "cab side window 1R",
+   "rule": "moves",
+   "ok": true,
+   "detail": "travels 0.27 m of a 0.25 m opening"
+  },
+  {
+   "opening": "cab side window 1R",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 27.0 cm, the real part 27.0 cm (source M)"
+  },
+  {
+   "opening": "cab side window 1R",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 0 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "cab side window 1R",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 50 % of the rays land on 4 inside parts (cab wall 1L, brake lever 1, instrument panel 1, cab front wall 1), 11 depths"
+  },
+  {
+   "opening": "cab side window 1R",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "cab side window 1R",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "202 points move clear of every fixed part"
+  },
+  {
+   "opening": "engine-room door 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'engine-room door 1' is a group of its own"
+  },
+  {
+   "opening": "engine-room door 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 2.1 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "engine-room door 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 96\u00b0 (60 at least)"
+  },
+  {
+   "opening": "engine-room door 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 96.0\u00b0, the real part 96.0\u00b0 (source M)"
+  },
+  {
+   "opening": "engine-room door 1",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 429 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "engine-room door 1",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 76 % of the rays land on 15 inside parts (engine-room floor, engine-room ironwork, engine-room wall L, radiator fan cowl, engine block, fuel pumps, cylinder heads, timing case, boiler flue, turbocharger 1, radiator fan motor, main generator, exhaust stack 1, generator cables, engine-room wall R), 58 depths"
+  },
+  {
+   "opening": "engine-room door 1",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "engine-room door 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "732 points move clear of every fixed part"
+  },
+  {
+   "opening": "straight air brake lever 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'straight air brake lever 1' is a group of its own"
+  },
+  {
+   "opening": "straight air brake lever 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 8.0 cm from the part's middle (half its size 5.2 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "straight air brake lever 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 62\u00b0 (30 at least)"
+  },
+  {
+   "opening": "straight air brake lever 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lever: moves 62.0\u00b0, the real part 62.0\u00b0 (source M)"
+  },
+  {
+   "opening": "straight air brake lever 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "281 points move clear of every fixed part"
+  },
+  {
+   "opening": "brake lever 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'brake lever 1' is a group of its own"
+  },
+  {
+   "opening": "brake lever 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 11.7 cm from the part's middle (half its size 6.8 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "brake lever 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 72\u00b0 (30 at least)"
+  },
+  {
+   "opening": "brake lever 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lever: moves 72.0\u00b0, the real part 72.0\u00b0 (source M)"
+  },
+  {
+   "opening": "brake lever 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "281 points move clear of every fixed part"
+  },
+  {
+   "opening": "power lever 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'power lever 1' is a group of its own"
+  },
+  {
+   "opening": "power lever 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 13.1 cm from the part's middle (half its size 9.0 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "power lever 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 75\u00b0 (30 at least)"
+  },
+  {
+   "opening": "power lever 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lever: moves 75.0\u00b0, the real part 75.0\u00b0 (source M)"
+  },
+  {
+   "opening": "power lever 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "267 points move clear of every fixed part"
+  },
+  {
+   "opening": "reverser lever 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'reverser lever 1' is a group of its own"
+  },
+  {
+   "opening": "reverser lever 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 7.4 cm from the part's middle (half its size 4.2 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "reverser lever 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 72\u00b0 (30 at least)"
+  },
+  {
+   "opening": "reverser lever 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lever: moves 72.0\u00b0, the real part 72.0\u00b0 (source M)"
+  },
+  {
+   "opening": "reverser lever 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "267 points move clear of every fixed part"
+  },
+  {
+   "opening": "master key 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'master key 1' is a group of its own"
+  },
+  {
+   "opening": "master key 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 1.7 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "master key 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 90\u00b0 (80 at least)"
+  },
+  {
+   "opening": "master key 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "key: moves 90.0\u00b0, the real part 90.0\u00b0 (source M)"
+  },
+  {
+   "opening": "master key 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "132 points move clear of every fixed part"
+  },
+  {
+   "opening": "gauge dimmer 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'gauge dimmer 1' is a group of its own"
+  },
+  {
+   "opening": "gauge dimmer 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 1.7 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "gauge dimmer 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 270\u00b0 (40 at least)"
+  },
+  {
+   "opening": "gauge dimmer 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "knob: moves 270.0\u00b0, the real part 270.0\u00b0 (source M)"
+  },
+  {
+   "opening": "gauge dimmer 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "276 points move clear of every fixed part"
+  },
+  {
+   "opening": "sander button 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'sander button 1' is a group of its own"
+  },
+  {
+   "opening": "sander button 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "sander button 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 8.0 mm"
+  },
+  {
+   "opening": "sander button 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.8 cm, the real part 0.8 cm (source M)"
+  },
+  {
+   "opening": "sander button 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "216 points move clear of every fixed part"
+  },
+  {
+   "opening": "engine start button 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'engine start button 1' is a group of its own"
+  },
+  {
+   "opening": "engine start button 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "engine start button 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 8.0 mm"
+  },
+  {
+   "opening": "engine start button 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.8 cm, the real part 0.8 cm (source M)"
+  },
+  {
+   "opening": "engine start button 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "216 points move clear of every fixed part"
+  },
+  {
+   "opening": "engine stop button 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'engine stop button 1' is a group of its own"
+  },
+  {
+   "opening": "engine stop button 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "engine stop button 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 8.0 mm"
+  },
+  {
+   "opening": "engine stop button 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.8 cm, the real part 0.8 cm (source M)"
+  },
+  {
+   "opening": "engine stop button 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "216 points move clear of every fixed part"
+  },
+  {
+   "opening": "far horn button 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'far horn button 1' is a group of its own"
+  },
+  {
+   "opening": "far horn button 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "far horn button 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 8.0 mm"
+  },
+  {
+   "opening": "far horn button 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.8 cm, the real part 0.8 cm (source M)"
+  },
+  {
+   "opening": "far horn button 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "216 points move clear of every fixed part"
+  },
+  {
+   "opening": "AWS reset button 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'AWS reset button 1' is a group of its own"
+  },
+  {
+   "opening": "AWS reset button 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "AWS reset button 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 8.0 mm"
+  },
+  {
+   "opening": "AWS reset button 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.8 cm, the real part 0.8 cm (source M)"
+  },
+  {
+   "opening": "AWS reset button 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "216 points move clear of every fixed part"
+  },
+  {
+   "opening": "AWS sunflower 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'AWS sunflower 1' is a group of its own"
+  },
+  {
+   "opening": "AWS sunflower 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 4.6 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "AWS sunflower 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 22\u00b0 (20 at least)"
+  },
+  {
+   "opening": "AWS sunflower 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "indicator: moves 22.5\u00b0, the real part 22.5\u00b0 (source M)"
+  },
+  {
+   "opening": "AWS sunflower 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "164 points move clear of every fixed part"
+  },
+  {
+   "opening": "driver's wiper valve 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'driver's wiper valve 1' is a group of its own"
+  },
+  {
+   "opening": "driver's wiper valve 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 1.7 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "driver's wiper valve 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 90\u00b0 (40 at least)"
+  },
+  {
+   "opening": "driver's wiper valve 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "knob: moves 90.0\u00b0, the real part 90.0\u00b0 (source M)"
+  },
+  {
+   "opening": "driver's wiper valve 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "276 points move clear of every fixed part"
+  },
+  {
+   "opening": "second man's wiper valve 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'second man's wiper valve 1' is a group of its own"
+  },
+  {
+   "opening": "second man's wiper valve 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 1.7 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "second man's wiper valve 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 90\u00b0 (40 at least)"
+  },
+  {
+   "opening": "second man's wiper valve 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "knob: moves 90.0\u00b0, the real part 90.0\u00b0 (source M)"
+  },
+  {
+   "opening": "second man's wiper valve 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "276 points move clear of every fixed part"
+  },
+  {
+   "opening": "horn lever 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'horn lever 1' is a group of its own"
+  },
+  {
+   "opening": "horn lever 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 8.8 cm from the part's middle (half its size 8.7 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "horn lever 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 24\u00b0 (15 at least)"
+  },
+  {
+   "opening": "horn lever 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lever: moves 24.0\u00b0, the real part 24.0\u00b0 (source M)"
+  },
+  {
+   "opening": "horn lever 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "282 points move clear of every fixed part"
+  },
+  {
+   "opening": "foot pedal 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'foot pedal 1' is a group of its own"
+  },
+  {
+   "opening": "foot pedal 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 11.8 cm from the part's middle (half its size 11.4 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "foot pedal 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 9\u00b0 (7 at least)"
+  },
+  {
+   "opening": "foot pedal 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "pedal: moves 9.0\u00b0, the real part 9.0\u00b0 (source M)"
+  },
+  {
+   "opening": "foot pedal 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "288 points move clear of every fixed part"
+  },
+  {
+   "opening": "nose light switch 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'nose light switch 1' is a group of its own"
+  },
+  {
+   "opening": "nose light switch 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 2.0 cm from the part's middle (half its size 2.0 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "nose light switch 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 50\u00b0 (35 at least)"
+  },
+  {
+   "opening": "nose light switch 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "flip: moves 50.0\u00b0, the real part 50.0\u00b0 (source M)"
+  },
+  {
+   "opening": "nose light switch 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "180 points move clear of every fixed part"
+  },
+  {
+   "opening": "cab heater switch 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'cab heater switch 1' is a group of its own"
+  },
+  {
+   "opening": "cab heater switch 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 2.0 cm from the part's middle (half its size 2.0 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "cab heater switch 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 50\u00b0 (35 at least)"
+  },
+  {
+   "opening": "cab heater switch 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "flip: moves 50.0\u00b0, the real part 50.0\u00b0 (source M)"
+  },
+  {
+   "opening": "cab heater switch 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "180 points move clear of every fixed part"
+  },
+  {
+   "opening": "demister switch 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'demister switch 1' is a group of its own"
+  },
+  {
+   "opening": "demister switch 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 2.0 cm from the part's middle (half its size 2.0 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "demister switch 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 50\u00b0 (35 at least)"
+  },
+  {
+   "opening": "demister switch 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "flip: moves 50.0\u00b0, the real part 50.0\u00b0 (source M)"
+  },
+  {
+   "opening": "demister switch 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "180 points move clear of every fixed part"
+  },
+  {
+   "opening": "boiler switch 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'boiler switch 1' is a group of its own"
+  },
+  {
+   "opening": "boiler switch 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 1.7 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "boiler switch 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 120\u00b0 (40 at least)"
+  },
+  {
+   "opening": "boiler switch 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "knob: moves 120.0\u00b0, the real part 120.0\u00b0 (source M)"
+  },
+  {
+   "opening": "boiler switch 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "276 points move clear of every fixed part"
+  },
+  {
+   "opening": "boiler stop button 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'boiler stop button 1' is a group of its own"
+  },
+  {
+   "opening": "boiler stop button 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "boiler stop button 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 8.0 mm"
+  },
+  {
+   "opening": "boiler stop button 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.8 cm, the real part 0.8 cm (source M)"
+  },
+  {
+   "opening": "boiler stop button 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "216 points move clear of every fixed part"
+  },
+  {
+   "opening": "handbrake wheel 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'handbrake wheel 1' is a group of its own"
+  },
+  {
+   "opening": "handbrake wheel 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 21.6 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "handbrake wheel 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 300\u00b0 (180 at least)"
+  },
+  {
+   "opening": "handbrake wheel 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "wheel: moves 300.0\u00b0, the real part 300.0\u00b0 (source M)"
+  },
+  {
+   "opening": "handbrake wheel 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "161 points move clear of every fixed part"
+  },
+  {
+   "opening": "vacuum release valve 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'vacuum release valve 1' is a group of its own"
+  },
+  {
+   "opening": "vacuum release valve 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 5.5 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "vacuum release valve 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 90\u00b0 (80 at least)"
+  },
+  {
+   "opening": "vacuum release valve 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "valve: moves 90.0\u00b0, the real part 90.0\u00b0 (source M)"
+  },
+  {
+   "opening": "vacuum release valve 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "234 points move clear of every fixed part"
+  },
+  {
+   "opening": "hold-over button 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hold-over button 1' is a group of its own"
+  },
+  {
+   "opening": "hold-over button 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "hold-over button 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 8.0 mm"
+  },
+  {
+   "opening": "hold-over button 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.8 cm, the real part 0.8 cm (source M)"
+  },
+  {
+   "opening": "hold-over button 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "112 points move clear of every fixed part"
+  },
+  {
+   "opening": "AWS isolator lever 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'AWS isolator lever 1' is a group of its own"
+  },
+  {
+   "opening": "AWS isolator lever 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 2.8 cm from the part's middle (half its size 4.2 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "AWS isolator lever 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 60\u00b0 (45 at least)"
+  },
+  {
+   "opening": "AWS isolator lever 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lever: moves 60.0\u00b0, the real part 60.0\u00b0 (source M)"
+  },
+  {
+   "opening": "AWS isolator lever 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "204 points move clear of every fixed part"
+  },
+  {
+   "opening": "change-end switch 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'change-end switch 1' is a group of its own"
+  },
+  {
+   "opening": "change-end switch 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 1.9 cm from the part's middle (half its size 1.9 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "change-end switch 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 50\u00b0 (35 at least)"
+  },
+  {
+   "opening": "change-end switch 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "flip: moves 50.0\u00b0, the real part 50.0\u00b0 (source M)"
+  },
+  {
+   "opening": "change-end switch 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "180 points move clear of every fixed part"
+  },
+  {
+   "opening": "engine-room light switch 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'engine-room light switch 1' is a group of its own"
+  },
+  {
+   "opening": "engine-room light switch 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 1.9 cm from the part's middle (half its size 1.9 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "engine-room light switch 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 50\u00b0 (35 at least)"
+  },
+  {
+   "opening": "engine-room light switch 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "flip: moves 50.0\u00b0, the real part 50.0\u00b0 (source M)"
+  },
+  {
+   "opening": "engine-room light switch 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "180 points move clear of every fixed part"
+  },
+  {
+   "opening": "cab door 1L",
+   "rule": "part",
+   "ok": true,
+   "detail": "'cab door 1L' is a group of its own"
+  },
+  {
+   "opening": "cab door 1L",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.1 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "cab door 1L",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 88\u00b0 (80 at least)"
+  },
+  {
+   "opening": "cab door 1L",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 88.0\u00b0, the real part 88.0\u00b0 (source M)"
+  },
+  {
+   "opening": "cab door 1L",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 388 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "cab door 1L",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 36 % of the rays land on 7 inside parts (cab wall 1R, second man's seat 1, footrest 1, driver's seat 1, cab front wall 1, boiler console 1, driver's desk 1), 23 depths"
+  },
+  {
+   "opening": "cab door 1L",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "cab door 1L",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1155 points move clear of every fixed part"
+  },
+  {
+   "opening": "cab door 1R",
+   "rule": "part",
+   "ok": true,
+   "detail": "'cab door 1R' is a group of its own"
+  },
+  {
+   "opening": "cab door 1R",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.1 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "cab door 1R",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 88\u00b0 (80 at least)"
+  },
+  {
+   "opening": "cab door 1R",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 88.0\u00b0, the real part 88.0\u00b0 (source M)"
+  },
+  {
+   "opening": "cab door 1R",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 388 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "cab door 1R",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 40 % of the rays land on 10 inside parts (cab wall 1L, driver's seat 1, driver's desk 1, footrest 1, second man's seat 1, instrument panel 1, cab front wall 1, controller 1, tea can 1, power lever 1), 23 depths"
+  },
+  {
+   "opening": "cab door 1R",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "cab door 1R",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1155 points move clear of every fixed part"
+  },
+  {
+   "opening": "wiper 2L",
+   "rule": "part",
+   "ok": true,
+   "detail": "'wiper 2L' is a group of its own"
+  },
+  {
+   "opening": "wiper 2L",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 24.7 cm from the part's middle (half its size 23.1 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "wiper 2L",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 45\u00b0 (40 at least)"
+  },
+  {
+   "opening": "wiper 2L",
+   "rule": "limits",
+   "ok": true,
+   "detail": "sweep: moves 45.0\u00b0, the real part 45.0\u00b0 (source M)"
+  },
+  {
+   "opening": "wiper 2L",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "198 points move clear of every fixed part"
+  },
+  {
+   "opening": "wiper 2R",
+   "rule": "part",
+   "ok": true,
+   "detail": "'wiper 2R' is a group of its own"
+  },
+  {
+   "opening": "wiper 2R",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 24.7 cm from the part's middle (half its size 23.1 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "wiper 2R",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 45\u00b0 (40 at least)"
+  },
+  {
+   "opening": "wiper 2R",
+   "rule": "limits",
+   "ok": true,
+   "detail": "sweep: moves 45.0\u00b0, the real part 45.0\u00b0 (source M)"
+  },
+  {
+   "opening": "wiper 2R",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "198 points move clear of every fixed part"
+  },
+  {
+   "opening": "nose door 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'nose door 2' is a group of its own"
+  },
+  {
+   "opening": "nose door 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.4 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "nose door 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 92\u00b0 (60 at least)"
+  },
+  {
+   "opening": "nose door 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 92.0\u00b0, the real part 92.0\u00b0 (source A)"
+  },
+  {
+   "opening": "nose door 2",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "nose door 2",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 71 % of the rays land on 6 inside parts (nose floor 2, nose exhauster 2, sand box 2L, nose lining 2, gangway door 2L, gangway door 2R), 22 depths"
+  },
+  {
+   "opening": "nose door 2",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "nose door 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "662 points move clear of every fixed part"
+  },
+  {
+   "opening": "gangway door 2R",
+   "rule": "part",
+   "ok": true,
+   "detail": "'gangway door 2R' is a group of its own"
+  },
+  {
+   "opening": "gangway door 2R",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.3 cm from the part's edge (4.9 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "gangway door 2R",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 108\u00b0 (60 at least)"
+  },
+  {
+   "opening": "gangway door 2R",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 108.0\u00b0, the real part 108.0\u00b0 (source A)"
+  },
+  {
+   "opening": "gangway door 2R",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "gangway door 2R",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 68 % of the rays land on 3 inside parts (nose floor 2, nose door 2, nose bulkhead 2), 17 depths"
+  },
+  {
+   "opening": "gangway door 2R",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "gangway door 2R",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "618 points move clear of every fixed part"
+  },
+  {
+   "opening": "gangway door 2L",
+   "rule": "part",
+   "ok": true,
+   "detail": "'gangway door 2L' is a group of its own"
+  },
+  {
+   "opening": "gangway door 2L",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.3 cm from the part's edge (4.9 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "gangway door 2L",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 108\u00b0 (60 at least)"
+  },
+  {
+   "opening": "gangway door 2L",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 108.0\u00b0, the real part 108.0\u00b0 (source A)"
+  },
+  {
+   "opening": "gangway door 2L",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "gangway door 2L",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 75 % of the rays land on 3 inside parts (nose floor 2, nose bulkhead 2, nose door 2), 17 depths"
+  },
+  {
+   "opening": "gangway door 2L",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "gangway door 2L",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "618 points move clear of every fixed part"
+  },
+  {
+   "opening": "sand box lid 2R",
+   "rule": "part",
+   "ok": true,
+   "detail": "'sand box lid 2R' is a group of its own"
+  },
+  {
+   "opening": "sand box lid 2R",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "sand box lid 2R",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 80\u00b0 (60 at least)"
+  },
+  {
+   "opening": "sand box lid 2R",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 80.0\u00b0, the real part 80.0\u00b0 (source A)"
+  },
+  {
+   "opening": "sand box lid 2R",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "sand box lid 2R",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 97 % of the rays land on 4 inside parts (sand box 2R, sand bed 2R, sand 2R, sand scoop 2R), 3 depths"
+  },
+  {
+   "opening": "sand box lid 2R",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "sand box lid 2R",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "324 points move clear of every fixed part"
+  },
+  {
+   "opening": "sand box lid 2L",
+   "rule": "part",
+   "ok": true,
+   "detail": "'sand box lid 2L' is a group of its own"
+  },
+  {
+   "opening": "sand box lid 2L",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "sand box lid 2L",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 80\u00b0 (60 at least)"
+  },
+  {
+   "opening": "sand box lid 2L",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 80.0\u00b0, the real part 80.0\u00b0 (source A)"
+  },
+  {
+   "opening": "sand box lid 2L",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "sand box lid 2L",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 97 % of the rays land on 4 inside parts (sand box 2L, sand bed 2L, sand 2L, sand scoop 2L), 3 depths"
+  },
+  {
+   "opening": "sand box lid 2L",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "sand box lid 2L",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "324 points move clear of every fixed part"
+  },
+  {
+   "opening": "cab side window 2L",
+   "rule": "part",
+   "ok": true,
+   "detail": "'cab side window 2L' is a group of its own"
+  },
+  {
+   "opening": "cab side window 2L",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "a slide does not turn (0.0\u00b0)"
+  },
+  {
+   "opening": "cab side window 2L",
+   "rule": "moves",
+   "ok": true,
+   "detail": "travels 0.27 m of a 0.25 m opening"
+  },
+  {
+   "opening": "cab side window 2L",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 27.0 cm, the real part 27.0 cm (source M)"
+  },
+  {
+   "opening": "cab side window 2L",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 0 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "cab side window 2L",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 50 % of the rays land on 4 inside parts (cab wall 2R, brake lever 2, instrument panel 2, cab front wall 2), 11 depths"
+  },
+  {
+   "opening": "cab side window 2L",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "cab side window 2L",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "202 points move clear of every fixed part"
+  },
+  {
+   "opening": "cab side window 2R",
+   "rule": "part",
+   "ok": true,
+   "detail": "'cab side window 2R' is a group of its own"
+  },
+  {
+   "opening": "cab side window 2R",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "a slide does not turn (0.0\u00b0)"
+  },
+  {
+   "opening": "cab side window 2R",
+   "rule": "moves",
+   "ok": true,
+   "detail": "travels 0.27 m of a 0.25 m opening"
+  },
+  {
+   "opening": "cab side window 2R",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 27.0 cm, the real part 27.0 cm (source M)"
+  },
+  {
+   "opening": "cab side window 2R",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 0 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "cab side window 2R",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 46 % of the rays land on 4 inside parts (cab wall 2L, handbrake wheel 2, boiler console 2, cab front wall 2), 9 depths"
+  },
+  {
+   "opening": "cab side window 2R",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "cab side window 2R",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "202 points move clear of every fixed part"
+  },
+  {
+   "opening": "engine-room door 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'engine-room door 2' is a group of its own"
+  },
+  {
+   "opening": "engine-room door 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 2.1 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "engine-room door 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 96\u00b0 (60 at least)"
+  },
+  {
+   "opening": "engine-room door 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 96.0\u00b0, the real part 96.0\u00b0 (source M)"
+  },
+  {
+   "opening": "engine-room door 2",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 429 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "engine-room door 2",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 68 % of the rays land on 21 inside parts (engine-room floor, boiler flue, boiler, fire mouth, boiler gauges, engine-room wall L, flue tray, engine-room ironwork, main generator, commutator cover, radiator L, cylinder heads, radiator fan cowl, generator cables, auxiliary generator, exhaust stack collars 2, exhaust stack 2, engine-room lamp 2, radiator R, engine-room wall R, control cubicle), 59 depths"
+  },
+  {
+   "opening": "engine-room door 2",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "engine-room door 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "732 points move clear of every fixed part"
+  },
+  {
+   "opening": "straight air brake lever 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'straight air brake lever 2' is a group of its own"
+  },
+  {
+   "opening": "straight air brake lever 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 8.0 cm from the part's middle (half its size 5.2 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "straight air brake lever 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 62\u00b0 (30 at least)"
+  },
+  {
+   "opening": "straight air brake lever 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lever: moves 62.0\u00b0, the real part 62.0\u00b0 (source M)"
+  },
+  {
+   "opening": "straight air brake lever 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "281 points move clear of every fixed part"
+  },
+  {
+   "opening": "brake lever 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'brake lever 2' is a group of its own"
+  },
+  {
+   "opening": "brake lever 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 11.7 cm from the part's middle (half its size 6.8 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "brake lever 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 72\u00b0 (30 at least)"
+  },
+  {
+   "opening": "brake lever 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lever: moves 72.0\u00b0, the real part 72.0\u00b0 (source M)"
+  },
+  {
+   "opening": "brake lever 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "281 points move clear of every fixed part"
+  },
+  {
+   "opening": "power lever 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'power lever 2' is a group of its own"
+  },
+  {
+   "opening": "power lever 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 13.1 cm from the part's middle (half its size 9.0 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "power lever 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 75\u00b0 (30 at least)"
+  },
+  {
+   "opening": "power lever 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lever: moves 75.0\u00b0, the real part 75.0\u00b0 (source M)"
+  },
+  {
+   "opening": "power lever 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "267 points move clear of every fixed part"
+  },
+  {
+   "opening": "reverser lever 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'reverser lever 2' is a group of its own"
+  },
+  {
+   "opening": "reverser lever 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 7.4 cm from the part's middle (half its size 4.2 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "reverser lever 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 72\u00b0 (30 at least)"
+  },
+  {
+   "opening": "reverser lever 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lever: moves 72.0\u00b0, the real part 72.0\u00b0 (source M)"
+  },
+  {
+   "opening": "reverser lever 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "267 points move clear of every fixed part"
+  },
+  {
+   "opening": "master key 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'master key 2' is a group of its own"
+  },
+  {
+   "opening": "master key 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 1.7 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "master key 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 90\u00b0 (80 at least)"
+  },
+  {
+   "opening": "master key 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "key: moves 90.0\u00b0, the real part 90.0\u00b0 (source M)"
+  },
+  {
+   "opening": "master key 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "132 points move clear of every fixed part"
+  },
+  {
+   "opening": "gauge dimmer 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'gauge dimmer 2' is a group of its own"
+  },
+  {
+   "opening": "gauge dimmer 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 1.7 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "gauge dimmer 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 270\u00b0 (40 at least)"
+  },
+  {
+   "opening": "gauge dimmer 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "knob: moves 270.0\u00b0, the real part 270.0\u00b0 (source M)"
+  },
+  {
+   "opening": "gauge dimmer 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "276 points move clear of every fixed part"
+  },
+  {
+   "opening": "sander button 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'sander button 2' is a group of its own"
+  },
+  {
+   "opening": "sander button 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "sander button 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 8.0 mm"
+  },
+  {
+   "opening": "sander button 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.8 cm, the real part 0.8 cm (source M)"
+  },
+  {
+   "opening": "sander button 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "216 points move clear of every fixed part"
+  },
+  {
+   "opening": "engine start button 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'engine start button 2' is a group of its own"
+  },
+  {
+   "opening": "engine start button 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "engine start button 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 8.0 mm"
+  },
+  {
+   "opening": "engine start button 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.8 cm, the real part 0.8 cm (source M)"
+  },
+  {
+   "opening": "engine start button 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "216 points move clear of every fixed part"
+  },
+  {
+   "opening": "engine stop button 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'engine stop button 2' is a group of its own"
+  },
+  {
+   "opening": "engine stop button 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "engine stop button 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 8.0 mm"
+  },
+  {
+   "opening": "engine stop button 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.8 cm, the real part 0.8 cm (source M)"
+  },
+  {
+   "opening": "engine stop button 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "216 points move clear of every fixed part"
+  },
+  {
+   "opening": "far horn button 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'far horn button 2' is a group of its own"
+  },
+  {
+   "opening": "far horn button 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "far horn button 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 8.0 mm"
+  },
+  {
+   "opening": "far horn button 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.8 cm, the real part 0.8 cm (source M)"
+  },
+  {
+   "opening": "far horn button 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "216 points move clear of every fixed part"
+  },
+  {
+   "opening": "AWS reset button 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'AWS reset button 2' is a group of its own"
+  },
+  {
+   "opening": "AWS reset button 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "AWS reset button 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 8.0 mm"
+  },
+  {
+   "opening": "AWS reset button 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.8 cm, the real part 0.8 cm (source M)"
+  },
+  {
+   "opening": "AWS reset button 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "216 points move clear of every fixed part"
+  },
+  {
+   "opening": "AWS sunflower 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'AWS sunflower 2' is a group of its own"
+  },
+  {
+   "opening": "AWS sunflower 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 4.6 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "AWS sunflower 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 22\u00b0 (20 at least)"
+  },
+  {
+   "opening": "AWS sunflower 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "indicator: moves 22.5\u00b0, the real part 22.5\u00b0 (source M)"
+  },
+  {
+   "opening": "AWS sunflower 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "164 points move clear of every fixed part"
+  },
+  {
+   "opening": "driver's wiper valve 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'driver's wiper valve 2' is a group of its own"
+  },
+  {
+   "opening": "driver's wiper valve 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 1.7 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "driver's wiper valve 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 90\u00b0 (40 at least)"
+  },
+  {
+   "opening": "driver's wiper valve 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "knob: moves 90.0\u00b0, the real part 90.0\u00b0 (source M)"
+  },
+  {
+   "opening": "driver's wiper valve 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "276 points move clear of every fixed part"
+  },
+  {
+   "opening": "second man's wiper valve 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'second man's wiper valve 2' is a group of its own"
+  },
+  {
+   "opening": "second man's wiper valve 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 1.7 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "second man's wiper valve 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 90\u00b0 (40 at least)"
+  },
+  {
+   "opening": "second man's wiper valve 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "knob: moves 90.0\u00b0, the real part 90.0\u00b0 (source M)"
+  },
+  {
+   "opening": "second man's wiper valve 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "276 points move clear of every fixed part"
+  },
+  {
+   "opening": "horn lever 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'horn lever 2' is a group of its own"
+  },
+  {
+   "opening": "horn lever 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 8.8 cm from the part's middle (half its size 8.7 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "horn lever 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 24\u00b0 (15 at least)"
+  },
+  {
+   "opening": "horn lever 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lever: moves 24.0\u00b0, the real part 24.0\u00b0 (source M)"
+  },
+  {
+   "opening": "horn lever 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "282 points move clear of every fixed part"
+  },
+  {
+   "opening": "foot pedal 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'foot pedal 2' is a group of its own"
+  },
+  {
+   "opening": "foot pedal 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 11.8 cm from the part's middle (half its size 11.4 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "foot pedal 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 9\u00b0 (7 at least)"
+  },
+  {
+   "opening": "foot pedal 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "pedal: moves 9.0\u00b0, the real part 9.0\u00b0 (source M)"
+  },
+  {
+   "opening": "foot pedal 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "288 points move clear of every fixed part"
+  },
+  {
+   "opening": "nose light switch 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'nose light switch 2' is a group of its own"
+  },
+  {
+   "opening": "nose light switch 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 2.0 cm from the part's middle (half its size 2.0 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "nose light switch 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 50\u00b0 (35 at least)"
+  },
+  {
+   "opening": "nose light switch 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "flip: moves 50.0\u00b0, the real part 50.0\u00b0 (source M)"
+  },
+  {
+   "opening": "nose light switch 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "180 points move clear of every fixed part"
+  },
+  {
+   "opening": "cab heater switch 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'cab heater switch 2' is a group of its own"
+  },
+  {
+   "opening": "cab heater switch 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 2.0 cm from the part's middle (half its size 2.0 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "cab heater switch 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 50\u00b0 (35 at least)"
+  },
+  {
+   "opening": "cab heater switch 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "flip: moves 50.0\u00b0, the real part 50.0\u00b0 (source M)"
+  },
+  {
+   "opening": "cab heater switch 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "180 points move clear of every fixed part"
+  },
+  {
+   "opening": "demister switch 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'demister switch 2' is a group of its own"
+  },
+  {
+   "opening": "demister switch 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 2.0 cm from the part's middle (half its size 2.0 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "demister switch 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 50\u00b0 (35 at least)"
+  },
+  {
+   "opening": "demister switch 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "flip: moves 50.0\u00b0, the real part 50.0\u00b0 (source M)"
+  },
+  {
+   "opening": "demister switch 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "180 points move clear of every fixed part"
+  },
+  {
+   "opening": "boiler switch 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'boiler switch 2' is a group of its own"
+  },
+  {
+   "opening": "boiler switch 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 1.7 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "boiler switch 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 120\u00b0 (40 at least)"
+  },
+  {
+   "opening": "boiler switch 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "knob: moves 120.0\u00b0, the real part 120.0\u00b0 (source M)"
+  },
+  {
+   "opening": "boiler switch 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "276 points move clear of every fixed part"
+  },
+  {
+   "opening": "boiler stop button 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'boiler stop button 2' is a group of its own"
+  },
+  {
+   "opening": "boiler stop button 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "boiler stop button 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 8.0 mm"
+  },
+  {
+   "opening": "boiler stop button 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.8 cm, the real part 0.8 cm (source M)"
+  },
+  {
+   "opening": "boiler stop button 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "216 points move clear of every fixed part"
+  },
+  {
+   "opening": "handbrake wheel 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'handbrake wheel 2' is a group of its own"
+  },
+  {
+   "opening": "handbrake wheel 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 21.6 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "handbrake wheel 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 300\u00b0 (180 at least)"
+  },
+  {
+   "opening": "handbrake wheel 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "wheel: moves 300.0\u00b0, the real part 300.0\u00b0 (source M)"
+  },
+  {
+   "opening": "handbrake wheel 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "161 points move clear of every fixed part"
+  },
+  {
+   "opening": "vacuum release valve 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'vacuum release valve 2' is a group of its own"
+  },
+  {
+   "opening": "vacuum release valve 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 5.5 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "vacuum release valve 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 90\u00b0 (80 at least)"
+  },
+  {
+   "opening": "vacuum release valve 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "valve: moves 90.0\u00b0, the real part 90.0\u00b0 (source M)"
+  },
+  {
+   "opening": "vacuum release valve 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "234 points move clear of every fixed part"
+  },
+  {
+   "opening": "hold-over button 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hold-over button 2' is a group of its own"
+  },
+  {
+   "opening": "hold-over button 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "hold-over button 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 8.0 mm"
+  },
+  {
+   "opening": "hold-over button 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.8 cm, the real part 0.8 cm (source M)"
+  },
+  {
+   "opening": "hold-over button 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "112 points move clear of every fixed part"
+  },
+  {
+   "opening": "AWS isolator lever 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'AWS isolator lever 2' is a group of its own"
+  },
+  {
+   "opening": "AWS isolator lever 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 2.8 cm from the part's middle (half its size 4.2 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "AWS isolator lever 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 60\u00b0 (45 at least)"
+  },
+  {
+   "opening": "AWS isolator lever 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lever: moves 60.0\u00b0, the real part 60.0\u00b0 (source M)"
+  },
+  {
+   "opening": "AWS isolator lever 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "204 points move clear of every fixed part"
+  },
+  {
+   "opening": "change-end switch 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'change-end switch 2' is a group of its own"
+  },
+  {
+   "opening": "change-end switch 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 1.9 cm from the part's middle (half its size 1.9 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "change-end switch 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 50\u00b0 (35 at least)"
+  },
+  {
+   "opening": "change-end switch 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "flip: moves 50.0\u00b0, the real part 50.0\u00b0 (source M)"
+  },
+  {
+   "opening": "change-end switch 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "180 points move clear of every fixed part"
+  },
+  {
+   "opening": "engine-room light switch 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'engine-room light switch 2' is a group of its own"
+  },
+  {
+   "opening": "engine-room light switch 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 1.9 cm from the part's middle (half its size 1.9 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "engine-room light switch 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 50\u00b0 (35 at least)"
+  },
+  {
+   "opening": "engine-room light switch 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "flip: moves 50.0\u00b0, the real part 50.0\u00b0 (source M)"
+  },
+  {
+   "opening": "engine-room light switch 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "180 points move clear of every fixed part"
+  },
+  {
+   "opening": "cab door 2L",
+   "rule": "part",
+   "ok": true,
+   "detail": "'cab door 2L' is a group of its own"
+  },
+  {
+   "opening": "cab door 2L",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.1 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "cab door 2L",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 88\u00b0 (80 at least)"
+  },
+  {
+   "opening": "cab door 2L",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 88.0\u00b0, the real part 88.0\u00b0 (source M)"
+  },
+  {
+   "opening": "cab door 2L",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 388 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "cab door 2L",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 40 % of the rays land on 10 inside parts (cab wall 2R, driver's seat 2, driver's desk 2, footrest 2, second man's seat 2, instrument panel 2, cab front wall 2, controller 2, tea can 2, power lever 2), 23 depths"
+  },
+  {
+   "opening": "cab door 2L",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "cab door 2L",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1155 points move clear of every fixed part"
+  },
+  {
+   "opening": "cab door 2R",
+   "rule": "part",
+   "ok": true,
+   "detail": "'cab door 2R' is a group of its own"
+  },
+  {
+   "opening": "cab door 2R",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.1 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "cab door 2R",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 88\u00b0 (80 at least)"
+  },
+  {
+   "opening": "cab door 2R",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 88.0\u00b0, the real part 88.0\u00b0 (source M)"
+  },
+  {
+   "opening": "cab door 2R",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 388 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "cab door 2R",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 36 % of the rays land on 7 inside parts (cab wall 2L, second man's seat 2, footrest 2, driver's seat 2, cab front wall 2, boiler console 2, driver's desk 2), 23 depths"
+  },
+  {
+   "opening": "cab door 2R",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "cab door 2R",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1155 points move clear of every fixed part"
+  },
+  {
+   "opening": "radiator shutters L",
+   "rule": "part",
+   "ok": true,
+   "detail": "'shutter slat L0a' is a group of its own"
+  },
+  {
+   "opening": "radiator shutters L",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 6.7 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "radiator shutters L",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 60\u00b0 (45 at least)"
+  },
+  {
+   "opening": "radiator shutters L",
+   "rule": "limits",
+   "ok": true,
+   "detail": "louvre: moves 60.2\u00b0, the real part 60.2\u00b0 (source M)"
+  },
+  {
+   "opening": "radiator shutters L",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "24 points move clear of every fixed part"
+  },
+  {
+   "opening": "side door L",
+   "rule": "part",
+   "ok": true,
+   "detail": "'side door L' is a group of its own"
+  },
+  {
+   "opening": "side door L",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.2 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "side door L",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 92\u00b0 (60 at least)"
+  },
+  {
+   "opening": "side door L",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 92.0\u00b0, the real part 92.0\u00b0 (source A)"
+  },
+  {
+   "opening": "side door L",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "side door L",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 78 % of the rays land on 12 inside parts (engine-room floor, engine block, engine-room ironwork, main generator, engine-room wall R, turbocharger 2, crankcase covers, cylinder heads, rocker covers, fuel pumps, engine-room steelwork, exhaust manifold), 19 depths"
+  },
+  {
+   "opening": "side door L",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "side door L",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "684 points move clear of every fixed part"
+  },
+  {
+   "opening": "radiator shutters R",
+   "rule": "part",
+   "ok": true,
+   "detail": "'shutter slat R0a' is a group of its own"
+  },
+  {
+   "opening": "radiator shutters R",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 6.7 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "radiator shutters R",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 60\u00b0 (45 at least)"
+  },
+  {
+   "opening": "radiator shutters R",
+   "rule": "limits",
+   "ok": true,
+   "detail": "louvre: moves 60.2\u00b0, the real part 60.2\u00b0 (source M)"
+  },
+  {
+   "opening": "radiator shutters R",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "24 points move clear of every fixed part"
+  },
+  {
+   "opening": "side door R",
+   "rule": "part",
+   "ok": true,
+   "detail": "'side door R' is a group of its own"
+  },
+  {
+   "opening": "side door R",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.2 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "side door R",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 92\u00b0 (60 at least)"
+  },
+  {
+   "opening": "side door R",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 92.0\u00b0, the real part 92.0\u00b0 (source A)"
+  },
+  {
+   "opening": "side door R",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "side door R",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 78 % of the rays land on 12 inside parts (engine-room floor, engine block, engine-room ironwork, main generator, engine-room wall L, turbocharger 2, crankcase covers, cylinder heads, rocker covers, fuel pumps, engine-room steelwork, exhaust manifold), 19 depths"
+  },
+  {
+   "opening": "side door R",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "side door R",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "684 points move clear of every fixed part"
+  },
+  {
+   "opening": "fuel cap R",
+   "rule": "part",
+   "ok": true,
+   "detail": "'fuel cap R' is a group of its own"
+  },
+  {
+   "opening": "fuel cap R",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.3 cm from the part's edge (2.4 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "fuel cap R",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 125\u00b0 (60 at least)"
+  },
+  {
+   "opening": "fuel cap R",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 125.0\u00b0, the real part 125.0\u00b0 (source A)"
+  },
+  {
+   "opening": "fuel cap R",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "fuel cap R",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 2 inside parts (fuel strainer R, fuel R), 2 depths"
+  },
+  {
+   "opening": "fuel cap R",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "fuel cap R",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "188 points move clear of every fixed part"
+  },
+  {
+   "opening": "fuel cap L",
+   "rule": "part",
+   "ok": true,
+   "detail": "'fuel cap L' is a group of its own"
+  },
+  {
+   "opening": "fuel cap L",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.3 cm from the part's edge (2.4 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "fuel cap L",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 125\u00b0 (60 at least)"
+  },
+  {
+   "opening": "fuel cap L",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 125.0\u00b0, the real part 125.0\u00b0 (source A)"
+  },
+  {
+   "opening": "fuel cap L",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "fuel cap L",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 2 inside parts (fuel strainer L, fuel L), 2 depths"
+  },
+  {
+   "opening": "fuel cap L",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "fuel cap L",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "188 points move clear of every fixed part"
+  },
+  {
+   "opening": "battery door 1R",
+   "rule": "part",
+   "ok": true,
+   "detail": "'battery door 1R' is a group of its own"
+  },
+  {
+   "opening": "battery door 1R",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.2 cm from the part's edge (5.6 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "battery door 1R",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 112\u00b0 (60 at least)"
+  },
+  {
+   "opening": "battery door 1R",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 112.0\u00b0, the real part 112.0\u00b0 (source A)"
+  },
+  {
+   "opening": "battery door 1R",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "battery door 1R",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 4 inside parts (battery cells 1R, battery box 1R, battery terminals 1R, battery straps 1R), 4 depths"
+  },
+  {
+   "opening": "battery door 1R",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "battery door 1R",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "198 points move clear of every fixed part"
+  },
+  {
+   "opening": "battery door 1L",
+   "rule": "part",
+   "ok": true,
+   "detail": "'battery door 1L' is a group of its own"
+  },
+  {
+   "opening": "battery door 1L",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.2 cm from the part's edge (5.6 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "battery door 1L",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 112\u00b0 (60 at least)"
+  },
+  {
+   "opening": "battery door 1L",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 112.0\u00b0, the real part 112.0\u00b0 (source A)"
+  },
+  {
+   "opening": "battery door 1L",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "battery door 1L",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 4 inside parts (battery cells 1L, battery box 1L, battery terminals 1L, battery straps 1L), 4 depths"
+  },
+  {
+   "opening": "battery door 1L",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "battery door 1L",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "198 points move clear of every fixed part"
+  },
+  {
+   "opening": "battery door 2R",
+   "rule": "part",
+   "ok": true,
+   "detail": "'battery door 2R' is a group of its own"
+  },
+  {
+   "opening": "battery door 2R",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.2 cm from the part's edge (5.6 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "battery door 2R",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 112\u00b0 (60 at least)"
+  },
+  {
+   "opening": "battery door 2R",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 112.0\u00b0, the real part 112.0\u00b0 (source A)"
+  },
+  {
+   "opening": "battery door 2R",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "battery door 2R",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 4 inside parts (battery cells 2R, battery box 2R, battery terminals 2R, battery straps 2R), 4 depths"
+  },
+  {
+   "opening": "battery door 2R",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "battery door 2R",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "198 points move clear of every fixed part"
+  },
+  {
+   "opening": "battery door 2L",
+   "rule": "part",
+   "ok": true,
+   "detail": "'battery door 2L' is a group of its own"
+  },
+  {
+   "opening": "battery door 2L",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.2 cm from the part's edge (5.6 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "battery door 2L",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 112\u00b0 (60 at least)"
+  },
+  {
+   "opening": "battery door 2L",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 112.0\u00b0, the real part 112.0\u00b0 (source A)"
+  },
+  {
+   "opening": "battery door 2L",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "battery door 2L",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 4 inside parts (battery cells 2L, battery box 2L, battery terminals 2L, battery straps 2L), 4 depths"
+  },
+  {
+   "opening": "battery door 2L",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "battery door 2L",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "198 points move clear of every fixed part"
+  },
+  {
+   "opening": "bogie 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'bogie 1' is a group of its own"
+  },
+  {
+   "opening": "bogie 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 4.6 cm from the part's middle (half its size 390.9 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "bogie 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 3\u00b0 (2.5 at least)"
+  },
+  {
+   "opening": "bogie 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "bogie: moves 3.0\u00b0, the real part 3.0\u00b0 (source W)"
+  },
+  {
+   "opening": "bogie 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "2585 points move clear of every fixed part"
+  },
+  {
+   "opening": "wheels 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'axle 10' is a group of its own"
+  },
+  {
+   "opening": "wheels 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 58.7 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "wheels 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 180\u00b0 (170 at least)"
+  },
+  {
+   "opening": "wheels 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "wheel: moves 180.0\u00b0, the real part 180.0\u00b0 (source W)"
+  },
+  {
+   "opening": "wheels 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "523 points move clear of every fixed part"
+  },
+  {
+   "opening": "bogie 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'bogie 2' is a group of its own"
+  },
+  {
+   "opening": "bogie 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 4.6 cm from the part's middle (half its size 390.9 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "bogie 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 3\u00b0 (2.5 at least)"
+  },
+  {
+   "opening": "bogie 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "bogie: moves 3.0\u00b0, the real part 3.0\u00b0 (source W)"
+  },
+  {
+   "opening": "bogie 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "2585 points move clear of every fixed part"
+  },
+  {
+   "opening": "wheels 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'axle 20' is a group of its own"
+  },
+  {
+   "opening": "wheels 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 58.7 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "wheels 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 180\u00b0 (170 at least)"
+  },
+  {
+   "opening": "wheels 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "wheel: moves 180.0\u00b0, the real part 180.0\u00b0 (source W)"
+  },
+  {
+   "opening": "wheels 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "523 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "5 rooms: engine room, nose 1, cab 1, nose 2, cab 2"
+  },
+  {
+   "opening": "engine room",
+   "rule": "section",
+   "ok": true,
+   "detail": "4500 rays from inside: 0 leave the model, 0 meet the back of a face, 47 named things seen (6 at least)"
+  },
+  {
+   "opening": "nose 1",
+   "rule": "section",
+   "ok": true,
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 20 named things seen (6 at least)"
+  },
+  {
+   "opening": "cab 1",
+   "rule": "section",
+   "ok": true,
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 19 named things seen (6 at least)"
+  },
+  {
+   "opening": "nose 2",
+   "rule": "section",
+   "ok": true,
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 20 named things seen (6 at least)"
+  },
+  {
+   "opening": "cab 2",
+   "rule": "section",
+   "ok": true,
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 19 named things seen (6 at least)"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 43 fixed, 40 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

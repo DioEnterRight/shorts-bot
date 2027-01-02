@@ -1,0 +1,86 @@
+{
+ "rounds": [
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: Hair and moustache read as a Hitler look: a short, square toothbrush moustache, a flat side-swept fringe over the forehead, and a stern stare. This is not respectful for an ordinary 1938 shopkeeper.",
+    "finding: A small shoe or foot fragment sticks out at the torso's lower-left edge. It reads as a stray piece."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "3c98f67382c84fcc",
+   "director_round": 1
+  },
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The back hair is a flat brown band across the middle of the head, with white skin above and below it. It reads as a headband or cap strap and not as hair at the sides and back of a bald head. The facts say the hair is at the sides and the back, with a shining crown."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "14994c207de75ccf",
+   "director_round": 2
+  },
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "105ec1de44ae38c8",
+   "director_round": 3
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "57e334c0e35a1614",
+   "director_round": 1
+  },
+  {
+   "stage": "final",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The side hair is a flat dark patch inside the head circle and only on one side in the front view. It does not read as hair at the sides and back, and it has no silhouette outside the outline like the pack's hair. In the scene frames it looks like a smudge on the face."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "57e334c0e35a1614",
+   "director_round": 1
+  },
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "53ebc41c0d3f47df",
+   "director_round": 4
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "3bb465b0a15a97b8",
+   "director_round": 2
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "3bb465b0a15a97b8",
+   "director_round": 2
+  }
+ ]
+}

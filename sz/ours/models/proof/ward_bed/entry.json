@@ -1,0 +1,79 @@
+{
+ "id": "ward_bed",
+ "what": "Government-hospital ward bed: white enamelled tube frames and round side rails, crank back rest that bends the rexine mattress, sheet, pillow, folded red blanket, chart board, four castors (ours, real size)",
+ "module": "sz/ours/lib/hi/props/ward_bed.js",
+ "episode_path": "props/ward_bed.js",
+ "demo": "m=props/ward_bed",
+ "tags": {
+  "kind": "ward bed",
+  "power": "none",
+  "era": [
+   1970,
+   2030
+  ],
+  "region": "India",
+  "scale": 1.0
+ },
+ "type": "semi-Fowler ward bed of the kind made about 1990 to 2005 and still in use in government wards today, back raised by a hand screw crank",
+ "copy_for": "sz/ours/lib/hi/props/ward_bed.js",
+ "needs": [
+  "sz/ours/lib/hi/props/ward_bed_mesh.js",
+  "sz/ours/lib/hi/props/ward_kit.js",
+  "sz/ours/lib/hi/props/ward_font.js",
+  "sz/ours/lib/meshpack.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/stage.js (demo only)"
+ ],
+ "replaces": [],
+ "target_m": [
+  1.02,
+  1.1,
+  2.2
+ ],
+ "source": "built by sz/ours/blender/ward_bed.py for Cons & Coins, 2026-12-25",
+ "licence": "own work (Cons & Coins) on the ORG engine",
+ "proof": "sz/ours/models/proof/ward_bed/",
+ "glb": null,
+ "triangles": 100298,
+ "budget": "Ward prop: under 100,000 triangles and a mesh pack under 3 MB.",
+ "facts": "Indian listings: 2060 x 910 x 600 mm semi-Fowler, back rest 40 to 80 degrees (search summaries). Ours 1.02 x 2.20 m with castors and crank, mattress top .62, back rest 0 to 65. [A] crank turns, screw and link, chart swing, tube sizes, the coil springs under the base and the drain-bag hook. [A] in use to today: old furniture of this kind still stands in government wards.",
+ "grips": [],
+ "poly": 100298,
+ "size_m": [
+  1.02,
+  1.1,
+  2.2
+ ],
+ "opens": [
+  "back rest",
+  "crank",
+  "chart board",
+  "castors"
+ ],
+ "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do",
+ "film": {
+  "set": "ward",
+  "at": [
+   -1.95,
+   0,
+   -0.35
+  ],
+  "yaw": 0,
+  "beside": {
+   "pack": [
+    [
+     "guard_post",
+     "0"
+    ],
+    [
+     "newspaper",
+     "0"
+    ]
+   ],
+   "ours": [
+    "t0.00",
+    "t2.00"
+   ]
+  }
+ }
+}

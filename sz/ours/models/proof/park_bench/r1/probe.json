@@ -1,0 +1,33 @@
+{
+ "size": [
+  2,
+  0.996,
+  0.615
+ ],
+ "min": [
+  -1,
+  0,
+  -0.3075
+ ],
+ "max": [
+  1,
+  0.996,
+  0.3075
+ ],
+ "triangles": 15220,
+ "meshes": 8,
+ "names": [
+  "back slat",
+  "cast iron side 1",
+  "cast iron side 2",
+  "ground screws",
+  "japy bolts",
+  "seat slat 1",
+  "seat slat 2"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [],
+ "sections": [],
+ "spec": null
+}

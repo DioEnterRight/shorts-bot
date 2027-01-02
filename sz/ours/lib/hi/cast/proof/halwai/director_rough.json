@@ -1,0 +1,64 @@
+{
+ "id": "halwai",
+ "stage": "rough",
+ "round": 2,
+ "sha": "78273070980419eb",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "335988d449347b5d",
+  "sight": "9419",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "He mostly belongs to the cast. The pear body, stick limbs, ink outline, flat fills, cuffed hands and boots all match the pack. Two small differences. His eyes are wide, round and white with pupils, while the pack figures have lidded or deadpan eyes. His bare hands have drawn fingers, where several pack figures wear mitten-like gloves with a cuff. Both are acceptable for a cheerful seller, and the face sheet shows he is meant to be expressive. They are notes, not faults.",
+   "2": "Yes, from all three angles. From the front you see the striped cap on a turquoise band, the moustache, rosy cheeks, the round turquoise kurta, three cream buttons, the pink check gamcha on the picture-right shoulder, which is his left, and the dark blue legs. From the side you see the pocket with its cream cloth at his right hip. From behind you see the dark hair and the gamcha on picture-left, which is his left. All the facts' pieces are present. The pocket and cloth do not show in the straight front view, because the fist sits near that hip. They do show in the 3/4 and side views.",
+   "3": "Nothing floats or tears. The cap sits on the head with a clean outline in every view. The gamcha stays on the shoulder and the kurta in all views. In the back view the gamcha's lower edge reaches the body outline on picture-left, and that is the only spot to watch. The cloth hangs out of the pocket cleanly and does not cross the outline.",
+   "4": "Yes. He reads as an ordinary sweet seller of today. There is no caricature, no deity look, no lettering, no brand and no real emblem. The cap stripes and the gamcha check are plain patterns.",
+   "5": "In the eight walk frames the feet land flat on the ground line and the boots alternate correctly. The costume, pocket, buttons and gamcha stay on the body in all eight. The pocket and cloth sit on the near hip in the side walk. The buttons and gamcha show in the 3/4 walk. The legs are thin sticks, so the knee bend is slight, but it is forward and consistent with the pack figures. No frame shows a pop or a tear."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "front view",
+    "what": "The pocket and cloth at his right hip (picture-left) are hidden in the straight front view. They show in the 3/4, side and back views.",
+    "fix": "Optional: nudge the near fist or pocket so the cloth peeks out in the front view."
+   },
+   {
+    "severity": "note",
+    "time": "all views",
+    "what": "His eyes are wider and rounder than the pack's deadpan eyes. His bare hands have more drawn fingers than the pack's gloved hands.",
+    "fix": "Optional: lower the eyelids a little for the neutral pose so he sits closer to the cast."
+   },
+   {
+    "severity": "note",
+    "time": "back view",
+    "what": "The gamcha's lower edge touches the body outline on picture-left.",
+    "fix": "Optional: pull the cloth a few cm inside the silhouette."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "a1a020d47cdb6c66",
+   "verdict": "fix",
+   "fixes": [
+    "Ears stick out in the back views",
+    "Gamcha missing in the first back view",
+    "The pink check gamcha is missing in the first back view. It should hang over his left shoulder, at picture-left from behind. It appears in the second back view at almost the same angle, so it flickers",
+    "Skin-coloured ears stick out past the head outline in the back views only. They are absent in the front, 3/4 and face views, and the pack cast has no ears. The part pops between views and breaks the p"
+   ]
+  }
+ ]
+}

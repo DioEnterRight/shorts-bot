@@ -1,0 +1,79 @@
+OUTRICHGUY  |  ORG PRIVATE EDITION
+Single-user license and confidentiality terms • Version 1.0
+Original creator and licensor: Outrichguy (ORG), for material owned or authorized.
+Contact: outrichguy@gmail.com
+https://outrichguy.com  |  https://www.youtube.com/@outrichguy
+
+1. Scope and authorization
+
+These terms cover the private edition of the 2.5D animation skill pack,
+including its instructions, source code, templates, example projects,
+reference images, data files, updates and any modified copies. They apply
+only to material the licensor owns or has permission to license. The
+licensor is the rights holder or authorized representative identified
+in your written authorization. This edition is a rebrand by the original creator, Outrichguy.
+It does not transfer ownership of third-party material.
+
+Keep the original third-party terms and credits with your records.
+Third-party materials remain subject to their own licenses. Those terms
+control for those materials. Nothing here limits rights that applicable
+law protects or grants rights the licensor does not hold.
+
+2. One authorized user
+
+Only the person named in a written authorization may use the covered
+material. If you accept these terms, that person may install, run and
+adapt the pack privately on devices they control, worldwide, for the
+period stated in that authorization. Unless the authorization specifies
+otherwise, permission lasts for the duration of the applicable copyright,
+subject to section 6. The permission is nonexclusive, nontransferable
+and cannot be sublicensed. No additional royalty is due under these
+terms. Any agreed purchase price is set out in the authorization.
+
+Keep working copies and backups behind access controls. Private processing
+by a tool is permitted only as needed to create your work, under terms
+that protect the files against public access, training and reuse by others.
+Check the tool's data settings before providing files.
+
+3. No resale or transfer
+
+Do not sell, rent, gift, lend, trade, sublicense or redistribute the pack
+or any part of it. This includes modified, translated, renamed, repackaged
+and bundled versions, free downloads, shared accounts, team drives, client
+source deliveries, libraries, paid courses and services that expose the
+pack's functionality to other users. Each user needs separate authorization.
+
+4. Keep the skill confidential
+
+Do not publish, display, stream, leak or otherwise disclose the files,
+prompts, internal instructions or reusable assets. This includes public
+or unlisted links, repositories, chats, forums, shared AI assistants,
+screenshots, recordings, live demonstrations and searchable collections.
+Do not include the materials in training, fine-tuning or evaluation data.
+Keep license, credit and confidentiality notices intact. Do not claim
+authorship of another person's work or help anyone bypass these terms.
+
+5. Finished videos
+
+You may publish and monetize original finished videos and deliver rendered
+videos to clients if all underlying permissions allow it. Keep the pack,
+editable projects containing its materials, prompts, code, reference
+images and reusable assets private. Never use reference-only images as
+footage or distribute them separately. Obtain any necessary rights to
+music, voices, fonts and other third-party content before publication.
+
+6. Breach and termination
+
+If material is exposed, promptly revoke shared access, remove accessible
+copies and notify the licensor privately. A breach of sections 2 through 4
+terminates the permission granted here to the extent allowed by law.
+On expiry or termination, stop using the covered material and delete
+your copies, including modified copies and backups, except where retention
+is legally required. Confidentiality continues for as long as the material
+remains confidential. The licensor may seek remedies available under law.
+
+7. Exceptions
+
+Any additional permission must be in writing from the relevant rights
+holder or its authorized representative. Possessing this archive by itself
+does not constitute written authorization. All other rights are reserved.

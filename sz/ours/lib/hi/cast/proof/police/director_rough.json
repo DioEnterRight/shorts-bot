@@ -1,0 +1,71 @@
+{
+ "id": "police",
+ "stage": "rough",
+ "round": 4,
+ "sha": "3308ddaeeb385db8",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "8c4c3e825a2833a4",
+  "sight": "2362",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, it is the same cast. The round head, thick dark ink outline, stick arms and legs, flat colour with a soft gradient, mitten hands with a tinted cuff, and lace-up brown boots all match the pack figures. It also sits well beside the green commander in the side-by-side. The hooded-lid, flat-mouth face is the pack's deadpan. The torso is a rounded capsule like theirs. The only difference is the cap: its top disc is wide and flat, and it reads a little like a plate. It is still in the family, since the commander's cap is also wide-brimmed.",
+   "2": "Yes, it reads as a police officer from all three views. Front: peaked cap with a black band and round cockade, black moustache, two flap pockets, brass buttons, belt with brass buckle, and the navy cord on the shoulder. Side: the cap peak, cockade, moustache, cord and boots are readable. Back: black hair under the cap, khaki coat, brown belt, boots. The red part of the red-and-blue shoulder ribbon is not visible in any view. The blue reads clearly, but the red is missing or too small to see. The blank name plate shows on the front view only.",
+   "3": "Nothing floats, tears or crosses the outline. The cap sits on the head in every view and in the walk. The cord stays on the shoulder and chest in front, side and back, and its tail peeks past the shoulder at the back. The back cap has no black band, which matches a band that wraps only the front of the cap. This is a note and not a fault. In the walk the arm line crosses over the torso in the side views, the same way the pack figures draw it.",
+   "4": "Yes, it is respectful. It is an ordinary officer of today with a neat moustache, brown skin and a calm face. There is no caricature, no deity look and no brand. There is no lettering, and the cockade is a plain silver ring with no state emblem. The name plate is blank. The expression sheet is neutral, with some comedic faces that stay in the pack's style.",
+   "5": "Yes. In all eight phases the boots touch the ground line, and the knees bend forward or sideways without hyperextending. The coat, cap and cord stay on the body. In the side phases (top row) the leading fist swings out on a long thin arm. It stays attached to the arm and looks fine. In the near-front phases (bottom row) the legs cross naturally. No costume piece slides or jumps between phases."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "views / walk",
+    "what": "The red half of the 'red and blue ribbon' on the shoulder board is not visible. Only blue reads.",
+    "fix": "Optional: add a thin red stripe to the shoulder-board ribbon so it matches the facts."
+   },
+   {
+    "severity": "note",
+    "time": "views, back",
+    "what": "The cap has no black band on the back view. It shows only on the front and side.",
+    "fix": "Optional: wrap the band around the full cap, if the pack's commander cap does the same."
+   },
+   {
+    "severity": "note",
+    "time": "walk, top row",
+    "what": "The swinging arm is very thin and long next to the torso.",
+    "fix": "None needed. It matches the pack's stick-limb style."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "a2eb60532fe3ea26",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "bc5e9d3c603010b5",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 3,
+   "sha": "169a14f785df6922",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

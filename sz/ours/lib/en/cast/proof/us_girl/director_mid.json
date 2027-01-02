@@ -1,0 +1,48 @@
+{
+ "id": "us_girl",
+ "stage": "mid",
+ "round": 1,
+ "sha": "0345a8b859efe783",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "c3a2f1a94a8e0bf5",
+  "sight": "3900",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light the face, skin, brown plaits with red ribbons, flowered dress, red waistband and brown shoes all read clearly against the cream and teal room. The collar is lost while she walks side-on, which is allowed, and it shows in the last frame and the front view. The freckles are only faint dots at phone size, which is a note and not a fault. Nothing is lost against the background.",
+   "2": "Yes. She walks to the lamp, takes it (about 1.1 s), carries it with it hanging from her right hand, and sets it down on the second box (about 2.4 to 3.9 s). I saw no slide, no pop and nothing passing through her body. The lamp swings close to her shin and shoe in the walk frames but doesn't clip.",
+   "3": "Yes. Both plaits and the red bows stay attached to the head in every frame. The skirt keeps its shape, and there is no headwear."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "whole strip",
+    "what": "The freckles from the facts are barely visible at phone size.",
+    "fix": "Optional: darken the freckle dots slightly."
+   },
+   {
+    "severity": "note",
+    "time": "last strip frame",
+    "what": "The feet look small and pale as the lamp is let go, and one hand is raised. It reads as a normal release.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 5,
+ "history": []
+}

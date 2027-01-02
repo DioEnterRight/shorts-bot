@@ -1,0 +1,43 @@
+{
+ "id": "ward_elder",
+ "stage": "final",
+ "round": 1,
+ "sha": "f692b11d2e27c0a9",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "5bca3eef15b3185a",
+  "sight": "9803",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, it sits level with the pack cast. The line weight, the thick black outline, the pill body, the stick limbs and the soft shading all match. The stripes, the buttons, the collar and the white cuffs are cleanly drawn. The glasses, the grey hair, the stubble and the tired half-lidded eyes give it as much charm as the pack's bearded man. The pale blue striped pyjamas and blue-grey closed slippers match the facts. The pack characters have slightly more varied hair and costume colour blocks. Our figure is a little paler and more uniform below the chest, but that is correct for pyjamas, so I count nothing as weaker.",
+   "2": "Yes. At phone size (final_phone.jpg) the round glasses, grey hair, brown face and blue stripes read at once as an old patient in pyjamas. The white cuffs and the can in his hand read too.",
+   "3": "No fault found. The only soft part is the stepping leg and shoe in the middle scene frame, which is allowed as motion blur. The sun shadow of the arm on the pyjamas is the engine's. The turnaround shows clean edges, no holes, and the cuffs and hands sit on the arm ends. In the scene the hand sits on the can handle in all three frames, with no clipping and no gap. The can stands on the box in the last frame."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene frame 1",
+    "what": "The can's base overlaps the box's top edge near the front. It reads as set down in front of the box, so it is not a fault.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "turnaround",
+    "what": "The back view shows an orange scalp glow with white hair strands on the thin crown. This fits 'thin on the crown'.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

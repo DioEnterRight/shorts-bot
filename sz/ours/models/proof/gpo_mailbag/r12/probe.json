@@ -1,0 +1,84 @@
+{
+ "size": [
+  0.5905,
+  0.8364,
+  0.4591
+ ],
+ "min": [
+  -0.2913,
+  -0.0018,
+  -0.229
+ ],
+ "max": [
+  0.2991,
+  0.8346,
+  0.2301
+ ],
+ "triangles": 15120,
+ "meshes": 33,
+ "names": [
+  "handle",
+  "mail bag body",
+  "mail bag lining",
+  "neck folds",
+  "packets below",
+  "tie cord 1",
+  "tie cord 2"
+ ],
+ "handles": [
+  {
+   "name": "handle",
+   "min": [
+    -0.0858,
+    0.6084,
+    -0.0842
+   ],
+   "max": [
+    0.0858,
+    0.8346,
+    0.0846
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "kind": "neck",
+   "name": "neck",
+   "part": "handle",
+   "at": [
+    0,
+    0.67925,
+    0
+   ],
+   "note": "the gathered neck above the tie: the hand away from the camera closes round it (lib/staging.js track grip \"neck\")"
+  },
+  {
+   "kind": "neck",
+   "name": "belly",
+   "part": "mail bag body",
+   "at": [
+    0,
+    0.29900000000000004,
+    0.22100000000000003
+   ],
+   "note": "the belly: the camera-side hand lies on it, toward the holder, and takes the weight"
+  }
+ ],
+ "opens": [
+  {
+   "name": "mouth",
+   "part": "mail bag mouth",
+   "kind": "soft",
+   "inside": [
+    "packets below",
+    "packet 1",
+    "packet 2",
+    "packet 3",
+    "packet 4",
+    "packet 5",
+    "packet 6"
+   ]
+  }
+ ],
+ "spec": null
+}

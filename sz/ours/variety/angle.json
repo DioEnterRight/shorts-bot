@@ -1,0 +1,846 @@
+{
+ "step": "angle",
+ "about": "Whose side of a true story we stand on and which question the film answers.",
+ "options": {
+  "object_journey": {
+   "what": "The film follows one object from hand to hand and place to place; people come and go around it.",
+   "how": "Pick one object you can draw. First facts: each place it was and who held it, in order. Every line has the object in it. Leave out a person's life story and any fact that never touches the object. Third person: the object does not talk or think.",
+   "not": "The person stays the hero and the object only appears at the start and the end.",
+   "from": "kit perspective the_object (en), cheez_ki_kahani (hi); pack topics-and-design §4 carrier object",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "calm",
+    "intimate"
+   ],
+   "p": {
+    "eye": "object",
+    "question": "Where did this one thing go, and who held it?"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "Follow the painting: off four iron pegs, out under a smock, into a trunk, onto every newspaper, and at last to an art dealer.",
+      "bad": "Tell how a handyman stole a famous painting and got caught.",
+      "why": "the painting leads, the man passes by"
+     },
+     {
+      "src": "examples/en.json burr-hook",
+      "good": "Follow the burr: stuck to a dog, under a microscope, copied on a loom, and at last on the Moon.",
+      "bad": "Tell how an engineer invented a fastener after a walk.",
+      "why": "one tiny thing crosses the world"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa",
+      "good": "तस्वीर के पीछे चलो: चार खूँटियों से उतरी, कोट के नीचे निकली, संदूक में सोई, और अख़बारों में छा गई।",
+      "bad": "बताओ कि एक मज़दूर ने मशहूर तस्वीर कैसे चुराई।",
+      "why": "तस्वीर आगे, आदमी पीछे"
+     },
+     {
+      "src": "examples/hi.json burr-hook",
+      "good": "काँटे के पीछे चलो: कुत्ते की सैर से माइक्रोस्कोप तक, करघे तक, और वहाँ से चाँद तक।",
+      "bad": "बताओ कि एक इंजीनियर ने नई चीज़ कैसे बनाई।",
+      "why": "एक छोटी चीज़ का लंबा सफ़र"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "पुरानी साइकिल की घंटी के पीछे चलो: कबाड़ी की गाड़ी से मंदिर के मेले तक, हर हाथ में नया काम।",
+      "bad": "बताओ कि एक आदमी ने कबाड़ से कारोबार बनाया।",
+      "why": "घंटी ही कहानी ढोती है"
+     }
+    ]
+   }
+  },
+  "fooled_one": {
+   "what": "We stand beside the person being fooled and learn each step of the trick only when they do.",
+   "how": "First facts: what the fooled person saw, touched and paid. Keep each step in their order. Hide what the trickster did behind their back until the turn. Leave out the trickster's plan and past. The viewer may doubt, the fooled person does not.",
+   "not": "The narrator announces the fraud in line two, so there is nothing left to discover.",
+   "from": "kit perspective the_mark (en), thage_gaye (hi); pack script.md dramatic irony",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "scam",
+    "trick",
+    "heist",
+    "business"
+   ],
+   "moods": [
+    "tense",
+    "sly",
+    "shock",
+    "sad"
+   ],
+   "p": {
+    "eye": "victim",
+    "question": "What did the fooled person see and believe?"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "Stand with the bankers: the rough stone in the clerk's palm, the blindfold ride, the gems under their knives, and only then the scratched ground.",
+      "bad": "Tell how two cousins cheated rich bankers with fake diamonds.",
+      "why": "we believe before we doubt"
+     },
+     {
+      "src": "examples/en.json eiffel-tower",
+      "good": "Stand with one dealer: the grand hotel, the stamped paper, the ride past the queue, the money, and then the silence.",
+      "bad": "Explain how a con man sold the Eiffel Tower to scrap dealers.",
+      "why": "the dealer's eyes, his shame"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "एक कबाड़ी के साथ रहो: बड़ा होटल, सरकारी मोहर वाले काग़ज़, गाड़ी की सैर, पैसा, और फिर शर्म।",
+      "bad": "बताओ कि ठग ने टावर कैसे बेचा।",
+      "why": "कबाड़ी की आँख से"
+     },
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "बैंक वालों के साथ रहो: क्लर्क की हथेली में पत्थर, आँखों पर पट्टी, चाकू से खोदना, और आख़िर में खरोंची हुई ज़मीन।",
+      "bad": "बताओ कि दो भाइयों ने बैंक वालों को कैसे ठगा।",
+      "why": "पहले भरोसा, फिर शक"
+     }
+    ]
+   }
+  },
+  "guard_on_duty": {
+   "what": "The person on guard is in the middle: every clue passes under their nose.",
+   "how": "Pick the guard, clerk, inspector or enemy watcher from the facts. First facts: what they saw each day and why it looked normal. Show the clue they missed. Leave out how clever the doer is. If the facts have no watcher, do not invent one.",
+   "not": "A silly, sleeping guard who was not in the story, or the doer as the hero again.",
+   "from": "pack script.md dramatic irony; kit perspective the_rival",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "heist",
+    "scam",
+    "loophole",
+    "trick"
+   ],
+   "moods": [
+    "tense",
+    "funny",
+    "sly"
+   ],
+   "p": {
+    "eye": "rival",
+    "question": "What did the one meant to stop it see and let pass?"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "Stand at the guards' desk: coffee with a friendly trader, a pen in his pocket, and a vault that was being filmed.",
+      "bad": "Tell how four thieves broke into a strong diamond vault.",
+      "why": "the guard's ordinary day is the film"
+     },
+     {
+      "src": "examples/en.json rubber-tanks",
+      "good": "Stand with the enemy's watchers: steel tanks, tracks in the mud, the noise of an army at night, and no real army behind them.",
+      "bad": "Tell how a secret unit built fake tanks to fool the enemy.",
+      "why": "we see what they saw"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "पहरेदार की कुर्सी से देखो: रोज़ कॉफ़ी पीता दोस्त जैसा व्यापारी, जेब में कलम, और कलम में कैमरा।",
+      "bad": "बताओ कि चोरों ने तिजोरी कैसे तोड़ी।",
+      "why": "पहरेदार का आम दिन"
+     },
+     {
+      "src": "examples/en.json rubber-tanks",
+      "good": "दुश्मन के पहरे से देखो: लोहे जैसे टैंक, कीचड़ में निशान, रात में फ़ौज का शोर, और पीछे कोई फ़ौज नहीं।",
+      "bad": "बताओ कि एक टोली ने नकली टैंक कैसे बनाए।",
+      "why": "धोखा उनकी नज़र से"
+     }
+    ]
+   }
+  },
+  "unpaid_bill": {
+   "what": "The film follows the loss: who ended up paying, and what was never returned.",
+   "how": "First facts: what was lost and by whom, then the money or goods that never came back. Then show how it happened. Leave out the doer's cleverness and any fact with no cost to anyone. Say only a loss your facts hold; do not guess who paid.",
+   "not": "A happy ending for the clever person, with the loser forgotten.",
+   "from": "kit perspective the_mark and follow_the_money; pack topics-and-design §3 cheat caught",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "heist",
+    "scam",
+    "trick",
+    "business"
+   ],
+   "moods": [
+    "serious",
+    "sad",
+    "shock"
+   ],
+   "p": {
+    "eye": "money",
+    "question": "Who paid for it in the end, and did they get it back?"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json eiffel-tower",
+      "good": "Start with the dealer who paid for seven thousand tons of iron, added a bribe, and was too ashamed to tell anyone.",
+      "bad": "Tell how a con man sold the Eiffel Tower twice.",
+      "why": "the loser opens the film"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "Start with the empty steel boxes and the diamonds that were mostly never found, then walk back to the sandwich.",
+      "bad": "Tell how a gang of thieves pulled off a huge diamond heist.",
+      "why": "what stayed missing frames it"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "उस कबाड़ी से शुरू करो जिसने पूरे टावर के पैसे दिए, ऊपर से रिश्वत दी, और शर्म से चुप रह गया।",
+      "bad": "बताओ कि ठग ने टावर कैसे बेचा।",
+      "why": "हारने वाला पहले"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "खाली लोहे के डिब्बों से शुरू करो, जिनके ज़्यादातर हीरे कभी नहीं मिले, फिर सैंडविच तक पीछे चलो।",
+      "bad": "बताओ कि चोरों ने हीरे कैसे चुराए।",
+      "why": "जो गया वह नहीं लौटा"
+     }
+    ]
+   }
+  },
+  "price_tags": {
+   "what": "Each beat has one price or one gain, and the numbers stack up like a ledger.",
+   "how": "First facts: every price, sum and count in your facts, oldest first. One number per line, each with an object. End on the biggest gain or loss. Leave out motives, names and anything with no number or cost. Never guess a price.",
+   "not": "A list of big sums with nothing to see, or figures the facts do not give.",
+   "from": "kit perspective the_numbers (en), bahi_khata (hi); pack script.md concrete numbers",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "business",
+    "loophole",
+    "trick",
+    "scam"
+   ],
+   "moods": [
+    "busy",
+    "playful",
+    "hopeful",
+    "curious"
+   ],
+   "p": {
+    "eye": "money",
+    "question": "What did each step cost, and what came back?"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "Count it: a twenty five cent cup, twelve thousand of them, three thousand dollars, a tax break, more than a million miles.",
+      "bad": "Tell how an engineer got free flights from a supermarket offer.",
+      "why": "the ledger is the story"
+     },
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "Count it: a two thousand dollar test, a small profit, ten hours a day at two machines, nine years, twenty six million dollars.",
+      "bad": "Tell how a shopkeeper found a flaw in a lottery.",
+      "why": "each sum moves the story"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "गिनते चलो: एक सस्ता कप, बारह हज़ार कप, हर दस लेबल पर हज़ार मील, और आख़िर में दस लाख से ज़्यादा मील।",
+      "bad": "बताओ कि एक इंजीनियर ने मुफ़्त घूमने का तरीका निकाला।",
+      "why": "हर पंक्ति में गिनती"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "गिनते चलो: बीस रुपये का एक फूल, सौ फूल की एक माला, और महीने के आख़िर में हाथ में पूरे चार हज़ार।",
+      "bad": "बताओ कि एक औरत ने फूलों का धंधा खड़ा किया।",
+      "why": "रुपया रुपया जुड़ता दिखे"
+     }
+    ]
+   }
+  },
+  "rule_writer": {
+   "what": "The rule or offer is the main character; we read it first, then watch someone bend it.",
+   "how": "First facts: the exact rule or offer as your facts give it, then who wrote it, then the small gap in it. Show the paper or label on screen. Leave out the doer's life. Do not invent what the writer thought; show only what happened to them.",
+   "not": "Starting with the clever person and naming the rule in the middle.",
+   "from": "kit perspective the_rule_maker (en), sarkari_niyam (hi); pack script.md system paradox",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "loophole",
+    "business",
+    "trick",
+    "scam"
+   ],
+   "moods": [
+    "curious",
+    "sly",
+    "playful"
+   ],
+   "p": {
+    "eye": "rule",
+    "question": "What did the rule or offer say, and what did someone do with its words?"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "Start with the small print: ten labels, a thousand air miles, and one cheap cup of pudding that counted too.",
+      "bad": "Tell how an engineer collected pudding for free miles.",
+      "why": "the print is the hero"
+     },
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "Start with the lottery rule: when the big prize is not won, its money rolls down to small winners.",
+      "bad": "Tell how a retired couple won a lot of money on a lottery.",
+      "why": "one sentence of rule first"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "छोटी लिखावट से शुरू करो: दस लेबल भेजो, हज़ार हवाई मील पाओ, और सबसे सस्ती चीज़ पर भी वही नियम।",
+      "bad": "बताओ कि इंजीनियर ने पुडिंग क्यों ख़रीदी।",
+      "why": "नियम पहले पढ़ो"
+     },
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "लॉटरी के नियम से शुरू करो: बड़ा इनाम कोई न जीते, तो पैसा छोटे जीतने वालों में बह जाता है।",
+      "bad": "बताओ कि एक आदमी लॉटरी से अमीर कैसे बना।",
+      "why": "एक नियम, पूरा खेल"
+     }
+    ]
+   }
+  },
+  "finder_clues": {
+   "what": "We follow the person who works it out, one clue at a time, so the viewer can guess before them.",
+   "how": "First facts: who first noticed something wrong and what it was. Give one clue per line, smallest first. Hold back who did it and why until the last clue. Leave out how it was planned. If nobody investigated in your facts, do not pick this.",
+   "not": "A detective explaining the answer in one long speech, or a finder who never existed.",
+   "from": "kit perspective the_detective; pack topics-and-design §3 cheat caught",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "heist",
+    "scam",
+    "trick",
+    "invention"
+   ],
+   "moods": [
+    "tense",
+    "curious",
+    "serious"
+   ],
+   "p": {
+    "eye": "finder",
+    "question": "Who noticed the one thing that was off, and how?"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "Follow the grumpy landowner: rubbish in his woods, torn vault envelopes, a shop receipt, a half eaten sandwich.",
+      "bad": "Tell how a diamond gang was caught by the police.",
+      "why": "each scrap is a clue"
+     },
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "Follow the young geologist: gems only where the ground was scratched, then one stone that a jeweller had already cut.",
+      "bad": "Tell how two cousins' diamond field turned out to be fake.",
+      "why": "we solve it beside him"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "गुस्सैल ज़मीन वाले के पीछे चलो: जंगल में कूड़ा, फटे लिफ़ाफ़े, दुकान की रसीद, आधा खाया सैंडविच।",
+      "bad": "बताओ कि पुलिस ने चोरों को कैसे पकड़ा।",
+      "why": "हर टुकड़ा एक सुराग"
+     },
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "नौजवान खोजी के साथ चलो: हीरे सिर्फ़ खुरची ज़मीन में, और एक पत्थर पहले से कटा हुआ।",
+      "bad": "बताओ कि हीरों का खेत नकली कैसे निकला।",
+      "why": "दर्शक भी साथ सोचे"
+     }
+    ]
+   }
+  },
+  "doer_playbook": {
+   "what": "The camera stays on the doer's hands: each line is one physical step of the plan.",
+   "how": "First facts: the preparation and each physical step in order, with the tool used. Keep one action per line. Leave out what others thought and what it meant later. Never praise the doer. Say only steps your facts give.",
+   "not": "Praising a criminal as a genius, or skipping from the plan to the result.",
+   "from": "kit perspective the_con_artist (en), thag_ki_chaal (hi)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "heist",
+    "scam",
+    "loophole",
+    "trick",
+    "invention"
+   ],
+   "moods": [
+    "tense",
+    "serious",
+    "sly"
+   ],
+   "p": {
+    "eye": "doer",
+    "question": "How did they do it, step by step, with their own hands?"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "Watch the hands: rent an office, pocket a pen camera, spray the sensor, open the boxes, bag the stones, drive off.",
+      "bad": "Tell the story of the biggest diamond heist in history.",
+      "why": "every line is a thing done"
+     },
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "Watch the hands: hide in a storeroom, lift the painting off its pegs, strip the frame, tuck it under a smock, walk out.",
+      "bad": "Tell how a worker became famous for a theft.",
+      "why": "five moves, five pictures"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa",
+      "good": "हाथों को देखो: कोठरी में छिपना, खूँटियों से उतारना, फ्रेम निकालना, कोट के नीचे रखना, बाहर जाना।",
+      "bad": "बताओ कि एक मज़दूर मशहूर चोर कैसे बना।",
+      "why": "हर कदम दिखता है"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "हाथों को देखो: ऊपर दफ़्तर किराए पर लेना, कलम में कैमरा रखना, सेंसर पर स्प्रे करना, डिब्बे तोड़ना, पत्थर भरना।",
+      "bad": "बताओ कि हीरों की सबसे बड़ी चोरी कैसे हुई।",
+      "why": "हर पंक्ति एक काम"
+     }
+    ]
+   }
+  },
+  "one_odd_chore": {
+   "what": "The film sits on one repetitive chore that looks silly, and grows until we see why.",
+   "how": "Pick one repeated act from the facts, such as peeling, printing or sorting. Show it in line one and return to it three times, bigger each time. Put the reason near the end. Leave out every other step of the story.",
+   "not": "Listing the whole plan, so the one chore is lost among other actions.",
+   "from": "pack script.md escalation; kit hooks strange_action / ajeeb_kaam",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "loophole",
+    "trick",
+    "business",
+    "invention"
+   ],
+   "moods": [
+    "funny",
+    "playful",
+    "busy",
+    "intimate"
+   ],
+   "p": {
+    "eye": "doer",
+    "question": "Why would a grown person spend days on this one dull chore?"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "Stay with the shopping: one shelf, then every shop, then a full garage, then a whole kitchen peeling labels.",
+      "bad": "Tell the full story of the pudding miles offer.",
+      "why": "one chore, growing"
+     },
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "Stay at the two machines: ticket after ticket, ten hours a day, until a barn is full of the losing ones.",
+      "bad": "Tell how a couple and their town won the lottery.",
+      "why": "the dull work is the film"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "ख़रीदारी पर टिके रहो: एक शेल्फ़, फिर हर दुकान, फिर भरा गैराज, फिर एक एक लेबल उतारते ढेर सारे हाथ।",
+      "bad": "बताओ कि पुडिंग वाला ऑफ़र क्या था।",
+      "why": "एक काम, बढ़ता जाए"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "हर शाम पान की दुकान पर सिक्के गिनते आदमी के साथ रहो: एक डिब्बा, फिर दस डिब्बे, फिर पूरा कमरा।",
+      "bad": "बताओ कि एक पान वाले ने पैसा कैसे जोड़ा।",
+      "why": "छोटी आदत, बड़ा ढेर"
+     }
+    ]
+   }
+  },
+  "crowd_saw": {
+   "what": "The story is told from the faces of people watching: what they think, then what was really there.",
+   "how": "First facts: what outsiders could see and say about it. Start every beat with their view, and show one face for the crowd. Reveal the truth behind it only at the turn. Leave out private plans. Do not invent quotes.",
+   "not": "A narrator explaining the truth first, so the crowd's surprise is wasted.",
+   "from": "kit perspective the_witness, the_crowd (en), mohalla (hi)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "shock",
+    "funny",
+    "grand"
+   ],
+   "p": {
+    "eye": "crowd",
+    "question": "What did everyone watching think they were seeing?"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json potato-guards",
+      "good": "Stay at the fence with the villagers: guarded field, precious crop, guards gone home, a raid in the dark.",
+      "bad": "Tell how a chemist convinced France to eat potatoes.",
+      "why": "their curiosity drives it"
+     },
+     {
+      "src": "examples/en.json rubber-tanks",
+      "good": "Stay with two men on bicycles who saw four soldiers lift a tank, and then learn what it was made of.",
+      "bad": "Explain the secret unit that used inflatable tanks.",
+      "why": "their shock opens the film"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "बाड़ के बाहर खड़े गाँव वालों के साथ रहो: पहरे वाला खेत, क़ीमती फ़सल, घर जाते सिपाही, रात की चोरी।",
+      "bad": "बताओ कि एक आदमी ने आलू कैसे मशहूर किए।",
+      "why": "उनकी उत्सुकता कहानी है"
+     },
+     {
+      "src": "examples/en.json rubber-tanks",
+      "good": "साइकिल पर जाते दो आदमियों के साथ रहो: टैंक उठाते चार सिपाही देखो, और बाद में जानो कि वह किस चीज़ का था।",
+      "bad": "बताओ कि नकली टैंक वाली टोली क्या करती थी।",
+      "why": "पहले हैरानी, बाद में राज़"
+     }
+    ]
+   }
+  },
+  "laughed_then": {
+   "what": "The doubters lead: we hear why they said no, and at the end watch what they did instead.",
+   "how": "First facts: who laughed, refused or banned it, with their reason. Open on their refusal. Then each failure, then the success. End on the doubters, only as your facts say. Leave out long technical steps. Never invent the doubters' words.",
+   "not": "Doubters who appear once and vanish, or a moral about never giving up.",
+   "from": "pack topics-and-design §3 mocked, then right; kit perspective the_skeptic, taane_wala",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "invention",
+    "business",
+    "trick",
+    "loophole"
+   ],
+   "moods": [
+    "hopeful",
+    "funny",
+    "serious",
+    "playful"
+   ],
+   "p": {
+    "eye": "rival",
+    "question": "Who said it would never work, and what did they do afterwards?"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json burr-hook",
+      "good": "Start with the weavers who laughed at a man with a burr, keep the years of failure, and end with the Moon.",
+      "bad": "Tell how a Swiss engineer invented a fastener.",
+      "why": "mockery sets up the climb"
+     },
+     {
+      "src": "examples/en.json sticky-note",
+      "good": "Start with the bosses who did not believe in a weak glue, then the pads the secretaries begged for.",
+      "bad": "Tell how a failed glue became a famous product.",
+      "why": "they refuse, then others grab"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json burr-hook",
+      "good": "उन बुनकरों से शुरू करो जो हँसे थे, सालों की हार दिखाओ, और आख़िर में चाँद पर ले जाओ।",
+      "bad": "बताओ कि इंजीनियर ने चिपकने वाली पट्टी कैसे बनाई।",
+      "why": "हँसी से चढ़ाई"
+     },
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "उन लोगों से शुरू करो जो आलू को सूअर का खाना कहते थे, और आख़िर में गाँव वालों को रात में आलू चुराते दिखाओ।",
+      "bad": "बताओ कि आलू पूरे देश में कैसे फैला।",
+      "why": "मज़ाक़ उड़ाने वाले ही चोर"
+     }
+    ]
+   }
+  },
+  "unsung_helper": {
+   "what": "A small helper is at the centre: the one who opened a door, peeled a label or lent a tool.",
+   "how": "Pick the helper your facts name: a person or an animal. First facts: what they did, in one plain act. Then show what it set off. Keep the big hero in the background. Do not give the helper feelings or words the facts do not hold.",
+   "not": "Praising the helper with adjectives but showing only the famous hero.",
+   "from": "kit perspective the_insider; pack topics-and-design §1 the small thing overlooked",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "intimate",
+    "calm",
+    "hopeful",
+    "sad"
+   ],
+   "p": {
+    "eye": "helper",
+    "question": "Who helped without knowing where it would lead?"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "Begin with a plumber who opened a locked door for a man with something flat under his smock.",
+      "bad": "Tell how the most famous theft in art happened.",
+      "why": "a tiny kindness, huge result"
+     },
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "Begin with charity kitchen volunteers peeling labels off thousands of cups, then ask where those labels went.",
+      "bad": "Tell how one man earned a million free miles.",
+      "why": "their hands, his miles"
+     },
+     {
+      "src": "examples/en.json burr-hook",
+      "good": "Begin with the dog that came home covered in burrs, and follow what it started, all the way to the Moon.",
+      "bad": "Tell how an engineer copied nature for an invention.",
+      "why": "the dog never knew"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "उन लोगों से शुरू करो जिन्होंने दान की पुडिंग के बदले हज़ारों लेबल उतार दिए।",
+      "bad": "बताओ कि आदमी ने दस लाख मील कैसे कमाए।",
+      "why": "हाथ उनके, मील उसके"
+     },
+     {
+      "src": "examples/hi.json burr-hook",
+      "good": "उस कुत्ते से शुरू करो जो काँटों से लदा घर आया, और उसे पता नहीं था कि बात चाँद तक जाएगी।",
+      "bad": "बताओ कि इंजीनियर ने कुदरत से क्या सीखा।",
+      "why": "अनजान मददगार"
+     }
+    ]
+   }
+  },
+  "one_spot": {
+   "what": "The whole film stays at one spot, and things change on it while the story moves.",
+   "how": "Pick one small spot from the facts, such as a wall, bench or counter. First facts: what was on it before, then what changed it, then how it looks now. Bring people to the spot. Leave out events that never touch it.",
+   "not": "Travelling to many places, so the spot is only a background.",
+   "from": "pack topics-and-design §4 one hub place; §Camera one idea",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "calm",
+    "serious",
+    "curious",
+    "sad",
+    "intimate"
+   ],
+   "p": {
+    "eye": "place",
+    "question": "What happened on this one spot, before and after?"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "Stay on the museum wall: a painting, then four bare pegs, then a long queue that came to look at them.",
+      "bad": "Tell the story of a stolen painting across Europe.",
+      "why": "one wall carries the story"
+     },
+     {
+      "src": "examples/en.json red-guide",
+      "good": "Stay on a tyre shop workbench: a free red book under its leg, then the price tag that changed it.",
+      "bad": "Tell the history of a famous restaurant guide.",
+      "why": "one bench, one turn"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa",
+      "good": "म्यूज़ियम की दीवार पर टिके रहो: तस्वीर, फिर खाली खूँटियाँ, फिर उन्हें देखने वालों की लाइन।",
+      "bad": "बताओ कि तस्वीर चोरी होकर कहाँ गई।",
+      "why": "एक दीवार, पूरी कहानी"
+     },
+     {
+      "src": "examples/hi.json red-guide",
+      "good": "टायर की दुकान की एक मेज़ पर टिके रहो: पाए के नीचे लाल किताब, फिर उस पर लगा दाम।",
+      "bad": "बताओ कि मशहूर खाने की किताब कैसे बनी।",
+      "why": "एक मेज़, एक मोड़"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "रेलवे की एक चाय की गुमटी पर टिके रहो: वही बेंच, वही कुल्हड़, और हर साल बदलती भीड़।",
+      "bad": "बताओ कि एक चाय वाले का काम कैसे बढ़ा।",
+      "why": "जगह वही, वक़्त बदले"
+     }
+    ]
+   }
+  },
+  "thrown_away": {
+   "what": "The film opens on a worthless leftover and walks backwards to how it got there.",
+   "how": "Pick a thrown away, spare or waste thing from the facts. Open on it, lying where it was. Then tell how it got there, and last what it did. Leave out the big goal and the famous names. The scrap must be in the first and the last picture.",
+   "not": "Showing the scrap as a symbol but telling the normal story in normal order.",
+   "from": "kit hooks ajeeb_cheez; examples why-notes: smallest object carries the fall",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "shock",
+    "sly",
+    "playful"
+   ],
+   "p": {
+    "eye": "object",
+    "question": "Which scrap nobody wanted ended up telling the story?"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json sticky-note",
+      "good": "Open on yellow scraps in a drawer, walk back to a useless glue and a falling choir slip, and end on every desk.",
+      "bad": "Tell how the sticky note was invented by a chemist.",
+      "why": "leftover first, invention last"
+     },
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "Open on box after box of losing tickets in a barn, then tell why a retired man never threw one away.",
+      "bad": "Tell how an old couple beat the lottery for years.",
+      "why": "waste opens the mystery"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/en.json sticky-note",
+      "good": "दराज़ में पड़ी पीली कतरनों से शुरू करो, बेकार गोंद और गिरती पर्ची तक पीछे जाओ, और हर मेज़ पर ख़त्म करो।",
+      "bad": "बताओ कि चिपकने वाली पर्ची कैसे बनी।",
+      "why": "कचरा पहले, खोज बाद में"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "जंगल में पड़े फटे लिफ़ाफ़ों और आधे सैंडविच से शुरू करो, फिर बताओ कि ये वहाँ पहुँचे कैसे।",
+      "bad": "बताओ कि हीरों की चोरी कैसे पकड़ी गई।",
+      "why": "फेंकी चीज़ बोलती है"
+     }
+    ]
+   }
+  },
+  "still_on_your_table": {
+   "what": "The film starts from something the viewer meets today and then shows where it came from.",
+   "how": "First facts: the thing or habit still around now, as your facts say. Open on the viewer's everyday object, then go back to the one act that caused it. End on that object again. Leave out side plots. Never claim it still exists unless the facts say so.",
+   "not": "A history lesson that only mentions today in the last line.",
+   "from": "kit perspective then_and_now (en), purana_vs_naya (hi)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "business",
+    "invention",
+    "loophole",
+    "trick",
+    "heist"
+   ],
+   "moods": [
+    "hopeful",
+    "grand",
+    "curious",
+    "funny"
+   ],
+   "p": {
+    "eye": "crowd",
+    "question": "What of this is still in front of the viewer today?"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json one-olive",
+      "good": "Open on a passenger's salad and seat pocket, and go back to one boss who took away a single olive.",
+      "bad": "Tell how an airline saved money on food.",
+      "why": "the viewer's tray comes first"
+     },
+     {
+      "src": "examples/en.json red-guide",
+      "good": "Open on a chef frightened of losing one star, and go back to two brothers who only wanted worn tyres.",
+      "bad": "Explain the origin of a famous restaurant guide.",
+      "why": "today's fear, old cause"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/en.json one-olive",
+      "good": "जहाज़ की थाली से शुरू करो, जिसमें अब कुछ कम है, और एक ज़ैतून निकालने वाले मालिक तक पीछे जाओ।",
+      "bad": "बताओ कि एयरलाइन ने पैसा कैसे बचाया।",
+      "why": "आज की थाली पहले"
+     },
+     {
+      "src": "examples/hi.json red-guide",
+      "good": "आज के उस बड़े रेस्टोरेंट से शुरू करो जिसे एक सितारा खोने का डर है, और टायर बेचने वाले भाइयों तक पीछे जाओ।",
+      "bad": "बताओ कि खाने की किताब की शुरुआत कैसे हुई।",
+      "why": "आज का डर, पुरानी वजह"
+     }
+    ]
+   }
+  }
+ }
+}

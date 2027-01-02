@@ -1,0 +1,124 @@
+{
+ "id": "crush_depot",
+ "quality": {
+  "ok": false,
+  "ours": 2.8,
+  "refs": 3.88,
+  "pictures": {
+   "t5.00.jpg": 1.9,
+   "t6.00.jpg": 2.2,
+   "t7.00.jpg": 2.6,
+   "t1.00.jpg": 2.9,
+   "t0.00.jpg": 3.1,
+   "t3.00.jpg": 3.1,
+   "t2.00.jpg": 3.2,
+   "t4.00.jpg": 3.4
+  },
+  "below": [
+   "detail",
+   "shape",
+   "surface"
+  ],
+  "weakest": [
+   "t5.00.jpg: room: empty floor, flat door slab with no hardware -> add door panels, hinges and handle, and furnish the room",
+   "t6.00.jpg: shelf unit: bare raw-stick frame with empty boards -> add bracing and bevels, and stock the shelves with goods"
+  ]
+ },
+ "advice": [
+  {
+   "kind": "quality:level",
+   "about": "model",
+   "where": "t5.00.jpg",
+   "fix": "build it at the level of sz/ours/models/quality_refs: first detail, shape, surface",
+   "what": "built below the pack's own models: t5.00.jpg has 1.9 of 5, every picture needs 2.6 (this model 2.8, the pack 3.88); weakest in detail, shape, surface"
+  },
+  {
+   "kind": "quality:weakest",
+   "about": "model",
+   "what": "t5.00.jpg: room: empty floor, flat door slab with no hardware -> add door panels, hinges and handle, and furnish the room",
+   "where": "t5.00.jpg",
+   "fix": "add door panels, hinges and handle, and furnish the room"
+  },
+  {
+   "kind": "quality:weakest",
+   "about": "model",
+   "what": "t6.00.jpg: shelf unit: bare raw-stick frame with empty boards -> add bracing and bevels, and stock the shelves with goods",
+   "where": "t6.00.jpg",
+   "fix": "add bracing and bevels, and stock the shelves with goods"
+  }
+ ],
+ "module_sha": "10cff9f555546dd3",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "10cff9f555546dd3",
+  "sight": "8610",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. It is a one-storey board-and-batten combination depot (waiting room, ticket office, freight room) with an M.K.&T. RY. sign, which fits Kansas. The ticket window opens onto the platform. It has a fixed transom over the outside door, a barn-door sliding freight door on a rail, wainscot, bracketed wide eaves, shingles, a brick chimney, a pot-belly stove on a floor pan, a picketed baggage corner and a plank platform on all sides. I found nothing from another type, era or region. There is no electric fitting, no bay window and no modern material.",
+   "2": "Nothing floats, passes through another part or shows a hole. Every see-through gap is a real opening with clean edges: the ticket window with its grille (t2.00, t3.00), the open freight door showing the room and racks (t1.00), the picket partition (t4.00) and the doorway in it (t5.00), and the glazed windows. The only odd detail is a thin vertical wire from the ceiling to the stove pipe at the top left of t4.00 (note below).",
+   "3": "The size looks right. The 6x11 m building with a platform is drawn at 11.08 x 6.69 x 14.24 m. The doors, the bench (about 1 m high at the seat back), the ticket window and the counter read at human scale. No figure stands beside it.",
+   "4": "Yes. The model has clean PBR materials, bevelled trim and brackets that catch the light, and readable shapes. It is not a stack of raw primitives. It matches the warm sunset look of the look_pack.",
+   "5": "Yes. The walls have real openings (windows, doors, the ticket window, the freight door). There are four real spaces with insides: waiting room, ticket office, freight room and the picketed corner. It is not a painted box.",
+   "6": "Yes. The bracket curves, the stove (body, pipe, door, legs), the bench irons, the grille arch and the wall hooks all have real form. The wall brackets and the stove are not boxes.",
+   "7": "Yes. Each material reads differently: matte painted board, glossy oak counter, black iron on the stove, bench and door rail, brass grille, brick chimney, shingles and plaster.",
+   "8": "Partly. The planks, the shingles and the platform show some wear, nail marks and knots. The painted boards are quite clean and new-looking, but the facts mark the paint as assumed, so I read this as a mild note.",
+   "9": "Yes. The eave and bracket shadows fall on the front wall (t0.00, t1.00). The sun patch lies on the counter and the sill (t2.00, t3.00). Shadows fall on the freight room walls (t6.00). Nothing is missing, striped or floating.",
+   "10": "Yes. The ticket office, the waiting room and the freight room all show warm bounce light with no dead black. The shadow sides stay readable.",
+   "11": "No part, motion or surface effect that such a depot never has. The only odd item is the thin ceiling wire in the waiting room, which may be a lamp cord with no lamp in view.",
+   "12": "Nothing is clearly worse. Ours has comparable bevels, materials and a modelled inside. The pack models are more stylised and have richer surface painting. Ours is plainer in the exterior wall texture and in saturation, but not worse made."
+  },
+  "gaps": {
+   "v01": "none",
+   "v02": "open",
+   "v03": "open",
+   "v04": "open",
+   "v05": "none",
+   "v06": "open",
+   "v07": "none",
+   "v08": "none",
+   "v09": "none"
+  },
+  "findings": [
+   {
+    "about": "light",
+    "severity": "note",
+    "file": "t0.00.jpg",
+    "where": "0 s, upper board-and-batten wall of the front",
+    "what": "The upper boards are lit so yellow and saturated that the wood grain washes out. They look like flat yellow paint next to the orange wainscot.",
+    "viewer": "The facade looks slightly overexposed and cartoon-flat compared with the detailed shingles and platform.",
+    "fix": "Lower the upper-wall paint saturation or the sun intensity a little so the board grain shows."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t4.00.jpg",
+    "where": "4 s, top left, above the stove pipe",
+    "what": "A thin vertical wire runs from the ceiling to the horizontal stove pipe. It carries no lamp.",
+    "viewer": "It reads as a stray line or a stray hanging thread.",
+    "fix": "Add the lamp it carries, or remove the wire. This is not sourced, so it is a note only."
+   }
+  ],
+  "right": [
+   "Board-and-batten upper walls over wainscot, bracketed eaves, a transom over the door and a brick chimney read as a real 1890s Kansas depot.",
+   "The ticket window has an oak sill, a brass grille arch and a TICKETS sign. It is clean and well modelled, with the office visible behind it.",
+   "The freight door is a barn-door slider on a rail with Z-bracing, and it opens onto a real freight room with racks and hooks.",
+   "The waiting room has a pot-belly stove on a floor pan, a timetable board, a slatted bench with iron arms and wainscot, all era-correct.",
+   "The picketed baggage corner and the beamed freight room have real depth and lighting, and there are no holes."
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "t4.00.jpg",
+  "t5.00.jpg",
+  "t6.00.jpg",
+  "t7.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

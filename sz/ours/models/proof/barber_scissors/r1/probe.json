@@ -1,0 +1,79 @@
+{
+ "size": [
+  0.1397,
+  0.0507,
+  0.4517
+ ],
+ "min": [
+  -0.0534,
+  -0.0628,
+  -0.1543
+ ],
+ "max": [
+  0.0864,
+  -0.012,
+  0.2974
+ ],
+ "triangles": 8316,
+ "meshes": 19,
+ "names": [
+  "screw"
+ ],
+ "handles": [
+  {
+   "name": "handle",
+   "min": [
+    -0.0171,
+    -0.06,
+    -0.0607
+   ],
+   "max": [
+    0.0501,
+    -0.012,
+    0.0653
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "kind": "handle",
+   "name": "handle",
+   "part": "handle",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "opens": [
+  {
+   "name": "blade L",
+   "part": "blade L",
+   "kind": "turn",
+   "motion": "turns about the screw",
+   "limits": {
+    "deg": [
+     0,
+     18.3
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "blade R",
+   "part": "blade R",
+   "kind": "turn",
+   "motion": "turns about the screw",
+   "limits": {
+    "deg": [
+     0,
+     18.3
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

@@ -1,0 +1,315 @@
+{
+ "about": "EVERY effect the ORG engine and our own code already have (Dio, 26 December 2026: use what is there, choose by the film's style, not the same set every time). Nothing here is a duty. file = engine module (kit/) or our module (ours/lib/, in the episode lib/); use = how it is called, read the head of the file; seen = how code finds it in film.js; moods = pipeline/look.py MOODS it fits.",
+ "effects": {
+  "xray": {
+   "file": "kit/xray.js",
+   "use": "build(ctx).shell(thing), .solid(geo), .set({x, hw, k})",
+   "seen": "kit/xray",
+   "what": "a glowing band runs along a vehicle, chest or ship and shows what is inside",
+   "moods": [
+    "curious",
+    "serious",
+    "sly",
+    "tense",
+    "grand"
+   ],
+   "not_for": "things that turn away from the world's X axis, warm quiet scenes, an inside nobody talks about"
+  },
+  "see_inside": {
+   "file": "ours/lib/see_inside.js",
+   "use": "see its head",
+   "seen": "see_inside",
+   "what": "a library model cut open or in x-ray, for what the band cannot do",
+   "moods": [
+    "curious",
+    "serious",
+    "sly",
+    "grand"
+   ],
+   "not_for": "where the x-ray band is enough"
+  },
+  "binocular": {
+   "file": "kit/transitions.js",
+   "use": "binocular(ctx).set({r, a})",
+   "seen": "\\bbinoc(?:ular)?\\(",
+   "what": "two black rings: we look through somebody's glass",
+   "moods": [
+    "tense",
+    "sly",
+    "curious",
+    "playful"
+   ],
+   "not_for": "a scene where nobody looks through a glass"
+  },
+  "fade": {
+   "file": "kit/transitions.js",
+   "use": "fade(ctx).set({col, a})",
+   "seen": "\\bfade\\(ctx",
+   "what": "the picture dips into dark, white or a colour: time passes, a chapter ends",
+   "moods": [
+    "sad",
+    "calm",
+    "serious",
+    "hopeful",
+    "intimate"
+   ],
+   "not_for": "the middle of an action; more than one or two in a film"
+  },
+  "flash": {
+   "file": "kit/transitions.js",
+   "use": "flash(ctx).set({at, k})",
+   "seen": "\\b(?:flash|glintFlash)\\(ctx",
+   "what": "a star of light on a thing, up to a white picture: a glint, a jump to another place",
+   "moods": [
+    "shock",
+    "tense",
+    "grand",
+    "playful"
+   ],
+   "not_for": "quiet, sad or night scenes without a bright thing"
+  },
+  "plume": {
+   "file": "kit/steam.js",
+   "use": "plume(ctx, {pos, dir, n, life})",
+   "seen": "\\bplume\\(",
+   "what": "steam or smoke from a source; can also carry a change of place",
+   "moods": [
+    "busy",
+    "tense",
+    "grand",
+    "serious",
+    "sad"
+   ],
+   "not_for": "where nothing burns, boils or breathes"
+  },
+  "mist": {
+   "file": "kit/steam.js",
+   "use": "mist(ctx, {box, dens})",
+   "seen": "\\bmist\\(",
+   "what": "low fog on the ground: hides and separates",
+   "moods": [
+    "tense",
+    "sly",
+    "sad",
+    "serious"
+   ],
+   "not_for": "bright funny days, dry rooms"
+  },
+  "sand_stream": {
+   "file": "kit/steam.js",
+   "use": "sandStream(ctx, {from, to})",
+   "seen": "\\bsandStream\\(",
+   "what": "a thin stream of sand, grain or powder runs out",
+   "moods": [
+    "sly",
+    "curious",
+    "tense"
+   ],
+   "not_for": "anything that does not leak"
+  },
+  "dust_impact": {
+   "file": "kit/dust.js",
+   "use": "impact(ctx).set(t, list)",
+   "seen": "kit/dust.*\\b(?:impact|dust)\\b|\\bimpact\\(ctx",
+   "what": "dust and small stones jump where something heavy lands",
+   "moods": [
+    "shock",
+    "busy",
+    "grand",
+    "funny"
+   ],
+   "not_for": "clean floors, light things"
+  },
+  "dust_trail": {
+   "file": "kit/dust.js",
+   "use": "trail(ctx).set(t, emitters)",
+   "seen": "\\btrail\\(ctx",
+   "what": "a veil of dust behind a vehicle on dry ground",
+   "moods": [
+    "busy",
+    "grand",
+    "tense"
+   ],
+   "not_for": "rails, wet roads, towns with paving"
+  },
+  "mud": {
+   "file": "kit/dust.js",
+   "use": "mud(ctx)",
+   "seen": "\\bmud\\(ctx",
+   "what": "clods of mud fly from wheels or feet",
+   "moods": [
+    "busy",
+    "funny",
+    "serious"
+   ],
+   "not_for": "dry or clean places"
+  },
+  "weathering": {
+   "file": "kit/weather.js",
+   "use": "weather(root, {mud, dust, streak})",
+   "seen": "\\bweather(?:Parts)?\\(",
+   "what": "dirt, dust and streaks on a machine that has worked",
+   "moods": [
+    "serious",
+    "busy",
+    "sad",
+    "grand"
+   ],
+   "not_for": "new or polished things the story calls new"
+  },
+  "impact_sparks": {
+   "file": "kit/impact_sparks.js",
+   "use": "sparks(ctx).set(t, hits)",
+   "seen": "kit/impact_sparks",
+   "what": "a burst of sparks where metal is struck",
+   "moods": [
+    "shock",
+    "tense",
+    "grand",
+    "busy"
+   ],
+   "not_for": "wood, cloth, people"
+  },
+  "skid_sparks": {
+   "file": "kit/sparks.js",
+   "use": "sparks(ctx).set({pos, dir, k})",
+   "seen": "kit/sparks",
+   "what": "sparks from a skidding wheel or a grinder",
+   "moods": [
+    "tense",
+    "shock",
+    "busy"
+   ],
+   "not_for": "a wheel that rolls normally"
+  },
+  "light_beam": {
+   "file": "kit/light.js",
+   "use": "beam(ctx, {quad, travel, len})",
+   "seen": "\\bbeam\\(ctx",
+   "what": "a visible beam from a door, window or lamp",
+   "moods": [
+    "tense",
+    "hopeful",
+    "grand",
+    "intimate",
+    "curious"
+   ],
+   "not_for": "open daylight"
+  },
+  "snowfall": {
+   "file": "kit/winter_snow.js",
+   "use": "snowfall(ctx, ...)",
+   "seen": "\\bsnowfall\\(",
+   "what": "falling snow",
+   "moods": [
+    "sad",
+    "calm",
+    "tense",
+    "hopeful",
+    "intimate"
+   ],
+   "not_for": "a story without winter"
+  },
+  "spindrift": {
+   "file": "kit/winter_snow.js",
+   "use": "spindrift / iceDust(ctx, ...)",
+   "seen": "\\b(?:spindrift|iceDust)\\(",
+   "what": "snow blown along the ground, glittering ice in the air",
+   "moods": [
+    "tense",
+    "serious",
+    "grand"
+   ],
+   "not_for": "a story without winter"
+  },
+  "snow_tracks": {
+   "file": "kit/winter_snow.js",
+   "use": "tracks(ctx, {pts, kind})",
+   "seen": "kit/winter_snow.*\\btracks\\b|\\.tracks\\(ctx",
+   "what": "footprints, ski or sledge marks: a trace to read",
+   "moods": [
+    "curious",
+    "sly",
+    "tense"
+   ],
+   "not_for": "a story without snow"
+  },
+  "painted_signs": {
+   "file": "kit/letter.js",
+   "use": "paper / planks / type / board",
+   "seen": "kit/letter",
+   "what": "painted signs, posters and boards inside the world that say what a sentence would have to say",
+   "moods": [
+    "busy",
+    "funny",
+    "curious",
+    "serious",
+    "playful"
+   ],
+   "not_for": "a sign that repeats the caption"
+  },
+  "air_dust": {
+   "file": "ours/lib/air.js",
+   "use": "air(ctx, W, {dust})",
+   "seen": "\\bair\\([^)]*dust|dust: *\\{",
+   "what": "dust floating in the light of a room",
+   "moods": [
+    "calm",
+    "intimate",
+    "sad",
+    "curious"
+   ],
+   "not_for": "clean outdoor days"
+  },
+  "air_shafts": {
+   "file": "ours/lib/air.js",
+   "use": "air(ctx, W, {shafts})",
+   "seen": "shafts: *\\[",
+   "what": "shafts of sun through a roof or window",
+   "moods": [
+    "hopeful",
+    "calm",
+    "intimate",
+    "grand"
+   ],
+   "not_for": "night, overcast"
+  },
+  "birds": {
+   "file": "ours/lib/air.js",
+   "use": "air(ctx, W, {birds})",
+   "seen": "birds: *\\{",
+   "what": "small birds far away: size and air",
+   "moods": [
+    "calm",
+    "hopeful",
+    "grand"
+   ],
+   "not_for": "indoors, danger from close by"
+  },
+  "near_object": {
+   "file": "ours/lib/air.js",
+   "use": "near(ctx, W, camAt, {kind})",
+   "seen": "\\bnear\\(ctx, *W",
+   "what": "a dark post, leaf or cloth close to the lens: depth, somebody watches",
+   "moods": [
+    "tense",
+    "sly",
+    "intimate",
+    "curious"
+   ],
+   "not_for": "when it covers a face or the thing of the line"
+  },
+  "time_glow": {
+   "file": "ours/lib/air.js",
+   "use": "glow(ctx, at)",
+   "seen": "\\bglow\\(ctx",
+   "what": "a warm glow swallows the picture for a jump in time",
+   "moods": [
+    "hopeful",
+    "sad",
+    "intimate"
+   ],
+   "not_for": "a hard, quick chapter change"
+  }
+ }
+}

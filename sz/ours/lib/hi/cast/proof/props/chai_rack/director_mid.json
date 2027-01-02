@@ -1,0 +1,92 @@
+{
+ "id": "chai_rack",
+ "stage": "mid",
+ "round": 7,
+ "sha": "dab7040ccde0cc8d",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "47e558487c5e9318",
+  "sight": "1822",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads at once as a wire tea-boy carrier: a grey wire frame with a single arched bail and six clear glasses of milk tea in a 2x3 grid. The front, three-quarter and side views show no missing part, no floating part, no hole and no part passing through another. The glasses sit inside the wire grid and the bail is joined at both sides. The small orange tag at the side is not in the facts, so it is a note only.",
+   "2": "Yes. It is a little over real size, as the facts say (1.4x), and it reads clearly in the mitten fist. It stays readable at phone size in the strip, though the glasses are small. The carrier hangs under the fist at a believable height, with its base near knee level.",
+   "3": "Yes. In the strip the figure walks to the first crate, lifts the rack by the bail, carries it with a swinging arm, and sets it on the second crate. The fist stays on the bail the whole time, and the rack never passes through the legs or the crate. The legs pass behind the rack, which is correct for the camera side. At 2.8 s the rack is still just above the crate edge while being lowered. By 3.8 s it rests flat on the crate top."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "A small orange tag or tie on the left side of the frame is not in the facts.",
+    "fix": "Optional. Keep it, or drop it if the facts stay strict."
+   },
+   {
+    "severity": "note",
+    "time": "3.9",
+    "what": "At 'let go' the fist is still on the bail. It reads as a release about to happen, not yet a release.",
+    "fix": "None needed. If the film cuts here, lift the hand off after 3.9 s."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "mid_strip.jpg"
+ ],
+ "grips": 6,
+ "history": [
+  {
+   "round": 1,
+   "sha": "ad399c1acb7c2eab",
+   "verdict": "fix",
+   "fixes": [
+    "The bail's apex is hidden behind the puppet's fist card. It reads as a grip on the arch top, and the wire stays on the fist at every moment."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "04e050444d48435c",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 3,
+   "sha": "8e6bc2ec09cda6a8",
+   "verdict": "fix",
+   "fixes": [
+    "The bail tip ends at the fist's lower-right outline instead of visibly passing through the fingers. It reads as held, because the fist sits right on the bail and there is no gap."
+   ]
+  },
+  {
+   "round": 4,
+   "sha": "8e6bc2ec09cda6a8",
+   "verdict": "fix",
+   "fixes": [
+    "The bail's top bar is hidden behind the fist card, so the wire looks like it ends at the fist's edge rather than being wrapped. It reads as a hook-grip hold and not as a gap."
+   ]
+  },
+  {
+   "round": 5,
+   "sha": "b0a4ce11a717a199",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 6,
+   "sha": "b6641e645aeb2891",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

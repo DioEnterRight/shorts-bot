@@ -1,0 +1,37 @@
+{
+ "id": "ghagra",
+ "stage": "final",
+ "round": 1,
+ "sha": "c1b865c6f54b82e7",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "8f41d8558df1a6d5",
+  "sight": "5664",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Ours holds up next to the pack and is not weaker. The line weight, thick dark outline and flat colour with soft shading all match the pack cast. It has more detail than the pack's plain white-faced figures: gold-bordered magenta ghagra with mirror dots and a wavy hem, green choli, yellow odhni with a red band and a tail that flows behind (it shows well from the back and the side), jhumkas, bindi, a parted black fringe, and gold bangle cuffs. The yellow odhni is the strongest trait and it reads clearly. The only small difference is that the pack figures have mitten-like hands and ours are plain skin-tone hands. That is a note, not a fault.",
+   "2": "Yes. At phone size (final_phone.jpg) the yellow hood, the bindi and the half-lidded smirk read at once, and the magenta ghagra with the green choli reads as a clear costume. The figure stands out well against the teal and cream floor.",
+   "3": "No fault. The mid-step frame has a soft rear leg and shoe, which is allowed. The odhni tail, skirt and choli stay opaque with the floor lines stopping at their outlines. The arm line crosses the choli in profile, which is normal. The jug handle sits in the hand with no clipping and no gap, and the hand rests on the grip in all three frames. I see no flicker, torn edge or wrong overlap."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "final_scene middle frame",
+    "what": "The choli looks slightly lighter and cooler than in the other two frames. This is most likely the sun-shadow or lighting effect, not see-through, because no floor lines continue inside the outline.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

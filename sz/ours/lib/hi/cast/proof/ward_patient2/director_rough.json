@@ -1,0 +1,56 @@
+{
+ "id": "ward_patient2",
+ "stage": "rough",
+ "round": 2,
+ "sha": "3a1645ef06cd3f8c",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "96d198d2623736ae",
+  "sight": "4021",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Same cast. It has the pack's pill torso with a thick ink outline, thin black stick arms, mitten fists with a coloured cuff, round head, flat colour with soft shading, and boots with a shadow on the floor. It differs in three small ways. The legs are dark-green sticks where the pack's legs are black. The skin is a gradient brown with fine stubble dots. The check shirt has a denser grid than the pack's patterns. None of these breaks the family look.",
+   "2": "Yes. From the front you see a bandaged head, a mint check shirt with collar, buttons and one chest pocket, green trousers and tan shoes. From the side the bandage wraps all the way round the head and the arm hangs naturally. From the back the hair, the bandage crossing and the ears read clearly. The bandage end looks a bit like a small paper tag or bookmark rather than cloth tucked in. The shoes are short ankle boots rather than slip-ons. Both are notes.",
+   "3": "No. The collar, pocket and hem line stay on the body in every view. The bandage and hair stay inside the outline and match across the front, 3/4, side and back views. The only odd bits are a few faint grey fold scribbles on the shirt side in two walk frames, and the near-black hair patch at the temple in 3/4 and side views, which reads as hair or a sideburn.",
+   "4": "Yes. He is an ordinary man in hospital clothes with a calm half-lidded face. There is no caricature, no brand, no lettering and no emblem.",
+   "5": "Yes. The feet land on the ground shadow in all eight frames. The stick legs bend forward at the knee, and the toe-down lifted boot in the bottom row stays attached to the leg. The shirt, bandage and hair stay on the body in every phase, and the arms swing with cuffs and fists attached."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "views / walk",
+    "what": "The bandage end is drawn as a stiff white flag with a fold. At the temple it reads as a paper tag more than a tucked cloth end.",
+    "fix": "Optional: make it a short soft cloth tail that tucks under the wrap, with a curved edge."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The trousers are dark green, not the pale mint check of the shirt. The facts describe pale mint pyjamas. The shoes are ankle boots, not slip-ons.",
+    "fix": "Optional: lighten the legs toward mint, and lower the boot shaft so they read as slip-ons."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "45a7965f4ad55440",
+   "verdict": "fix",
+   "fixes": [
+    "The bandage's tucked end is missing",
+    "The facts say the bandage is wound round the head with its end tucked in over one ear. The drawing shows a plain flat band with no tucked end and no wrap lines that turn over the ear. It reads as a he"
+   ]
+  }
+ ]
+}

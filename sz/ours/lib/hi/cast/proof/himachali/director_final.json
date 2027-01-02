@@ -1,0 +1,43 @@
+{
+ "id": "himachali",
+ "stage": "final",
+ "round": 1,
+ "sha": "1b04dd17abdc0c84",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "1a940899787ef1d1",
+  "sight": "2609",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Ours holds up next to the pack cast. It has the same thick black outline, the same flat-shaded body with a soft gradient, and the same stick limbs and small shoes. The face is as expressive as theirs, with heavy lids, a moustache and a small smile. The brown plaid waistcoat with buttons, two pocket flaps and a cream shirt V is as detailed as the pack's polka-dot dress and the striped vest. The cream cuffs on the hands match the pack's coloured cuffs. The slightly weaker points are small. The grey cap is a flat, metallic-looking grey, so it reads a little like a service cap and less like wool. The cream shirt shows only as a thin sliver at the V. In the 3/4 back view the woven band is a tiny patch. All of these are taste, not faults.",
+   "2": "Yes. At phone size (final_phone.jpg) the cap with its red, yellow and green band, the moustache and heavy-lidded face, and the brown plaid waistcoat all read at once. The milk can in the hand is clear as well.",
+   "3": "I see no render fault. The only soft part is the swinging leg and shoe in the middle frame, which is allowed mid-step. The torso, cap and face are opaque. I see no background lines or colours inside the outline, and no flicker or wrong overlap. In the last frame the standing foot is partly hidden behind the can and box, which is correct depth ordering. The packet lists no grip crops, so there are none to judge. In all three frames the free hand hangs naturally and the cuffed hand rests on the can handle with no visible gap or clipping."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "all frames",
+    "what": "The cap is a flat grey that reads a little like a service cap. The facts name a wool cap and give no colour.",
+    "fix": "Optional: a warmer, matte wool tone or a faint knit texture. No change is required."
+   },
+   {
+    "severity": "note",
+    "time": "back view",
+    "what": "The band is a tiny patch on the back view of the cap.",
+    "fix": "Optional. It is not blocking."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

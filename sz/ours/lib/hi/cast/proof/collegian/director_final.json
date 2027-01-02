@@ -1,0 +1,85 @@
+{
+ "id": "collegian",
+ "stage": "final",
+ "round": 6,
+ "sha": "f6b2d4080dceedeb",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "a76484f51b10f1f7",
+  "sight": "4328",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "No real weakness against the pack cast. Our figure has the same thick outline, the same flat face style (heavy-lidded eyes, blush, smile), the same stick limbs and the same mitten-style cuffs. It carries more detail than the pack kid: stubble, curls, plaid, backpack, earphone cord and white sneakers. Every item in the facts is present: open red check over a white tee, blue jeans, grey pack on both shoulders, white earphones at the neck, steel cuffs, white sneakers, no logo. Minor notes only. The pack is slightly blue-grey rather than clearly grey, and the hair is a black mass with little highlight.",
+   "2": "Yes. At phone size the black curly hair, the almond face and the red check torso with the dark pack straps read in under half a second. The white tee and earphone cord are only clear in the front view. In the scene frames the figure is turned 3/4, so they are small and hidden behind the plaid. That is acceptable because the plaid and hair carry the read.",
+   "3": "No blocking fault. The outlines are clean and there are no holes or flicker. The curve of the arm line over the shirt is consistent with the pack's arms. In the scene, frame 1 (at 8% to 40% of the width) and frame 3 show the legs mostly hidden behind the can and box, and the feet hardly show. This is a staging overlap, not a render fault. The can handle sits in the fist with no visible clipping or gap, though no grip crops were supplied."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene frames 1 and 3",
+    "what": "The legs and sneakers are mostly hidden behind the can and box. The white sneakers (a facts item) read only in frame 2 and the turnaround.",
+    "fix": "Optional: frame the feet clear of the can when the sneakers need to read."
+   },
+   {
+    "severity": "note",
+    "time": "turnaround",
+    "what": "The backpack reads blue-grey. The facts say grey.",
+    "fix": "Optional: desaturate the pack slightly."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "b882db53525f5e60",
+   "verdict": "fix",
+   "fixes": [
+    "White glare blob on the hair",
+    "A white glare blob on the hair, a specular glint that sits on the character and looks like a render fault. The pack hair does not have it."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "b882db53525f5e60",
+   "verdict": "fix",
+   "fixes": [
+    "Hair glare blob",
+    "A white glare blob on the top right of the hair reads as a render fault (SZ43 glare blob)."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "b882db53525f5e60",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 4,
+   "sha": "0a61c6bc0589dada",
+   "verdict": "fix",
+   "fixes": [
+    "The backpack reads as a navy vest",
+    "Earphones and white tee are lost in the scene views",
+    "The backpack, a grey pack on both shoulders per the facts, reads as a navy vest. Two dark panels frame the torso and no pack body shows. It is darker and bluer than grey.",
+    "The white tee and the white earphone cord, the one strong trait named in the facts, are not visible in the scene. The torso reads as a closed plaid shirt (the SZ34 pattern: costume front lost off-fron"
+   ]
+  },
+  {
+   "round": 5,
+   "sha": "0a61c6bc0589dada",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

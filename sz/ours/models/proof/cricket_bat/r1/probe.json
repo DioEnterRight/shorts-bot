@@ -1,0 +1,68 @@
+{
+ "size": [
+  0.1236,
+  0.6615,
+  0.0618
+ ],
+ "min": [
+  -0.0618,
+  0,
+  -0.0384
+ ],
+ "max": [
+  0.0618,
+  0.6615,
+  0.0234
+ ],
+ "triangles": 21580,
+ "meshes": 9,
+ "names": [
+  "binding thread",
+  "cane",
+  "cane splice",
+  "rubber sleeve",
+  "splice joint",
+  "toe tape",
+  "willow blade"
+ ],
+ "handles": [
+  {
+   "name": "handle",
+   "min": [
+    -0.0214,
+    0,
+    -0.0215
+   ],
+   "max": [
+    0.0214,
+    0.24,
+    0.0215
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "name": "top hand",
+   "part": "handle",
+   "kind": "shaft",
+   "at": [
+    0,
+    0.055,
+    0
+   ]
+  },
+  {
+   "name": "bottom hand",
+   "part": "handle",
+   "kind": "shaft",
+   "at": [
+    0,
+    0.142,
+    0
+   ]
+  }
+ ],
+ "opens": [],
+ "sections": [],
+ "spec": null
+}

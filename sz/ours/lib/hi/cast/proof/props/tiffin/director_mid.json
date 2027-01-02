@@ -1,0 +1,80 @@
+{
+ "id": "tiffin",
+ "stage": "mid",
+ "round": 6,
+ "sha": "dab7040ccde0cc8d",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "4a0b223660432ec6",
+  "sight": "6763",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads at once as a three-tier round steel tiffin. It has a domed lid with a knob, three stacked tiers, side clamp bars with pivots, and a carrying bail. All three rough views (front, three-quarter, side) show no missing part, no floating part, no hole and no part passing through another. The bail pivots sit on the lid rim and the clamp bars run down to under the bottom tier. The lid is only gently domed, and the red and yellow dots on the lid are unsourced decoration (note only).",
+   "2": "Yes. At 1.4x it is a little over real size, about as tall as the forearm and hand together. The fist holds the bail top, so it reads as a held prop, not a giant one. The bail is the right length for the figure's hand height.",
+   "3": "Yes. In the mid strip the hand reaches down to the bail, lifts the tiffin, and swings it past the legs without touching the body. It lowers the tiffin onto the crate with the base flat on the top face, then lets go and the arm relaxes. Nothing passes through the body or the crate. At 3.8-3.9 s the base rests on the crate top and the bail feet end at crate level."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The lid dome is shallow and the lid dots are unsourced decoration.",
+    "fix": "None needed. Optionally raise the dome a little."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "mid_strip.jpg"
+ ],
+ "grips": 6,
+ "history": [
+  {
+   "round": 1,
+   "sha": "ad399c1acb7c2eab",
+   "verdict": "fix",
+   "fixes": [
+    "The bail apex goes behind the fist card, so the grip reads as hanging from the hand. The side clamps and rods are sourced in the facts, so they are fine."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "04e050444d48435c",
+   "verdict": "fix",
+   "fixes": [
+    "In the carry frame the tin is blown out to near-white by the sun glint, so it reads paler than the grey steel in the rough view. Nothing is wrong with the shape."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "8e6bc2ec09cda6a8",
+   "verdict": "fix",
+   "fixes": [
+    "The bail tip touches the fist's lower-right edge instead of passing over or through the grip. At phone size it reads as held."
+   ]
+  },
+  {
+   "round": 4,
+   "sha": "8e6bc2ec09cda6a8",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 5,
+   "sha": "b6641e645aeb2891",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

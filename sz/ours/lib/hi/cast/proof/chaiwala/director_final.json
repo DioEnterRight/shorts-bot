@@ -1,0 +1,77 @@
+{
+ "id": "chaiwala",
+ "stage": "final",
+ "round": 5,
+ "sha": "0899e10fad130ff7",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "25f8e900b5e77d51",
+  "sight": "8545",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "The chaiwala matches the pack's line weight, outline, shading and flat-cartoon charm. He is arguably richer than the pack figures, with the check gamcha, the tea-stained apron with a glass-cloth pocket, the lungi check and the grey temples. Nothing is clearly weaker. One small point: the grey at the temples is faint at the front and only shows as a small patch on the figure's right side (viewer's right).",
+   "2": "Yes. At phone size the moustached face with heavy-lidded eyes reads at once. The red-and-white gamcha over the blue shirt is the strongest read. The cream apron and the blue lungi check read less well in the scene frames, because the arm and kettle cover part of the apron and the figure is small.",
+   "3": "I see no render fault. The outlines are clean and there are no holes, flicker or bad overlaps. The kettle hangs from the fist at the handle. The brown shoe swings out naturally in the middle scene frame. In the left scene frame a dark shoe shape sits behind the kettle, but it is only partly hidden and not a fault."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene frame 1",
+    "what": "A dark shoe shape behind the kettle at the bottom-left reads a little black, not brown. This is probably shadow and outline.",
+    "fix": "Optional: check the shoe colour when it is hidden behind the kettle."
+   },
+   {
+    "severity": "note",
+    "time": "scene frames",
+    "what": "The sleeve cuff and a small red-and-white bit sit at the wrist at the kettle handle, which makes the grip a little busy. The hand still rests on the handle.",
+    "fix": "Optional polish only."
+   },
+   {
+    "severity": "note",
+    "time": "scene",
+    "what": "The apron and lungi are mostly covered by the arm in the scene frames, so only the white apron edge shows.",
+    "fix": "Optional: a slightly more open arm pose would show the apron and its pocket."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "289cd939bb719209",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "289cd939bb719209",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 3,
+   "sha": "e78bdf634d93629f",
+   "verdict": "fix",
+   "fixes": [
+    "Held kettle reads as a milk can",
+    "The held 'kettle' has no spout and reads as a milk can or churn, not a chai kettle. The facts name a kettle and chai_rack as the chaiwala's props. A viewer will see a milk can, which is the wrong prop"
+   ]
+  },
+  {
+   "round": 4,
+   "sha": "e78bdf634d93629f",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}
