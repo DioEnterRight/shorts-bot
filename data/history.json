@@ -8326,7 +8326,8 @@
       "ig_state": "posted",
       "yt_video_id": "w4RxIf-lO7s",
       "yt_state": "posted",
-      "published_at": "2026-12-19T09:38+05:30"
+      "published_at": "2026-12-19T09:38+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261219-073647-en-piggy-bank-origin",
@@ -12906,7 +12907,11 @@
       },
       "tag": "vid-20270102-053527-en-aluminum-the-metal-that-was",
       "status": "queued",
-      "created": "2027-01-02T08:02+05:30"
+      "created": "2027-01-02T08:02+05:30",
+      "slot": "2027-01-02 09:36",
+      "ig_media_id": "18125043359597903",
+      "ig_link": "https://www.instagram.com/reel/DhrfAVpTIT0/",
+      "ig_state": "posted"
     },
     {
       "id": "20270102-080409-en-crassus-and-the-roman-fire-b",
