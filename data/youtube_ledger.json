@@ -1747,6 +1747,12 @@
       "video_id": "vHYlNzc-5IY",
       "local_id": "20270102-011729-en-walter-hunt-and-the-safety-p",
       "source": "this-repo"
+    },
+    {
+      "ts": "2027-01-02T02:19:41+00:00",
+      "video_id": "JzTkBgfH218",
+      "local_id": "20270102-024005-en-why-the-spanish-dollar-was-c",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2913,6 +2919,10 @@
     {
       "ts": "2027-01-01T23:43:26+00:00",
       "local_id": "20270102-011729-en-walter-hunt-and-the-safety-p"
+    },
+    {
+      "ts": "2027-01-02T02:19:41+00:00",
+      "local_id": "20270102-024005-en-why-the-spanish-dollar-was-c"
     }
   ],
   "attempts": [
@@ -4370,6 +4380,11 @@
       "ts": "2027-01-01T23:43:26+00:00",
       "local_id": "20270102-011729-en-walter-hunt-and-the-safety-p",
       "result": "ok"
+    },
+    {
+      "ts": "2027-01-02T02:19:41+00:00",
+      "local_id": "20270102-024005-en-why-the-spanish-dollar-was-c",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4398,5 +4413,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2027-01-02T02:07:01+00:00"
+  "last_reconcile": "2027-01-02T02:19:41+00:00"
 }
