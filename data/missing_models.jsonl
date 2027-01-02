@@ -254,3 +254,8 @@
 {"ts": "2027-01-01T21:28:31Z", "video": "20270102-024005-en-why-the-spanish-dollar-was-c", "by": "claude", "asked": "choc_bar", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 8 prop 1"}
 {"ts": "2027-01-01T21:28:31Z", "video": "20270102-024005-en-why-the-spanish-dollar-was-c", "by": "claude", "asked": "spin_coin", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 9 prop 1"}
 {"ts": "2027-01-02T00:08:02Z", "video": "20270102-053527-en-aluminum-the-metal-that-was", "by": "claude", "asked": "pyramid", "then": "made/pyramid", "where": "beat 1 prop 1"}
+{"ts": "2027-01-02T09:21:46Z", "video": "20270102-143301-en-bank-dye-packs", "by": "claude", "asked": "dye_pack", "then": "made/dye_pack", "where": "beat 3 prop 2"}
+{"ts": "2027-01-02T09:21:46Z", "video": "20270102-143301-en-bank-dye-packs", "by": "claude", "asked": "dye_burst", "then": "made/dye_burst", "where": "beat 8 prop 1"}
+{"ts": "2027-01-02T09:21:46Z", "video": "20270102-143301-en-bank-dye-packs", "by": "claude", "asked": "old_black_telephone", "then": "made/old_black_telephone", "where": "beat 12 prop 1"}
+{"ts": "2027-01-02T09:21:51Z", "video": "20270102-143301-en-bank-dye-packs", "by": "claude", "asked": "dye pack", "then": "made/dye_pack", "where": "beat 3 prop 1"}
+{"ts": "2027-01-02T09:21:51Z", "video": "20270102-143301-en-bank-dye-packs", "by": "claude", "asked": "dye burst", "then": "made/dye_burst", "where": "beat 8 prop 1"}

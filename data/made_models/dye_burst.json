@@ -1,0 +1,125 @@
+{
+ "id": "dye_burst",
+ "what": "dye burst",
+ "words": [
+  "dye",
+  "burst",
+  "dye",
+  "burst"
+ ],
+ "by": "claude",
+ "shapes": [
+  {
+   "s": "sphere",
+   "at": [
+    0.0,
+    0.6,
+    0.0
+   ],
+   "size": [
+    1.2,
+    1.0,
+    1.2
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#d81f26",
+   "rough": 0.9,
+   "metal": 0,
+   "part": "cloud"
+  },
+  {
+   "s": "sphere",
+   "at": [
+    0.5,
+    0.9,
+    0.1
+   ],
+   "size": [
+    0.9,
+    0.8,
+    0.9
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#a8a8a8",
+   "rough": 1,
+   "metal": 0,
+   "part": "cloud"
+  },
+  {
+   "s": "sphere",
+   "at": [
+    -0.5,
+    1.1,
+    0.0
+   ],
+   "size": [
+    0.8,
+    0.9,
+    0.8
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#8a1015",
+   "rough": 0.9,
+   "metal": 0,
+   "part": "cloud"
+  },
+  {
+   "s": "sphere",
+   "at": [
+    0.0,
+    1.5,
+    0.0
+   ],
+   "size": [
+    0.7,
+    0.6,
+    0.7
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#c9c9c9",
+   "rough": 1,
+   "metal": 0,
+   "part": "cloud"
+  }
+ ],
+ "parts": {
+  "cloud": {
+   "kind": "slide",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lo": 0.0,
+   "hi": 0.6,
+   "group": "cloud",
+   "radius": 0.3
+  }
+ },
+ "size": [
+  1.85,
+  1.7,
+  1.2
+ ]
+}

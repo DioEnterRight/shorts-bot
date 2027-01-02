@@ -6717,6 +6717,24 @@
       "video_id": "20270102-125459-en-goldsmith-receipts-becoming",
       "status": "produced",
       "created": "2027-01-02T13:49+05:30"
+    },
+    {
+      "canonical_en": "Why do banks put exploding dye packs in cash bags, and how do they make stolen money worthless?",
+      "question": "How does a bank make stolen cash unspendable?",
+      "hook": "A bank hid a trap inside the money itself.",
+      "angle": "The cash is worthless to anyone who holds it at the wrong moment, so the crime pays nothing. Uses a fictional teller handing over a bundle.",
+      "variants": {
+        "perspective": "the_insider",
+        "structure": "ticking_clock",
+        "hook": "result_first",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20270102-143301-en-bank-dye-packs",
+      "status": "produced",
+      "created": "2027-01-02T16:37+05:30"
     }
   ],
   "backlog": [
@@ -8048,6 +8066,117 @@
       "language": "en",
       "theme": "story",
       "added": "2027-01-02T08:02+05:30"
+    },
+    {
+      "canonical_en": "Why does a longer car loan make the monthly payment look smaller while the total cost grows?",
+      "title": "How A Smaller Payment Costs You More",
+      "question": "Why does a lower monthly payment often mean you pay more?",
+      "hook": "Two identical cars, one cheaper payment, and a bigger bill.",
+      "angle": "A split-screen comparison of two buyers on the same car, one on a short loan and one on a long loan, showing where the extra interest goes.",
+      "why_care": "It explains a trap used in the showroom without giving personal financial advice.",
+      "payoff": "The salesman sold the payment, not the price.",
+      "visual_moments": [
+        "Two buyers signing at one showroom desk",
+        "A calendar stretching out month by month",
+        "Two totals revealed side by side"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "versus",
+      "series": "Money Traps",
+      "hook_type": "myth_busting",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "countdown_three",
+        "hook": "myth_flip",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "research_basis": "Evergreen arithmetic. Use invented round numbers and state no real rates.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 5,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2027-01-02T16:37+05:30"
+    },
+    {
+      "canonical_en": "Why do supermarket trolleys need a coin deposit, and why does a small refundable coin make people bring them back?",
+      "title": "Why A Coin Locks Your Shopping Cart",
+      "question": "Why does a supermarket lock its carts with a coin?",
+      "hook": "A shop gets its carts returned by borrowing your coin.",
+      "angle": "Your own coin works as a hostage. Compares the shop's cost of paying staff to chase carts with a coin nobody wants to lose.",
+      "why_care": "It is an everyday moment that shows how small refundable deposits change behaviour.",
+      "payoff": "You weren't paying a fee. You were making sure you'd walk the cart back.",
+      "visual_moments": [
+        "A cart chained to another with a coin slot",
+        "A cart abandoned in a parking lot versus one returned",
+        "A coin popping out as the chain clicks back"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Tiny Tricks In The Shop",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "secret_rule",
+        "tone": "dark_funny",
+        "ending": "you_lesson"
+      },
+      "research_basis": "Evergreen. The mechanism is well known, but the script should not claim which chain invented it. Verify the cost-saving framing before scripting.",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2027-01-02T16:37+05:30"
+    },
+    {
+      "canonical_en": "Why did stores once sell 'lay-away' plans that let shoppers pay in small parts before taking goods home, and how did the store profit?",
+      "title": "The Store That Held Your Coat Hostage",
+      "question": "Why would you pay for a coat you couldn't wear yet?",
+      "hook": "Shoppers paid full price for coats they couldn't wear.",
+      "angle": "A 1930s layaway story from the counter. The store holds the goods, collects small payments and keeps fees if you stop.",
+      "why_care": "It ties old-time layaway to today's buy-now-pay-later and shows where the store's gain hides.",
+      "payoff": "The coat waited on the shelf, and the store waited on your nickels.",
+      "visual_moments": [
+        "A coat with a tag hanging behind a counter",
+        "A customer dropping coins week by week",
+        "Winter arriving while the coat is still on the rack"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "story",
+      "series": "Money Traps",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "result_first",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "research_basis": "Evergreen. Checked no sources in this session. Verify fee terms and the link to buy-now-pay-later before scripting, and avoid claims about specific chains.",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2027-01-02T16:37+05:30"
     }
   ]
 }
