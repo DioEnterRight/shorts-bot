@@ -6699,6 +6699,24 @@
       "video_id": "20270102-092620-hi-phone-charging-board-rental",
       "status": "produced",
       "created": "2027-01-02T09:38+05:30"
+    },
+    {
+      "canonical_en": "How goldsmiths' receipts in 17th-century London turned into banknotes and lending",
+      "question": "How did a goldsmith's receipt become paper money?",
+      "hook": "Your gold sat in a goldsmith's vault, and he lent it out.",
+      "angle": "Follows one merchant's receipt as it gets passed from person to person, and the goldsmith realizes few people come back for their gold at once.",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "versus",
+        "hook": "how_question",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20270102-125459-en-goldsmith-receipts-becoming",
+      "status": "produced",
+      "created": "2027-01-02T13:49+05:30"
     }
   ],
   "backlog": [
@@ -7993,44 +8011,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2027-01-01T04:06+05:30"
-    },
-    {
-      "canonical_en": "How goldsmiths' receipts in 17th-century London turned into banknotes and lending",
-      "title": "The Goldsmith Who Lent Your Gold",
-      "question": "How did a goldsmith's receipt become paper money?",
-      "hook": "Your gold sat in a goldsmith's vault, and he lent it out.",
-      "angle": "Follows one merchant's receipt as it gets passed from person to person, and the goldsmith realizes few people come back for their gold at once.",
-      "why_care": "It shows where banking's biggest trick started, in plain terms.",
-      "payoff": "The receipt was worth more than the gold because it was easier to carry.",
-      "visual_moints": [],
-      "visual_moments": [
-        "A goldsmith locks a chest while a merchant waves a paper receipt",
-        "The receipt passes from hand to hand through a market",
-        "The goldsmith quietly hands out coins to a borrower as the chest drains"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "Why Money Works This Way",
-      "hook_type": "how",
-      "variants": {
-        "perspective": "the_founder",
-        "structure": "versus",
-        "hook": "how_question",
-        "tone": "dark_funny",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen (goldsmith bankers, 1600s London; standard economic history, simplified)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2027-01-02T05:30+05:30"
     },
     {
       "canonical_en": "How William Wrigley Jr. gave away free chewing gum with baking powder, and the freebie beat the product",
