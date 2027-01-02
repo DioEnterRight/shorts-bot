@@ -12847,6 +12847,32 @@
       "yt_video_id": "vHYlNzc-5IY",
       "yt_state": "posted",
       "published_at": "2027-01-02T05:13+05:30"
+    },
+    {
+      "id": "20270102-024005-en-why-the-spanish-dollar-was-c",
+      "title": "The Coin You Could Cut Into Change",
+      "topic": "Why the Spanish dollar was cut into eight pieces",
+      "canonical_en": "Why the Spanish dollar was cut into eight pieces, giving us 'pieces of eight' and 'two bits'",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "why",
+      "hook_line": "Merchants once cut money with a knife to make change.",
+      "duration": 50.47,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "why_question",
+        "tone": "absurd_deadpan",
+        "ending": "callback"
+      },
+      "tag": "vid-20270102-024005-en-why-the-spanish-dollar-was-c",
+      "status": "queued",
+      "created": "2027-01-02T05:30+05:30"
     }
   ],
   "version": 2,
