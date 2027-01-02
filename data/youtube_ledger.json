@@ -1765,6 +1765,12 @@
       "video_id": "EALkp-Pt9C0",
       "local_id": "20270102-092620-hi-phone-charging-board-rental",
       "source": "this-repo"
+    },
+    {
+      "ts": "2027-01-02T11:54:37+00:00",
+      "video_id": "ZxmFiDcNdhw",
+      "local_id": "20270102-125459-en-goldsmith-receipts-becoming",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2943,6 +2949,10 @@
     {
       "ts": "2027-01-02T09:31:15+00:00",
       "local_id": "20270102-092620-hi-phone-charging-board-rental"
+    },
+    {
+      "ts": "2027-01-02T11:54:37+00:00",
+      "local_id": "20270102-125459-en-goldsmith-receipts-becoming"
     }
   ],
   "attempts": [
@@ -4415,6 +4425,11 @@
       "ts": "2027-01-02T09:31:15+00:00",
       "local_id": "20270102-092620-hi-phone-charging-board-rental",
       "result": "ok"
+    },
+    {
+      "ts": "2027-01-02T11:54:37+00:00",
+      "local_id": "20270102-125459-en-goldsmith-receipts-becoming",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4443,5 +4458,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2027-01-02T11:42:36+00:00"
+  "last_reconcile": "2027-01-02T11:54:37+00:00"
 }

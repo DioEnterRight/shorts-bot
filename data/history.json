@@ -13008,12 +13008,15 @@
         "ending": "callback"
       },
       "tag": "vid-20270102-125459-en-goldsmith-receipts-becoming",
-      "status": "queued",
+      "status": "published",
       "created": "2027-01-02T13:49+05:30",
       "slot": "2027-01-02 16:48",
       "ig_media_id": "18126099940952278",
       "ig_link": "https://www.instagram.com/reel/DhsQYT6hSMP/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "ZxmFiDcNdhw",
+      "yt_state": "posted",
+      "published_at": "2027-01-02T17:24+05:30"
     },
     {
       "id": "20270102-143301-en-bank-dye-packs",
