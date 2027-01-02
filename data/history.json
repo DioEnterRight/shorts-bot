@@ -8360,7 +8360,8 @@
       "ig_state": "posted",
       "yt_video_id": "D97YTbmtXw8",
       "yt_state": "posted",
-      "published_at": "2026-12-19T12:02+05:30"
+      "published_at": "2026-12-19T12:02+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261219-105515-hi-anda-tray-wala",
@@ -12940,7 +12941,11 @@
       },
       "tag": "vid-20270102-080409-en-crassus-and-the-roman-fire-b",
       "status": "queued",
-      "created": "2027-01-02T09:24+05:30"
+      "created": "2027-01-02T09:24+05:30",
+      "slot": "2027-01-02 12:00",
+      "ig_media_id": "17944851645404803",
+      "ig_link": "https://www.instagram.com/reel/DhrvUMmT9vj/",
+      "ig_state": "posted"
     },
     {
       "id": "20270102-092620-hi-phone-charging-board-rental",
