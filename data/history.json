@@ -12933,6 +12933,32 @@
       "tag": "vid-20270102-080409-en-crassus-and-the-roman-fire-b",
       "status": "queued",
       "created": "2027-01-02T09:24+05:30"
+    },
+    {
+      "id": "20270102-092620-hi-phone-charging-board-rental",
+      "title": "Charging Board Wala 🔌",
+      "topic": "Phone-charging board rental for weddings",
+      "canonical_en": "A 20-year-old builds multi-port phone-charging boards and rents them to wedding caterers and decorators, netting ₹15,000 in 45 days (R3)",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "इस लड़के ने चार्जिंग बोर्डों से 45 दिन में ₹15,000 कमा लिए!",
+      "duration": 59.03,
+      "storyboard": "auto",
+      "studio_error": "RuntimeError: studio: v1 still fails the checks: ['beat 7 (24.7-28.8 s): LOGIC x122: PS student in home_hall thing rangoli (people overlap or stand in something: move them to other slots)']",
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "aage_kya_hua"
+      },
+      "tag": "vid-20270102-092620-hi-phone-charging-board-rental",
+      "status": "queued",
+      "created": "2027-01-02T09:38+05:30"
     }
   ],
   "version": 2,
