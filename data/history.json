@@ -8428,7 +8428,8 @@
       "ig_state": "posted",
       "yt_video_id": "IB5GvgoPRm8",
       "yt_state": "posted",
-      "published_at": "2026-12-19T16:51+05:30"
+      "published_at": "2026-12-19T16:51+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261219-150708-en-the-poyais-scam",
@@ -13008,7 +13009,11 @@
       },
       "tag": "vid-20270102-125459-en-goldsmith-receipts-becoming",
       "status": "queued",
-      "created": "2027-01-02T13:49+05:30"
+      "created": "2027-01-02T13:49+05:30",
+      "slot": "2027-01-02 16:48",
+      "ig_media_id": "18126099940952278",
+      "ig_link": "https://www.instagram.com/reel/DhsQYT6hSMP/",
+      "ig_state": "posted"
     },
     {
       "id": "20270102-143301-en-bank-dye-packs",
