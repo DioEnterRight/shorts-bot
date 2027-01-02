@@ -13048,6 +13048,32 @@
       "ig_media_id": "18293826304289079",
       "ig_link": "https://www.instagram.com/reel/DhsgyNShOE2/",
       "ig_state": "posted"
+    },
+    {
+      "id": "20270102-163954-hi-yellow-dupattas-before-basan",
+      "title": "Peela Dupatta Wala 💛",
+      "topic": "Yellow dupattas before Basant Panchami",
+      "canonical_en": "A 20-year-old dyes cheap cotton in haldi yellow for dupattas and sells them before Basant Panchami, netting ₹16,000 in 30 days (R5 season)",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "इस लड़की ने सफ़ेद कपड़े से 30 दिन में ₹16,000 कमा लिए!",
+      "duration": 67.39,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "aage_kya_hua"
+      },
+      "tag": "vid-20270102-163954-hi-yellow-dupattas-before-basan",
+      "status": "queued",
+      "created": "2027-01-02T19:31+05:30"
     }
   ],
   "version": 2,
