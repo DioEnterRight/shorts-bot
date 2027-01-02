@@ -13077,6 +13077,32 @@
       "tag": "vid-20270102-163954-hi-yellow-dupattas-before-basan",
       "status": "queued",
       "created": "2027-01-02T19:31+05:30"
+    },
+    {
+      "id": "20270102-193326-en-longer-car-loans-cost-more",
+      "title": "How A Smaller Payment Costs You More",
+      "topic": "Longer car loans cost more",
+      "canonical_en": "Why does a longer car loan make the monthly payment look smaller while the total cost grows?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "myth_busting",
+      "hook_line": "Two buyers got the exact same car. One of them paid thousands more.",
+      "duration": 73.51,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "countdown_three",
+        "hook": "myth_flip",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20270102-193326-en-longer-car-loans-cost-more",
+      "status": "queued",
+      "created": "2027-01-02T20:38+05:30"
     }
   ],
   "version": 2,

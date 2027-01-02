@@ -6753,6 +6753,24 @@
       "video_id": "20270102-163954-hi-yellow-dupattas-before-basan",
       "status": "produced",
       "created": "2027-01-02T19:31+05:30"
+    },
+    {
+      "canonical_en": "Why does a longer car loan make the monthly payment look smaller while the total cost grows?",
+      "question": "Why does a lower monthly payment often mean you pay more?",
+      "hook": "Two identical cars, one cheaper payment, and a bigger bill.",
+      "angle": "A split-screen comparison of two buyers on the same car, one on a short loan and one on a long loan, showing where the extra interest goes.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "countdown_three",
+        "hook": "myth_flip",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20270102-193326-en-longer-car-loans-cost-more",
+      "status": "produced",
+      "created": "2027-01-02T20:38+05:30"
     }
   ],
   "backlog": [
@@ -8017,43 +8035,6 @@
       "language": "en",
       "theme": "story",
       "added": "2027-01-02T08:02+05:30"
-    },
-    {
-      "canonical_en": "Why does a longer car loan make the monthly payment look smaller while the total cost grows?",
-      "title": "How A Smaller Payment Costs You More",
-      "question": "Why does a lower monthly payment often mean you pay more?",
-      "hook": "Two identical cars, one cheaper payment, and a bigger bill.",
-      "angle": "A split-screen comparison of two buyers on the same car, one on a short loan and one on a long loan, showing where the extra interest goes.",
-      "why_care": "It explains a trap used in the showroom without giving personal financial advice.",
-      "payoff": "The salesman sold the payment, not the price.",
-      "visual_moments": [
-        "Two buyers signing at one showroom desk",
-        "A calendar stretching out month by month",
-        "Two totals revealed side by side"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "versus",
-      "series": "Money Traps",
-      "hook_type": "myth_busting",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "countdown_three",
-        "hook": "myth_flip",
-        "tone": "cautionary",
-        "ending": "you_lesson"
-      },
-      "research_basis": "Evergreen arithmetic. Use invented round numbers and state no real rates.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 5,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2027-01-02T16:37+05:30"
     },
     {
       "canonical_en": "Why do supermarket trolleys need a coin deposit, and why does a small refundable coin make people bring them back?",
