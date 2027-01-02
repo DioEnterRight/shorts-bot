@@ -12881,6 +12881,32 @@
       "yt_video_id": "JzTkBgfH218",
       "yt_state": "posted",
       "published_at": "2027-01-02T07:49+05:30"
+    },
+    {
+      "id": "20270102-053527-en-aluminum-the-metal-that-was",
+      "title": "The Metal That Crowned a Monument",
+      "topic": "Aluminum, the metal that was once pricier than silver",
+      "canonical_en": "Why aluminum was once worth more than gold, and why it topped the Washington Monument in 1884",
+      "language": "en",
+      "theme": "story",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "Aluminum once cost more than silver, so they put it on a monument.",
+      "duration": 66.73,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "versus",
+        "hook": "you_did_this",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20270102-053527-en-aluminum-the-metal-that-was",
+      "status": "queued",
+      "created": "2027-01-02T08:02+05:30"
     }
   ],
   "version": 2,

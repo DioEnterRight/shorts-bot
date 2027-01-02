@@ -6645,6 +6645,24 @@
       "video_id": "20270102-024005-en-why-the-spanish-dollar-was-c",
       "status": "produced",
       "created": "2027-01-02T05:30+05:30"
+    },
+    {
+      "canonical_en": "Why aluminum was once worth more than gold, and why it topped the Washington Monument in 1884",
+      "question": "When was aluminum a king's metal?",
+      "hook": "Aluminum once cost more than gold, so they put it on a monument.",
+      "angle": "A before-and-after price versus: a rare precious metal against a cheap soda can.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "versus",
+        "hook": "you_did_this",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20270102-053527-en-aluminum-the-metal-that-was",
+      "status": "produced",
+      "created": "2027-01-02T08:02+05:30"
     }
   ],
   "backlog": [
@@ -8044,6 +8062,80 @@
       "language": "en",
       "theme": "explainer",
       "added": "2027-01-02T05:30+05:30"
+    },
+    {
+      "canonical_en": "Crassus and the Roman fire brigade: the tale of buying burning buildings cheap, with the disputed details",
+      "title": "Rome's Richest Man Owned the Fire Brigade",
+      "question": "Did a Roman billionaire let your house burn until you sold it?",
+      "hook": "If your house caught fire in Rome, the fire brigade first asked a price.",
+      "angle": "A business loophole story: Plutarch's account, with the claim of how far it went kept honest.",
+      "why_care": "It's the oldest 'pay to be rescued' racket, and it still feels familiar.",
+      "payoff": "The richest man in Rome got richer from fires, and we still only have one Greek writer's word for it.",
+      "visual_moments": [
+        "A burning Roman street with a crowd watching",
+        "Men with buckets waiting while a man haggles over a scroll",
+        "A map of Rome slowly colored with one owner's name"
+      ],
+      "fact_status": "disputed",
+      "category": "weird_history",
+      "format": "story",
+      "series": "Weird Money History",
+      "hook_type": "what_if",
+      "variants": {
+        "perspective": "the_rule_maker",
+        "structure": "cold_open_rewind",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "evergreen (Plutarch's Life of Crassus; historians debate how far the claim goes). Frame as 'Plutarch says'.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2027-01-02T08:02+05:30"
+    },
+    {
+      "canonical_en": "How William Wrigley Jr. gave away free chewing gum with baking powder, and the freebie beat the product",
+      "title": "The Free Gift That Beat the Product",
+      "question": "What if the freebie is the business?",
+      "hook": "He gave away free gum to sell baking powder.",
+      "angle": "A clean business-decision story: the giveaway was the real product.",
+      "why_care": "It shows how to notice what customers are actually asking for.",
+      "payoff": "The baking powder faded away, and the free gift became the whole company.",
+      "visual_moments": [
+        "A grocer handing out sticks of gum with a tin of baking powder",
+        "Customers ignoring the tin and asking for the gum",
+        "A factory turning from powder tins to gum wrappers"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "One Decision That Made a Company",
+      "hook_type": "how",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "laughed_at_then_right",
+        "hook": "how_question",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "evergreen (Wrigley sold soap and baking powder in Chicago in the 1890s, with gum as a premium). Not web-searched today.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2027-01-02T08:02+05:30"
     }
   ]
 }
