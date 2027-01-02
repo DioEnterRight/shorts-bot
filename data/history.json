@@ -12974,12 +12974,15 @@
         "ending": "aage_kya_hua"
       },
       "tag": "vid-20270102-092620-hi-phone-charging-board-rental",
-      "status": "queued",
+      "status": "published",
       "created": "2027-01-02T09:38+05:30",
       "slot": "2027-01-02 14:24",
       "ig_media_id": "18084967895416618",
       "ig_link": "https://www.instagram.com/reel/Dhr_zaaMWLd/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "EALkp-Pt9C0",
+      "yt_state": "posted",
+      "published_at": "2027-01-02T15:01+05:30"
     },
     {
       "id": "20270102-125459-en-goldsmith-receipts-becoming",
