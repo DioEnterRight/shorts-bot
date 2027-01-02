@@ -57,6 +57,7 @@ jobs:
         id: gate
         run: |
           pip install -q pyyaml
+          python -m pipeline.skill_film take || echo "::warning::could not look for films that a skill sent"   # they join the queue here
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.scheduled }}" != "true" ]; then echo "due=true" >> "$GITHUB_OUTPUT"; else python -m pipeline.schedule; fi
 
       - name: Install ffmpeg
@@ -65,7 +66,7 @@ jobs:
 
       - name: Install
         if: steps.gate.outputs.due == 'true'
-        run: pip install -q requests pyyaml google-api-python-client google-auth
+        run: pip install -q requests==2.34.2 pyyaml==6.0.5 google-api-python-client==2.204.1 google-auth==2.63.7   # pinned: this job holds the upload tokens; update deliberately
 
       - name: Post to Instagram + YouTube
         env:

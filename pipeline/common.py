@@ -9,7 +9,6 @@ import re
 import shutil
 import signal
 import subprocess
-import sys
 import tempfile
 
 import yaml
@@ -78,7 +77,7 @@ def parse_time(s):
 def env(name, required=False):
     val = os.environ.get(name, "").strip()
     if required and not val:
-        sys.exit(f"Missing secret/env var: {name}. Add it in GitHub > Settings > Secrets and variables > Actions.")
+        raise RuntimeError(f"Missing secret/env var: {name}. Add it in GitHub > Settings > Secrets and variables > Actions.")
     return val
 
 

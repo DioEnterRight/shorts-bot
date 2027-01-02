@@ -41,13 +41,14 @@ jobs:
       - name: Make the clips
         if: ${{ !inputs.voice_check }}
         env:
+          LINEUP: ${{ inputs.lineup }}   # as a variable: text typed into the form is never part of the script
           FREELLMAPI_KEYS: ${{ secrets.FREELLMAPI_KEYS }}
         run: |
           KEY="$(python3 -c 'import json,os
           ks=json.loads(os.environ.get("FREELLMAPI_KEYS") or "[]")
           print(next((k["key"] for k in ks if str(k.get("platform","")).lower() in ("google","gemini","google-ai-studio","googleaistudio","aistudio")), ""))')"
           if [ -n "$KEY" ]; then echo "::add-mask::$KEY"; else echo "::warning::no Google AI Studio key in FREELLMAPI_KEYS: edge clips only"; fi
-          GEMINI_API_KEY="$KEY" TTS_LINEUP="${{ inputs.lineup }}" python tools/tts_ab.py
+          GEMINI_API_KEY="$KEY" TTS_LINEUP="$LINEUP" python tools/tts_ab.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tts-ab

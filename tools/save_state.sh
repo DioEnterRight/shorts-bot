@@ -12,18 +12,19 @@ if git diff --cached --quiet; then
   exit 0
 fi
 git commit -q -m "$msg"
-for attempt in 1 2 3 4; do
+for attempt in 1 2 3 4 5 6 7; do   # ~5 min of tries: a finished 3 h video hangs on this push
   if git pull --rebase -q origin "${GITHUB_REF_NAME:-main}"; then
     if git push -q origin "HEAD:${GITHUB_REF_NAME:-main}"; then
       echo "State saved (attempt $attempt)."
       exit 0
     fi
-  else
-    git rebase --abort 2>/dev/null || true
+  elif git rebase --abort 2>/dev/null; then   # a rebase was open: a real conflict
     echo "::error::Rebase conflict while saving bot state. Someone edited data/ at the same time."
     exit 1
+  else
+    echo "::warning::GitHub did not answer while saving (try $attempt)"
   fi
-  sleep $((attempt * 5))
+  sleep $((attempt * ${SAVE_WAIT:-15}))
 done
-echo "::error::Could not push bot state after 4 attempts. Check Settings > Actions > Workflow permissions (Read and write)."
+echo "::error::Could not push bot state after 7 attempts. GitHub was down, or check Settings > Actions > Workflow permissions (Read and write)."
 exit 1

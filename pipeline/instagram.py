@@ -14,6 +14,7 @@ from .common import env, log, norm_text, run
 
 VER = "v26.0"
 GRAPH = f"https://graph.facebook.com/{VER}"
+WAYS_SECONDS = 540  # no new way of handing over the file after this: one hanging way takes 10 min, the whole Post job has 30
 
 
 def _check(r, what):
@@ -259,7 +260,11 @@ def publish(video_path, caption, video_url=None, ai_label=True):
     attempts.append(("direct file upload", lambda: _upload_file(ig_id, token, caption, ig_file, ai_label)))
 
     cid, errs = None, []
+    t0 = time.monotonic()
     for name, fn in attempts:
+        if time.monotonic() - t0 > WAYS_SECONDS:
+            errs.append(f"{name}: not tried, {WAYS_SECONDS // 60} min were used up")
+            break
         try:
             log(f"Instagram: trying {name}")
             c = fn()

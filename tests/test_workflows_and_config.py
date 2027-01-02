@@ -55,6 +55,11 @@ def test_idle_post_runs_stop_at_the_gate():
     assert all(x.get("if") == "steps.gate.outputs.due == 'true'" for x in st[gate + 1 :] if "save_state" not in x.get("run", ""))
 
 
+def test_post_takes_in_the_films_of_the_skills_before_it_looks_for_a_due_slot():
+    gate = next(s for s in steps(load("post-video.yml")) if s.get("id") == "gate")["run"]
+    assert gate.index("skill_film take ||") < gate.index("pipeline.schedule")
+
+
 def test_scheduled_run_is_never_test_mode():
     env = load("make-video.yml")["jobs"]["make"]["env"]
     assert env["TEST"].startswith("${{ github.event_name == 'workflow_dispatch' &&")
@@ -81,6 +86,7 @@ def test_daily_schedule(cfg):
     s = schedule.slots(cfg)
     assert len(s) == 10 and s[0] == ("00:00", "en") and [t for t, l in s if l == "hi"] == ["19:12"]  # 10 a day
     assert produce.choose_theme(cfg, {"videos": []}) == "explainer"
+    assert cfg["publish"]["youtube_channel_daily_cap"] > len(s)  # one spare, else each slot waits for yesterday's upload to leave the 24 h window
 
 
 def test_make_video_installs_the_kit_studio_and_keeps_versions():
