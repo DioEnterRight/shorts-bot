@@ -1753,6 +1753,12 @@
       "video_id": "JzTkBgfH218",
       "local_id": "20270102-024005-en-why-the-spanish-dollar-was-c",
       "source": "this-repo"
+    },
+    {
+      "ts": "2027-01-02T04:55:54+00:00",
+      "video_id": "wa1kjHG6f4M",
+      "local_id": "20270102-053527-en-aluminum-the-metal-that-was",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2923,6 +2929,10 @@
     {
       "ts": "2027-01-02T02:19:41+00:00",
       "local_id": "20270102-024005-en-why-the-spanish-dollar-was-c"
+    },
+    {
+      "ts": "2027-01-02T04:55:54+00:00",
+      "local_id": "20270102-053527-en-aluminum-the-metal-that-was"
     }
   ],
   "attempts": [
@@ -4385,6 +4395,11 @@
       "ts": "2027-01-02T02:19:41+00:00",
       "local_id": "20270102-024005-en-why-the-spanish-dollar-was-c",
       "result": "ok"
+    },
+    {
+      "ts": "2027-01-02T04:55:54+00:00",
+      "local_id": "20270102-053527-en-aluminum-the-metal-that-was",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4413,5 +4428,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2027-01-02T04:43:37+00:00"
+  "last_reconcile": "2027-01-02T04:55:54+00:00"
 }

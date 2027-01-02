@@ -12906,12 +12906,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20270102-053527-en-aluminum-the-metal-that-was",
-      "status": "queued",
+      "status": "published",
       "created": "2027-01-02T08:02+05:30",
       "slot": "2027-01-02 09:36",
       "ig_media_id": "18125043359597903",
       "ig_link": "https://www.instagram.com/reel/DhrfAVpTIT0/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "wa1kjHG6f4M",
+      "yt_state": "posted",
+      "published_at": "2027-01-02T10:25+05:30"
     },
     {
       "id": "20270102-080409-en-crassus-and-the-roman-fire-b",
