@@ -1759,6 +1759,12 @@
       "video_id": "wa1kjHG6f4M",
       "local_id": "20270102-053527-en-aluminum-the-metal-that-was",
       "source": "this-repo"
+    },
+    {
+      "ts": "2027-01-02T07:19:23+00:00",
+      "video_id": "2gEr6_CFnrA",
+      "local_id": "20270102-080409-en-crassus-and-the-roman-fire-b",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2933,6 +2939,10 @@
     {
       "ts": "2027-01-02T04:55:54+00:00",
       "local_id": "20270102-053527-en-aluminum-the-metal-that-was"
+    },
+    {
+      "ts": "2027-01-02T07:19:23+00:00",
+      "local_id": "20270102-080409-en-crassus-and-the-roman-fire-b"
     }
   ],
   "attempts": [
@@ -4400,6 +4410,11 @@
       "ts": "2027-01-02T04:55:54+00:00",
       "local_id": "20270102-053527-en-aluminum-the-metal-that-was",
       "result": "ok"
+    },
+    {
+      "ts": "2027-01-02T07:19:23+00:00",
+      "local_id": "20270102-080409-en-crassus-and-the-roman-fire-b",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4428,5 +4443,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2027-01-02T07:06:51+00:00"
+  "last_reconcile": "2027-01-02T07:19:23+00:00"
 }

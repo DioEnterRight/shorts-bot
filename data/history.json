@@ -12940,12 +12940,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20270102-080409-en-crassus-and-the-roman-fire-b",
-      "status": "queued",
+      "status": "published",
       "created": "2027-01-02T09:24+05:30",
       "slot": "2027-01-02 12:00",
       "ig_media_id": "17944851645404803",
       "ig_link": "https://www.instagram.com/reel/DhrvUMmT9vj/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "2gEr6_CFnrA",
+      "yt_state": "posted",
+      "published_at": "2027-01-02T12:49+05:30"
     },
     {
       "id": "20270102-092620-hi-phone-charging-board-rental",
