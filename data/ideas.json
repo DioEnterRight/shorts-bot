@@ -6663,6 +6663,24 @@
       "video_id": "20270102-053527-en-aluminum-the-metal-that-was",
       "status": "produced",
       "created": "2027-01-02T08:02+05:30"
+    },
+    {
+      "canonical_en": "Crassus and the Roman fire brigade: the tale of buying burning buildings cheap, with the disputed details",
+      "question": "Did a Roman billionaire let your house burn until you sold it?",
+      "hook": "If your house caught fire in Rome, the fire brigade first asked a price.",
+      "angle": "A business loophole story: Plutarch's account, with the claim of how far it went kept honest.",
+      "variants": {
+        "perspective": "the_rule_maker",
+        "structure": "cold_open_rewind",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20270102-080409-en-crassus-and-the-roman-fire-b",
+      "status": "produced",
+      "created": "2027-01-02T09:24+05:30"
     }
   ],
   "backlog": [
@@ -8062,43 +8080,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2027-01-02T05:30+05:30"
-    },
-    {
-      "canonical_en": "Crassus and the Roman fire brigade: the tale of buying burning buildings cheap, with the disputed details",
-      "title": "Rome's Richest Man Owned the Fire Brigade",
-      "question": "Did a Roman billionaire let your house burn until you sold it?",
-      "hook": "If your house caught fire in Rome, the fire brigade first asked a price.",
-      "angle": "A business loophole story: Plutarch's account, with the claim of how far it went kept honest.",
-      "why_care": "It's the oldest 'pay to be rescued' racket, and it still feels familiar.",
-      "payoff": "The richest man in Rome got richer from fires, and we still only have one Greek writer's word for it.",
-      "visual_moments": [
-        "A burning Roman street with a crowd watching",
-        "Men with buckets waiting while a man haggles over a scroll",
-        "A map of Rome slowly colored with one owner's name"
-      ],
-      "fact_status": "disputed",
-      "category": "weird_history",
-      "format": "story",
-      "series": "Weird Money History",
-      "hook_type": "what_if",
-      "variants": {
-        "perspective": "the_rule_maker",
-        "structure": "cold_open_rewind",
-        "hook": "conditional_promise",
-        "tone": "dark_funny",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "evergreen (Plutarch's Life of Crassus; historians debate how far the claim goes). Frame as 'Plutarch says'.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2027-01-02T08:02+05:30"
     },
     {
       "canonical_en": "How William Wrigley Jr. gave away free chewing gum with baking powder, and the freebie beat the product",
