@@ -8462,7 +8462,8 @@
       "ig_state": "posted",
       "yt_video_id": "ihiGzmCwBIg",
       "yt_state": "posted",
-      "published_at": "2026-12-19T19:14+05:30"
+      "published_at": "2026-12-19T19:14+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261219-183022-en-why-cheap-things-make-us-fee",
@@ -13042,7 +13043,11 @@
       },
       "tag": "vid-20270102-143301-en-bank-dye-packs",
       "status": "queued",
-      "created": "2027-01-02T16:37+05:30"
+      "created": "2027-01-02T16:37+05:30",
+      "slot": "2027-01-02 19:12",
+      "ig_media_id": "18293826304289079",
+      "ig_link": "https://www.instagram.com/reel/DhsgyNShOE2/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
