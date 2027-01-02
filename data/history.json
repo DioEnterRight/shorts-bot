@@ -13042,12 +13042,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20270102-143301-en-bank-dye-packs",
-      "status": "queued",
+      "status": "published",
       "created": "2027-01-02T16:37+05:30",
       "slot": "2027-01-02 19:12",
       "ig_media_id": "18293826304289079",
       "ig_link": "https://www.instagram.com/reel/DhsgyNShOE2/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "E6giGERHsJM",
+      "yt_state": "posted",
+      "published_at": "2027-01-02T20:13+05:30"
     },
     {
       "id": "20270102-163954-hi-yellow-dupattas-before-basan",
