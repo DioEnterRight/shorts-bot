@@ -13103,6 +13103,32 @@
       "tag": "vid-20270102-193326-en-longer-car-loans-cost-more",
       "status": "queued",
       "created": "2027-01-02T20:38+05:30"
+    },
+    {
+      "id": "20270102-204017-en-why-a-coin-locks-your-shoppi",
+      "title": "Why A Coin Locks Your Shopping Cart",
+      "topic": "Why a coin locks your shopping cart",
+      "canonical_en": "Why do supermarket trolleys need a coin deposit, and why does a small refundable coin make people bring them back?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "paradox",
+      "hook_line": "Every cart in this supermarket is chained up, and only your coin sets it free.",
+      "duration": 59.93,
+      "storyboard": "auto",
+      "studio_error": "RuntimeError: studio: v1 still fails the checks: ['beat 13 camera 1 (55.9-58.4 s): OCCL x38: prop:brand behind prop cart_6 (a face or the framed prop is hidden behind something: other angle, a higher camera, other slots for the person or prop; behind a wall: a closer camera or a wider lens)']",
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "secret_rule",
+        "tone": "dark_funny",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20270102-204017-en-why-a-coin-locks-your-shoppi",
+      "status": "queued",
+      "created": "2027-01-02T20:58+05:30"
     }
   ],
   "version": 2,

@@ -6771,6 +6771,24 @@
       "video_id": "20270102-193326-en-longer-car-loans-cost-more",
       "status": "produced",
       "created": "2027-01-02T20:38+05:30"
+    },
+    {
+      "canonical_en": "Why do supermarket trolleys need a coin deposit, and why does a small refundable coin make people bring them back?",
+      "question": "Why does a supermarket lock its carts with a coin?",
+      "hook": "A shop gets its carts returned by borrowing your coin.",
+      "angle": "Your own coin works as a hostage. Compares the shop's cost of paying staff to chase carts with a coin nobody wants to lose.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "secret_rule",
+        "tone": "dark_funny",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20270102-204017-en-why-a-coin-locks-your-shoppi",
+      "status": "produced",
+      "created": "2027-01-02T20:58+05:30"
     }
   ],
   "backlog": [
@@ -8035,43 +8053,6 @@
       "language": "en",
       "theme": "story",
       "added": "2027-01-02T08:02+05:30"
-    },
-    {
-      "canonical_en": "Why do supermarket trolleys need a coin deposit, and why does a small refundable coin make people bring them back?",
-      "title": "Why A Coin Locks Your Shopping Cart",
-      "question": "Why does a supermarket lock its carts with a coin?",
-      "hook": "A shop gets its carts returned by borrowing your coin.",
-      "angle": "Your own coin works as a hostage. Compares the shop's cost of paying staff to chase carts with a coin nobody wants to lose.",
-      "why_care": "It is an everyday moment that shows how small refundable deposits change behaviour.",
-      "payoff": "You weren't paying a fee. You were making sure you'd walk the cart back.",
-      "visual_moments": [
-        "A cart chained to another with a coin slot",
-        "A cart abandoned in a parking lot versus one returned",
-        "A coin popping out as the chain clicks back"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Tiny Tricks In The Shop",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "what_if",
-        "hook": "secret_rule",
-        "tone": "dark_funny",
-        "ending": "you_lesson"
-      },
-      "research_basis": "Evergreen. The mechanism is well known, but the script should not claim which chain invented it. Verify the cost-saving framing before scripting.",
-      "scores": {
-        "curiosity": 6,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2027-01-02T16:37+05:30"
     },
     {
       "canonical_en": "Why did stores once sell 'lay-away' plans that let shoppers pay in small parts before taking goods home, and how did the store profit?",
